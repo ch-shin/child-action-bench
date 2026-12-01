@@ -15,16 +15,20 @@ def geometry(path):
     return vertices, faces
 
 
-def main():
+def main(keys=None):
     base = PROJECT / "Content/PlayV2"
     out = base / "cues"
     out.mkdir(exist_ok=True)
-    front = np.array([0.60, 0.68, 0.55])
-    front /= np.linalg.norm(front)
-    right = np.cross([0, 0, 1], front)
-    right /= np.linalg.norm(right)
-    up = np.cross(front, right)
-    for key, info in ASSETS.items():
+    for key in ASSETS if keys is None else keys:
+        info = ASSETS[key]
+        front = np.array([0.60, 0.68, 0.55])
+        v2b = info["category"] in ("sippy", "train", "plush")
+        if v2b:
+            front[0] *= -1
+        front /= np.linalg.norm(front)
+        right = np.cross([0, 0, 1], front)
+        right /= np.linalg.norm(right)
+        up = np.cross(front, right)
         verts, faces = geometry(base / (key + ".mesh"))
         if "pivot" in info:
             lid, tri = geometry(base / (key + "_lid.mesh"))
@@ -33,6 +37,10 @@ def main():
             faces = np.vstack([faces, tri + len(verts)])
             verts = np.vstack([verts, lid])
         xyz = verts[:, :3]
+        if v2b:
+            tri = xyz[faces]
+            inward = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+            faces = faces[inward @ front < 0]
         proj = np.column_stack([xyz @ right, -xyz @ up])
         proj = (proj - (proj.min(0) + proj.max(0)) * 0.5) * (
             200 / np.ptp(proj, axis=0).max()

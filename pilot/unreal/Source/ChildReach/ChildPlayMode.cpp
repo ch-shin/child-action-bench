@@ -210,8 +210,10 @@ bool AChildPlayMode::Decorate(const TArray<TSharedPtr<FJsonValue>> &Pieces, bool
         const FVector At = Vec(P, 1), Size = Vec(P, 4), Color = Vec(P, 7);
         const bool Hit = Physical && P[10]->AsNumber() != 0;
         const FRotator Rot(P[12]->AsNumber(), P[11]->AsNumber(), P[13]->AsNumber());
+        const bool Textured = K == "tile" || K == "carpet" || K == "foam_mat" ||
+                              K == "plaster" || K == "cabinet_wood" || K == "grass";
         FString Path, Material;
-        if (K == "cube" || K == "wood" || K == "linen")
+        if (K == "cube" || K == "wood" || K == "linen" || Textured)
             Path = "/Engine/BasicShapes/Cube.Cube";
         else if (K == "sphere")
             Path = "/Engine/BasicShapes/Sphere.Sphere";
@@ -255,7 +257,17 @@ bool AChildPlayMode::Decorate(const TArray<TSharedPtr<FJsonValue>> &Pieces, bool
         if (K == "linen")
             Material = "/Game/Reach/FineWeave.FineWeave";
         UMaterialInterface *Mat = nullptr;
-        if (Material.IsEmpty())
+        if (Textured)
+        {
+            const FString Package = TEXT("/Game/PlayV2/Surfaces/M_") + K;
+            auto *SurfaceMaterial = LoadObject<UMaterialInterface>(nullptr, *(Package + TEXT(".M_") + K));
+            if (!SurfaceMaterial)
+                return false;
+            auto *D = UMaterialInstanceDynamic::Create(SurfaceMaterial, M);
+            D->SetVectorParameterValue(TEXT("Color"), FLinearColor(Color.X, Color.Y, Color.Z));
+            Mat = D;
+        }
+        else if (Material.IsEmpty())
         {
             auto *D = UMaterialInstanceDynamic::Create(PaintMaterial, M);
             D->SetVectorParameterValue(TEXT("Paint"), FLinearColor(Color.X, Color.Y, Color.Z));
