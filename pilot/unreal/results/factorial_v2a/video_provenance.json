@@ -1,0 +1,319 @@
+{
+  "videos": {
+    "floor/push": {
+      "video": "rollout_floor_push_bv_vs_dv2.mp4",
+      "sha256": "a25411b56de8f3db9dcf0a5726ee4c430ac9727bb66f396e075dadfeb1e8d402",
+      "rollouts": [
+        {
+          "mode": "babyview",
+          "skill": "push",
+          "room": "playroom",
+          "finish": "familiar",
+          "view": "head",
+          "budget": 50,
+          "scenario": "floor/push",
+          "reset": 100009,
+          "policy_seed": 0,
+          "split": "novel_start",
+          "asset": "vehicle_1",
+          "foil": "block_1",
+          "target_slot": 0,
+          "category": "vehicle",
+          "lineage": "BUNNY_RACER",
+          "initial_frame": false,
+          "swap_cue": false,
+          "updates": 1600,
+          "action_head": {
+            "chunk_size": 4,
+            "exec_steps": 2,
+            "history": 1,
+            "body_encoding": "aligned",
+            "action_support": "demo"
+          },
+          "start": {
+            "object": [
+              21.771699,
+              1.704302,
+              -0.009019
+            ],
+            "object_rotation": [
+              0.170546,
+              0.20915,
+              0.000988
+            ],
+            "foil_position": [
+              24.926144,
+              10.390751,
+              0.0
+            ],
+            "foil_rotation": [
+              -0.0,
+              0.0,
+              0.0
+            ],
+            "hand_state": [
+              20.0918,
+              12.7315,
+              10.5533,
+              20.0918,
+              10.2315,
+              10.5533,
+              -0.0,
+              0.0,
+              0.0,
+              5.0,
+              0.0,
+              0.0
+            ],
+            "frame_sha256": "518103dab6003c5d632710aa4b86ed51fb40aedbd90c3bdcaf744cd07b4dd16a",
+            "cue_sha256": "ee84cbaea43c10f59eaeb7e46f0e867c734d5c5de68e3531a13259aca7adac3e"
+          },
+          "success": 1,
+          "wrong_target": 0,
+          "decisions": 43
+        },
+        {
+          "mode": "web-dinov2",
+          "skill": "push",
+          "room": "playroom",
+          "finish": "familiar",
+          "view": "head",
+          "budget": 50,
+          "scenario": "floor/push",
+          "reset": 100009,
+          "policy_seed": 0,
+          "split": "novel_start",
+          "asset": "vehicle_1",
+          "foil": "block_1",
+          "target_slot": 0,
+          "category": "vehicle",
+          "lineage": "BUNNY_RACER",
+          "initial_frame": false,
+          "swap_cue": false,
+          "updates": 1600,
+          "action_head": {
+            "chunk_size": 4,
+            "exec_steps": 2,
+            "history": 1,
+            "body_encoding": "aligned",
+            "action_support": "demo"
+          },
+          "start": {
+            "object": [
+              21.771699,
+              1.704302,
+              -0.009019
+            ],
+            "object_rotation": [
+              0.170546,
+              0.20915,
+              0.000988
+            ],
+            "foil_position": [
+              24.926144,
+              10.390751,
+              0.0
+            ],
+            "foil_rotation": [
+              -0.0,
+              0.0,
+              0.0
+            ],
+            "hand_state": [
+              20.0918,
+              12.7315,
+              10.5533,
+              20.0918,
+              10.2315,
+              10.5533,
+              -0.0,
+              0.0,
+              0.0,
+              5.0,
+              0.0,
+              0.0
+            ],
+            "frame_sha256": "518103dab6003c5d632710aa4b86ed51fb40aedbd90c3bdcaf744cd07b4dd16a",
+            "cue_sha256": "ee84cbaea43c10f59eaeb7e46f0e867c734d5c5de68e3531a13259aca7adac3e"
+          },
+          "success": 0,
+          "wrong_target": 0,
+          "decisions": 85
+        }
+      ],
+      "original_frame_sha256": "518103dab6003c5d632710aa4b86ed51fb40aedbd90c3bdcaf744cd07b4dd16a"
+    },
+    "highchair/lift": {
+      "video": "rollout_highchair_lift_bv_vs_dv2.mp4",
+      "sha256": "4628c6f870bbb2ff57f8279192a3ab2f622b01f97a675b492dcba6d8ba6372c5",
+      "rollouts": [
+        {
+          "mode": "babyview",
+          "skill": "lift",
+          "room": "playroom",
+          "finish": "familiar",
+          "view": "head",
+          "budget": 50,
+          "scenario": "highchair/lift",
+          "reset": 100003,
+          "policy_seed": 0,
+          "split": "novel_start",
+          "asset": "cup_0",
+          "foil": "spoon_0",
+          "target_slot": 0,
+          "category": "cup",
+          "lineage": "Cole_Hardware_Mug_Classic_Blue",
+          "initial_frame": false,
+          "swap_cue": false,
+          "updates": 1600,
+          "action_head": {
+            "chunk_size": 4,
+            "exec_steps": 2,
+            "history": 1,
+            "body_encoding": "aligned",
+            "action_support": "demo"
+          },
+          "start": {
+            "object": [
+              22.391193,
+              2.270551,
+              -0.020315
+            ],
+            "object_rotation": [
+              0.122983,
+              -0.869177,
+              -0.011418
+            ],
+            "foil_position": [
+              27.989795,
+              10.752502,
+              -0.101566
+            ],
+            "foil_rotation": [
+              4e-06,
+              0.959388,
+              -0.0
+            ],
+            "hand_state": [
+              19.4637,
+              12.6408,
+              19.4896,
+              19.4637,
+              10.1408,
+              19.4896,
+              -0.0,
+              0.0,
+              0.0,
+              5.0,
+              0.0,
+              0.0
+            ],
+            "frame_sha256": "cc9cb17677cb27326e525eec22a3ad8d339fdfd979f93eb272e36defaae282c6",
+            "cue_sha256": "3e9b34ce814d20239642693f45c68fe1500b65020eaeab919a33d1fc0eeabe5f"
+          },
+          "success": 0,
+          "wrong_target": 0,
+          "decisions": 65
+        },
+        {
+          "mode": "web-dinov2",
+          "skill": "lift",
+          "room": "playroom",
+          "finish": "familiar",
+          "view": "head",
+          "budget": 50,
+          "scenario": "highchair/lift",
+          "reset": 100003,
+          "policy_seed": 0,
+          "split": "novel_start",
+          "asset": "cup_0",
+          "foil": "spoon_0",
+          "target_slot": 0,
+          "category": "cup",
+          "lineage": "Cole_Hardware_Mug_Classic_Blue",
+          "initial_frame": false,
+          "swap_cue": false,
+          "updates": 1600,
+          "action_head": {
+            "chunk_size": 4,
+            "exec_steps": 2,
+            "history": 1,
+            "body_encoding": "aligned",
+            "action_support": "demo"
+          },
+          "start": {
+            "object": [
+              22.391193,
+              2.270551,
+              -0.020315
+            ],
+            "object_rotation": [
+              0.122983,
+              -0.869177,
+              -0.011418
+            ],
+            "foil_position": [
+              27.989795,
+              10.752502,
+              -0.101566
+            ],
+            "foil_rotation": [
+              4e-06,
+              0.959388,
+              -0.0
+            ],
+            "hand_state": [
+              19.4637,
+              12.6408,
+              19.4896,
+              19.4637,
+              10.1408,
+              19.4896,
+              -0.0,
+              0.0,
+              0.0,
+              5.0,
+              0.0,
+              0.0
+            ],
+            "frame_sha256": "cc9cb17677cb27326e525eec22a3ad8d339fdfd979f93eb272e36defaae282c6",
+            "cue_sha256": "3e9b34ce814d20239642693f45c68fe1500b65020eaeab919a33d1fc0eeabe5f"
+          },
+          "success": 1,
+          "wrong_target": 0,
+          "decisions": 20
+        }
+      ],
+      "original_frame_sha256": "cc9cb17677cb27326e525eec22a3ad8d339fdfd979f93eb272e36defaae282c6"
+    }
+  },
+  "execution": {
+    "host": "della-i21g2",
+    "slurm": {
+      "job_id": "18728489",
+      "array_job_id": null,
+      "array_task_id": null,
+      "job_partition": "ailab",
+      "job_account": "ailab-c-brenden"
+    },
+    "gpu": "NVIDIA H200",
+    "uuid": "2b74458a-f5d9-dc22-b2e4-34cfa6f57be6"
+  },
+  "simulator": {
+    "renderer": "Vulkan",
+    "gpu": "NVIDIA H200",
+    "partition": "ailab",
+    "adapter": 0,
+    "render_flags": "-norhithread",
+    "nvidia_smi": "name, uuid, driver_version, pci.bus_id, memory.total [MiB]\nNVIDIA H200, GPU-2b74458a-f5d9-dc22-b2e4-34cfa6f57be6, 615.71.10, 00000000:4C:00.0, 143771 MiB",
+    "host": "della-i21g2",
+    "slurm": {
+      "job_id": "18728489",
+      "array_job_id": null,
+      "array_task_id": null,
+      "job_partition": "ailab",
+      "job_account": "ailab-c-brenden"
+    },
+    "log_sha256": "c1fe3b1134b821e2d469e2d53b188147002845daed7b3f84da12ad5136c0eb80"
+  }
+}

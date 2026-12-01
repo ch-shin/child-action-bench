@@ -1,0 +1,104 @@
+{
+  "touch_sim": {
+    "expected_end_shift_xy": [
+      -37.86353513748625,
+      -4.698886551258681
+    ],
+    "detected_frames": 105,
+    "well_visible_frames": 68,
+    "first_sustained_visible_shift_s": 3.8,
+    "first_visible_left_edge_shift_s": 2.55,
+    "measurable": true,
+    "observed_end_shift_xy": [
+      -39.0,
+      -4.0
+    ],
+    "endpoint_error_px": 1.3341644558519181,
+    "endpoint_pass": true
+  },
+  "touch_depth": {
+    "expected_end_shift_xy": [
+      -37.86353513748625,
+      -4.698886551258681
+    ],
+    "detected_frames": 101,
+    "well_visible_frames": 84,
+    "first_sustained_visible_shift_s": null,
+    "first_visible_left_edge_shift_s": null,
+    "measurable": true,
+    "observed_end_shift_xy": [
+      -1.0,
+      0.0
+    ],
+    "endpoint_error_px": 37.161805091441444,
+    "endpoint_pass": false
+  },
+  "touch_edges": {
+    "expected_end_shift_xy": [
+      -37.86353513748625,
+      -4.698886551258681
+    ],
+    "detected_frames": 103,
+    "well_visible_frames": 66,
+    "first_sustained_visible_shift_s": 3.85,
+    "first_visible_left_edge_shift_s": 2.5,
+    "measurable": true,
+    "observed_end_shift_xy": [
+      -40.0,
+      -4.0
+    ],
+    "endpoint_error_px": 2.2478711084682192,
+    "endpoint_pass": true
+  },
+  "miss_sim": {
+    "expected_end_shift_xy": [
+      -8.260993269004757e-06,
+      -2.4713239668017195e-06
+    ],
+    "detected_frames": 100,
+    "well_visible_frames": 79,
+    "first_sustained_visible_shift_s": null,
+    "first_visible_left_edge_shift_s": null,
+    "measurable": true,
+    "observed_end_shift_xy": [
+      0.0,
+      0.0
+    ],
+    "endpoint_error_px": 8.622728798902961e-06,
+    "endpoint_pass": true
+  },
+  "miss_depth": {
+    "expected_end_shift_xy": [
+      -8.260993269004757e-06,
+      -2.4713239668017195e-06
+    ],
+    "detected_frames": 98,
+    "well_visible_frames": 83,
+    "first_sustained_visible_shift_s": null,
+    "first_visible_left_edge_shift_s": null,
+    "measurable": true,
+    "observed_end_shift_xy": [
+      0.0,
+      0.5
+    ],
+    "endpoint_error_px": 0.5000024713922105,
+    "endpoint_pass": true
+  },
+  "miss_edges": {
+    "expected_end_shift_xy": [
+      -8.260993269004757e-06,
+      -2.4713239668017195e-06
+    ],
+    "detected_frames": 98,
+    "well_visible_frames": 82,
+    "first_sustained_visible_shift_s": null,
+    "first_visible_left_edge_shift_s": null,
+    "measurable": true,
+    "observed_end_shift_xy": [
+      0.0,
+      0.0
+    ],
+    "endpoint_error_px": 8.622728798902961e-06,
+    "endpoint_pass": true
+  }
+}

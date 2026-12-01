@@ -1,0 +1,10 @@
+{
+  "generation": 0,
+  "complete": true,
+  "verified_policies": 396,
+  "missing_policies": {},
+  "cache_verified": true,
+  "probes_verified": true,
+  "retries_remaining": 3,
+  "verified_rollouts": 19800
+}

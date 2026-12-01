@@ -1,0 +1,5858 @@
+{
+  "rhi": "NullRHI",
+  "status": "pass",
+  "metadata": {
+    "sha256": {
+      "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/Binaries/Linux/libUnrealEditor-ChildReach.so": "9e6a158f3738c2028219f4c7103bb33b70e748e2bc553bee5381e15de968afde",
+      "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/benchmark_v2/floor_push/episode.json": "ee2bbedbdf6c1cc9d32247da1413dd5967d93fffba74cc39c2910258af09e1d3"
+    },
+    "invocation": [
+      "/scratch/gpfs/BRENDEN/changho/child-action-bench/../egogen/.venv/bin/python",
+      "-B",
+      "-u",
+      "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/visual_fix_v2a/verify.py",
+      "determinism"
+    ],
+    "host": "della-r3c4n3",
+    "slurm_job_id": "18711607",
+    "render_environment": {
+      "SDL_VIDEODRIVER": null,
+      "VK_DRIVER_FILES": null,
+      "VK_ICD_FILENAMES": null,
+      "DISPLAY": null,
+      "CHILD_BENCH_FLAGS": "-Multiprocess",
+      "UE_ROOT": "/scratch/gpfs/BRENDEN/changho/egogen/external/unreal/UE_5.8.3"
+    },
+    "physics": {
+      "fixed_fps": 30,
+      "warmup_ticks": 12,
+      "ticks_per_decision": 3,
+      "config": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/Config/DefaultEngine.ini",
+      "substepping": true,
+      "max_substep_delta_time": 0.008333333,
+      "max_substeps": 8
+    },
+    "rig_sha256": {
+      "Reach/seated_floor.bin": "b91dd09fd2281c07b8215bbb174b2735cd8949426471ed7eb3488d55923c50fd",
+      "PlayV2/floor.bin": "cc5ee1f0442b779f6f750ed2b19c9fcb203dead6fd07973c8d9c062483922837",
+      "PlayV2/chair.bin": "bcf3e17776757e59525f7b94bfcd07c8019cdfa8fbb56be1d21e156a3ee6f01d",
+      "PlayV2/stand.bin": "570f676814cc0c85db95be82fb195b8f4f0e59469f65b8b93d147eead8adadcb",
+      "PlayV2/arm_skin.bin": "306b585e72b5d8bd3a267b2d2e3ff5cd8dfe1357e2980bfdd3cdd15a3d547dde",
+      "PlayV2/stand_stride.bin": "37bbc0352f331714f9fa2abfe2ec8c597af459181c271c7d9c35231c4919ca46",
+      "PlayV2/crawl_stride.bin": "d945fbf9572c2d06e137973e668f390a31d1d84611550a5fb2b199800f8fca1c"
+    }
+  },
+  "totals": {
+    "floor_push": {
+      "checks": 3,
+      "replay_matches": 3,
+      "exact_matches": 3,
+      "successes": 3
+    },
+    "six_replay_ok_pairs": {
+      "checks": 18,
+      "replay_matches": 18,
+      "exact_matches": 18,
+      "successes": 18
+    },
+    "stationary_immediate": {
+      "checks": 90,
+      "replay_matches": 90,
+      "exact_matches": 90,
+      "successes": 90
+    }
+  },
+  "floor_push": {
+    "cold_vs_gallery": {
+      "same_trajectory": true,
+      "exactly_equal_in_audited_fields": true,
+      "first_exact": null,
+      "first_outside_tolerance": null,
+      "first_exact_by_field": {},
+      "max_position_component_cm": {
+        "object": 0.0,
+        "foil_position": 0.0,
+        "tip": 0.0,
+        "palm": 0.0,
+        "base": 0.0,
+        "goal": 0.0
+      },
+      "max_position_euclidean_cm": {
+        "object": 0.0,
+        "foil_position": 0.0,
+        "tip": 0.0,
+        "palm": 0.0,
+        "base": 0.0,
+        "goal": 0.0
+      },
+      "max_wrapped_euler_component_deg": {
+        "object_rotation": 0.0,
+        "foil_rotation": 0.0,
+        "lid_rotation": 0.0
+      },
+      "max_progress_delta": 0.0,
+      "reference_outcome": {
+        "decisions": 41,
+        "last_tick": 123,
+        "contact_tick": 42,
+        "success_tick": 123,
+        "hits": 95,
+        "success": true,
+        "timeout": false,
+        "wrong_target": false
+      },
+      "run_outcome": {
+        "decisions": 41,
+        "last_tick": 123,
+        "contact_tick": 42,
+        "success_tick": 123,
+        "hits": 95,
+        "success": true,
+        "timeout": false,
+        "wrong_target": false
+      }
+    },
+    "archive_vs_cold": {
+      "same_trajectory": true,
+      "exactly_equal_in_audited_fields": true,
+      "first_exact": null,
+      "first_outside_tolerance": null,
+      "first_exact_by_field": {},
+      "max_position_component_cm": {
+        "object": 0.0,
+        "foil_position": 0.0,
+        "tip": 0.0,
+        "palm": 0.0,
+        "base": 0.0,
+        "goal": 0.0
+      },
+      "max_position_euclidean_cm": {
+        "object": 0.0,
+        "foil_position": 0.0,
+        "tip": 0.0,
+        "palm": 0.0,
+        "base": 0.0,
+        "goal": 0.0
+      },
+      "max_wrapped_euler_component_deg": {
+        "object_rotation": 0.0,
+        "foil_rotation": 0.0,
+        "lid_rotation": 0.0
+      },
+      "max_progress_delta": 0.0,
+      "reference_outcome": {
+        "decisions": 41,
+        "last_tick": 123,
+        "contact_tick": 42,
+        "success_tick": 123,
+        "hits": 95,
+        "success": true,
+        "timeout": false,
+        "wrong_target": false
+      },
+      "run_outcome": {
+        "decisions": 41,
+        "last_tick": 123,
+        "contact_tick": 42,
+        "success_tick": 123,
+        "hits": 95,
+        "success": true,
+        "timeout": false,
+        "wrong_target": false
+      }
+    },
+    "archive_vs_gallery": {
+      "same_trajectory": true,
+      "exactly_equal_in_audited_fields": true,
+      "first_exact": null,
+      "first_outside_tolerance": null,
+      "first_exact_by_field": {},
+      "max_position_component_cm": {
+        "object": 0.0,
+        "foil_position": 0.0,
+        "tip": 0.0,
+        "palm": 0.0,
+        "base": 0.0,
+        "goal": 0.0
+      },
+      "max_position_euclidean_cm": {
+        "object": 0.0,
+        "foil_position": 0.0,
+        "tip": 0.0,
+        "palm": 0.0,
+        "base": 0.0,
+        "goal": 0.0
+      },
+      "max_wrapped_euler_component_deg": {
+        "object_rotation": 0.0,
+        "foil_rotation": 0.0,
+        "lid_rotation": 0.0
+      },
+      "max_progress_delta": 0.0,
+      "reference_outcome": {
+        "decisions": 41,
+        "last_tick": 123,
+        "contact_tick": 42,
+        "success_tick": 123,
+        "hits": 95,
+        "success": true,
+        "timeout": false,
+        "wrong_target": false
+      },
+      "run_outcome": {
+        "decisions": 41,
+        "last_tick": 123,
+        "contact_tick": 42,
+        "success_tick": 123,
+        "hits": 95,
+        "success": true,
+        "timeout": false,
+        "wrong_target": false
+      }
+    }
+  },
+  "six_replay_ok_pairs": {
+    "dev.floor_reach.ring_2": {
+      "prior_qualification": {
+        "scenario": "floor/reach",
+        "asset": "ring_2",
+        "successes": 100,
+        "attempts": 100,
+        "replay_ok": false,
+        "expert_gate": false
+      },
+      "immediate": {
+        "same_trajectory": true,
+        "exactly_equal_in_audited_fields": true,
+        "first_exact": null,
+        "first_outside_tolerance": null,
+        "first_exact_by_field": {},
+        "max_position_component_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_position_euclidean_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_wrapped_euler_component_deg": {
+          "object_rotation": 0.0,
+          "foil_rotation": 0.0,
+          "lid_rotation": 0.0
+        },
+        "max_progress_delta": 0.0,
+        "reference_outcome": {
+          "decisions": 9,
+          "last_tick": 26,
+          "contact_tick": 25,
+          "success_tick": 26,
+          "hits": 3,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        },
+        "run_outcome": {
+          "decisions": 9,
+          "last_tick": 26,
+          "contact_tick": 25,
+          "success_tick": 26,
+          "hits": 3,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        }
+      },
+      "fresh": {
+        "same_trajectory": true,
+        "exactly_equal_in_audited_fields": true,
+        "first_exact": null,
+        "first_outside_tolerance": null,
+        "first_exact_by_field": {},
+        "max_position_component_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_position_euclidean_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_wrapped_euler_component_deg": {
+          "object_rotation": 0.0,
+          "foil_rotation": 0.0,
+          "lid_rotation": 0.0
+        },
+        "max_progress_delta": 0.0,
+        "reference_outcome": {
+          "decisions": 9,
+          "last_tick": 26,
+          "contact_tick": 25,
+          "success_tick": 26,
+          "hits": 3,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        },
+        "run_outcome": {
+          "decisions": 9,
+          "last_tick": 26,
+          "contact_tick": 25,
+          "success_tick": 26,
+          "hits": 3,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        }
+      },
+      "after_highchair_open": {
+        "same_trajectory": true,
+        "exactly_equal_in_audited_fields": true,
+        "first_exact": null,
+        "first_outside_tolerance": null,
+        "first_exact_by_field": {},
+        "max_position_component_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_position_euclidean_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_wrapped_euler_component_deg": {
+          "object_rotation": 0.0,
+          "foil_rotation": 0.0,
+          "lid_rotation": 0.0
+        },
+        "max_progress_delta": 0.0,
+        "reference_outcome": {
+          "decisions": 9,
+          "last_tick": 26,
+          "contact_tick": 25,
+          "success_tick": 26,
+          "hits": 3,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        },
+        "run_outcome": {
+          "decisions": 9,
+          "last_tick": 26,
+          "contact_tick": 25,
+          "success_tick": 26,
+          "hits": 3,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        }
+      }
+    },
+    "dev.highchair_push.spoon_2": {
+      "prior_qualification": {
+        "scenario": "highchair/push",
+        "asset": "spoon_2",
+        "successes": 98,
+        "attempts": 100,
+        "replay_ok": false,
+        "expert_gate": false
+      },
+      "immediate": {
+        "same_trajectory": true,
+        "exactly_equal_in_audited_fields": true,
+        "first_exact": null,
+        "first_outside_tolerance": null,
+        "first_exact_by_field": {},
+        "max_position_component_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_position_euclidean_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_wrapped_euler_component_deg": {
+          "object_rotation": 0.0,
+          "foil_rotation": 0.0,
+          "lid_rotation": 0.0
+        },
+        "max_progress_delta": 0.0,
+        "reference_outcome": {
+          "decisions": 42,
+          "last_tick": 125,
+          "contact_tick": 45,
+          "success_tick": 125,
+          "hits": 108,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        },
+        "run_outcome": {
+          "decisions": 42,
+          "last_tick": 125,
+          "contact_tick": 45,
+          "success_tick": 125,
+          "hits": 108,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        }
+      },
+      "fresh": {
+        "same_trajectory": true,
+        "exactly_equal_in_audited_fields": true,
+        "first_exact": null,
+        "first_outside_tolerance": null,
+        "first_exact_by_field": {},
+        "max_position_component_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_position_euclidean_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_wrapped_euler_component_deg": {
+          "object_rotation": 0.0,
+          "foil_rotation": 0.0,
+          "lid_rotation": 0.0
+        },
+        "max_progress_delta": 0.0,
+        "reference_outcome": {
+          "decisions": 42,
+          "last_tick": 125,
+          "contact_tick": 45,
+          "success_tick": 125,
+          "hits": 108,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        },
+        "run_outcome": {
+          "decisions": 42,
+          "last_tick": 125,
+          "contact_tick": 45,
+          "success_tick": 125,
+          "hits": 108,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        }
+      },
+      "after_highchair_open": {
+        "same_trajectory": true,
+        "exactly_equal_in_audited_fields": true,
+        "first_exact": null,
+        "first_outside_tolerance": null,
+        "first_exact_by_field": {},
+        "max_position_component_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_position_euclidean_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_wrapped_euler_component_deg": {
+          "object_rotation": 0.0,
+          "foil_rotation": 0.0,
+          "lid_rotation": 0.0
+        },
+        "max_progress_delta": 0.0,
+        "reference_outcome": {
+          "decisions": 42,
+          "last_tick": 125,
+          "contact_tick": 45,
+          "success_tick": 125,
+          "hits": 108,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        },
+        "run_outcome": {
+          "decisions": 42,
+          "last_tick": 125,
+          "contact_tick": 45,
+          "success_tick": 125,
+          "hits": 108,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        }
+      }
+    },
+    "dev.table_lift.book_2": {
+      "prior_qualification": {
+        "scenario": "table/lift",
+        "asset": "book_2",
+        "successes": 100,
+        "attempts": 100,
+        "replay_ok": false,
+        "expert_gate": false
+      },
+      "immediate": {
+        "same_trajectory": true,
+        "exactly_equal_in_audited_fields": true,
+        "first_exact": null,
+        "first_outside_tolerance": null,
+        "first_exact_by_field": {},
+        "max_position_component_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_position_euclidean_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_wrapped_euler_component_deg": {
+          "object_rotation": 0.0,
+          "foil_rotation": 0.0,
+          "lid_rotation": 0.0
+        },
+        "max_progress_delta": 0.0,
+        "reference_outcome": {
+          "decisions": 23,
+          "last_tick": 67,
+          "contact_tick": 36,
+          "success_tick": 67,
+          "hits": 27,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        },
+        "run_outcome": {
+          "decisions": 23,
+          "last_tick": 67,
+          "contact_tick": 36,
+          "success_tick": 67,
+          "hits": 27,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        }
+      },
+      "fresh": {
+        "same_trajectory": true,
+        "exactly_equal_in_audited_fields": true,
+        "first_exact": null,
+        "first_outside_tolerance": null,
+        "first_exact_by_field": {},
+        "max_position_component_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_position_euclidean_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_wrapped_euler_component_deg": {
+          "object_rotation": 0.0,
+          "foil_rotation": 0.0,
+          "lid_rotation": 0.0
+        },
+        "max_progress_delta": 0.0,
+        "reference_outcome": {
+          "decisions": 23,
+          "last_tick": 67,
+          "contact_tick": 36,
+          "success_tick": 67,
+          "hits": 27,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        },
+        "run_outcome": {
+          "decisions": 23,
+          "last_tick": 67,
+          "contact_tick": 36,
+          "success_tick": 67,
+          "hits": 27,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        }
+      },
+      "after_highchair_open": {
+        "same_trajectory": true,
+        "exactly_equal_in_audited_fields": true,
+        "first_exact": null,
+        "first_outside_tolerance": null,
+        "first_exact_by_field": {},
+        "max_position_component_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_position_euclidean_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_wrapped_euler_component_deg": {
+          "object_rotation": 0.0,
+          "foil_rotation": 0.0,
+          "lid_rotation": 0.0
+        },
+        "max_progress_delta": 0.0,
+        "reference_outcome": {
+          "decisions": 23,
+          "last_tick": 67,
+          "contact_tick": 36,
+          "success_tick": 67,
+          "hits": 27,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        },
+        "run_outcome": {
+          "decisions": 23,
+          "last_tick": 67,
+          "contact_tick": 36,
+          "success_tick": 67,
+          "hits": 27,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        }
+      }
+    },
+    "train.floor_place.vehicle_1": {
+      "prior_qualification": {
+        "scenario": "floor/place",
+        "asset": "vehicle_1",
+        "successes": 100,
+        "attempts": 100,
+        "replay_ok": false,
+        "expert_gate": false
+      },
+      "immediate": {
+        "same_trajectory": true,
+        "exactly_equal_in_audited_fields": true,
+        "first_exact": null,
+        "first_outside_tolerance": null,
+        "first_exact_by_field": {},
+        "max_position_component_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_position_euclidean_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_wrapped_euler_component_deg": {
+          "object_rotation": 0.0,
+          "foil_rotation": 0.0,
+          "lid_rotation": 0.0
+        },
+        "max_progress_delta": 0.0,
+        "reference_outcome": {
+          "decisions": 43,
+          "last_tick": 129,
+          "contact_tick": 36,
+          "success_tick": 129,
+          "hits": 13,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        },
+        "run_outcome": {
+          "decisions": 43,
+          "last_tick": 129,
+          "contact_tick": 36,
+          "success_tick": 129,
+          "hits": 13,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        }
+      },
+      "fresh": {
+        "same_trajectory": true,
+        "exactly_equal_in_audited_fields": true,
+        "first_exact": null,
+        "first_outside_tolerance": null,
+        "first_exact_by_field": {},
+        "max_position_component_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_position_euclidean_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_wrapped_euler_component_deg": {
+          "object_rotation": 0.0,
+          "foil_rotation": 0.0,
+          "lid_rotation": 0.0
+        },
+        "max_progress_delta": 0.0,
+        "reference_outcome": {
+          "decisions": 43,
+          "last_tick": 129,
+          "contact_tick": 36,
+          "success_tick": 129,
+          "hits": 13,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        },
+        "run_outcome": {
+          "decisions": 43,
+          "last_tick": 129,
+          "contact_tick": 36,
+          "success_tick": 129,
+          "hits": 13,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        }
+      },
+      "after_highchair_open": {
+        "same_trajectory": true,
+        "exactly_equal_in_audited_fields": true,
+        "first_exact": null,
+        "first_outside_tolerance": null,
+        "first_exact_by_field": {},
+        "max_position_component_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_position_euclidean_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_wrapped_euler_component_deg": {
+          "object_rotation": 0.0,
+          "foil_rotation": 0.0,
+          "lid_rotation": 0.0
+        },
+        "max_progress_delta": 0.0,
+        "reference_outcome": {
+          "decisions": 43,
+          "last_tick": 129,
+          "contact_tick": 36,
+          "success_tick": 129,
+          "hits": 13,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        },
+        "run_outcome": {
+          "decisions": 43,
+          "last_tick": 129,
+          "contact_tick": 36,
+          "success_tick": 129,
+          "hits": 13,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        }
+      }
+    },
+    "train.highchair_reach.spoon_0": {
+      "prior_qualification": {
+        "scenario": "highchair/reach",
+        "asset": "spoon_0",
+        "successes": 99,
+        "attempts": 100,
+        "replay_ok": false,
+        "expert_gate": false
+      },
+      "immediate": {
+        "same_trajectory": true,
+        "exactly_equal_in_audited_fields": true,
+        "first_exact": null,
+        "first_outside_tolerance": null,
+        "first_exact_by_field": {},
+        "max_position_component_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_position_euclidean_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_wrapped_euler_component_deg": {
+          "object_rotation": 0.0,
+          "foil_rotation": 0.0,
+          "lid_rotation": 0.0
+        },
+        "max_progress_delta": 0.0,
+        "reference_outcome": {
+          "decisions": 10,
+          "last_tick": 30,
+          "contact_tick": 28,
+          "success_tick": 30,
+          "hits": 6,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        },
+        "run_outcome": {
+          "decisions": 10,
+          "last_tick": 30,
+          "contact_tick": 28,
+          "success_tick": 30,
+          "hits": 6,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        }
+      },
+      "fresh": {
+        "same_trajectory": true,
+        "exactly_equal_in_audited_fields": true,
+        "first_exact": null,
+        "first_outside_tolerance": null,
+        "first_exact_by_field": {},
+        "max_position_component_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_position_euclidean_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_wrapped_euler_component_deg": {
+          "object_rotation": 0.0,
+          "foil_rotation": 0.0,
+          "lid_rotation": 0.0
+        },
+        "max_progress_delta": 0.0,
+        "reference_outcome": {
+          "decisions": 10,
+          "last_tick": 30,
+          "contact_tick": 28,
+          "success_tick": 30,
+          "hits": 6,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        },
+        "run_outcome": {
+          "decisions": 10,
+          "last_tick": 30,
+          "contact_tick": 28,
+          "success_tick": 30,
+          "hits": 6,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        }
+      },
+      "after_highchair_open": {
+        "same_trajectory": true,
+        "exactly_equal_in_audited_fields": true,
+        "first_exact": null,
+        "first_outside_tolerance": null,
+        "first_exact_by_field": {},
+        "max_position_component_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_position_euclidean_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_wrapped_euler_component_deg": {
+          "object_rotation": 0.0,
+          "foil_rotation": 0.0,
+          "lid_rotation": 0.0
+        },
+        "max_progress_delta": 0.0,
+        "reference_outcome": {
+          "decisions": 10,
+          "last_tick": 30,
+          "contact_tick": 28,
+          "success_tick": 30,
+          "hits": 6,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        },
+        "run_outcome": {
+          "decisions": 10,
+          "last_tick": 30,
+          "contact_tick": 28,
+          "success_tick": 30,
+          "hits": 6,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        }
+      }
+    },
+    "train.highchair_push.spoon_0": {
+      "prior_qualification": {
+        "scenario": "highchair/push",
+        "asset": "spoon_0",
+        "successes": 100,
+        "attempts": 100,
+        "replay_ok": false,
+        "expert_gate": false
+      },
+      "immediate": {
+        "same_trajectory": true,
+        "exactly_equal_in_audited_fields": true,
+        "first_exact": null,
+        "first_outside_tolerance": null,
+        "first_exact_by_field": {},
+        "max_position_component_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_position_euclidean_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_wrapped_euler_component_deg": {
+          "object_rotation": 0.0,
+          "foil_rotation": 0.0,
+          "lid_rotation": 0.0
+        },
+        "max_progress_delta": 0.0,
+        "reference_outcome": {
+          "decisions": 42,
+          "last_tick": 124,
+          "contact_tick": 45,
+          "success_tick": 124,
+          "hits": 105,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        },
+        "run_outcome": {
+          "decisions": 42,
+          "last_tick": 124,
+          "contact_tick": 45,
+          "success_tick": 124,
+          "hits": 105,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        }
+      },
+      "fresh": {
+        "same_trajectory": true,
+        "exactly_equal_in_audited_fields": true,
+        "first_exact": null,
+        "first_outside_tolerance": null,
+        "first_exact_by_field": {},
+        "max_position_component_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_position_euclidean_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_wrapped_euler_component_deg": {
+          "object_rotation": 0.0,
+          "foil_rotation": 0.0,
+          "lid_rotation": 0.0
+        },
+        "max_progress_delta": 0.0,
+        "reference_outcome": {
+          "decisions": 42,
+          "last_tick": 124,
+          "contact_tick": 45,
+          "success_tick": 124,
+          "hits": 105,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        },
+        "run_outcome": {
+          "decisions": 42,
+          "last_tick": 124,
+          "contact_tick": 45,
+          "success_tick": 124,
+          "hits": 105,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        }
+      },
+      "after_highchair_open": {
+        "same_trajectory": true,
+        "exactly_equal_in_audited_fields": true,
+        "first_exact": null,
+        "first_outside_tolerance": null,
+        "first_exact_by_field": {},
+        "max_position_component_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_position_euclidean_cm": {
+          "object": 0.0,
+          "foil_position": 0.0,
+          "tip": 0.0,
+          "palm": 0.0,
+          "base": 0.0,
+          "goal": 0.0
+        },
+        "max_wrapped_euler_component_deg": {
+          "object_rotation": 0.0,
+          "foil_rotation": 0.0,
+          "lid_rotation": 0.0
+        },
+        "max_progress_delta": 0.0,
+        "reference_outcome": {
+          "decisions": 42,
+          "last_tick": 124,
+          "contact_tick": 45,
+          "success_tick": 124,
+          "hits": 105,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        },
+        "run_outcome": {
+          "decisions": 42,
+          "last_tick": 124,
+          "contact_tick": 45,
+          "success_tick": 124,
+          "hits": 105,
+          "success": true,
+          "timeout": false,
+          "wrong_target": false
+        }
+      }
+    }
+  },
+  "stationary_immediate": {
+    "floor/reach ring_2": [
+      {
+        "seed": 64500,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 9,
+            "last_tick": 26,
+            "contact_tick": 25,
+            "success_tick": 26,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 9,
+            "last_tick": 26,
+            "contact_tick": 25,
+            "success_tick": 26,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64501,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 10,
+            "last_tick": 29,
+            "contact_tick": 28,
+            "success_tick": 29,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 10,
+            "last_tick": 29,
+            "contact_tick": 28,
+            "success_tick": 29,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64502,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 9,
+            "last_tick": 26,
+            "contact_tick": 25,
+            "success_tick": 26,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 9,
+            "last_tick": 26,
+            "contact_tick": 25,
+            "success_tick": 26,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64503,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 10,
+            "last_tick": 29,
+            "contact_tick": 28,
+            "success_tick": 29,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 10,
+            "last_tick": 29,
+            "contact_tick": 28,
+            "success_tick": 29,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64504,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 9,
+            "last_tick": 26,
+            "contact_tick": 25,
+            "success_tick": 26,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 9,
+            "last_tick": 26,
+            "contact_tick": 25,
+            "success_tick": 26,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64505,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 11,
+            "last_tick": 32,
+            "contact_tick": 31,
+            "success_tick": 32,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 11,
+            "last_tick": 32,
+            "contact_tick": 31,
+            "success_tick": 32,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64506,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 11,
+            "last_tick": 32,
+            "contact_tick": 31,
+            "success_tick": 32,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 11,
+            "last_tick": 32,
+            "contact_tick": 31,
+            "success_tick": 32,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64507,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 10,
+            "last_tick": 29,
+            "contact_tick": 28,
+            "success_tick": 29,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 10,
+            "last_tick": 29,
+            "contact_tick": 28,
+            "success_tick": 29,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64508,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 9,
+            "last_tick": 26,
+            "contact_tick": 25,
+            "success_tick": 26,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 9,
+            "last_tick": 26,
+            "contact_tick": 25,
+            "success_tick": 26,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64509,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 9,
+            "last_tick": 26,
+            "contact_tick": 25,
+            "success_tick": 26,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 9,
+            "last_tick": 26,
+            "contact_tick": 25,
+            "success_tick": 26,
+            "hits": 3,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      }
+    ],
+    "floor/lift ring_2": [
+      {
+        "seed": 64500,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 22,
+            "last_tick": 64,
+            "contact_tick": 36,
+            "success_tick": 64,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 22,
+            "last_tick": 64,
+            "contact_tick": 36,
+            "success_tick": 64,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64501,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 23,
+            "last_tick": 67,
+            "contact_tick": 39,
+            "success_tick": 67,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 23,
+            "last_tick": 67,
+            "contact_tick": 39,
+            "success_tick": 67,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64502,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 22,
+            "last_tick": 64,
+            "contact_tick": 36,
+            "success_tick": 64,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 22,
+            "last_tick": 64,
+            "contact_tick": 36,
+            "success_tick": 64,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64503,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 23,
+            "last_tick": 67,
+            "contact_tick": 39,
+            "success_tick": 67,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 23,
+            "last_tick": 67,
+            "contact_tick": 39,
+            "success_tick": 67,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64504,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 23,
+            "last_tick": 67,
+            "contact_tick": 39,
+            "success_tick": 67,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 23,
+            "last_tick": 67,
+            "contact_tick": 39,
+            "success_tick": 67,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64505,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 23,
+            "last_tick": 67,
+            "contact_tick": 39,
+            "success_tick": 67,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 23,
+            "last_tick": 67,
+            "contact_tick": 39,
+            "success_tick": 67,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64506,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 23,
+            "last_tick": 67,
+            "contact_tick": 39,
+            "success_tick": 67,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 23,
+            "last_tick": 67,
+            "contact_tick": 39,
+            "success_tick": 67,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64507,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 22,
+            "last_tick": 64,
+            "contact_tick": 36,
+            "success_tick": 64,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 22,
+            "last_tick": 64,
+            "contact_tick": 36,
+            "success_tick": 64,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64508,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 23,
+            "last_tick": 67,
+            "contact_tick": 39,
+            "success_tick": 67,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 23,
+            "last_tick": 67,
+            "contact_tick": 39,
+            "success_tick": 67,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64509,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 23,
+            "last_tick": 67,
+            "contact_tick": 39,
+            "success_tick": 67,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 23,
+            "last_tick": 67,
+            "contact_tick": 39,
+            "success_tick": 67,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      }
+    ],
+    "floor/push ring_2": [
+      {
+        "seed": 64500,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 42,
+            "last_tick": 126,
+            "contact_tick": 42,
+            "success_tick": 126,
+            "hits": 96,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 42,
+            "last_tick": 126,
+            "contact_tick": 42,
+            "success_tick": 126,
+            "hits": 96,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64501,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 41,
+            "last_tick": 122,
+            "contact_tick": 42,
+            "success_tick": 122,
+            "hits": 84,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 41,
+            "last_tick": 122,
+            "contact_tick": 42,
+            "success_tick": 122,
+            "hits": 84,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64502,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 41,
+            "last_tick": 123,
+            "contact_tick": 42,
+            "success_tick": 123,
+            "hits": 97,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 41,
+            "last_tick": 123,
+            "contact_tick": 42,
+            "success_tick": 123,
+            "hits": 97,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64503,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 43,
+            "last_tick": 127,
+            "contact_tick": 42,
+            "success_tick": 127,
+            "hits": 87,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 43,
+            "last_tick": 127,
+            "contact_tick": 42,
+            "success_tick": 127,
+            "hits": 87,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64504,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 41,
+            "last_tick": 122,
+            "contact_tick": 42,
+            "success_tick": 122,
+            "hits": 84,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 41,
+            "last_tick": 122,
+            "contact_tick": 42,
+            "success_tick": 122,
+            "hits": 84,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64505,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 43,
+            "last_tick": 127,
+            "contact_tick": 42,
+            "success_tick": 127,
+            "hits": 86,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 43,
+            "last_tick": 127,
+            "contact_tick": 42,
+            "success_tick": 127,
+            "hits": 86,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64506,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 41,
+            "last_tick": 122,
+            "contact_tick": 42,
+            "success_tick": 122,
+            "hits": 84,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 41,
+            "last_tick": 122,
+            "contact_tick": 42,
+            "success_tick": 122,
+            "hits": 84,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64507,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 41,
+            "last_tick": 122,
+            "contact_tick": 42,
+            "success_tick": 122,
+            "hits": 84,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 41,
+            "last_tick": 122,
+            "contact_tick": 42,
+            "success_tick": 122,
+            "hits": 84,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64508,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 42,
+            "last_tick": 126,
+            "contact_tick": 42,
+            "success_tick": 126,
+            "hits": 95,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 42,
+            "last_tick": 126,
+            "contact_tick": 42,
+            "success_tick": 126,
+            "hits": 95,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64509,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 41,
+            "last_tick": 122,
+            "contact_tick": 42,
+            "success_tick": 122,
+            "hits": 84,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 41,
+            "last_tick": 122,
+            "contact_tick": 42,
+            "success_tick": 122,
+            "hits": 84,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      }
+    ],
+    "floor/open snackbox_2": [
+      {
+        "seed": 64500,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 26,
+            "last_tick": 78,
+            "contact_tick": 16,
+            "success_tick": 78,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 26,
+            "last_tick": 78,
+            "contact_tick": 16,
+            "success_tick": 78,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64501,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64502,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 26,
+            "last_tick": 78,
+            "contact_tick": 16,
+            "success_tick": 78,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 26,
+            "last_tick": 78,
+            "contact_tick": 16,
+            "success_tick": 78,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64503,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64504,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 27,
+            "last_tick": 81,
+            "contact_tick": 19,
+            "success_tick": 81,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 27,
+            "last_tick": 81,
+            "contact_tick": 19,
+            "success_tick": 81,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64505,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 29,
+            "last_tick": 87,
+            "contact_tick": 25,
+            "success_tick": 87,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 29,
+            "last_tick": 87,
+            "contact_tick": 25,
+            "success_tick": 87,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64506,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 29,
+            "last_tick": 87,
+            "contact_tick": 25,
+            "success_tick": 87,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 29,
+            "last_tick": 87,
+            "contact_tick": 25,
+            "success_tick": 87,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64507,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64508,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 26,
+            "last_tick": 78,
+            "contact_tick": 16,
+            "success_tick": 78,
+            "hits": 254,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 26,
+            "last_tick": 78,
+            "contact_tick": 16,
+            "success_tick": 78,
+            "hits": 254,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64509,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 27,
+            "last_tick": 81,
+            "contact_tick": 19,
+            "success_tick": 81,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 27,
+            "last_tick": 81,
+            "contact_tick": 19,
+            "success_tick": 81,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      }
+    ],
+    "highchair/reach cup_2": [
+      {
+        "seed": 64500,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 9,
+            "last_tick": 27,
+            "contact_tick": -1,
+            "success_tick": 27,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 9,
+            "last_tick": 27,
+            "contact_tick": -1,
+            "success_tick": 27,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64501,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 10,
+            "last_tick": 30,
+            "contact_tick": -1,
+            "success_tick": 30,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 10,
+            "last_tick": 30,
+            "contact_tick": -1,
+            "success_tick": 30,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64502,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 9,
+            "last_tick": 27,
+            "contact_tick": -1,
+            "success_tick": 27,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 9,
+            "last_tick": 27,
+            "contact_tick": -1,
+            "success_tick": 27,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64503,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 9,
+            "last_tick": 27,
+            "contact_tick": -1,
+            "success_tick": 27,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 9,
+            "last_tick": 27,
+            "contact_tick": -1,
+            "success_tick": 27,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64504,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 10,
+            "last_tick": 30,
+            "contact_tick": -1,
+            "success_tick": 30,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 10,
+            "last_tick": 30,
+            "contact_tick": -1,
+            "success_tick": 30,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64505,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 10,
+            "last_tick": 30,
+            "contact_tick": -1,
+            "success_tick": 30,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 10,
+            "last_tick": 30,
+            "contact_tick": -1,
+            "success_tick": 30,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64506,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 10,
+            "last_tick": 30,
+            "contact_tick": -1,
+            "success_tick": 30,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 10,
+            "last_tick": 30,
+            "contact_tick": -1,
+            "success_tick": 30,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64507,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 9,
+            "last_tick": 27,
+            "contact_tick": -1,
+            "success_tick": 27,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 9,
+            "last_tick": 27,
+            "contact_tick": -1,
+            "success_tick": 27,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64508,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 10,
+            "last_tick": 30,
+            "contact_tick": -1,
+            "success_tick": 30,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 10,
+            "last_tick": 30,
+            "contact_tick": -1,
+            "success_tick": 30,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64509,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 9,
+            "last_tick": 27,
+            "contact_tick": -1,
+            "success_tick": 27,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 9,
+            "last_tick": 27,
+            "contact_tick": -1,
+            "success_tick": 27,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      }
+    ],
+    "highchair/lift spoon_2": [
+      {
+        "seed": 64500,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 26,
+            "last_tick": 76,
+            "contact_tick": 48,
+            "success_tick": 76,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 26,
+            "last_tick": 76,
+            "contact_tick": 48,
+            "success_tick": 76,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64501,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 26,
+            "last_tick": 76,
+            "contact_tick": 48,
+            "success_tick": 76,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 26,
+            "last_tick": 76,
+            "contact_tick": 48,
+            "success_tick": 76,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64502,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 27,
+            "last_tick": 79,
+            "contact_tick": 51,
+            "success_tick": 79,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 27,
+            "last_tick": 79,
+            "contact_tick": 51,
+            "success_tick": 79,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64503,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 26,
+            "last_tick": 76,
+            "contact_tick": 48,
+            "success_tick": 76,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 26,
+            "last_tick": 76,
+            "contact_tick": 48,
+            "success_tick": 76,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64504,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 27,
+            "last_tick": 79,
+            "contact_tick": 51,
+            "success_tick": 79,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 27,
+            "last_tick": 79,
+            "contact_tick": 51,
+            "success_tick": 79,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64505,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 26,
+            "last_tick": 76,
+            "contact_tick": 48,
+            "success_tick": 76,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 26,
+            "last_tick": 76,
+            "contact_tick": 48,
+            "success_tick": 76,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64506,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 26,
+            "last_tick": 76,
+            "contact_tick": 48,
+            "success_tick": 76,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 26,
+            "last_tick": 76,
+            "contact_tick": 48,
+            "success_tick": 76,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64507,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 25,
+            "last_tick": 73,
+            "contact_tick": 45,
+            "success_tick": 73,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 25,
+            "last_tick": 73,
+            "contact_tick": 45,
+            "success_tick": 73,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64508,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 27,
+            "last_tick": 79,
+            "contact_tick": 51,
+            "success_tick": 79,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 27,
+            "last_tick": 79,
+            "contact_tick": 51,
+            "success_tick": 79,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64509,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 27,
+            "last_tick": 79,
+            "contact_tick": 51,
+            "success_tick": 79,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 27,
+            "last_tick": 79,
+            "contact_tick": 51,
+            "success_tick": 79,
+            "hits": 0,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      }
+    ],
+    "highchair/push cup_2": [
+      {
+        "seed": 64500,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 49,
+            "last_tick": 145,
+            "contact_tick": 48,
+            "success_tick": 145,
+            "hits": 207,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 49,
+            "last_tick": 145,
+            "contact_tick": 48,
+            "success_tick": 145,
+            "hits": 207,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64501,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 47,
+            "last_tick": 140,
+            "contact_tick": 48,
+            "success_tick": 140,
+            "hits": 95,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 47,
+            "last_tick": 140,
+            "contact_tick": 48,
+            "success_tick": 140,
+            "hits": 95,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64502,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 49,
+            "last_tick": 145,
+            "contact_tick": 48,
+            "success_tick": 145,
+            "hits": 218,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 49,
+            "last_tick": 145,
+            "contact_tick": 48,
+            "success_tick": 145,
+            "hits": 218,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64503,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 49,
+            "last_tick": 146,
+            "contact_tick": 51,
+            "success_tick": 146,
+            "hits": 109,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 49,
+            "last_tick": 146,
+            "contact_tick": 51,
+            "success_tick": 146,
+            "hits": 109,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64504,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 49,
+            "last_tick": 145,
+            "contact_tick": 48,
+            "success_tick": 145,
+            "hits": 218,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 49,
+            "last_tick": 145,
+            "contact_tick": 48,
+            "success_tick": 145,
+            "hits": 218,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64505,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 49,
+            "last_tick": 147,
+            "contact_tick": 51,
+            "success_tick": 147,
+            "hits": 109,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 49,
+            "last_tick": 147,
+            "contact_tick": 51,
+            "success_tick": 147,
+            "hits": 109,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64506,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 47,
+            "last_tick": 139,
+            "contact_tick": 48,
+            "success_tick": 139,
+            "hits": 95,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 47,
+            "last_tick": 139,
+            "contact_tick": 48,
+            "success_tick": 139,
+            "hits": 95,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64507,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 47,
+            "last_tick": 140,
+            "contact_tick": 48,
+            "success_tick": 140,
+            "hits": 93,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 47,
+            "last_tick": 140,
+            "contact_tick": 48,
+            "success_tick": 140,
+            "hits": 93,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64508,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 49,
+            "last_tick": 145,
+            "contact_tick": 48,
+            "success_tick": 145,
+            "hits": 218,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 49,
+            "last_tick": 145,
+            "contact_tick": 48,
+            "success_tick": 145,
+            "hits": 218,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64509,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 49,
+            "last_tick": 145,
+            "contact_tick": 48,
+            "success_tick": 145,
+            "hits": 207,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 49,
+            "last_tick": 145,
+            "contact_tick": 48,
+            "success_tick": 145,
+            "hits": 207,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      }
+    ],
+    "highchair/push spoon_2": [
+      {
+        "seed": 64500,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 42,
+            "last_tick": 125,
+            "contact_tick": 45,
+            "success_tick": 125,
+            "hits": 108,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 42,
+            "last_tick": 125,
+            "contact_tick": 45,
+            "success_tick": 125,
+            "hits": 108,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64501,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 43,
+            "last_tick": 127,
+            "contact_tick": 45,
+            "success_tick": 127,
+            "hits": 102,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 43,
+            "last_tick": 127,
+            "contact_tick": 45,
+            "success_tick": 127,
+            "hits": 102,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64502,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 43,
+            "last_tick": 128,
+            "contact_tick": 45,
+            "success_tick": 128,
+            "hits": 108,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 43,
+            "last_tick": 128,
+            "contact_tick": 45,
+            "success_tick": 128,
+            "hits": 108,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64503,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 46,
+            "last_tick": 136,
+            "contact_tick": 48,
+            "success_tick": 136,
+            "hits": 101,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 46,
+            "last_tick": 136,
+            "contact_tick": 48,
+            "success_tick": 136,
+            "hits": 101,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64504,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 42,
+            "last_tick": 125,
+            "contact_tick": 45,
+            "success_tick": 125,
+            "hits": 108,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 42,
+            "last_tick": 125,
+            "contact_tick": 45,
+            "success_tick": 125,
+            "hits": 108,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64505,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 45,
+            "last_tick": 135,
+            "contact_tick": 48,
+            "success_tick": 135,
+            "hits": 103,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 45,
+            "last_tick": 135,
+            "contact_tick": 48,
+            "success_tick": 135,
+            "hits": 103,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64506,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 42,
+            "last_tick": 125,
+            "contact_tick": 45,
+            "success_tick": 125,
+            "hits": 104,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 42,
+            "last_tick": 125,
+            "contact_tick": 45,
+            "success_tick": 125,
+            "hits": 104,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64507,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 41,
+            "last_tick": 123,
+            "contact_tick": 45,
+            "success_tick": 123,
+            "hits": 102,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 41,
+            "last_tick": 123,
+            "contact_tick": 45,
+            "success_tick": 123,
+            "hits": 102,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64508,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 43,
+            "last_tick": 128,
+            "contact_tick": 45,
+            "success_tick": 128,
+            "hits": 108,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 43,
+            "last_tick": 128,
+            "contact_tick": 45,
+            "success_tick": 128,
+            "hits": 108,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64509,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 46,
+            "last_tick": 137,
+            "contact_tick": 45,
+            "success_tick": 137,
+            "hits": 108,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 46,
+            "last_tick": 137,
+            "contact_tick": 45,
+            "success_tick": 137,
+            "hits": 108,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      }
+    ],
+    "highchair/open snackbox_2": [
+      {
+        "seed": 64500,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 27,
+            "last_tick": 81,
+            "contact_tick": 19,
+            "success_tick": 81,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 27,
+            "last_tick": 81,
+            "contact_tick": 19,
+            "success_tick": 81,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64501,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64502,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64503,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64504,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64505,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64506,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64507,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64508,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      },
+      {
+        "seed": 64509,
+        "comparison": {
+          "same_trajectory": true,
+          "exactly_equal_in_audited_fields": true,
+          "first_exact": null,
+          "first_outside_tolerance": null,
+          "first_exact_by_field": {},
+          "max_position_component_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_position_euclidean_cm": {
+            "object": 0.0,
+            "foil_position": 0.0,
+            "tip": 0.0,
+            "palm": 0.0,
+            "base": 0.0,
+            "goal": 0.0
+          },
+          "max_wrapped_euler_component_deg": {
+            "object_rotation": 0.0,
+            "foil_rotation": 0.0,
+            "lid_rotation": 0.0
+          },
+          "max_progress_delta": 0.0,
+          "reference_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          },
+          "run_outcome": {
+            "decisions": 28,
+            "last_tick": 84,
+            "contact_tick": 22,
+            "success_tick": 84,
+            "hits": 252,
+            "success": true,
+            "timeout": false,
+            "wrong_target": false
+          }
+        }
+      }
+    ]
+  }
+}

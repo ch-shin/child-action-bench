@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "scope": "full",
+  "verified_policies": 1200,
+  "ablation_policies": 24,
+  "ablation_rollout_shards": 48,
+  "efficiency": 720,
+  "transfer": 432,
+  "missing_policies": [],
+  "missing_efficiency": 0,
+  "missing_transfer": 0
+}

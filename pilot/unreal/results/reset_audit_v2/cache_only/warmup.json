@@ -1,0 +1,188 @@
+{
+  "everyday": {
+    "initial_commands": [
+      "reset",
+      "view everyday familiar 3"
+    ],
+    "initial_tick_before_and_after_view": [
+      0,
+      0
+    ],
+    "initial_physics_exact": true,
+    "later_primary_room_view_masks": {
+      "none": {
+        "mask": 0,
+        "tick": 15,
+        "rgb_keys": []
+      },
+      "head": {
+        "mask": 1,
+        "tick": 15,
+        "rgb_keys": [
+          "head"
+        ]
+      },
+      "fixed": {
+        "mask": 2,
+        "tick": 15,
+        "rgb_keys": [
+          "fixed"
+        ]
+      },
+      "both": {
+        "mask": 3,
+        "tick": 15,
+        "rgb_keys": [
+          "head",
+          "fixed"
+        ]
+      }
+    },
+    "following_trajectory_exact_against_no_view_control": true,
+    "subsequent_rgb_reset_commands": [
+      "reset"
+    ],
+    "returned_rgb": {
+      "head": {
+        "sha256": "75ee32ffa4649340320c60616b65d5b8e320a237887d46f414a297627bd94fd5",
+        "min": 0,
+        "max": 223,
+        "standard_deviation": 22.980545719061094,
+        "nonblack_fraction": 0.9999367042824074,
+        "near_black_fraction": 6.329571759259259e-05
+      },
+      "fixed": {
+        "sha256": "786c84780167d568d214652579e8b9a6e93082d8ab6777ed3c6286918fe14166",
+        "min": 0,
+        "max": 222,
+        "standard_deviation": 49.99319539156027,
+        "nonblack_fraction": 0.847412109375,
+        "near_black_fraction": 0.152587890625
+      }
+    }
+  },
+  "plain": {
+    "initial_commands": [
+      "reset",
+      "view plain neutral 3"
+    ],
+    "initial_tick_before_and_after_view": [
+      0,
+      0
+    ],
+    "initial_physics_exact": true,
+    "later_primary_room_view_masks": {
+      "none": {
+        "mask": 0,
+        "tick": 15,
+        "rgb_keys": []
+      },
+      "head": {
+        "mask": 1,
+        "tick": 15,
+        "rgb_keys": [
+          "head"
+        ]
+      },
+      "fixed": {
+        "mask": 2,
+        "tick": 15,
+        "rgb_keys": [
+          "fixed"
+        ]
+      },
+      "both": {
+        "mask": 3,
+        "tick": 15,
+        "rgb_keys": [
+          "head",
+          "fixed"
+        ]
+      }
+    },
+    "following_trajectory_exact_against_no_view_control": true,
+    "subsequent_rgb_reset_commands": [
+      "reset"
+    ],
+    "returned_rgb": {
+      "head": {
+        "sha256": "38ab1e09094a080c2a3d5ae90cc484d90b1773a72f03c4c00d56871deeba4380",
+        "min": 0,
+        "max": 213,
+        "standard_deviation": 40.63267091840598,
+        "nonblack_fraction": 1.0,
+        "near_black_fraction": 0.0
+      },
+      "fixed": {
+        "sha256": "3ed3230eb5a7b7f1c4b6fa782257d7673376b91948ce8bc26802de94dfa3be09",
+        "min": 0,
+        "max": 213,
+        "standard_deviation": 69.89359295498905,
+        "nonblack_fraction": 0.8486780237268519,
+        "near_black_fraction": 0.15132197627314814
+      }
+    }
+  },
+  "playroom": {
+    "initial_commands": [
+      "reset",
+      "view playroom familiar 3"
+    ],
+    "initial_tick_before_and_after_view": [
+      0,
+      0
+    ],
+    "initial_physics_exact": true,
+    "later_primary_room_view_masks": {
+      "none": {
+        "mask": 0,
+        "tick": 15,
+        "rgb_keys": []
+      },
+      "head": {
+        "mask": 1,
+        "tick": 15,
+        "rgb_keys": [
+          "head"
+        ]
+      },
+      "fixed": {
+        "mask": 2,
+        "tick": 15,
+        "rgb_keys": [
+          "fixed"
+        ]
+      },
+      "both": {
+        "mask": 3,
+        "tick": 15,
+        "rgb_keys": [
+          "head",
+          "fixed"
+        ]
+      }
+    },
+    "following_trajectory_exact_against_no_view_control": true,
+    "subsequent_rgb_reset_commands": [
+      "reset"
+    ],
+    "returned_rgb": {
+      "head": {
+        "sha256": "75ee32ffa4649340320c60616b65d5b8e320a237887d46f414a297627bd94fd5",
+        "min": 0,
+        "max": 223,
+        "standard_deviation": 22.980545719061094,
+        "nonblack_fraction": 0.9999367042824074,
+        "near_black_fraction": 6.329571759259259e-05
+      },
+      "fixed": {
+        "sha256": "786c84780167d568d214652579e8b9a6e93082d8ab6777ed3c6286918fe14166",
+        "min": 0,
+        "max": 222,
+        "standard_deviation": 49.99319539156027,
+        "nonblack_fraction": 0.847412109375,
+        "near_black_fraction": 0.152587890625
+      }
+    }
+  }
+}

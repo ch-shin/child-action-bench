@@ -1,0 +1,11 @@
+--- /scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/reset_audit_v2/engine.before.inventory	2026-11-30 15:43:02.074846323 -0500
++++ /scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/reset_audit_v2/engine.after.inventory	2026-11-30 16:22:47.137374918 -0500
+@@ -69177,7 +69177,7 @@
+ d	8192	1796007234.7367930000	1796007234.7368840000	./Engine/Binaries/ThirdParty/DotNet/10.0/linux-arm64/sdk/10.0.203/DotnetTools/dotnet-watch/10.0.203/tools/net10.0/any	
+ d	8192	1796008168.3541490000	1796008168.3545170000	./Engine/Binaries/ThirdParty/Python3/Linux/lib/python3.11/encodings	
+ d	8192	1796008168.5558330000	1796008168.5560730000	./Engine/Binaries/ThirdParty/Python3/Linux/lib/python3.11	
+-d	8192	1796071361.6889430000	1796071361.6889430000	./Engine/Intermediate/UbtRuns	
++d	8192	1796071926.1684760000	1796071926.1684760000	./Engine/Intermediate/UbtRuns	
+ f	0	1728536950.0000000000	1796006403.4667140990	./Engine/Config/TVOS/TVOSEngine.ini	
+ f	0	1728536958.0000000000	1796006403.5443281070	./Templates/TP_Blank/Config/DefaultEditor.ini	
+ f	0	1728536958.0000000000	1796006403.5446722380	./Templates/TP_Blank/Config/DefaultGame.ini	

@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChildPlay Studio</title>
+<style>
+:root{color-scheme:dark;--base:#10141b;--panel:#171d27;--raised:#1e2633;--line:#303a49;--ink:#edf2f8;--muted:#a9b7c8;--accent:#8be6cb;--blue:#abc2ff;font:15px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink)}button,select,input{font:inherit;color:inherit}button,select,input[type=number]{border:1px solid var(--line);border-radius:8px;background:var(--raised);padding:.55rem .8rem}button{cursor:pointer}button:hover:not(:disabled){border-color:var(--accent)}button:disabled{cursor:default;opacity:.45}button[aria-pressed=true],button[aria-selected=true]{color:var(--accent);border-color:var(--accent);background:#1a332f}button.primary{background:var(--accent);color:#102720;border-color:var(--accent);font-weight:700}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}input[type=range]{accent-color:var(--accent);min-width:0}
+header{border-bottom:1px solid var(--line);background:#131922}.shell{max-width:1540px;margin:auto;padding:0 clamp(1rem,3vw,3rem)}.brand{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:1.3rem;padding-bottom:1.1rem}.brand strong{font-size:1.35rem;letter-spacing:-.045em}.brand strong span{color:var(--accent)}.mono,.badge,output,figcaption{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.badge{display:inline-block;border:1px solid #365356;border-radius:99px;padding:.3rem .65rem;font-size:.77rem;background:#172e30;color:var(--accent)}.badge.replay{border-color:#3d4d6b;background:#1b2942;color:var(--blue)}nav,.row,.pills{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}nav button{border-radius:8px 8px 0 0;border-bottom:0;padding:.65rem .9rem}main{padding-top:1.4rem!important;padding-bottom:3rem!important}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(1.55rem,3vw,2.4rem);letter-spacing:-.045em}h2{font-size:1.15rem;letter-spacing:-.02em}h3{font-size:.98rem}p,.muted,figcaption,label{color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.1rem}.pills button{font-size:.83rem;border-radius:99px}.presets{margin-bottom:1rem}.arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,330px);gap:1rem;align-items:start}.panel{border:1px solid var(--line);border-radius:13px;background:var(--panel);overflow:hidden}.pad{padding:1rem}.stack{display:grid;gap:1rem}.camera-grid,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.camera{position:relative;aspect-ratio:4/3;background:#0c1017;overflow:hidden}.camera canvas,.camera img,.cell img{display:block;width:100%;height:100%;object-fit:contain}.camera canvas{position:absolute;inset:0}.camera figcaption{position:absolute;z-index:1;left:.6rem;top:.65rem}.camera figcaption,.cell figcaption{background:#10141be8;padding:.25rem .5rem;border-radius:5px;color:var(--ink);font-size:.73rem}.telemetry{margin-top:.8rem;display:grid;grid-template-columns:minmax(110px,155px) 1fr;gap:1rem}.cue{height:116px;max-width:100%;object-fit:contain;display:block;margin:.5rem 0;background:#0c1017;border-radius:6px}.meter{display:grid;grid-template-columns:2.3rem 1fr 3.1rem;gap:.4rem;align-items:center;font-size:.75rem}.track{height:6px;border-radius:10px;background:#303a49;position:relative}.track::before{content:"";position:absolute;left:50%;width:1px;height:100%;background:#94a0ad}.track i{position:absolute;height:100%;background:var(--accent);border-radius:10px}.controls label{display:grid;gap:.24rem;font-size:.8rem}.controls select,.controls input{width:100%}.controls .row button{flex:1}.controls .pills button{flex:1;padding:.32rem .4rem}.keypad button{min-width:2.25rem;padding:.35rem}.status{font-size:.83rem}.error{color:#ffabac}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}.cell img{aspect-ratio:4/3;background:#0c1017}.cell figcaption{border-radius:0}.timeline input{flex:1}.timeline output{min-width:12rem;text-align:right}.media-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem}video,.figure-image{display:block;width:100%;background:#0c1017}.figure-image{aspect-ratio:16/10;object-fit:contain}.figure-button{display:block;width:100%;padding:0;margin-top:.8rem;overflow:hidden}.table-wrap{overflow:auto;max-height:480px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;white-space:nowrap;border-bottom:1px solid var(--line);padding:.54rem .7rem}th{position:sticky;top:0;background:var(--raised);color:var(--muted)}dialog{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--ink);width:95vw;max-width:1700px}dialog::backdrop{background:#000c}dialog img{display:block;width:100%;max-height:86vh;object-fit:contain}dialog button{float:right}[hidden]{display:none!important}
+@media(max-width:1050px){.arena{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.media-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:1fr}.brand{align-items:flex-start}.badge{font-size:.68rem}.telemetry{grid-template-columns:100px 1fr}.camera-grid{gap:.4rem}.camera figcaption{left:.25rem;top:.25rem;font-size:.62rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="shell brand"><strong>ChildPlay <span>Studio</span></strong><span class="badge replay" id="connection">Connecting</span></div>
+  <nav class="shell" aria-label="Studio views" role="tablist">
+    <button role="tab" aria-selected="false" aria-controls="arena">Live Simulator &amp; Policy Arena</button>
+    <button role="tab" aria-selected="false" aria-controls="scrubber">Same-Tick 8-Cell Scrubber</button>
+    <button role="tab" aria-selected="false" aria-controls="results">Videos &amp; Benchmark Results</button>
+  </nav>
+</header>
+<main class="shell">
+  <p id="startup" class="error" role="alert"></p>
+  <section id="arena" role="tabpanel" hidden>
+    <div class="section-head"><div><h1>Policy Arena</h1><p id="arena-description">Unreal 5.8.3 · Chaos rollouts</p></div>
+      <label>Attention <select id="overlay"><option value="off">Off</option><option value="raw">Raw ViT Similarity</option><option value="learned">Learned Similarity</option></select></label></div>
+    <div class="presets stack"><div id="presets" class="pills"></div><div id="variants" class="pills"></div></div>
+    <div class="arena">
+      <div>
+        <div class="camera-grid">
+          <figure class="panel camera"><figcaption>Child View · Head</figcaption><canvas id="head" width="384" height="288"></canvas></figure>
+          <figure class="panel camera"><figcaption>Third-Person · Fixed</figcaption><canvas id="fixed" width="384" height="288"></canvas></figure>
+        </div>
+        <div class="telemetry">
+          <div class="panel pad"><h3>Target cue</h3><img id="cue" class="cue" alt="Target cue" hidden><span class="badge" id="cue-kind">Studio</span></div>
+          <div class="panel pad"><div class="row"><h3>7-DoF action</h3><span id="run-status" class="mono status muted" aria-live="polite">Ready</span></div><div id="meters"></div></div>
+        </div>
+      </div>
+      <div class="panel pad stack controls">
+        <label>Controller<select id="controller"></select></label>
+        <div><span class="muted">Demo budget</span><div class="pills" id="budget"></div></div>
+        <div class="duo"><label>Cue<select id="regime"><option value="studio">Studio Thumbnail</option><option value="in_scene">In-Scene Crop</option></select></label><label>Policy camera<select id="view"><option value="head">Head</option><option value="fixed">Fixed</option></select></label></div>
+        <label>Scenario<select id="scenario"></select></label>
+        <div class="duo"><label>Evaluation split<select id="split"></select></label><label>Reset seed<input id="seed" type="number" min="0" max="2147483647" placeholder="Benchmark start"></label></div>
+        <div class="duo"><label>Checkpoint room<select id="room"><option value="playroom">Playroom</option><option value="plain">Plain</option></select></label><label>Checkpoint finish<select id="finish"><option value="familiar">Familiar</option><option value="neutral">Neutral</option></select></label></div>
+        <label>Policy seed<select id="policy-seed"></select></label>
+        <p class="status" id="availability" aria-live="polite"></p>
+        <div class="row"><button class="primary" id="reset">Reset</button><button id="step">Step</button><button id="play">Auto-Play</button></div>
+        <div><h3>Same-tick appearance</h3><div class="row"><button id="swap-room">Room</button><button id="swap-finish">Finish</button></div></div>
+        <div id="human" hidden><h3>Human controls</h3><p class="status">W/A/S/D/Q/E move · I/J/K/L rotate · Space toggles grip</p><div id="keys" class="row keypad"></div><label>Grip<input id="grip" type="range" min="0" max="1" step=".05" value="1"></label></div>
+      </div>
+    </div>
+  </section>
+  <section id="scrubber" role="tabpanel" hidden>
+    <div class="section-head"><div><h1>Same-Tick 8-Cell Scrubber</h1><p>One frozen expert trajectory, shown from both cameras across all four appearances.</p></div><label>Scenario <select id="scrub-scenario"></select></label></div>
+    <div class="panel pad stack">
+      <div class="row timeline"><button id="back" aria-label="Previous frame">−</button><input type="range" id="frame" min="0" max="0" value="0" aria-label="Demo frame"><button id="forward" aria-label="Next frame">+</button><output id="tick"></output></div>
+      <div id="scrub-grid" class="grid"></div>
+      <div class="row"><img id="scrub-cue" class="cue" alt="Frozen target cue" hidden><p id="scrub-info" class="mono"></p></div>
+    </div>
+  </section>
+  <section id="results" role="tabpanel" hidden>
+    <div class="section-head"><div><h1>Videos &amp; Benchmark Results</h1><p>ChildPlay Stationary Core v2a</p></div></div>
+    <div class="stack">
+      <div class="media-grid">
+        <div class="panel pad stack"><h2>Demo gallery</h2><select id="video-select" aria-label="Demo video"></select><video id="video" controls preload="metadata" playsinline></video></div>
+        <div class="panel pad"><h2>Report figures</h2><div class="pills" id="figures"></div><button class="figure-button" id="zoom" aria-label="Enlarge figure"><img class="figure-image" id="figure" alt=""></button></div>
+      </div>
+      <div class="panel pad stack">
+        <h2>Headline results</h2><div class="row"><label>Study <select id="study"><option value="7A">Visual factorial</option><option value="8A">Sample efficiency</option><option value="8B">Held-out transfer</option><option value="8C">Representation probes</option><option value="8D">Cue recovery</option></select></label><label>Group <select id="group"></select></label><label>Encoder <select id="model-filter"></select></label><label id="context-label">Condition <select id="context-filter"></select></label></div>
+        <div class="table-wrap"><table><thead id="table-head"></thead><tbody id="table"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog id="lightbox"><form method="dialog"><button>Close</button></form><img id="enlarged" alt=""></dialog>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const title = value => value.replaceAll("_", " ").replace(/\b\w/g, c => c.toUpperCase());
+const scenarioTitle = value => value.split("/").map(title).join(" / ");
+function options(id, values, label = title) {
+  $(id).replaceChildren(...values.map(value => new Option(label(value), value)));
+}
+function button(text, callback) {
+  const item = document.createElement("button");
+  item.textContent = text;
+  item.onclick = callback;
+  return item;
+}
+async function json(url, data, signal) {
+  const response = await fetch(url, data === undefined ? {signal} : {
+    method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)
+  });
+  const body = await response.json();
+  if (!response.ok) throw new Error(body.error || response.statusText);
+  return body;
+}
+function image(src) {
+  const img = new Image();
+  img.src = src;
+  return img.decode().then(() => img);
+}
+let meta, live, budget = 50, frameData, cameraImages, busy = false;
+let active = false, playing = false, scrubRequest, motion = false;
+const tabs = [...document.querySelectorAll("nav button")];
+function tab(id) {
+  for (const element of tabs) {
+    const name = element.getAttribute("aria-controls"), selected = name === id;
+    element.setAttribute("aria-selected", String(selected));
+    $(name).hidden = !selected;
+  }
+  if (id !== "arena") pause();
+  if (id === "scrubber" && !$("scrub-info").textContent) updateScrub();
+  if (id === "results" && !$("video").getAttribute("src")) chooseVideo();
+}
+for (const element of tabs) element.onclick = () => tab(element.getAttribute("aria-controls"));
+const dof = ["X","Y","Z","Roll","Pitch","Yaw","Grip"];
+for (const axis of dof) {
+  const meter = document.createElement("div");
+  meter.className = "meter mono";
+  const track = document.createElement("span");
+  track.className = "track";
+  track.append(document.createElement("i"));
+  const label = document.createElement("span");
+  label.textContent = axis;
+  meter.append(label, track, document.createElement("output"));
+  $("meters").append(meter);
+}
+function meters(values = []) {
+  [...$("meters").children].forEach((meter, i) => {
+    const value = values[i], normalized = Math.max(-1, Math.min(1, (value || 0) / [1.8,1.8,1.8,12,12,12,1][i]));
+    meter.querySelector("i").style.cssText = `left:${50 + Math.min(0, normalized)*50}%;width:${Math.abs(normalized)*50}%`;
+    meter.querySelector("output").textContent = value === undefined ? "—" : value.toFixed(2);
+  });
+}
+meters();
+const setting = ["controller","regime","view","scenario","split","seed","room","finish","policy-seed"];
+const learned = () => !["expert","human"].includes($("controller").value);
+function config() {
+  return {
+    controller: learned() ? "policy" : $("controller").value,
+    mode:$("controller").value, room:$("room").value, finish:$("finish").value,
+    view:$("view").value, scenario:$("scenario").value, split:$("split").value,
+    cue_regime:$("regime").value, seed:$("seed").value, policy_seed:Number($("policy-seed").value), budget
+  };
+}
+function checkpointAvailable(c) {
+  return meta.checkpoints.some(row => [c.scenario,c.room,c.finish,c.view,c.mode,c.budget,c.cue_regime,c.policy_seed]
+    .every((value,i) => value === row[i]));
+}
+function refresh() {
+  const c = config(), ready = live && active && !busy;
+  const invalidSwap = c.split === "swap_cue" && !/\/(lift|reach)$/.test(c.scenario);
+  const invalidCrop = c.cue_regime === "in_scene" && !/\/(lift|reach)$/.test(c.scenario);
+  const available = !invalidSwap && !invalidCrop && (!learned() || checkpointAvailable(c));
+  $("availability").textContent = !live ? "Live controls require the GPU launcher." :
+    invalidSwap || invalidCrop ? "This cue condition requires reach or lift." :
+    !available ? "No released checkpoint for these settings." : "";
+  $("reset").disabled = !live || busy || !available;
+  $("step").disabled = !ready || frameData?.ended || playing;
+  $("step").textContent = c.controller === "expert" ? "Step Expert" : "Step";
+  $("play").disabled = !playing && (!ready || frameData?.ended || c.controller === "human");
+  $("play").textContent = playing ? "Pause" : "Auto-Play";
+  $("swap-room").disabled = $("swap-finish").disabled = !ready;
+  $("swap-room").textContent = frameData ? title(frameData.room) + " ↔" : "Room";
+  $("swap-finish").textContent = frameData ? title(frameData.finish) + " ↔" : "Finish";
+  $("human").hidden = c.controller !== "human";
+  for (const key of setting) $(key).disabled = !live || busy;
+  for (const key of ["policy-seed","view"]) $(key).disabled ||= !learned();
+  for (const item of $("budget").children) {
+    item.disabled = !live || busy || !learned();
+    item.setAttribute("aria-pressed", String(Number(item.textContent) === budget));
+  }
+  for (const id of ["presets","variants"]) for (const item of $(id).children) item.disabled = !live || busy;
+}
+function changed() {
+  pause();
+  active = false;
+  $("variants").replaceChildren();
+  for (const item of $("presets").children) item.setAttribute("aria-pressed", "false");
+  $("run-status").textContent = "Reset to apply settings";
+  refresh();
+}
+for (const key of setting) $(key).onchange = changed;
+function paint() {
+  if (!cameraImages) return;
+  const overlay = $("overlay").value, attention = frameData.attention;
+  for (const view of ["head","fixed"]) {
+    const canvas = $(view), ctx = canvas.getContext("2d"), w = canvas.width, h = canvas.height;
+    ctx.drawImage(cameraImages[view],0,0,w,h);
+    if (overlay === "off" || !attention || frameData.view !== view) continue;
+    const raw = overlay === "raw";
+    const grid = attention[raw ? "raw_sim_8x8" : "learned_sim_8x8"].flat();
+    const lower = Math.min(...grid), upper = Math.max(...grid);
+    const bitmap = document.createElement("canvas");
+    bitmap.width = bitmap.height = 8;
+    const layer = bitmap.getContext("2d"), rgba = layer.createImageData(8,8);
+    grid.forEach((value,i) => {
+      const t = (value - lower) / (upper - lower || 1);
+      rgba.data.set([255,Math.round(48+175*t),Math.round(150-110*t),Math.round(175*t*t)], i*4);
+    });
+    layer.putImageData(rgba,0,0);
+    // Encoder adds one row of square-input padding above and below the 4:3 image.
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(bitmap,0,1,8,6,0,0,w,h);
+    const [x,y] = attention[raw ? "cue_xy" : "learned_xy"];
+    const px = w * (4 + 3.5*x)/8, py = h * (3 + 3.5*y)/6;
+    ctx.beginPath();
+    ctx.moveTo(px-9,py); ctx.lineTo(px+9,py);
+    ctx.moveTo(px,py-9); ctx.lineTo(px,py+9);
+    ctx.lineWidth = 4; ctx.strokeStyle = "#10141b"; ctx.stroke();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = "#fff"; ctx.stroke();
+  }
+}
+$("overlay").onchange = paint;
+async function request(endpoint, data) {
+  if (busy) return;
+  busy = true;
+  if (endpoint === "reset") {
+    active = false;
+    $("run-status").textContent = "Resetting…";
+  }
+  refresh();
+  try {
+    const result = await json("/api/" + endpoint, data);
+    const [head,fixed] = await Promise.all([image(result.head),image(result.fixed)]);
+    frameData = result;
+    cameraImages = {head,fixed};
+    active = true;
+    paint();
+    $("cue").src = result.cue;
+    $("cue").hidden = false;
+    $("cue-kind").textContent = result.cue_regime === "in_scene" ? "In-Scene" : "Studio";
+    $("run-status").textContent = `${result.status} · tick ${result.tick} · seed ${result.seed}`;
+    $("run-status").classList.remove("error");
+    if (endpoint !== "observe") meters(result.action || []);
+    if (result.ended) pause();
+  } catch (error) {
+    pause();
+    $("run-status").textContent = error.message;
+    $("run-status").classList.add("error");
+  } finally {
+    busy = false;
+    refresh();
+  }
+}
+function pause() { playing = false; }
+$("reset").onclick = () => { pause(); request("reset", config()); };
+const humanAction = [0,0,0,0,0,0,1];
+function step(action) {
+  if (active && !frameData?.ended) return request("step", {action});
+}
+$("step").onclick = () => step([...humanAction.slice(0,6), Number($("grip").value)]);
+$("play").onclick = async () => {
+  playing = !playing;
+  refresh();
+  if (motion) return;
+  motion = true;
+  while (playing) {
+    await step();
+    if (playing) await new Promise(resolve => setTimeout(resolve, 95));
+  }
+  motion = false;
+  refresh();
+};
+$("swap-room").onclick = () => { pause(); request("observe",{room:frameData.room === "plain" ? "playroom" : "plain"}); };
+$("swap-finish").onclick = () => { pause(); request("observe",{finish:frameData.finish === "neutral" ? "familiar" : "neutral"}); };
+const moves = {w:[0,1.8],s:[0,-1.8],a:[1,-1.8],d:[1,1.8],q:[2,-1.8],e:[2,1.8],i:[4,12],k:[4,-12],j:[5,-12],l:[5,12]};
+function move(key) {
+  if (!active || $("controller").value !== "human" || busy || frameData.ended) return;
+  if (key === " ") $("grip").value = Number($("grip").value) > .5 ? 0 : 1;
+  const action = [0,0,0,0,0,0,Number($("grip").value)];
+  if (moves[key]) { const [axis,delta] = moves[key]; action[axis] = delta; }
+  step(action);
+}
+for (const key of ["w","a","s","d","q","e","i","j","k","l"," "]) $("keys").append(button(key === " " ? "Grip" : key.toUpperCase(), () => move(key)));
+window.addEventListener("keydown", event => {
+  if ($("arena").hidden || $("human").hidden || /^(INPUT|SELECT|BUTTON)$/.test(event.target.tagName)) return;
+  const key = event.key.toLowerCase();
+  if (!(key in moves) && key !== " ") return;
+  event.preventDefault();
+  if (!event.repeat || key !== " ") move(key);
+});
+$("grip").onchange = () => step([0,0,0,0,0,0,Number($("grip").value)]);
+function preset(variant, selected) {
+  for (const item of $("variants").children) item.setAttribute("aria-pressed", String(item === selected));
+  const set = {controller:variant.mode, regime:variant.cue_regime, view:variant.view,
+    scenario:variant.scenario, split:variant.split, room:variant.room, finish:variant.finish,
+    "policy-seed":variant.policy_seed,seed:variant.seed};
+  for (const [id, value] of Object.entries(set)) $(id).value = value;
+  budget = variant.budget;
+  $("overlay").value = "raw";
+  pause();
+  refresh();
+  request("reset", config());
+}
+async function updateScrub() {
+  scrubRequest?.abort();
+  const request = scrubRequest = new AbortController();
+  const scenario = $("scrub-scenario").value, frame = $("frame").value;
+  try {
+    const result = await json(`/api/scrub?scenario=${encodeURIComponent(scenario)}&frame=${frame}`, undefined, request.signal);
+    const received = await Promise.all(scrubPanels.map(panel => image(result.cells[panel.cell][panel.view])));
+    if (request.signal.aborted) return;
+    scrubPanels.forEach((panel, i) => {
+      received[i].alt = panel.img.alt;
+      panel.img.replaceWith(received[i]);
+      panel.img = received[i];
+    });
+    $("tick").textContent = `Frame ${result.frame+1}/${result.frame_count} · tick ${result.tick}`;
+    $("scrub-info").textContent = `Expert demo · seed ${result.seed} · ${result.asset}`;
+    $("scrub-cue").src = result.cue;
+    $("scrub-cue").hidden = false;
+  } catch (error) {
+    if (!request.signal.aborted) $("scrub-info").textContent = error.message;
+  }
+}
+const scrubPanels = [];
+$("frame").oninput = updateScrub;
+$("scrub-scenario").onchange = () => {
+  $("frame").max = meta.demos[$("scrub-scenario").value] - 1;
+  $("frame").value = 0;
+  updateScrub();
+};
+for (const [id, amount] of [["back",-1],["forward",1]]) {
+  $(id).onclick = () => { $("frame").value = Number($("frame").value) + amount; updateScrub(); };
+}
+function chooseVideo() { $("video").src = "/media/videos/" + $("video-select").value; }
+$("video-select").onchange = chooseVideo;
+function chooseFigure(file, item) {
+  $("figure").src = "/media/figures/" + file;
+  $("figure").alt = title(file.replace(/^fig\d+_|\.png$/g,""));
+  for (const other of $("figures").children) other.setAttribute("aria-pressed", String(item === other));
+}
+$("zoom").onclick = () => {
+  $("enlarged").src = $("figure").src;
+  $("enlarged").alt = $("figure").alt;
+  $("lightbox").showModal();
+};
+const tableRows = [];
+function collectMetrics() {
+  const {metrics} = meta;
+  function add(study, group, context, model, values) {
+    const stat = values.success || values.probe;
+    if (stat && Number.isFinite(stat.estimate)) {
+      tableRows.push({study,group,context,model,values});
+    }
+  }
+  const factorModes = (group, context, modes) => {
+    for (const [model, values] of Object.entries(modes || {})) add("7A", group, context, model, values);
+  };
+  for (const [group, data] of Object.entries(metrics["7A"].groups)) {
+    factorModes(group, "Pooled", data.pooled);
+    for (const [cell, modes] of Object.entries(data.cells || {})) {
+      factorModes(group, scenarioTitle(cell), modes);
+    }
+    for (const [cell, values] of Object.entries(data.task9_paired?.cells || {})) {
+      const model = "web-dinov3";
+      add("7A", group, scenarioTitle(cell), model,
+        {success:values.success?.modes?.[model],wrong_target:values.wrong_target?.modes?.[model]});
+    }
+    const pool = data.task9_paired?.pooled;
+    if (pool) add("7A", group, "Pooled", "web-dinov3",
+      {success:pool.success?.modes?.["web-dinov3"],wrong_target:pool.wrong_target?.modes?.["web-dinov3"]});
+  }
+  for (const [group,data] of Object.entries(metrics["8A"].groups)) {
+    for (const [model, {budgets}] of Object.entries(data.modes)) {
+      for (const [budget, values] of Object.entries(budgets)) add("8A",group,budget + " demos",model,values);
+    }
+  }
+  for (const [group,data] of Object.entries(metrics["8B"].groups)) {
+    for (const [model, splits] of Object.entries(data.modes)) {
+      for (const [split, values] of Object.entries(splits)) add("8B",group,split,model,values);
+    }
+  }
+  for (const [group,{localization}] of Object.entries(metrics["8C"].groups)) {
+    for (const [cue, probes] of Object.entries(localization?.overall || {})) {
+      for (const [probe, {modes}] of Object.entries(probes)) {
+        for (const [model, stat] of Object.entries(modes || {})) add("8C",group,`${title(cue)} · ${title(probe)}`,model,{probe:stat,cosine:probe.includes("cosine")});
+      }
+    }
+  }
+  for (const [group,data] of Object.entries(metrics["8D"].groups)) {
+    for (const [split, {conditions}] of Object.entries(data.splits)) {
+      for (const cue of ["studio","in_scene"]) {
+        for (const [model, stat] of Object.entries(conditions[cue]?.success?.modes || {})) {
+          add("8D",group,`${title(split)} · ${title(cue)}`,model,{success:stat,wrong_target:conditions[cue].wrong_target?.modes?.[model]});
+        }
+      }
+    }
+  }
+}
+const unique = values => [...new Set(values)];
+function filterStudy() {
+  const rows = tableRows.filter(row => row.study === $("study").value);
+  options("group", unique(rows.map(row => row.group)).sort(), scenarioTitle);
+  for (const group of ["macro","overall","full_reference"]) {
+    if (rows.some(row => row.group === group)) { $("group").value = group; break; }
+  }
+  filterGroup();
+}
+function filterGroup() {
+  const rows = tableRows.filter(row => row.study === $("study").value && row.group === $("group").value);
+  options("context-filter", ["all", ...unique(rows.map(row => row.context))]);
+  options("model-filter", ["all", ...unique(rows.map(row => row.model))], key => meta.modes[key] || title(key));
+  showTable();
+}
+function showTable() {
+  const model = $("model-filter").value, context = $("context-filter").value;
+  const rows = tableRows.filter(row => row.study === $("study").value && row.group === $("group").value &&
+    (model === "all" || model === row.model) && (context === "all" || context === row.context));
+  function stat(value, cosine = false) {
+    if (!value || !Number.isFinite(value.estimate)) return "—";
+    const format = n => cosine ? n.toFixed(3) : (100*n).toFixed(1) + "%";
+    return format(value.estimate) + (value.ci95 ? " [" + value.ci95.map(format).join(", ") + "]" : "");
+  }
+  const isProbe = $("study").value === "8C";
+  const heading = document.createElement("tr");
+  for (const value of ["Condition","Encoder",...(isProbe ? ["Estimate [95% CI]"] : ["Success [95% CI]","Wrong target [95% CI]"])]) {
+    const cell = document.createElement("th"); cell.scope = "col"; cell.textContent = value; heading.append(cell);
+  }
+  $("table-head").replaceChildren(heading);
+  $("table").replaceChildren(...rows.map(({context,model,values}) => {
+    const row = document.createElement("tr");
+    const scores = isProbe ? [stat(values.probe,values.cosine)] : [stat(values.success),stat(values.wrong_target)];
+    for (const value of [context, meta.modes[model] || model,...scores]) {
+      const cell = row.insertCell();
+      cell.textContent = value;
+    }
+    return row;
+  }));
+}
+$("study").onchange = filterStudy;
+$("group").onchange = filterGroup;
+$("model-filter").onchange = $("context-filter").onchange = showTable;
+async function init() {
+  meta = await json("/api/meta");
+  live = meta.mode === "live";
+  $("connection").textContent = live ? "LIVE UNREAL · H200" : "EXPLORER MODE · NO GPU";
+  $("connection").classList.toggle("replay", !live);
+  if (!live) $("arena-description").textContent = "Open the scrubber or benchmark results to explore the frozen runs.";
+  options("controller", [...Object.keys(meta.modes),"expert","human"], key => meta.modes[key] || title(key));
+  $("controller").value = "expert";
+  options("scenario", meta.scenarios, scenarioTitle);
+  options("scrub-scenario", meta.scenarios, scenarioTitle);
+  $("scenario").value = $("scrub-scenario").value = "floor/reach";
+  options("split", meta.splits);
+  options("policy-seed", unique(meta.checkpoints.map(row => String(row[7]))).sort(), key => key);
+  $("frame").max = meta.demos[$("scrub-scenario").value] - 1;
+  for (const value of meta.budgets) $("budget").append(button(value, () => { budget = value; changed(); }));
+  for (const item of meta.presets) {
+    const pill = button(item.title, () => {
+      for (const other of $("presets").children) other.setAttribute("aria-pressed", String(other === pill));
+      const modes = new Set(item.variants.map(variant => variant.mode));
+      const budgets = new Set(item.variants.map(variant => variant.budget));
+      const cues = new Set(item.variants.map(variant => variant.cue_regime));
+      const variants = item.variants.map(variant => button(
+        modes.size > 1 ? meta.modes[variant.mode] : budgets.size > 1 ? variant.budget + " demos" :
+          cues.size > 1 ? title(variant.cue_regime) : title(variant.view),
+        event => preset(variant, event.currentTarget)
+      ));
+      $("variants").replaceChildren(...variants);
+      preset(item.variants[0], variants[0]);
+    });
+    $("presets").append(pill);
+  }
+  for (const view of ["head","fixed"]) {
+    for (const [room,finish,camera] of meta.cells.filter(item => item[2] === view)) {
+      const panel = document.createElement("figure"), caption = document.createElement("figcaption");
+      const img = document.createElement("img");
+      panel.className = "panel cell";
+      caption.textContent = [room,finish,camera].map(title).join(" · ");
+      img.alt = caption.textContent;
+      panel.append(img, caption);
+      $("scrub-grid").append(panel);
+      scrubPanels.push({cell:room + "/" + finish, view, img});
+    }
+  }
+  const videoNames = Object.fromEntries(meta.videos.map(item => [item.file,item.title]));
+  options("video-select", Object.keys(videoNames), name => videoNames[name]);
+  const figures = meta.figures.map((file,i) => button("Fig. " + (i + 1), event => chooseFigure(file,event.currentTarget)));
+  $("figures").append(...figures);
+  if (figures[0]) chooseFigure(meta.figures[0],figures[0]);
+  collectMetrics();
+  filterStudy();
+  refresh();
+  tab(live ? "arena" : "scrubber");
+}
+init().catch(error => { $("startup").textContent = error.message; });
+</script>
+</body>
+</html>

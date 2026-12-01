@@ -1,0 +1,100 @@
+{
+  "cold_vs_gallery": {
+    "same_trajectory": true,
+    "exactly_equal_in_audited_fields": true,
+    "first_exact": null,
+    "first_outside_tolerance": null,
+    "first_exact_by_field": {},
+    "max_position_component_cm": {
+      "object": 0.0,
+      "foil_position": 0.0,
+      "tip": 0.0,
+      "palm": 0.0,
+      "base": 0.0,
+      "goal": 0.0
+    },
+    "max_position_euclidean_cm": {
+      "object": 0.0,
+      "foil_position": 0.0,
+      "tip": 0.0,
+      "palm": 0.0,
+      "base": 0.0,
+      "goal": 0.0
+    },
+    "max_wrapped_euler_component_deg": {
+      "object_rotation": 0.0,
+      "foil_rotation": 0.0,
+      "lid_rotation": 0.0
+    },
+    "max_progress_delta": 0.0,
+    "reference_outcome": {
+      "decisions": 41,
+      "last_tick": 123,
+      "contact_tick": 42,
+      "success_tick": 123,
+      "hits": 95,
+      "success": true,
+      "timeout": false,
+      "wrong_target": false
+    },
+    "run_outcome": {
+      "decisions": 41,
+      "last_tick": 123,
+      "contact_tick": 42,
+      "success_tick": 123,
+      "hits": 95,
+      "success": true,
+      "timeout": false,
+      "wrong_target": false
+    }
+  },
+  "against_archive": {
+    "same_trajectory": true,
+    "exactly_equal_in_audited_fields": true,
+    "first_exact": null,
+    "first_outside_tolerance": null,
+    "first_exact_by_field": {},
+    "max_position_component_cm": {
+      "object": 0.0,
+      "foil_position": 0.0,
+      "tip": 0.0,
+      "palm": 0.0,
+      "base": 0.0,
+      "goal": 0.0
+    },
+    "max_position_euclidean_cm": {
+      "object": 0.0,
+      "foil_position": 0.0,
+      "tip": 0.0,
+      "palm": 0.0,
+      "base": 0.0,
+      "goal": 0.0
+    },
+    "max_wrapped_euler_component_deg": {
+      "object_rotation": 0.0,
+      "foil_rotation": 0.0,
+      "lid_rotation": 0.0
+    },
+    "max_progress_delta": 0.0,
+    "reference_outcome": {
+      "decisions": 41,
+      "last_tick": 123,
+      "contact_tick": 42,
+      "success_tick": 123,
+      "hits": 95,
+      "success": true,
+      "timeout": false,
+      "wrong_target": false
+    },
+    "run_outcome": {
+      "decisions": 41,
+      "last_tick": 123,
+      "contact_tick": 42,
+      "success_tick": 123,
+      "hits": 95,
+      "success": true,
+      "timeout": false,
+      "wrong_target": false
+    }
+  }
+}

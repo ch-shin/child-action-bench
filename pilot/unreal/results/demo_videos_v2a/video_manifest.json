@@ -1,0 +1,1159 @@
+{
+  "release": "ChildPlay Stationary Core v2a",
+  "videos": [
+    {
+      "file": "demo_01_task_demonstrations.mp4",
+      "title": "The eight core tasks",
+      "fps": 15,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "duration_seconds": 21.933333333333334,
+      "frame_count": 329,
+      "sha256": "ce1bd79cd1cfc580f46e4beeeb3928f6dd51ebc59a1fc33d77a4f1b5f3e8c7a6",
+      "preview_frame": 226,
+      "clips": [
+        {
+          "scenario": "floor/reach",
+          "split": "train",
+          "start_seed": 37,
+          "policy_seed": null,
+          "mode": "expert",
+          "asset": "ring_0",
+          "source": "frozen_expert_capture",
+          "saved_replay_verified": true,
+          "captures": [
+            {
+              "path": "pilot/unreal/benchmark_data/v2a/demos/floor/reach/37/playroom-familiar.npz",
+              "sha256": "50736cf9674d0cbec2b553491e11a8b1721e066c2fad13cb72dc1ef79fb704ff"
+            }
+          ],
+          "terminal_tick": 26,
+          "last_captured_tick": 24,
+          "outcome": "Success",
+          "exact_same_ticks": true,
+          "first_frame": 0,
+          "last_frame": 23
+        },
+        {
+          "scenario": "floor/lift",
+          "split": "train",
+          "start_seed": 43,
+          "policy_seed": null,
+          "mode": "expert",
+          "asset": "ring_1",
+          "source": "frozen_expert_capture",
+          "saved_replay_verified": true,
+          "captures": [
+            {
+              "path": "pilot/unreal/benchmark_data/v2a/demos/floor/lift/43/playroom-familiar.npz",
+              "sha256": "2579c3e84242a7bd32a544ffd74b0081b6e1fa665af7fa8d3d8d3209de3522cb"
+            }
+          ],
+          "terminal_tick": 67,
+          "last_captured_tick": 66,
+          "outcome": "Success",
+          "exact_same_ticks": true,
+          "first_frame": 24,
+          "last_frame": 61
+        },
+        {
+          "scenario": "floor/push",
+          "split": "train",
+          "start_seed": 94,
+          "policy_seed": null,
+          "mode": "expert",
+          "asset": "block_0",
+          "source": "frozen_expert_capture",
+          "saved_replay_verified": true,
+          "captures": [
+            {
+              "path": "pilot/unreal/benchmark_data/v2a/demos/floor/push/94/playroom-familiar.npz",
+              "sha256": "971190f9e5dcf51305303ebd7b6f0ae4eb3d6034d4cc2a68f0f4a0481d6b1519"
+            }
+          ],
+          "terminal_tick": 125,
+          "last_captured_tick": 123,
+          "outcome": "Success",
+          "exact_same_ticks": true,
+          "first_frame": 62,
+          "last_frame": 118
+        },
+        {
+          "scenario": "floor/open",
+          "split": "train",
+          "start_seed": 1,
+          "policy_seed": null,
+          "mode": "expert",
+          "asset": "snackbox_0",
+          "source": "frozen_expert_capture",
+          "saved_replay_verified": true,
+          "captures": [
+            {
+              "path": "pilot/unreal/benchmark_data/v2a/demos/floor/open/1/playroom-familiar.npz",
+              "sha256": "da6e528bad6fb83b6a962c256abd0a23770f725bdf9d782d98a1b7b2542337c6"
+            }
+          ],
+          "terminal_tick": 84,
+          "last_captured_tick": 81,
+          "outcome": "Success",
+          "exact_same_ticks": true,
+          "first_frame": 119,
+          "last_frame": 161
+        },
+        {
+          "scenario": "highchair/reach",
+          "split": "train",
+          "start_seed": 68,
+          "policy_seed": null,
+          "mode": "expert",
+          "asset": "spoon_0",
+          "source": "frozen_expert_capture",
+          "saved_replay_verified": true,
+          "captures": [
+            {
+              "path": "pilot/unreal/benchmark_data/v2a/demos/highchair/reach/68/playroom-familiar.npz",
+              "sha256": "ee2845a45d55939ab506c5418421b2f51281120b250d759e9034a15158f7e906"
+            }
+          ],
+          "terminal_tick": 30,
+          "last_captured_tick": 27,
+          "outcome": "Success",
+          "exact_same_ticks": true,
+          "first_frame": 162,
+          "last_frame": 186
+        },
+        {
+          "scenario": "highchair/lift",
+          "split": "train",
+          "start_seed": 67,
+          "policy_seed": null,
+          "mode": "expert",
+          "asset": "cup_1",
+          "source": "frozen_expert_capture",
+          "saved_replay_verified": true,
+          "captures": [
+            {
+              "path": "pilot/unreal/benchmark_data/v2a/demos/highchair/lift/67/playroom-familiar.npz",
+              "sha256": "e326dec3650199b9d129c53c7fb97fce6cb2cd6ac2069f397e9b9167b5909ab0"
+            }
+          ],
+          "terminal_tick": 73,
+          "last_captured_tick": 72,
+          "outcome": "Success",
+          "exact_same_ticks": true,
+          "first_frame": 187,
+          "last_frame": 226
+        },
+        {
+          "scenario": "highchair/push",
+          "split": "train",
+          "start_seed": 261,
+          "policy_seed": null,
+          "mode": "expert",
+          "asset": "spoon_0",
+          "source": "frozen_expert_capture",
+          "saved_replay_verified": true,
+          "captures": [
+            {
+              "path": "pilot/unreal/benchmark_data/v2a/demos/highchair/push/261/playroom-familiar.npz",
+              "sha256": "8bdac595dc4aad8167209e4b98aec323d05749aad1b6592578c81d299ee82ff1"
+            }
+          ],
+          "terminal_tick": 130,
+          "last_captured_tick": 129,
+          "outcome": "Success",
+          "exact_same_ticks": true,
+          "first_frame": 227,
+          "last_frame": 285
+        },
+        {
+          "scenario": "highchair/open",
+          "split": "train",
+          "start_seed": 52,
+          "policy_seed": null,
+          "mode": "expert",
+          "asset": "snackbox_1",
+          "source": "frozen_expert_capture",
+          "saved_replay_verified": true,
+          "captures": [
+            {
+              "path": "pilot/unreal/benchmark_data/v2a/demos/highchair/open/52/playroom-familiar.npz",
+              "sha256": "0e18204e11e931bb4fe6c134d062da862b10fbbd13af0e6a51fb533a00253078"
+            }
+          ],
+          "terminal_tick": 84,
+          "last_captured_tick": 81,
+          "outcome": "Success",
+          "exact_same_ticks": true,
+          "first_frame": 286,
+          "last_frame": 328
+        }
+      ]
+    },
+    {
+      "file": "demo_02_visual_factorial_cells.mp4",
+      "title": "Same-tick visual factorial",
+      "fps": 15,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "duration_seconds": 3.8,
+      "frame_count": 57,
+      "sha256": "450923e6ca9f4ff08786ab5ce5a89333e0821423cf04cf9f5ec9a2be7b4900b7",
+      "preview_frame": 56,
+      "clips": [
+        {
+          "scenario": "floor/push",
+          "split": "train",
+          "start_seed": 94,
+          "policy_seed": null,
+          "mode": "expert",
+          "asset": "block_0",
+          "source": "frozen_expert_capture",
+          "saved_replay_verified": true,
+          "captures": [
+            {
+              "path": "pilot/unreal/benchmark_data/v2a/demos/floor/push/94/plain-neutral.npz",
+              "sha256": "e4bd523dba9c83f8104d9449ae986887b37648061d4b8ce61e67e1a49fced434"
+            },
+            {
+              "path": "pilot/unreal/benchmark_data/v2a/demos/floor/push/94/plain-familiar.npz",
+              "sha256": "5a25fd2362e3f2d8386e0521f571ad92848961982d25f06cb5f56da13fd5ebe5"
+            },
+            {
+              "path": "pilot/unreal/benchmark_data/v2a/demos/floor/push/94/playroom-neutral.npz",
+              "sha256": "531ee7b27745069c60f2dda1e8831823fb916b4bc8df58a32f546d561c8494ea"
+            },
+            {
+              "path": "pilot/unreal/benchmark_data/v2a/demos/floor/push/94/playroom-familiar.npz",
+              "sha256": "971190f9e5dcf51305303ebd7b6f0ae4eb3d6034d4cc2a68f0f4a0481d6b1519"
+            }
+          ],
+          "terminal_tick": 125,
+          "last_captured_tick": 123,
+          "outcome": "Success",
+          "exact_same_ticks": true,
+          "first_frame": 0,
+          "last_frame": 56
+        }
+      ]
+    },
+    {
+      "file": "demo_03_learning_progression.mp4",
+      "title": "Learning with 5 to 100 demonstrations",
+      "fps": 15,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "duration_seconds": 12.133333333333333,
+      "frame_count": 182,
+      "sha256": "69e8fc2f4379a663e17aebbae12d96d9f40de8ed118114730c1787f0a918c332",
+      "preview_frame": 100,
+      "clips": [
+        {
+          "scenario": "floor/push",
+          "split": "novel_start",
+          "start_seed": 100054,
+          "policy_seed": 1,
+          "source": "live_closed_loop",
+          "live_matches_saved": true,
+          "panels": [
+            {
+              "scenario": "floor/push",
+              "split": "novel_start",
+              "start_seed": 100054,
+              "policy_seed": 1,
+              "mode": "babyview",
+              "budget": 5,
+              "room": "playroom",
+              "finish": "familiar",
+              "view": "head",
+              "asset": "vehicle_0",
+              "foil": "rattle_0",
+              "target_slot": 1,
+              "cue": "studio",
+              "checkpoint": "pilot/unreal/results/efficiency_transfer_v2a/checkpoints/5/floor/push/babyview/1.pt",
+              "saved_rollout": "pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/5/floor/push/babyview/1.jsonl",
+              "integrity_receipt": "pilot/unreal/results/efficiency_transfer_v2a/integrity/novel_start/5/floor/push/babyview/1.json",
+              "checkpoint_sha256": "b82b239b9f4ca3b8a207075526fcf07e6749c25e834f8dfda659468349151f09",
+              "saved_rollout_sha256": "6cda86a26a411db21f6776e38309a807ddde38030b5af041b3d04f29dcd46011",
+              "live_matches_saved": true,
+              "saved_outcome": {
+                "success": 0,
+                "wrong_target": 0,
+                "decisions": 85
+              },
+              "live_outcome": {
+                "success": 0,
+                "wrong_target": 0,
+                "decisions": 85
+              },
+              "status": "Timeout",
+              "max_native_progress": 0.1538,
+              "saved_initial_frame_sha256": "f113a0cc1e18c4e9d7cab2110e524e02290e5db9f4ddad1006629fd94dcfeb0a",
+              "live_initial_frame_sha256": "f113a0cc1e18c4e9d7cab2110e524e02290e5db9f4ddad1006629fd94dcfeb0a",
+              "cue_sha256": "92c8e8b6b5dd95df5ee2f46f7eb10b45bd71a27e3b42c6a2291bcbdb5f545e64",
+              "saved_execution": {
+                "host": "della-i23g1",
+                "slurm": {
+                  "job_id": "18738958",
+                  "array_job_id": "18737626",
+                  "array_task_id": "16",
+                  "job_partition": "ailab",
+                  "job_account": "ailab-c-brenden"
+                },
+                "gpu": "NVIDIA H200",
+                "uuid": "a1de246e-a16e-cd47-b07e-9b6c26301727"
+              }
+            },
+            {
+              "scenario": "floor/push",
+              "split": "novel_start",
+              "start_seed": 100054,
+              "policy_seed": 1,
+              "mode": "babyview",
+              "budget": 10,
+              "room": "playroom",
+              "finish": "familiar",
+              "view": "head",
+              "asset": "vehicle_0",
+              "foil": "rattle_0",
+              "target_slot": 1,
+              "cue": "studio",
+              "checkpoint": "pilot/unreal/results/efficiency_transfer_v2a/checkpoints/10/floor/push/babyview/1.pt",
+              "saved_rollout": "pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/10/floor/push/babyview/1.jsonl",
+              "integrity_receipt": "pilot/unreal/results/efficiency_transfer_v2a/integrity/novel_start/10/floor/push/babyview/1.json",
+              "checkpoint_sha256": "8461534c5d3da4bfa96673b54de5431c2f1761888d8b56691213c564a97ae1e1",
+              "saved_rollout_sha256": "7f21ba845049b655b4fc7e85fdb83693f9e2e1256d7844a5586e746ef45386f0",
+              "live_matches_saved": true,
+              "saved_outcome": {
+                "success": 0,
+                "wrong_target": 0,
+                "decisions": 85
+              },
+              "live_outcome": {
+                "success": 0,
+                "wrong_target": 0,
+                "decisions": 85
+              },
+              "status": "Timeout",
+              "max_native_progress": 0.28715,
+              "saved_initial_frame_sha256": "f113a0cc1e18c4e9d7cab2110e524e02290e5db9f4ddad1006629fd94dcfeb0a",
+              "live_initial_frame_sha256": "f113a0cc1e18c4e9d7cab2110e524e02290e5db9f4ddad1006629fd94dcfeb0a",
+              "cue_sha256": "92c8e8b6b5dd95df5ee2f46f7eb10b45bd71a27e3b42c6a2291bcbdb5f545e64",
+              "saved_execution": {
+                "host": "della-i23g1",
+                "slurm": {
+                  "job_id": "18738958",
+                  "array_job_id": "18737626",
+                  "array_task_id": "16",
+                  "job_partition": "ailab",
+                  "job_account": "ailab-c-brenden"
+                },
+                "gpu": "NVIDIA H200",
+                "uuid": "a1de246e-a16e-cd47-b07e-9b6c26301727"
+              }
+            },
+            {
+              "scenario": "floor/push",
+              "split": "novel_start",
+              "start_seed": 100054,
+              "policy_seed": 1,
+              "mode": "babyview",
+              "budget": 25,
+              "room": "playroom",
+              "finish": "familiar",
+              "view": "head",
+              "asset": "vehicle_0",
+              "foil": "rattle_0",
+              "target_slot": 1,
+              "cue": "studio",
+              "checkpoint": "pilot/unreal/results/efficiency_transfer_v2a/checkpoints/25/floor/push/babyview/1.pt",
+              "saved_rollout": "pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/25/floor/push/babyview/1.jsonl",
+              "integrity_receipt": "pilot/unreal/results/efficiency_transfer_v2a/integrity/novel_start/25/floor/push/babyview/1.json",
+              "checkpoint_sha256": "36ad512ca87914e58425f97574936a956d156a3d59203b73b3d03d5fd590f2c5",
+              "saved_rollout_sha256": "ba8a2e4789468502c58f81d99a920a9df5739299dc885539662e092fde2637c5",
+              "live_matches_saved": true,
+              "saved_outcome": {
+                "success": 1,
+                "wrong_target": 0,
+                "decisions": 60
+              },
+              "live_outcome": {
+                "success": 1,
+                "wrong_target": 0,
+                "decisions": 60
+              },
+              "status": "Success",
+              "max_native_progress": 4.28707,
+              "saved_initial_frame_sha256": "f113a0cc1e18c4e9d7cab2110e524e02290e5db9f4ddad1006629fd94dcfeb0a",
+              "live_initial_frame_sha256": "f113a0cc1e18c4e9d7cab2110e524e02290e5db9f4ddad1006629fd94dcfeb0a",
+              "cue_sha256": "92c8e8b6b5dd95df5ee2f46f7eb10b45bd71a27e3b42c6a2291bcbdb5f545e64",
+              "saved_execution": {
+                "host": "della-i23g2",
+                "slurm": {
+                  "job_id": "18738996",
+                  "array_job_id": "18737626",
+                  "array_task_id": "17",
+                  "job_partition": "ailab",
+                  "job_account": "ailab-c-brenden"
+                },
+                "gpu": "NVIDIA H200",
+                "uuid": "2e510cfc-486c-eb4d-ca4f-fb0bfc465bbf"
+              }
+            },
+            {
+              "scenario": "floor/push",
+              "split": "novel_start",
+              "start_seed": 100054,
+              "policy_seed": 1,
+              "mode": "babyview",
+              "budget": 100,
+              "room": "playroom",
+              "finish": "familiar",
+              "view": "head",
+              "asset": "vehicle_0",
+              "foil": "rattle_0",
+              "target_slot": 1,
+              "cue": "studio",
+              "checkpoint": "pilot/unreal/results/efficiency_transfer_v2a/checkpoints/100/floor/push/babyview/1.pt",
+              "saved_rollout": "pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/100/floor/push/babyview/1.jsonl",
+              "integrity_receipt": "pilot/unreal/results/efficiency_transfer_v2a/integrity/novel_start/100/floor/push/babyview/1.json",
+              "checkpoint_sha256": "7ef77a96f3ab172024e0be7cc05f378702bd5d5624a1e352a1a3350c9e103a7f",
+              "saved_rollout_sha256": "7eba5aed9d06405adf253d6212512cbd26221b3200bf7e06a3b091918d11b6da",
+              "live_matches_saved": true,
+              "saved_outcome": {
+                "success": 1,
+                "wrong_target": 0,
+                "decisions": 43
+              },
+              "live_outcome": {
+                "success": 1,
+                "wrong_target": 0,
+                "decisions": 43
+              },
+              "status": "Success",
+              "max_native_progress": 6.97933,
+              "saved_initial_frame_sha256": "f113a0cc1e18c4e9d7cab2110e524e02290e5db9f4ddad1006629fd94dcfeb0a",
+              "live_initial_frame_sha256": "f113a0cc1e18c4e9d7cab2110e524e02290e5db9f4ddad1006629fd94dcfeb0a",
+              "cue_sha256": "92c8e8b6b5dd95df5ee2f46f7eb10b45bd71a27e3b42c6a2291bcbdb5f545e64",
+              "saved_execution": {
+                "host": "della-i23g2",
+                "slurm": {
+                  "job_id": "18738996",
+                  "array_job_id": "18737626",
+                  "array_task_id": "17",
+                  "job_partition": "ailab",
+                  "job_account": "ailab-c-brenden"
+                },
+                "gpu": "NVIDIA H200",
+                "uuid": "2e510cfc-486c-eb4d-ca4f-fb0bfc465bbf"
+              }
+            }
+          ],
+          "first_frame": 0,
+          "last_frame": 100
+        },
+        {
+          "scenario": "highchair/lift",
+          "split": "novel_start",
+          "start_seed": 100004,
+          "policy_seed": 2,
+          "source": "live_closed_loop",
+          "live_matches_saved": true,
+          "panels": [
+            {
+              "scenario": "highchair/lift",
+              "split": "novel_start",
+              "start_seed": 100004,
+              "policy_seed": 2,
+              "mode": "babyview",
+              "budget": 5,
+              "room": "playroom",
+              "finish": "familiar",
+              "view": "head",
+              "asset": "cup_1",
+              "foil": "spoon_1",
+              "target_slot": 1,
+              "cue": "studio",
+              "checkpoint": "pilot/unreal/results/efficiency_transfer_v2a/checkpoints/5/highchair/lift/babyview/2.pt",
+              "saved_rollout": "pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/5/highchair/lift/babyview/2.jsonl",
+              "integrity_receipt": "pilot/unreal/results/efficiency_transfer_v2a/integrity/novel_start/5/highchair/lift/babyview/2.json",
+              "checkpoint_sha256": "6272bbd66980b5af12ece7de256fcc2d3eacbb78ddee11ba664737399988424a",
+              "saved_rollout_sha256": "b8df61f097b2a149db91bfec673a71c555eda3305db3610580692181db2e86f4",
+              "live_matches_saved": true,
+              "saved_outcome": {
+                "success": 0,
+                "wrong_target": 0,
+                "decisions": 65
+              },
+              "live_outcome": {
+                "success": 0,
+                "wrong_target": 0,
+                "decisions": 65
+              },
+              "status": "Timeout",
+              "max_native_progress": 0.10306,
+              "saved_initial_frame_sha256": "1e681e9ba527d78d278b14afd5bb07c8cfd93422ca015ba6cdca1f3632945f92",
+              "live_initial_frame_sha256": "1e681e9ba527d78d278b14afd5bb07c8cfd93422ca015ba6cdca1f3632945f92",
+              "cue_sha256": "1bb7589670200c00fb764f509576e55a91c71355e482d72101f4556386522828",
+              "saved_execution": {
+                "host": "della-i23g2",
+                "slurm": {
+                  "job_id": "18741442",
+                  "array_job_id": "18737626",
+                  "array_task_id": "40",
+                  "job_partition": "ailab",
+                  "job_account": "ailab-c-brenden"
+                },
+                "gpu": "NVIDIA H200",
+                "uuid": "c938a7c2-1a55-6445-c3ec-f11d0e7086d7"
+              }
+            },
+            {
+              "scenario": "highchair/lift",
+              "split": "novel_start",
+              "start_seed": 100004,
+              "policy_seed": 2,
+              "mode": "babyview",
+              "budget": 10,
+              "room": "playroom",
+              "finish": "familiar",
+              "view": "head",
+              "asset": "cup_1",
+              "foil": "spoon_1",
+              "target_slot": 1,
+              "cue": "studio",
+              "checkpoint": "pilot/unreal/results/efficiency_transfer_v2a/checkpoints/10/highchair/lift/babyview/2.pt",
+              "saved_rollout": "pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/10/highchair/lift/babyview/2.jsonl",
+              "integrity_receipt": "pilot/unreal/results/efficiency_transfer_v2a/integrity/novel_start/10/highchair/lift/babyview/2.json",
+              "checkpoint_sha256": "6eca98e281de60af61d425e70326d095cd50ee179069738ea55f036c73aca5aa",
+              "saved_rollout_sha256": "3e5c17088df3f7be1084957b05e053865e16efc85f79bc4df62070101e5fe786",
+              "live_matches_saved": true,
+              "saved_outcome": {
+                "success": 0,
+                "wrong_target": 0,
+                "decisions": 65
+              },
+              "live_outcome": {
+                "success": 0,
+                "wrong_target": 0,
+                "decisions": 65
+              },
+              "status": "Timeout",
+              "max_native_progress": 0.0,
+              "saved_initial_frame_sha256": "1e681e9ba527d78d278b14afd5bb07c8cfd93422ca015ba6cdca1f3632945f92",
+              "live_initial_frame_sha256": "1e681e9ba527d78d278b14afd5bb07c8cfd93422ca015ba6cdca1f3632945f92",
+              "cue_sha256": "1bb7589670200c00fb764f509576e55a91c71355e482d72101f4556386522828",
+              "saved_execution": {
+                "host": "della-i23g2",
+                "slurm": {
+                  "job_id": "18741442",
+                  "array_job_id": "18737626",
+                  "array_task_id": "40",
+                  "job_partition": "ailab",
+                  "job_account": "ailab-c-brenden"
+                },
+                "gpu": "NVIDIA H200",
+                "uuid": "c938a7c2-1a55-6445-c3ec-f11d0e7086d7"
+              }
+            },
+            {
+              "scenario": "highchair/lift",
+              "split": "novel_start",
+              "start_seed": 100004,
+              "policy_seed": 2,
+              "mode": "babyview",
+              "budget": 25,
+              "room": "playroom",
+              "finish": "familiar",
+              "view": "head",
+              "asset": "cup_1",
+              "foil": "spoon_1",
+              "target_slot": 1,
+              "cue": "studio",
+              "checkpoint": "pilot/unreal/results/efficiency_transfer_v2a/checkpoints/25/highchair/lift/babyview/2.pt",
+              "saved_rollout": "pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/25/highchair/lift/babyview/2.jsonl",
+              "integrity_receipt": "pilot/unreal/results/efficiency_transfer_v2a/integrity/novel_start/25/highchair/lift/babyview/2.json",
+              "checkpoint_sha256": "59387631fd1108db1e823e0e7a387c81e5884ca8aebb8db42820720be1442a2c",
+              "saved_rollout_sha256": "ae854ab98d206990702db7891c08cef9b51cb8bec88834e0da32fe66fe17b196",
+              "live_matches_saved": true,
+              "saved_outcome": {
+                "success": 1,
+                "wrong_target": 0,
+                "decisions": 33
+              },
+              "live_outcome": {
+                "success": 1,
+                "wrong_target": 0,
+                "decisions": 33
+              },
+              "status": "Success",
+              "max_native_progress": 0.16884,
+              "saved_initial_frame_sha256": "1e681e9ba527d78d278b14afd5bb07c8cfd93422ca015ba6cdca1f3632945f92",
+              "live_initial_frame_sha256": "1e681e9ba527d78d278b14afd5bb07c8cfd93422ca015ba6cdca1f3632945f92",
+              "cue_sha256": "1bb7589670200c00fb764f509576e55a91c71355e482d72101f4556386522828",
+              "saved_execution": {
+                "host": "della-i23g3",
+                "slurm": {
+                  "job_id": "18741477",
+                  "array_job_id": "18737626",
+                  "array_task_id": "41",
+                  "job_partition": "ailab",
+                  "job_account": "ailab-c-brenden"
+                },
+                "gpu": "NVIDIA H200",
+                "uuid": "1b78f0ce-510c-2964-3726-770f412f78b1"
+              }
+            },
+            {
+              "scenario": "highchair/lift",
+              "split": "novel_start",
+              "start_seed": 100004,
+              "policy_seed": 2,
+              "mode": "babyview",
+              "budget": 100,
+              "room": "playroom",
+              "finish": "familiar",
+              "view": "head",
+              "asset": "cup_1",
+              "foil": "spoon_1",
+              "target_slot": 1,
+              "cue": "studio",
+              "checkpoint": "pilot/unreal/results/efficiency_transfer_v2a/checkpoints/100/highchair/lift/babyview/2.pt",
+              "saved_rollout": "pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/100/highchair/lift/babyview/2.jsonl",
+              "integrity_receipt": "pilot/unreal/results/efficiency_transfer_v2a/integrity/novel_start/100/highchair/lift/babyview/2.json",
+              "checkpoint_sha256": "7c8ed290efa5279c941ce059869e4ad370a1e7c30d8335a26ad9c684c8cf57fa",
+              "saved_rollout_sha256": "e713e8958c266808d155c0fbd7fd94edcc782cffb17b39ed32c620a7c17e0610",
+              "live_matches_saved": true,
+              "saved_outcome": {
+                "success": 1,
+                "wrong_target": 0,
+                "decisions": 25
+              },
+              "live_outcome": {
+                "success": 1,
+                "wrong_target": 0,
+                "decisions": 25
+              },
+              "status": "Success",
+              "max_native_progress": 0.1169,
+              "saved_initial_frame_sha256": "1e681e9ba527d78d278b14afd5bb07c8cfd93422ca015ba6cdca1f3632945f92",
+              "live_initial_frame_sha256": "1e681e9ba527d78d278b14afd5bb07c8cfd93422ca015ba6cdca1f3632945f92",
+              "cue_sha256": "1bb7589670200c00fb764f509576e55a91c71355e482d72101f4556386522828",
+              "saved_execution": {
+                "host": "della-i23g3",
+                "slurm": {
+                  "job_id": "18741477",
+                  "array_job_id": "18737626",
+                  "array_task_id": "41",
+                  "job_partition": "ailab",
+                  "job_account": "ailab-c-brenden"
+                },
+                "gpu": "NVIDIA H200",
+                "uuid": "1b78f0ce-510c-2964-3726-770f412f78b1"
+              }
+            }
+          ],
+          "first_frame": 101,
+          "last_frame": 181
+        }
+      ],
+      "live_matches_saved": true
+    },
+    {
+      "file": "demo_04_encoder_comparison_bv_vs_dv3_vs_dv2.mp4",
+      "title": "Three encoders, matched starts",
+      "fps": 15,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "duration_seconds": 10.6,
+      "frame_count": 159,
+      "sha256": "0435f66b90365649464d5f491d1ef2d00bd6b87c33ce529e97d92f6e386656db",
+      "preview_frame": 100,
+      "clips": [
+        {
+          "scenario": "highchair/push",
+          "split": "category_test",
+          "start_seed": 120001,
+          "policy_seed": 0,
+          "source": "live_closed_loop",
+          "live_matches_saved": true,
+          "panels": [
+            {
+              "scenario": "highchair/push",
+              "split": "category_test",
+              "start_seed": 120001,
+              "policy_seed": 0,
+              "mode": "babyview",
+              "budget": 50,
+              "room": "playroom",
+              "finish": "familiar",
+              "view": "head",
+              "asset": "animal_3",
+              "foil": "ring_3",
+              "target_slot": 0,
+              "cue": "studio",
+              "checkpoint": "pilot/unreal/results/factorial_v2a/checkpoints/playroom/familiar/head/highchair/push/babyview/0.pt",
+              "saved_rollout": "pilot/unreal/results/efficiency_transfer_v2a/rollouts/category_test/50/highchair/push/babyview/0.jsonl",
+              "integrity_receipt": "pilot/unreal/results/efficiency_transfer_v2a/integrity/category_test/50/highchair/push/babyview/0.json",
+              "checkpoint_sha256": "ec82f64f095ab5dcbe4bd942176f258e2b14579b13badcc476df855831f733dd",
+              "saved_rollout_sha256": "ab14814499d68ed703463481c8abe3a84fc68e5f422c95a0acba2d30ab161564",
+              "live_matches_saved": true,
+              "saved_outcome": {
+                "success": 1,
+                "wrong_target": 0,
+                "decisions": 39
+              },
+              "live_outcome": {
+                "success": 1,
+                "wrong_target": 0,
+                "decisions": 39
+              },
+              "status": "Success",
+              "max_native_progress": 5.47091,
+              "saved_initial_frame_sha256": "526810a0c713cee20717acbb309aa63ea2eca555ff70b01e7f6c70ddf640e4c6",
+              "live_initial_frame_sha256": "526810a0c713cee20717acbb309aa63ea2eca555ff70b01e7f6c70ddf640e4c6",
+              "cue_sha256": "7c0fc028618597daf1feb18db3b8a16346f259a8af91a3bd3bbdb6aa9030bdd2",
+              "saved_execution": {
+                "host": "della-i21g3",
+                "slurm": {
+                  "job_id": "18743117",
+                  "array_job_id": "18737626",
+                  "array_task_id": "92",
+                  "job_partition": "ailab",
+                  "job_account": "ailab-c-brenden"
+                },
+                "gpu": "NVIDIA H200",
+                "uuid": "08467c82-3f00-4dc0-ab1e-102e46ca6f30"
+              }
+            },
+            {
+              "scenario": "highchair/push",
+              "split": "category_test",
+              "start_seed": 120001,
+              "policy_seed": 0,
+              "mode": "web-dinov3",
+              "budget": 50,
+              "room": "playroom",
+              "finish": "familiar",
+              "view": "head",
+              "asset": "animal_3",
+              "foil": "ring_3",
+              "target_slot": 0,
+              "cue": "studio",
+              "checkpoint": "pilot/unreal/results/web_dinov3_v2a/checkpoints/playroom/familiar/head/50/studio/highchair/push/0.pt",
+              "saved_rollout": "pilot/unreal/results/web_dinov3_v2a/rollouts/category_test/playroom/familiar/head/50/studio/highchair/push/0.jsonl",
+              "integrity_receipt": "pilot/unreal/results/web_dinov3_v2a/integrity/category_test/playroom/familiar/head/50/studio/highchair/push/0.json",
+              "checkpoint_sha256": "017a27a2fb3a3aa4383ff2d70fe152950e4efb43aea35d8b58a943f52fbc5b36",
+              "saved_rollout_sha256": "e11da0d2c10a1ee856125b8c02ed5ff8d8a7838600f0b828995c802708b097cf",
+              "live_matches_saved": true,
+              "saved_outcome": {
+                "success": 0,
+                "wrong_target": 0,
+                "decisions": 85
+              },
+              "live_outcome": {
+                "success": 0,
+                "wrong_target": 0,
+                "decisions": 85
+              },
+              "status": "Timeout",
+              "max_native_progress": 2.03246,
+              "saved_initial_frame_sha256": "526810a0c713cee20717acbb309aa63ea2eca555ff70b01e7f6c70ddf640e4c6",
+              "live_initial_frame_sha256": "526810a0c713cee20717acbb309aa63ea2eca555ff70b01e7f6c70ddf640e4c6",
+              "cue_sha256": "7c0fc028618597daf1feb18db3b8a16346f259a8af91a3bd3bbdb6aa9030bdd2",
+              "saved_execution": {
+                "host": "della-i22g3",
+                "slurm": {
+                  "job_id": "18748150",
+                  "array_job_id": "18743974",
+                  "array_task_id": "55",
+                  "job_partition": "ailab",
+                  "job_account": "ailab-c-brenden"
+                },
+                "gpu": "NVIDIA H200",
+                "uuid": "33476f40-5292-9f88-4e18-f5a17960371a"
+              }
+            },
+            {
+              "scenario": "highchair/push",
+              "split": "category_test",
+              "start_seed": 120001,
+              "policy_seed": 0,
+              "mode": "web-dinov2",
+              "budget": 50,
+              "room": "playroom",
+              "finish": "familiar",
+              "view": "head",
+              "asset": "animal_3",
+              "foil": "ring_3",
+              "target_slot": 0,
+              "cue": "studio",
+              "checkpoint": "pilot/unreal/results/factorial_v2a/checkpoints/playroom/familiar/head/highchair/push/web-dinov2/0.pt",
+              "saved_rollout": "pilot/unreal/results/efficiency_transfer_v2a/rollouts/category_test/50/highchair/push/web-dinov2/0.jsonl",
+              "integrity_receipt": "pilot/unreal/results/efficiency_transfer_v2a/integrity/category_test/50/highchair/push/web-dinov2/0.json",
+              "checkpoint_sha256": "2d5b340f323eaa785b65819b1b05a9e1cbb9b5f77a60181595b541c754b70eb6",
+              "saved_rollout_sha256": "a7a62ff5b402c6ff300d3474ee1ddc59eee9f192009d2d76b0e7d8cc66119514",
+              "live_matches_saved": true,
+              "saved_outcome": {
+                "success": 0,
+                "wrong_target": 0,
+                "decisions": 85
+              },
+              "live_outcome": {
+                "success": 0,
+                "wrong_target": 0,
+                "decisions": 85
+              },
+              "status": "Timeout",
+              "max_native_progress": 0.0,
+              "saved_initial_frame_sha256": "526810a0c713cee20717acbb309aa63ea2eca555ff70b01e7f6c70ddf640e4c6",
+              "live_initial_frame_sha256": "526810a0c713cee20717acbb309aa63ea2eca555ff70b01e7f6c70ddf640e4c6",
+              "cue_sha256": "7c0fc028618597daf1feb18db3b8a16346f259a8af91a3bd3bbdb6aa9030bdd2",
+              "saved_execution": {
+                "host": "della-i21g3",
+                "slurm": {
+                  "job_id": "18743117",
+                  "array_job_id": "18737626",
+                  "array_task_id": "92",
+                  "job_partition": "ailab",
+                  "job_account": "ailab-c-brenden"
+                },
+                "gpu": "NVIDIA H200",
+                "uuid": "08467c82-3f00-4dc0-ab1e-102e46ca6f30"
+              }
+            }
+          ],
+          "first_frame": 0,
+          "last_frame": 100
+        },
+        {
+          "scenario": "highchair/reach",
+          "split": "novel_start",
+          "start_seed": 100029,
+          "policy_seed": 0,
+          "source": "live_closed_loop",
+          "live_matches_saved": true,
+          "panels": [
+            {
+              "scenario": "highchair/reach",
+              "split": "novel_start",
+              "start_seed": 100029,
+              "policy_seed": 0,
+              "mode": "babyview",
+              "budget": 10,
+              "room": "playroom",
+              "finish": "familiar",
+              "view": "head",
+              "asset": "cup_1",
+              "foil": "bowl_1",
+              "target_slot": 1,
+              "cue": "studio",
+              "checkpoint": "pilot/unreal/results/efficiency_transfer_v2a/checkpoints/10/highchair/reach/babyview/0.pt",
+              "saved_rollout": "pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/10/highchair/reach/babyview/0.jsonl",
+              "integrity_receipt": "pilot/unreal/results/efficiency_transfer_v2a/integrity/novel_start/10/highchair/reach/babyview/0.json",
+              "checkpoint_sha256": "00cb74606788c7510dac2c3ae2a0222fc4098402fd7ce3a3163eed3ca315894a",
+              "saved_rollout_sha256": "6720354f7aba165edb0412fd1f5189345513c0f6fd22d91185f59d7c597c49a4",
+              "live_matches_saved": true,
+              "saved_outcome": {
+                "success": 1,
+                "wrong_target": 0,
+                "decisions": 8
+              },
+              "live_outcome": {
+                "success": 1,
+                "wrong_target": 0,
+                "decisions": 8
+              },
+              "status": "Success",
+              "max_native_progress": 0.0,
+              "saved_initial_frame_sha256": "6b610c4171c576d7bedac8d8288aef3d7ddfc0f4fc39dc89ab1dd3e1a61ae452",
+              "live_initial_frame_sha256": "6b610c4171c576d7bedac8d8288aef3d7ddfc0f4fc39dc89ab1dd3e1a61ae452",
+              "cue_sha256": "1bb7589670200c00fb764f509576e55a91c71355e482d72101f4556386522828",
+              "saved_execution": {
+                "host": "della-i22g3",
+                "slurm": {
+                  "job_id": "18740831",
+                  "array_job_id": "18737626",
+                  "array_task_id": "32",
+                  "job_partition": "ailab",
+                  "job_account": "ailab-c-brenden"
+                },
+                "gpu": "NVIDIA H200",
+                "uuid": "33476f40-5292-9f88-4e18-f5a17960371a"
+              }
+            },
+            {
+              "scenario": "highchair/reach",
+              "split": "novel_start",
+              "start_seed": 100029,
+              "policy_seed": 0,
+              "mode": "web-dinov3",
+              "budget": 10,
+              "room": "playroom",
+              "finish": "familiar",
+              "view": "head",
+              "asset": "cup_1",
+              "foil": "bowl_1",
+              "target_slot": 1,
+              "cue": "studio",
+              "checkpoint": "pilot/unreal/results/web_dinov3_v2a/checkpoints/playroom/familiar/head/10/studio/highchair/reach/0.pt",
+              "saved_rollout": "pilot/unreal/results/web_dinov3_v2a/rollouts/novel_start/playroom/familiar/head/10/studio/highchair/reach/0.jsonl",
+              "integrity_receipt": "pilot/unreal/results/web_dinov3_v2a/integrity/novel_start/playroom/familiar/head/10/studio/highchair/reach/0.json",
+              "checkpoint_sha256": "60aeeb62c2a888d44d3862ea6059e0df1f92960b50686e9a07f0de98491116ef",
+              "saved_rollout_sha256": "9ba7285ef005dffac00c02f4cfb84ee6f4a3688e630ce4ff080563818bbe375c",
+              "live_matches_saved": true,
+              "saved_outcome": {
+                "success": 0,
+                "wrong_target": 0,
+                "decisions": 42
+              },
+              "live_outcome": {
+                "success": 0,
+                "wrong_target": 0,
+                "decisions": 42
+              },
+              "status": "Timeout",
+              "max_native_progress": 0.0,
+              "saved_initial_frame_sha256": "6b610c4171c576d7bedac8d8288aef3d7ddfc0f4fc39dc89ab1dd3e1a61ae452",
+              "live_initial_frame_sha256": "6b610c4171c576d7bedac8d8288aef3d7ddfc0f4fc39dc89ab1dd3e1a61ae452",
+              "cue_sha256": "1bb7589670200c00fb764f509576e55a91c71355e482d72101f4556386522828",
+              "saved_execution": {
+                "host": "della-i23g3",
+                "slurm": {
+                  "job_id": "18746900",
+                  "array_job_id": "18743974",
+                  "array_task_id": "38",
+                  "job_partition": "ailab",
+                  "job_account": "ailab-c-brenden"
+                },
+                "gpu": "NVIDIA H200",
+                "uuid": "1b78f0ce-510c-2964-3726-770f412f78b1"
+              }
+            },
+            {
+              "scenario": "highchair/reach",
+              "split": "novel_start",
+              "start_seed": 100029,
+              "policy_seed": 0,
+              "mode": "web-dinov2",
+              "budget": 10,
+              "room": "playroom",
+              "finish": "familiar",
+              "view": "head",
+              "asset": "cup_1",
+              "foil": "bowl_1",
+              "target_slot": 1,
+              "cue": "studio",
+              "checkpoint": "pilot/unreal/results/efficiency_transfer_v2a/checkpoints/10/highchair/reach/web-dinov2/0.pt",
+              "saved_rollout": "pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/10/highchair/reach/web-dinov2/0.jsonl",
+              "integrity_receipt": "pilot/unreal/results/efficiency_transfer_v2a/integrity/novel_start/10/highchair/reach/web-dinov2/0.json",
+              "checkpoint_sha256": "a016cfaa81e0664a3b5a6d8263cc270c5e8a9841fcd41ec219162b74163e1ed7",
+              "saved_rollout_sha256": "5ebc78bb0757aac757ccffa2d37aa85cc5743e512ff9c14f38d8674012cf9704",
+              "live_matches_saved": true,
+              "saved_outcome": {
+                "success": 0,
+                "wrong_target": 0,
+                "decisions": 42
+              },
+              "live_outcome": {
+                "success": 0,
+                "wrong_target": 0,
+                "decisions": 42
+              },
+              "status": "Timeout",
+              "max_native_progress": 0.0,
+              "saved_initial_frame_sha256": "6b610c4171c576d7bedac8d8288aef3d7ddfc0f4fc39dc89ab1dd3e1a61ae452",
+              "live_initial_frame_sha256": "6b610c4171c576d7bedac8d8288aef3d7ddfc0f4fc39dc89ab1dd3e1a61ae452",
+              "cue_sha256": "1bb7589670200c00fb764f509576e55a91c71355e482d72101f4556386522828",
+              "saved_execution": {
+                "host": "della-i23g1",
+                "slurm": {
+                  "job_id": "18740851",
+                  "array_job_id": "18737626",
+                  "array_task_id": "34",
+                  "job_partition": "ailab",
+                  "job_account": "ailab-c-brenden"
+                },
+                "gpu": "NVIDIA H200",
+                "uuid": "c25da7b3-fd94-f61c-4010-def0b8ef6336"
+              }
+            }
+          ],
+          "first_frame": 101,
+          "last_frame": 158
+        }
+      ],
+      "live_matches_saved": true
+    },
+    {
+      "file": "demo_05_studio_vs_inscene_cue.mp4",
+      "title": "Changing the target cue",
+      "fps": 15,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "duration_seconds": 5.4,
+      "frame_count": 81,
+      "sha256": "f62e78d7de3cead20a4a434e680290f6870ac57ff94a2b38e48715e912a87208",
+      "preview_frame": 80,
+      "clips": [
+        {
+          "scenario": "highchair/lift",
+          "split": "novel_start",
+          "start_seed": 100011,
+          "policy_seed": 1,
+          "source": "live_closed_loop",
+          "live_matches_saved": true,
+          "panels": [
+            {
+              "scenario": "highchair/lift",
+              "split": "novel_start",
+              "start_seed": 100011,
+              "policy_seed": 1,
+              "mode": "babyview",
+              "budget": 50,
+              "room": "playroom",
+              "finish": "familiar",
+              "view": "head",
+              "asset": "cup_0",
+              "foil": "spoon_0",
+              "target_slot": 0,
+              "cue": "studio",
+              "checkpoint": "pilot/unreal/results/factorial_v2a/checkpoints/playroom/familiar/head/highchair/lift/babyview/1.pt",
+              "saved_rollout": "pilot/unreal/results/factorial_v2a/rollouts/playroom/familiar/head/highchair/lift/babyview/1.jsonl",
+              "integrity_receipt": "pilot/unreal/results/factorial_v2a/integrity/playroom/familiar/head/highchair/lift/babyview/1.json",
+              "checkpoint_sha256": "b931bfcda949237c30edabaeba5c66d3a5626f8b15273d30f5af678aae52b9a8",
+              "saved_rollout_sha256": "1f6b0de799cb462d9131fe9e590603b9c3995e167f791b703903dbf30412455b",
+              "live_matches_saved": true,
+              "saved_outcome": {
+                "success": 0,
+                "wrong_target": 0,
+                "decisions": 65
+              },
+              "live_outcome": {
+                "success": 0,
+                "wrong_target": 0,
+                "decisions": 65
+              },
+              "status": "Timeout",
+              "max_native_progress": 0.0,
+              "saved_initial_frame_sha256": "b72118ff6fe1da707aee7e41804a79c206fed158b34ca74462225dd73479f5ef",
+              "live_initial_frame_sha256": "b72118ff6fe1da707aee7e41804a79c206fed158b34ca74462225dd73479f5ef",
+              "cue_sha256": "3e9b34ce814d20239642693f45c68fe1500b65020eaeab919a33d1fc0eeabe5f",
+              "saved_execution": {
+                "host": "della-i21g1",
+                "slurm": {
+                  "job_id": "18722612",
+                  "array_job_id": "18722612",
+                  "array_task_id": "29",
+                  "job_partition": "ailab",
+                  "job_account": "ailab-c-brenden"
+                },
+                "gpu": "NVIDIA H200",
+                "uuid": "4cda9ce2-4884-60a7-6b5d-87ee15171cdd"
+              }
+            },
+            {
+              "scenario": "highchair/lift",
+              "split": "novel_start",
+              "start_seed": 100011,
+              "policy_seed": 1,
+              "mode": "babyview",
+              "budget": 50,
+              "room": "playroom",
+              "finish": "familiar",
+              "view": "head",
+              "asset": "cup_0",
+              "foil": "spoon_0",
+              "target_slot": 0,
+              "cue": "in_scene",
+              "checkpoint": "pilot/unreal/results/efficiency_transfer_v2a/checkpoints/in_scene/50/highchair/lift/babyview/1.pt",
+              "saved_rollout": "pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/highchair/lift/babyview/1.jsonl",
+              "integrity_receipt": "pilot/unreal/results/efficiency_transfer_v2a/integrity/novel_start/in_scene/50/highchair/lift/babyview/1.json",
+              "checkpoint_sha256": "5a4b5d4d5986191a2d30d563a1eab3f8b910ad5e2a94af84b3cee87d32fda3de",
+              "saved_rollout_sha256": "5509255a1392fd65d0ebb7e4b7bdb4935c10304b7f2003262eea5baf7b08089d",
+              "live_matches_saved": true,
+              "saved_outcome": {
+                "success": 1,
+                "wrong_target": 0,
+                "decisions": 21
+              },
+              "live_outcome": {
+                "success": 1,
+                "wrong_target": 0,
+                "decisions": 21
+              },
+              "status": "Success",
+              "max_native_progress": 0.0,
+              "saved_initial_frame_sha256": "b72118ff6fe1da707aee7e41804a79c206fed158b34ca74462225dd73479f5ef",
+              "live_initial_frame_sha256": "b72118ff6fe1da707aee7e41804a79c206fed158b34ca74462225dd73479f5ef",
+              "cue_sha256": "7dd025c287f5f04f3f9d8701ed44784f49383e4742e08b6547334d7b281af88c",
+              "saved_execution": {
+                "host": "della-i24g1",
+                "slurm": {
+                  "job_id": "18737644",
+                  "array_job_id": "18737625",
+                  "array_task_id": "6",
+                  "job_partition": "ailab",
+                  "job_account": "ailab-c-brenden"
+                },
+                "gpu": "NVIDIA H200",
+                "uuid": "dfa5c32a-ea5e-4109-1e21-1870542dbb13"
+              },
+              "cue_exemplar": {
+                "asset": "cup_0",
+                "demo_seed": 11,
+                "source_role": "target",
+                "crop_key": "target_11",
+                "frame": 0,
+                "capture_sha256": "e91938c3551f44259fb0a1b993f23c3db0e044bc983dd31d433d31d7a75a525d",
+                "rgb_sha256": "7dd025c287f5f04f3f9d8701ed44784f49383e4742e08b6547334d7b281af88c",
+                "box_xyxy": [
+                  142,
+                  104,
+                  163,
+                  125
+                ]
+              }
+            }
+          ],
+          "first_frame": 0,
+          "last_frame": 80
+        }
+      ],
+      "live_matches_saved": true
+    }
+  ],
+  "live_execution": {
+    "host": "della-i22g1",
+    "slurm": {
+      "job_id": "18752132",
+      "array_job_id": null,
+      "array_task_id": null,
+      "job_partition": "ailab",
+      "job_account": "ailab-c-brenden"
+    },
+    "gpu": "NVIDIA H200",
+    "uuid": "86620565-dfa5-15ac-dfc9-af8c0a465cdb",
+    "renderer": "Vulkan",
+    "partition": "ailab",
+    "adapter": 0,
+    "render_flags": "-norhithread",
+    "nvidia_smi": "name, uuid, driver_version, pci.bus_id, memory.total [MiB]\nNVIDIA H200, GPU-86620565-dfa5-15ac-dfc9-af8c0a465cdb, 615.71.10, 00000000:19:00.0, 143771 MiB",
+    "log_sha256": "bc68bd974f540bd310d27abdd91cdfe33bc6f43ac4106563a6e3de9df324e365"
+  },
+  "expert_capture_note": "Frozen expert frames stop before the terminal action. The verified terminal result is displayed over the final saved view.",
+  "verified_parity": {
+    "path": "pilot/unreal/results/sanity_v2a/work/vulkan-parity-ailab.json",
+    "sha256": "b7dadbb8aabc14c6fbb3e923f3c82178c0237ad40c29440e580629db1bf9ebed"
+  }
+}

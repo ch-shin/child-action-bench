@@ -1,0 +1,44 @@
+# Large archives & caches
+*.zip
+*.tar.gz
+.ruff_cache/
+__pycache__/
+*.py[cod]
+*.lock
+slurm-*.out
+
+# Unreal build & runtime artifacts
+pilot/unreal/Binaries/
+pilot/unreal/DerivedDataCache/
+pilot/unreal/Intermediate/
+pilot/unreal/Saved/
+pilot/unreal/packaged/
+pilot/unreal/Art/
+pilot/unreal/benchmark_data/
+
+# Heavy experiment artifacts (kept on Della scratch, not in Git)
+pilot/unreal/results/**/checkpoints/
+pilot/unreal/results/**/rollouts/
+pilot/unreal/results/**/runtime/
+pilot/unreal/results/**/logs/
+pilot/unreal/results/**/workers/
+pilot/unreal/results/**/integrity/
+pilot/unreal/results/**/cache/
+pilot/unreal/results/**/training/
+pilot/unreal/results/**/work/
+pilot/unreal/results/**/plans/
+pilot/unreal/results/**/cue_exemplars/
+pilot/unreal/results/**/*.pt
+pilot/unreal/results/**/*.npz
+pilot/unreal/results/**/*.npy
+pilot/unreal/results/**/*.jsonl
+pilot/unreal/results/**/*.mp4
+pilot/unreal/results/**/*.log
+pilot/unreal/results/**/*.core_v2a_frozen
+pilot/unreal/results/benchmark_v1/
+pilot/unreal/results/benchmark_v2/
+pilot/unreal/results/posture_motion/
+pilot/unreal/results/reset_audit/
+pilot/unreal/results/motion_visibility_audit/
+pilot/unreal/results/sanity_v2a/
+pilot/unreal/results/sanity_v2a_cuefix/

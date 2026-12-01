@@ -1,0 +1,958 @@
+{
+  "release": "ChildPlay Stationary Core v2a",
+  "generated_utc": "2026-12-01T02:19:48+00:00",
+  "binary_sha256": "9e6a158f3738c2028219f4c7103bb33b70e748e2bc553bee5381e15de968afde",
+  "sha256": {
+    "Binaries/Linux/libUnrealEditor-ChildReach.so": "9e6a158f3738c2028219f4c7103bb33b70e748e2bc553bee5381e15de968afde",
+    "Config/DefaultEngine.ini": "6d44727dfed517530ff1fe7918b804717c0eb7167b9a5b0af41fc3deb32ff896",
+    "benchmark/environment.py": "3b1b0f3be683cfb1d6496d288f8f0494224884644c4cd2de5f7699e0998d6470",
+    "benchmark_v2/environment.py": "9b3c43dac2def5276293149329564626a56bdc2c4d7aaedc37650c7c6c0e9f75",
+    "benchmark_v2/scenery.py": "8e699f92f824eb0187040db437c58936d50f96e51c4765a7ac1fee19a924dca2",
+    "benchmark_v2/catalog.py": "aa6a8844784405ddae581c56ca69f6cfccee59bdb04ed6cb70fea78a75d5476f",
+    "benchmark_v2/expert.py": "f4564a40f3f0bdfe1b25703311d4d5dc58fe6172b31bf45d7c3a2df23d23215c",
+    "benchmark_v2/qualify.py": "14ebec63b5d97615d562bc2f3e6ca3968dbe4e10960441bf403e2ceb693a6304",
+    "benchmark_v2/negative_controls.py": "07fef5d2a787445a343ec04869a4b1ed396247f16e96bb7fb5ee8857e0757d8b",
+    "benchmark_v2/qualify_core_v2a.py": "803ccade95b342a74736c7a6be158e8e537727cc41044ac5b223d6f73505dc11",
+    "Content/PlayV2/assets.json": "45a32d5bd765ff4b7721e9261e7d98436850a5ba517f43a86ea3cb9a2d412cf0",
+    "Content/PlayV2/floor.bin": "cc5ee1f0442b779f6f750ed2b19c9fcb203dead6fd07973c8d9c062483922837",
+    "Content/PlayV2/chair.bin": "bcf3e17776757e59525f7b94bfcd07c8019cdfa8fbb56be1d21e156a3ee6f01d",
+    "Content/PlayV2/arm_skin.bin": "306b585e72b5d8bd3a267b2d2e3ff5cd8dfe1357e2980bfdd3cdd15a3d547dde"
+  },
+  "evidence_sha256": {
+    "qualification_train.json": "ea4d8825ead31d81ec13569d792f6889a2c90c2400b111b6ae115f057876a5c5",
+    "qualification_dev.json": "1f8912246f983b793d1f6896df483dc2c6bed48f546cfbd1ee558682af241f27",
+    "qualification_instance_test.json": "f8e41a0c3e38f432cc4d200cb9d8737551cb2511c23a752bf8cdb2f28fc6d796",
+    "qualification_category_test.json": "c8fa3904e1bd23b972d5962d2fb41cc3762f5cef2d6a56a1e7a6dea96ee733f2",
+    "negative_controls.json": "42e61d0cf7fdcd0ea011f71f2a2e51e103146d75432ea6b8e03f114fb9838dee",
+    "failure_diagnosis.json": "0265e8457d9ec628b4d2997279eee3affc4a1a9a62ad503e5b0dd964c660d0b3",
+    "encoder_audit.json": "a7f49f4f32cd228e7e03801e0566843b46dcd061757eda50ac406ce98dbd9400"
+  },
+  "scenarios": [
+    "floor/reach",
+    "floor/lift",
+    "floor/push",
+    "floor/open",
+    "highchair/reach",
+    "highchair/lift",
+    "highchair/push",
+    "highchair/open"
+  ],
+  "visual_matrix": {
+    "cells": 64,
+    "views": [
+      "head",
+      "fixed"
+    ],
+    "finishes": [
+      "familiar",
+      "neutral"
+    ],
+    "rooms": [
+      "plain",
+      "playroom"
+    ]
+  },
+  "cameras": {
+    "convention": "Unreal world centimeters, horizontal FOV, FRotator in pitch/yaw/roll order",
+    "native_frame_width_height_px": [
+      384,
+      288
+    ],
+    "policy_frame_width_height_px": [
+      224,
+      168
+    ],
+    "head": {
+      "horizontal_fov_deg": 90,
+      "reset_rotation_deg": {
+        "pitch": "-82 + pitch_jitter",
+        "yaw": "yaw_jitter",
+        "roll": 0
+      },
+      "pitch_jitter_bounds_deg": [
+        -1.5,
+        1.5
+      ],
+      "yaw_jitter_bounds_deg": [
+        -2.0,
+        2.0
+      ],
+      "mounts": {
+        "floor": {
+          "rig": "Content/PlayV2/floor.bin",
+          "mount_in_rig_cm": [
+            30.90974235534668,
+            -2.6507650545681827e-06,
+            42.14225387573242
+          ],
+          "stationary_base_translation_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reset_eye_world_cm": [
+            30.90974235534668,
+            -2.6507650545681827e-06,
+            42.14225387573242
+          ]
+        },
+        "highchair": {
+          "rig": "Content/PlayV2/chair.bin",
+          "mount_in_rig_cm": [
+            30.90974235534668,
+            -2.6507650545681827e-06,
+            42.14225387573242
+          ],
+          "stationary_base_translation_cm": [
+            0.0,
+            0.0,
+            -9.0
+          ],
+          "reset_eye_world_cm": [
+            30.90974235534668,
+            -2.6507650545681827e-06,
+            33.14225387573242
+          ]
+        }
+      },
+      "highchair_episode_extrinsics": "Same as reset for all stationary steps.",
+      "floor_episode_extrinsics": {
+        "spine_pivot_in_rig_cm": [
+          1.5,
+          0.0,
+          10.0
+        ],
+        "per_control_tick_lean_target": [
+          "clamp(0.58*dX - 0.24*dZ, -3, 8)",
+          "clamp(0.48*dY, -5, 5)",
+          "clamp(0.30*dX, -2, 4)"
+        ],
+        "lean_definition": "d = current local hand command minus its reset position. Lean starts at zero and lerps toward the target with alpha = 1 - exp(-1/(30*0.16)) each Control() call.",
+        "head_delta_rotator_pitch_yaw_roll_deg": [
+          "-lean.X",
+          "-lean.Z",
+          "lean.Y"
+        ],
+        "eye_transform": "Rotate the rig mount about the spine pivot by head_delta and add the base translation.",
+        "orientation_transform": "head_delta quaternion multiplied by the seed-specific reset rotation quaternion."
+      }
+    },
+    "fixed": {
+      "floor": {
+        "location_cm": [
+          53,
+          -16,
+          48
+        ],
+        "aim_cm": [
+          8,
+          5,
+          14
+        ],
+        "horizontal_fov_deg": 80,
+        "unreal_rotator_pitch_yaw_roll_deg": [
+          -34.39833884224579,
+          154.9831065219,
+          0.0
+        ]
+      },
+      "highchair": {
+        "location_cm": [
+          55,
+          -7,
+          52
+        ],
+        "aim_cm": [
+          24,
+          9,
+          12
+        ],
+        "horizontal_fov_deg": 57,
+        "unreal_rotator_pitch_yaw_roll_deg": [
+          -48.90707482535824,
+          152.7004277886672,
+          0.0
+        ]
+      }
+    }
+  },
+  "prior_visual_validation": {
+    "visibility": "results/visual_fix_v2a/visibility_report.json",
+    "determinism": "results/visual_fix_v2a/determinism_check.json",
+    "status": "pass",
+    "exact_determinism_matches": 111
+  },
+  "qualification": {
+    "mode": "Della CPU NullRHI",
+    "starts": [
+      64500,
+      64599
+    ],
+    "replay_seeds": [
+      64500,
+      64501,
+      64502,
+      64503,
+      64504
+    ],
+    "replay_comparator": "pilot.unreal.benchmark_v2.qualify.same_trajectory",
+    "minimum_successes": 95,
+    "required_replay_passes": 5,
+    "qualification_room": "everyday",
+    "qualification_finish": "familiar",
+    "split_totals": {
+      "train": {
+        "qualified": 42,
+        "checked": 50,
+        "starts": 5000,
+        "replay_passes": 250,
+        "replay_attempts": 250,
+        "eligibility_file": "qualification_train.json"
+      },
+      "dev": {
+        "qualified": 22,
+        "checked": 25,
+        "starts": 2500,
+        "replay_passes": 125,
+        "replay_attempts": 125,
+        "eligibility_file": "qualification_dev.json"
+      },
+      "instance_test": {
+        "qualified": 21,
+        "checked": 25,
+        "starts": 2500,
+        "replay_passes": 125,
+        "replay_attempts": 125,
+        "eligibility_file": "qualification_instance_test.json"
+      },
+      "category_test": {
+        "qualified": 28,
+        "checked": 32,
+        "starts": 3200,
+        "replay_passes": 160,
+        "replay_attempts": 160,
+        "eligibility_file": "qualification_category_test.json"
+      }
+    },
+    "by_scenario": {
+      "floor/reach": {
+        "train": {
+          "qualified": 6,
+          "checked": 8,
+          "qualified_assets": [
+            "block_0",
+            "block_1",
+            "vehicle_0",
+            "vehicle_1",
+            "ring_0",
+            "ring_1"
+          ],
+          "qualified_categories": [
+            "block",
+            "ring",
+            "vehicle"
+          ]
+        },
+        "dev": {
+          "qualified": 4,
+          "checked": 4,
+          "qualified_assets": [
+            "block_2",
+            "vehicle_2",
+            "ring_2",
+            "rattle_2"
+          ],
+          "qualified_categories": [
+            "block",
+            "rattle",
+            "ring",
+            "vehicle"
+          ]
+        },
+        "instance_test": {
+          "qualified": 4,
+          "checked": 4,
+          "qualified_assets": [
+            "block_3",
+            "vehicle_3",
+            "ring_3",
+            "rattle_3"
+          ],
+          "qualified_categories": [
+            "block",
+            "rattle",
+            "ring",
+            "vehicle"
+          ]
+        },
+        "category_test": {
+          "qualified": 3,
+          "checked": 4,
+          "qualified_assets": [
+            "animal_0",
+            "animal_2",
+            "animal_3"
+          ],
+          "qualified_categories": [
+            "animal"
+          ]
+        }
+      },
+      "floor/lift": {
+        "train": {
+          "qualified": 7,
+          "checked": 8,
+          "qualified_assets": [
+            "block_0",
+            "block_1",
+            "vehicle_0",
+            "vehicle_1",
+            "ring_0",
+            "ring_1",
+            "rattle_1"
+          ],
+          "qualified_categories": [
+            "block",
+            "rattle",
+            "ring",
+            "vehicle"
+          ]
+        },
+        "dev": {
+          "qualified": 4,
+          "checked": 4,
+          "qualified_assets": [
+            "block_2",
+            "vehicle_2",
+            "ring_2",
+            "rattle_2"
+          ],
+          "qualified_categories": [
+            "block",
+            "rattle",
+            "ring",
+            "vehicle"
+          ]
+        },
+        "instance_test": {
+          "qualified": 4,
+          "checked": 4,
+          "qualified_assets": [
+            "block_3",
+            "vehicle_3",
+            "ring_3",
+            "rattle_3"
+          ],
+          "qualified_categories": [
+            "block",
+            "rattle",
+            "ring",
+            "vehicle"
+          ]
+        },
+        "category_test": {
+          "qualified": 4,
+          "checked": 4,
+          "qualified_assets": [
+            "animal_0",
+            "animal_1",
+            "animal_2",
+            "animal_3"
+          ],
+          "qualified_categories": [
+            "animal"
+          ]
+        }
+      },
+      "floor/push": {
+        "train": {
+          "qualified": 7,
+          "checked": 8,
+          "qualified_assets": [
+            "block_0",
+            "block_1",
+            "vehicle_0",
+            "vehicle_1",
+            "ring_0",
+            "ring_1",
+            "rattle_1"
+          ],
+          "qualified_categories": [
+            "block",
+            "rattle",
+            "ring",
+            "vehicle"
+          ]
+        },
+        "dev": {
+          "qualified": 3,
+          "checked": 4,
+          "qualified_assets": [
+            "block_2",
+            "vehicle_2",
+            "ring_2"
+          ],
+          "qualified_categories": [
+            "block",
+            "ring",
+            "vehicle"
+          ]
+        },
+        "instance_test": {
+          "qualified": 3,
+          "checked": 4,
+          "qualified_assets": [
+            "block_3",
+            "vehicle_3",
+            "ring_3"
+          ],
+          "qualified_categories": [
+            "block",
+            "ring",
+            "vehicle"
+          ]
+        },
+        "category_test": {
+          "qualified": 3,
+          "checked": 4,
+          "qualified_assets": [
+            "animal_0",
+            "animal_2",
+            "animal_3"
+          ],
+          "qualified_categories": [
+            "animal"
+          ]
+        }
+      },
+      "floor/open": {
+        "train": {
+          "qualified": 4,
+          "checked": 4,
+          "qualified_assets": [
+            "chest_0",
+            "chest_1",
+            "snackbox_0",
+            "snackbox_1"
+          ],
+          "qualified_categories": [
+            "chest",
+            "snackbox"
+          ]
+        },
+        "dev": {
+          "qualified": 2,
+          "checked": 2,
+          "qualified_assets": [
+            "chest_2",
+            "snackbox_2"
+          ],
+          "qualified_categories": [
+            "chest",
+            "snackbox"
+          ]
+        },
+        "instance_test": {
+          "qualified": 2,
+          "checked": 2,
+          "qualified_assets": [
+            "chest_3",
+            "snackbox_3"
+          ],
+          "qualified_categories": [
+            "chest",
+            "snackbox"
+          ]
+        },
+        "category_test": {
+          "qualified": 4,
+          "checked": 4,
+          "qualified_assets": [
+            "case_0",
+            "case_1",
+            "case_2",
+            "case_3"
+          ],
+          "qualified_categories": [
+            "case"
+          ]
+        }
+      },
+      "highchair/reach": {
+        "train": {
+          "qualified": 8,
+          "checked": 8,
+          "qualified_assets": [
+            "cup_0",
+            "cup_1",
+            "spoon_0",
+            "spoon_1",
+            "plate_0",
+            "plate_1",
+            "bowl_0",
+            "bowl_1"
+          ],
+          "qualified_categories": [
+            "bowl",
+            "cup",
+            "plate",
+            "spoon"
+          ]
+        },
+        "dev": {
+          "qualified": 4,
+          "checked": 4,
+          "qualified_assets": [
+            "cup_2",
+            "spoon_2",
+            "plate_2",
+            "bowl_2"
+          ],
+          "qualified_categories": [
+            "bowl",
+            "cup",
+            "plate",
+            "spoon"
+          ]
+        },
+        "instance_test": {
+          "qualified": 4,
+          "checked": 4,
+          "qualified_assets": [
+            "cup_3",
+            "spoon_3",
+            "plate_3",
+            "bowl_3"
+          ],
+          "qualified_categories": [
+            "bowl",
+            "cup",
+            "plate",
+            "spoon"
+          ]
+        },
+        "category_test": {
+          "qualified": 3,
+          "checked": 4,
+          "qualified_assets": [
+            "animal_0",
+            "animal_2",
+            "animal_3"
+          ],
+          "qualified_categories": [
+            "animal"
+          ]
+        }
+      },
+      "highchair/lift": {
+        "train": {
+          "qualified": 4,
+          "checked": 4,
+          "qualified_assets": [
+            "cup_0",
+            "cup_1",
+            "spoon_0",
+            "spoon_1"
+          ],
+          "qualified_categories": [
+            "cup",
+            "spoon"
+          ]
+        },
+        "dev": {
+          "qualified": 2,
+          "checked": 2,
+          "qualified_assets": [
+            "cup_2",
+            "spoon_2"
+          ],
+          "qualified_categories": [
+            "cup",
+            "spoon"
+          ]
+        },
+        "instance_test": {
+          "qualified": 2,
+          "checked": 2,
+          "qualified_assets": [
+            "cup_3",
+            "spoon_3"
+          ],
+          "qualified_categories": [
+            "cup",
+            "spoon"
+          ]
+        },
+        "category_test": {
+          "qualified": 4,
+          "checked": 4,
+          "qualified_assets": [
+            "animal_0",
+            "animal_1",
+            "animal_2",
+            "animal_3"
+          ],
+          "qualified_categories": [
+            "animal"
+          ]
+        }
+      },
+      "highchair/push": {
+        "train": {
+          "qualified": 4,
+          "checked": 8,
+          "qualified_assets": [
+            "cup_0",
+            "cup_1",
+            "spoon_0",
+            "spoon_1"
+          ],
+          "qualified_categories": [
+            "cup",
+            "spoon"
+          ]
+        },
+        "dev": {
+          "qualified": 2,
+          "checked": 4,
+          "qualified_assets": [
+            "cup_2",
+            "spoon_2"
+          ],
+          "qualified_categories": [
+            "cup",
+            "spoon"
+          ]
+        },
+        "instance_test": {
+          "qualified": 1,
+          "checked": 4,
+          "qualified_assets": [
+            "spoon_3"
+          ],
+          "qualified_categories": [
+            "spoon"
+          ]
+        },
+        "category_test": {
+          "qualified": 3,
+          "checked": 4,
+          "qualified_assets": [
+            "animal_0",
+            "animal_2",
+            "animal_3"
+          ],
+          "qualified_categories": [
+            "animal"
+          ]
+        }
+      },
+      "highchair/open": {
+        "train": {
+          "qualified": 2,
+          "checked": 2,
+          "qualified_assets": [
+            "snackbox_0",
+            "snackbox_1"
+          ],
+          "qualified_categories": [
+            "snackbox"
+          ]
+        },
+        "dev": {
+          "qualified": 1,
+          "checked": 1,
+          "qualified_assets": [
+            "snackbox_2"
+          ],
+          "qualified_categories": [
+            "snackbox"
+          ]
+        },
+        "instance_test": {
+          "qualified": 1,
+          "checked": 1,
+          "qualified_assets": [
+            "snackbox_3"
+          ],
+          "qualified_categories": [
+            "snackbox"
+          ]
+        },
+        "category_test": {
+          "qualified": 4,
+          "checked": 4,
+          "qualified_assets": [
+            "case_0",
+            "case_1",
+            "case_2",
+            "case_3"
+          ],
+          "qualified_categories": [
+            "case"
+          ]
+        }
+      }
+    },
+    "training_category_coverage": {
+      "floor/reach": {
+        "catalog_categories": [
+          "block",
+          "rattle",
+          "ring",
+          "vehicle"
+        ],
+        "qualified_categories": [
+          "block",
+          "ring",
+          "vehicle"
+        ],
+        "at_least_two": true,
+        "meets_coverage_where_catalog_allows": true,
+        "resolved_eligible_seeds_first_1000": 751
+      },
+      "floor/lift": {
+        "catalog_categories": [
+          "block",
+          "rattle",
+          "ring",
+          "vehicle"
+        ],
+        "qualified_categories": [
+          "block",
+          "rattle",
+          "ring",
+          "vehicle"
+        ],
+        "at_least_two": true,
+        "meets_coverage_where_catalog_allows": true,
+        "resolved_eligible_seeds_first_1000": 885
+      },
+      "floor/push": {
+        "catalog_categories": [
+          "block",
+          "rattle",
+          "ring",
+          "vehicle"
+        ],
+        "qualified_categories": [
+          "block",
+          "rattle",
+          "ring",
+          "vehicle"
+        ],
+        "at_least_two": true,
+        "meets_coverage_where_catalog_allows": true,
+        "resolved_eligible_seeds_first_1000": 885
+      },
+      "floor/open": {
+        "catalog_categories": [
+          "chest",
+          "snackbox"
+        ],
+        "qualified_categories": [
+          "chest",
+          "snackbox"
+        ],
+        "at_least_two": true,
+        "meets_coverage_where_catalog_allows": true,
+        "resolved_eligible_seeds_first_1000": 1000
+      },
+      "highchair/reach": {
+        "catalog_categories": [
+          "bowl",
+          "cup",
+          "plate",
+          "spoon"
+        ],
+        "qualified_categories": [
+          "bowl",
+          "cup",
+          "plate",
+          "spoon"
+        ],
+        "at_least_two": true,
+        "meets_coverage_where_catalog_allows": true,
+        "resolved_eligible_seeds_first_1000": 1000
+      },
+      "highchair/lift": {
+        "catalog_categories": [
+          "cup",
+          "spoon"
+        ],
+        "qualified_categories": [
+          "cup",
+          "spoon"
+        ],
+        "at_least_two": true,
+        "meets_coverage_where_catalog_allows": true,
+        "resolved_eligible_seeds_first_1000": 1000
+      },
+      "highchair/push": {
+        "catalog_categories": [
+          "bowl",
+          "cup",
+          "plate",
+          "spoon"
+        ],
+        "qualified_categories": [
+          "cup",
+          "spoon"
+        ],
+        "at_least_two": true,
+        "meets_coverage_where_catalog_allows": true,
+        "resolved_eligible_seeds_first_1000": 484
+      },
+      "highchair/open": {
+        "catalog_categories": [
+          "snackbox"
+        ],
+        "qualified_categories": [
+          "snackbox"
+        ],
+        "at_least_two": false,
+        "meets_coverage_where_catalog_allows": true,
+        "resolved_eligible_seeds_first_1000": 1000
+      }
+    },
+    "slurm_worker_job_ids": [
+      "18712768",
+      "18712769",
+      "18712838",
+      "18712839",
+      "18713205"
+    ],
+    "worker_hosts": [
+      "della-h12n16",
+      "della-h14n1",
+      "della-h14n11",
+      "della-h14n13",
+      "della-h14n3",
+      "della-h14n4",
+      "della-h14n7",
+      "della-h14n8",
+      "della-h14n9",
+      "della-h16n1",
+      "della-h16n10",
+      "della-h16n12",
+      "della-h16n14",
+      "della-h16n17",
+      "della-h16n3",
+      "della-h16n4",
+      "della-h17n4",
+      "della-i13n3",
+      "della-i13n4",
+      "della-r3c4n6"
+    ],
+    "resumed_shards": [
+      {
+        "rank": 3,
+        "completed_pairs_in_retry": 2,
+        "reason": "Slurm step WaitTime after first task exit"
+      }
+    ],
+    "qualification_python": "/scratch/gpfs/BRENDEN/changho/egogen/.venv/bin/python"
+  },
+  "negative_controls": {
+    "result_file": "negative_controls.json",
+    "seed_range": [
+      65400,
+      65402
+    ],
+    "attempts": 117,
+    "false_positives": 0,
+    "scenarios": 15,
+    "stationary_core_v2a": {
+      "attempts": 60,
+      "false_positives": 0,
+      "wrong_first_actual_wrong_targets": 18,
+      "wrong_first_attempts": 24
+    },
+    "slurm_job_id": "18712767"
+  },
+  "della_ml_python": "/home/cs1095/.conda/envs/dinov3/bin/python",
+  "encoders": {
+    "evidence_file": "encoder_audit.json",
+    "slurm_job_id": "18712671",
+    "device": "cpu",
+    "effective_cache": "/scratch/gpfs/BRENDEN/changho/hf_home/hub",
+    "python_version": "3.12.12",
+    "torch_version": "2.10.0+cu130",
+    "transformers_version": "5.2.0",
+    "modes": {
+      "babyview": {
+        "repo": "mcxfrank/babyview-dino-vitb16",
+        "status": "pass",
+        "requested_revision_sha1": "48d3c73ccaedcc4d63d3ec5945197994459fd211",
+        "cached_revision_sha1": "48d3c73ccaedcc4d63d3ec5945197994459fd211",
+        "available_offline": true,
+        "weights": "checkpoint"
+      },
+      "web-dinov3": {
+        "repo": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "status": "pinned_snapshot_unavailable",
+        "requested_revision_sha1": "5931719e67bbdb9737e363e781fb0c67687896bc",
+        "cached_revision_sha1": null,
+        "available_offline": false,
+        "weights": "checkpoint"
+      },
+      "web-dinov2": {
+        "repo": "facebook/dinov2-base",
+        "status": "pass",
+        "requested_revision_sha1": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+        "cached_revision_sha1": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+        "available_offline": true,
+        "weights": "checkpoint"
+      },
+      "random": {
+        "repo": "mcxfrank/babyview-dino-vitb16",
+        "status": "pass",
+        "requested_revision_sha1": "48d3c73ccaedcc4d63d3ec5945197994459fd211",
+        "cached_revision_sha1": "48d3c73ccaedcc4d63d3ec5945197994459fd211",
+        "available_offline": true,
+        "weights": "random_seed_191"
+      },
+      "rgb": {
+        "repo": null,
+        "status": "pass",
+        "requested_revision_sha1": null,
+        "cached_revision_sha1": null,
+        "available_offline": true,
+        "weights": "none"
+      }
+    }
+  },
+  "failure_diagnosis": {
+    "evidence_file": "failure_diagnosis.json",
+    "extra_trajectory_file": "runtime/additional_diagnostics.json",
+    "extra_slurm_job_id": "18713303"
+  },
+  "task_6": {
+    "status": "ready",
+    "train_eligibility": "qualification_train.json",
+    "scenarios": [
+      "floor/reach",
+      "floor/lift",
+      "floor/push",
+      "floor/open",
+      "highchair/reach",
+      "highchair/lift",
+      "highchair/push",
+      "highchair/open"
+    ]
+  },
+  "task_7": {
+    "offline_validated_modes": [
+      "babyview",
+      "web-dinov2",
+      "random",
+      "rgb"
+    ],
+    "offline_unavailable_modes": [
+      "web-dinov3"
+    ]
+  },
+  "demonstrations_collected": 0,
+  "policy_training_runs": 0,
+  "lambda_spend_usd": 0
+}

@@ -1,0 +1,1822 @@
+{
+  "host": "della-l09g4",
+  "job_id": "18710581",
+  "argv": [
+    "/scratch/gpfs/BRENDEN/changho/egogen/external/unreal/UE_5.8.3/Engine/Binaries/Linux/UnrealEditor",
+    "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/ChildReach.uproject",
+    "/Engine/Maps/Entry?game=/Script/ChildReach.ChildPlayMode",
+    "-game",
+    "-RenderOffscreen",
+    "-vulkan",
+    "-nosound",
+    "-unattended",
+    "-NoSplash",
+    "-NoCrashDialog",
+    "-usefixedtimestep",
+    "-fps=30",
+    "-ResX=384",
+    "-ResY=288",
+    "-abslog=/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/visual_fix_v2a/logs/motion_depth.log",
+    "-ReachClientFD=5",
+    "-BenchEV=-0.7",
+    "-BenchGain=0.57",
+    "-Multiprocess",
+    "-UserDir=/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/visual_fix_v2a/runtime/motion_depth",
+    "-ShaderWorkingDir=/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/visual_fix_v2a/runtime/motion_depth/shaders",
+    "-ReachOutput=/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/visual_fix_v2a/runtime/motion_depth/Reach",
+    "-BenchVisibility"
+  ],
+  "device": "NVIDIA A100-SXM4-80GB",
+  "episodes": {
+    "highchair_lift": [
+      {
+        "tick": 0,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 71
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 3,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 71
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 6,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 71
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 9,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 71
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 12,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 71
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 15,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 67
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 18,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 60
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 21,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 60
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 24,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 53
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 58
+        }
+      },
+      {
+        "tick": 27,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 50
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 55
+        }
+      },
+      {
+        "tick": 30,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 55
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 55
+        }
+      },
+      {
+        "tick": 33,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 55
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 55
+        }
+      },
+      {
+        "tick": 36,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 53
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 51
+        }
+      },
+      {
+        "tick": 39,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 51
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 51
+        }
+      },
+      {
+        "tick": 42,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 49
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 48
+        }
+      },
+      {
+        "tick": 45,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 47
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 46
+        }
+      },
+      {
+        "tick": 48,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 45
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 44
+        }
+      },
+      {
+        "tick": 51,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 44
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 41
+        }
+      },
+      {
+        "tick": 54,
+        "head": {
+          "projected_px": 71,
+          "visible_px": 44
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 41
+        }
+      },
+      {
+        "tick": 57,
+        "head": {
+          "projected_px": 83,
+          "visible_px": 51
+        },
+        "fixed": {
+          "projected_px": 65,
+          "visible_px": 45
+        }
+      },
+      {
+        "tick": 60,
+        "head": {
+          "projected_px": 93,
+          "visible_px": 61
+        },
+        "fixed": {
+          "projected_px": 62,
+          "visible_px": 43
+        }
+      },
+      {
+        "tick": 63,
+        "head": {
+          "projected_px": 100,
+          "visible_px": 67
+        },
+        "fixed": {
+          "projected_px": 64,
+          "visible_px": 43
+        }
+      },
+      {
+        "tick": 66,
+        "head": {
+          "projected_px": 122,
+          "visible_px": 77
+        },
+        "fixed": {
+          "projected_px": 69,
+          "visible_px": 48
+        }
+      },
+      {
+        "tick": 69,
+        "head": {
+          "projected_px": 141,
+          "visible_px": 92
+        },
+        "fixed": {
+          "projected_px": 74,
+          "visible_px": 53
+        }
+      },
+      {
+        "tick": 72,
+        "head": {
+          "projected_px": 152,
+          "visible_px": 104
+        },
+        "fixed": {
+          "projected_px": 73,
+          "visible_px": 51
+        }
+      },
+      {
+        "tick": 75,
+        "head": {
+          "projected_px": 151,
+          "visible_px": 102
+        },
+        "fixed": {
+          "projected_px": 72,
+          "visible_px": 50
+        }
+      },
+      {
+        "tick": 76,
+        "head": {
+          "projected_px": 151,
+          "visible_px": 102
+        },
+        "fixed": {
+          "projected_px": 72,
+          "visible_px": 50
+        }
+      }
+    ],
+    "highchair_push_cup": [
+      {
+        "tick": 0,
+        "head": {
+          "projected_px": 179,
+          "visible_px": 179
+        },
+        "fixed": {
+          "projected_px": 148,
+          "visible_px": 148
+        }
+      },
+      {
+        "tick": 3,
+        "head": {
+          "projected_px": 179,
+          "visible_px": 179
+        },
+        "fixed": {
+          "projected_px": 148,
+          "visible_px": 148
+        }
+      },
+      {
+        "tick": 6,
+        "head": {
+          "projected_px": 179,
+          "visible_px": 179
+        },
+        "fixed": {
+          "projected_px": 148,
+          "visible_px": 148
+        }
+      },
+      {
+        "tick": 9,
+        "head": {
+          "projected_px": 179,
+          "visible_px": 179
+        },
+        "fixed": {
+          "projected_px": 148,
+          "visible_px": 148
+        }
+      },
+      {
+        "tick": 12,
+        "head": {
+          "projected_px": 179,
+          "visible_px": 179
+        },
+        "fixed": {
+          "projected_px": 149,
+          "visible_px": 149
+        }
+      },
+      {
+        "tick": 15,
+        "head": {
+          "projected_px": 179,
+          "visible_px": 153
+        },
+        "fixed": {
+          "projected_px": 148,
+          "visible_px": 146
+        }
+      },
+      {
+        "tick": 18,
+        "head": {
+          "projected_px": 179,
+          "visible_px": 144
+        },
+        "fixed": {
+          "projected_px": 151,
+          "visible_px": 140
+        }
+      },
+      {
+        "tick": 21,
+        "head": {
+          "projected_px": 179,
+          "visible_px": 179
+        },
+        "fixed": {
+          "projected_px": 151,
+          "visible_px": 151
+        }
+      },
+      {
+        "tick": 24,
+        "head": {
+          "projected_px": 179,
+          "visible_px": 179
+        },
+        "fixed": {
+          "projected_px": 151,
+          "visible_px": 151
+        }
+      },
+      {
+        "tick": 27,
+        "head": {
+          "projected_px": 179,
+          "visible_px": 179
+        },
+        "fixed": {
+          "projected_px": 151,
+          "visible_px": 151
+        }
+      },
+      {
+        "tick": 30,
+        "head": {
+          "projected_px": 179,
+          "visible_px": 179
+        },
+        "fixed": {
+          "projected_px": 148,
+          "visible_px": 147
+        }
+      },
+      {
+        "tick": 33,
+        "head": {
+          "projected_px": 179,
+          "visible_px": 176
+        },
+        "fixed": {
+          "projected_px": 148,
+          "visible_px": 131
+        }
+      },
+      {
+        "tick": 36,
+        "head": {
+          "projected_px": 179,
+          "visible_px": 143
+        },
+        "fixed": {
+          "projected_px": 148,
+          "visible_px": 119
+        }
+      },
+      {
+        "tick": 39,
+        "head": {
+          "projected_px": 179,
+          "visible_px": 119
+        },
+        "fixed": {
+          "projected_px": 148,
+          "visible_px": 103
+        }
+      },
+      {
+        "tick": 42,
+        "head": {
+          "projected_px": 179,
+          "visible_px": 119
+        },
+        "fixed": {
+          "projected_px": 148,
+          "visible_px": 103
+        }
+      },
+      {
+        "tick": 45,
+        "head": {
+          "projected_px": 179,
+          "visible_px": 115
+        },
+        "fixed": {
+          "projected_px": 148,
+          "visible_px": 101
+        }
+      },
+      {
+        "tick": 48,
+        "head": {
+          "projected_px": 179,
+          "visible_px": 112
+        },
+        "fixed": {
+          "projected_px": 148,
+          "visible_px": 103
+        }
+      },
+      {
+        "tick": 51,
+        "head": {
+          "projected_px": 184,
+          "visible_px": 109
+        },
+        "fixed": {
+          "projected_px": 157,
+          "visible_px": 103
+        }
+      },
+      {
+        "tick": 54,
+        "head": {
+          "projected_px": 180,
+          "visible_px": 101
+        },
+        "fixed": {
+          "projected_px": 151,
+          "visible_px": 99
+        }
+      },
+      {
+        "tick": 57,
+        "head": {
+          "projected_px": 181,
+          "visible_px": 98
+        },
+        "fixed": {
+          "projected_px": 152,
+          "visible_px": 98
+        }
+      },
+      {
+        "tick": 60,
+        "head": {
+          "projected_px": 181,
+          "visible_px": 91
+        },
+        "fixed": {
+          "projected_px": 154,
+          "visible_px": 101
+        }
+      },
+      {
+        "tick": 63,
+        "head": {
+          "projected_px": 180,
+          "visible_px": 91
+        },
+        "fixed": {
+          "projected_px": 152,
+          "visible_px": 101
+        }
+      },
+      {
+        "tick": 66,
+        "head": {
+          "projected_px": 183,
+          "visible_px": 92
+        },
+        "fixed": {
+          "projected_px": 152,
+          "visible_px": 92
+        }
+      },
+      {
+        "tick": 69,
+        "head": {
+          "projected_px": 182,
+          "visible_px": 91
+        },
+        "fixed": {
+          "projected_px": 153,
+          "visible_px": 98
+        }
+      },
+      {
+        "tick": 72,
+        "head": {
+          "projected_px": 183,
+          "visible_px": 89
+        },
+        "fixed": {
+          "projected_px": 152,
+          "visible_px": 91
+        }
+      },
+      {
+        "tick": 75,
+        "head": {
+          "projected_px": 188,
+          "visible_px": 92
+        },
+        "fixed": {
+          "projected_px": 151,
+          "visible_px": 95
+        }
+      },
+      {
+        "tick": 78,
+        "head": {
+          "projected_px": 188,
+          "visible_px": 89
+        },
+        "fixed": {
+          "projected_px": 148,
+          "visible_px": 90
+        }
+      },
+      {
+        "tick": 81,
+        "head": {
+          "projected_px": 189,
+          "visible_px": 92
+        },
+        "fixed": {
+          "projected_px": 147,
+          "visible_px": 88
+        }
+      },
+      {
+        "tick": 84,
+        "head": {
+          "projected_px": 195,
+          "visible_px": 95
+        },
+        "fixed": {
+          "projected_px": 148,
+          "visible_px": 88
+        }
+      },
+      {
+        "tick": 87,
+        "head": {
+          "projected_px": 191,
+          "visible_px": 89
+        },
+        "fixed": {
+          "projected_px": 146,
+          "visible_px": 86
+        }
+      },
+      {
+        "tick": 90,
+        "head": {
+          "projected_px": 199,
+          "visible_px": 91
+        },
+        "fixed": {
+          "projected_px": 145,
+          "visible_px": 87
+        }
+      },
+      {
+        "tick": 93,
+        "head": {
+          "projected_px": 199,
+          "visible_px": 93
+        },
+        "fixed": {
+          "projected_px": 144,
+          "visible_px": 83
+        }
+      },
+      {
+        "tick": 96,
+        "head": {
+          "projected_px": 203,
+          "visible_px": 95
+        },
+        "fixed": {
+          "projected_px": 142,
+          "visible_px": 80
+        }
+      },
+      {
+        "tick": 99,
+        "head": {
+          "projected_px": 201,
+          "visible_px": 89
+        },
+        "fixed": {
+          "projected_px": 145,
+          "visible_px": 80
+        }
+      },
+      {
+        "tick": 102,
+        "head": {
+          "projected_px": 205,
+          "visible_px": 93
+        },
+        "fixed": {
+          "projected_px": 138,
+          "visible_px": 77
+        }
+      },
+      {
+        "tick": 105,
+        "head": {
+          "projected_px": 203,
+          "visible_px": 88
+        },
+        "fixed": {
+          "projected_px": 140,
+          "visible_px": 75
+        }
+      },
+      {
+        "tick": 108,
+        "head": {
+          "projected_px": 212,
+          "visible_px": 93
+        },
+        "fixed": {
+          "projected_px": 139,
+          "visible_px": 76
+        }
+      },
+      {
+        "tick": 111,
+        "head": {
+          "projected_px": 209,
+          "visible_px": 88
+        },
+        "fixed": {
+          "projected_px": 137,
+          "visible_px": 71
+        }
+      },
+      {
+        "tick": 114,
+        "head": {
+          "projected_px": 221,
+          "visible_px": 94
+        },
+        "fixed": {
+          "projected_px": 134,
+          "visible_px": 72
+        }
+      },
+      {
+        "tick": 117,
+        "head": {
+          "projected_px": 218,
+          "visible_px": 91
+        },
+        "fixed": {
+          "projected_px": 137,
+          "visible_px": 71
+        }
+      },
+      {
+        "tick": 120,
+        "head": {
+          "projected_px": 219,
+          "visible_px": 93
+        },
+        "fixed": {
+          "projected_px": 138,
+          "visible_px": 74
+        }
+      },
+      {
+        "tick": 123,
+        "head": {
+          "projected_px": 225,
+          "visible_px": 95
+        },
+        "fixed": {
+          "projected_px": 136,
+          "visible_px": 69
+        }
+      },
+      {
+        "tick": 126,
+        "head": {
+          "projected_px": 232,
+          "visible_px": 98
+        },
+        "fixed": {
+          "projected_px": 132,
+          "visible_px": 71
+        }
+      },
+      {
+        "tick": 129,
+        "head": {
+          "projected_px": 230,
+          "visible_px": 114
+        },
+        "fixed": {
+          "projected_px": 132,
+          "visible_px": 80
+        }
+      },
+      {
+        "tick": 132,
+        "head": {
+          "projected_px": 230,
+          "visible_px": 156
+        },
+        "fixed": {
+          "projected_px": 134,
+          "visible_px": 107
+        }
+      },
+      {
+        "tick": 135,
+        "head": {
+          "projected_px": 230,
+          "visible_px": 204
+        },
+        "fixed": {
+          "projected_px": 134,
+          "visible_px": 116
+        }
+      },
+      {
+        "tick": 138,
+        "head": {
+          "projected_px": 231,
+          "visible_px": 222
+        },
+        "fixed": {
+          "projected_px": 134,
+          "visible_px": 119
+        }
+      },
+      {
+        "tick": 141,
+        "head": {
+          "projected_px": 230,
+          "visible_px": 221
+        },
+        "fixed": {
+          "projected_px": 134,
+          "visible_px": 119
+        }
+      },
+      {
+        "tick": 144,
+        "head": {
+          "projected_px": 230,
+          "visible_px": 221
+        },
+        "fixed": {
+          "projected_px": 134,
+          "visible_px": 119
+        }
+      },
+      {
+        "tick": 145,
+        "head": {
+          "projected_px": 230,
+          "visible_px": 221
+        },
+        "fixed": {
+          "projected_px": 134,
+          "visible_px": 119
+        }
+      }
+    ],
+    "highchair_push_spoon": [
+      {
+        "tick": 0,
+        "head": {
+          "projected_px": 74,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 3,
+        "head": {
+          "projected_px": 74,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 6,
+        "head": {
+          "projected_px": 74,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 9,
+        "head": {
+          "projected_px": 74,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 12,
+        "head": {
+          "projected_px": 74,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 15,
+        "head": {
+          "projected_px": 74,
+          "visible_px": 73
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 18,
+        "head": {
+          "projected_px": 74,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 21,
+        "head": {
+          "projected_px": 74,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 59
+        }
+      },
+      {
+        "tick": 24,
+        "head": {
+          "projected_px": 74,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 27,
+        "head": {
+          "projected_px": 74,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 30,
+        "head": {
+          "projected_px": 74,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 33,
+        "head": {
+          "projected_px": 74,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 59
+        }
+      },
+      {
+        "tick": 36,
+        "head": {
+          "projected_px": 74,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 55
+        }
+      },
+      {
+        "tick": 39,
+        "head": {
+          "projected_px": 74,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 55
+        }
+      },
+      {
+        "tick": 42,
+        "head": {
+          "projected_px": 74,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 57
+        }
+      },
+      {
+        "tick": 45,
+        "head": {
+          "projected_px": 74,
+          "visible_px": 71
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 58
+        }
+      },
+      {
+        "tick": 48,
+        "head": {
+          "projected_px": 77,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 61,
+          "visible_px": 59
+        }
+      },
+      {
+        "tick": 51,
+        "head": {
+          "projected_px": 77,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 58
+        }
+      },
+      {
+        "tick": 54,
+        "head": {
+          "projected_px": 76,
+          "visible_px": 72
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 60
+        }
+      },
+      {
+        "tick": 57,
+        "head": {
+          "projected_px": 77,
+          "visible_px": 72
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 59
+        }
+      },
+      {
+        "tick": 60,
+        "head": {
+          "projected_px": 78,
+          "visible_px": 73
+        },
+        "fixed": {
+          "projected_px": 56,
+          "visible_px": 56
+        }
+      },
+      {
+        "tick": 63,
+        "head": {
+          "projected_px": 80,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 60,
+          "visible_px": 58
+        }
+      },
+      {
+        "tick": 66,
+        "head": {
+          "projected_px": 78,
+          "visible_px": 73
+        },
+        "fixed": {
+          "projected_px": 57,
+          "visible_px": 56
+        }
+      },
+      {
+        "tick": 69,
+        "head": {
+          "projected_px": 78,
+          "visible_px": 73
+        },
+        "fixed": {
+          "projected_px": 56,
+          "visible_px": 56
+        }
+      },
+      {
+        "tick": 72,
+        "head": {
+          "projected_px": 81,
+          "visible_px": 75
+        },
+        "fixed": {
+          "projected_px": 50,
+          "visible_px": 49
+        }
+      },
+      {
+        "tick": 75,
+        "head": {
+          "projected_px": 82,
+          "visible_px": 75
+        },
+        "fixed": {
+          "projected_px": 57,
+          "visible_px": 57
+        }
+      },
+      {
+        "tick": 78,
+        "head": {
+          "projected_px": 83,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 55,
+          "visible_px": 55
+        }
+      },
+      {
+        "tick": 81,
+        "head": {
+          "projected_px": 84,
+          "visible_px": 76
+        },
+        "fixed": {
+          "projected_px": 58,
+          "visible_px": 57
+        }
+      },
+      {
+        "tick": 84,
+        "head": {
+          "projected_px": 82,
+          "visible_px": 73
+        },
+        "fixed": {
+          "projected_px": 53,
+          "visible_px": 52
+        }
+      },
+      {
+        "tick": 87,
+        "head": {
+          "projected_px": 81,
+          "visible_px": 73
+        },
+        "fixed": {
+          "projected_px": 52,
+          "visible_px": 51
+        }
+      },
+      {
+        "tick": 90,
+        "head": {
+          "projected_px": 85,
+          "visible_px": 77
+        },
+        "fixed": {
+          "projected_px": 53,
+          "visible_px": 52
+        }
+      },
+      {
+        "tick": 93,
+        "head": {
+          "projected_px": 82,
+          "visible_px": 75
+        },
+        "fixed": {
+          "projected_px": 55,
+          "visible_px": 55
+        }
+      },
+      {
+        "tick": 96,
+        "head": {
+          "projected_px": 84,
+          "visible_px": 76
+        },
+        "fixed": {
+          "projected_px": 53,
+          "visible_px": 52
+        }
+      },
+      {
+        "tick": 99,
+        "head": {
+          "projected_px": 86,
+          "visible_px": 78
+        },
+        "fixed": {
+          "projected_px": 52,
+          "visible_px": 51
+        }
+      },
+      {
+        "tick": 102,
+        "head": {
+          "projected_px": 82,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 49,
+          "visible_px": 48
+        }
+      },
+      {
+        "tick": 105,
+        "head": {
+          "projected_px": 87,
+          "visible_px": 78
+        },
+        "fixed": {
+          "projected_px": 51,
+          "visible_px": 50
+        }
+      },
+      {
+        "tick": 108,
+        "head": {
+          "projected_px": 83,
+          "visible_px": 75
+        },
+        "fixed": {
+          "projected_px": 51,
+          "visible_px": 50
+        }
+      },
+      {
+        "tick": 111,
+        "head": {
+          "projected_px": 82,
+          "visible_px": 73
+        },
+        "fixed": {
+          "projected_px": 48,
+          "visible_px": 48
+        }
+      },
+      {
+        "tick": 114,
+        "head": {
+          "projected_px": 82,
+          "visible_px": 82
+        },
+        "fixed": {
+          "projected_px": 48,
+          "visible_px": 48
+        }
+      },
+      {
+        "tick": 117,
+        "head": {
+          "projected_px": 82,
+          "visible_px": 82
+        },
+        "fixed": {
+          "projected_px": 47,
+          "visible_px": 47
+        }
+      },
+      {
+        "tick": 120,
+        "head": {
+          "projected_px": 82,
+          "visible_px": 82
+        },
+        "fixed": {
+          "projected_px": 48,
+          "visible_px": 48
+        }
+      },
+      {
+        "tick": 123,
+        "head": {
+          "projected_px": 82,
+          "visible_px": 82
+        },
+        "fixed": {
+          "projected_px": 47,
+          "visible_px": 47
+        }
+      },
+      {
+        "tick": 125,
+        "head": {
+          "projected_px": 82,
+          "visible_px": 82
+        },
+        "fixed": {
+          "projected_px": 47,
+          "visible_px": 47
+        }
+      }
+    ],
+    "floor_push": [
+      {
+        "tick": 0,
+        "head": {
+          "projected_px": 95,
+          "visible_px": 95
+        },
+        "fixed": {
+          "projected_px": 62,
+          "visible_px": 62
+        }
+      },
+      {
+        "tick": 3,
+        "head": {
+          "projected_px": 96,
+          "visible_px": 96
+        },
+        "fixed": {
+          "projected_px": 62,
+          "visible_px": 62
+        }
+      },
+      {
+        "tick": 6,
+        "head": {
+          "projected_px": 94,
+          "visible_px": 94
+        },
+        "fixed": {
+          "projected_px": 62,
+          "visible_px": 62
+        }
+      },
+      {
+        "tick": 9,
+        "head": {
+          "projected_px": 96,
+          "visible_px": 96
+        },
+        "fixed": {
+          "projected_px": 62,
+          "visible_px": 62
+        }
+      },
+      {
+        "tick": 12,
+        "head": {
+          "projected_px": 96,
+          "visible_px": 82
+        },
+        "fixed": {
+          "projected_px": 62,
+          "visible_px": 62
+        }
+      },
+      {
+        "tick": 15,
+        "head": {
+          "projected_px": 103,
+          "visible_px": 77
+        },
+        "fixed": {
+          "projected_px": 62,
+          "visible_px": 62
+        }
+      },
+      {
+        "tick": 18,
+        "head": {
+          "projected_px": 107,
+          "visible_px": 74
+        },
+        "fixed": {
+          "projected_px": 62,
+          "visible_px": 62
+        }
+      },
+      {
+        "tick": 21,
+        "head": {
+          "projected_px": 104,
+          "visible_px": 101
+        },
+        "fixed": {
+          "projected_px": 62,
+          "visible_px": 62
+        }
+      },
+      {
+        "tick": 24,
+        "head": {
+          "projected_px": 108,
+          "visible_px": 107
+        },
+        "fixed": {
+          "projected_px": 62,
+          "visible_px": 62
+        }
+      },
+      {
+        "tick": 27,
+        "head": {
+          "projected_px": 112,
+          "visible_px": 112
+        },
+        "fixed": {
+          "projected_px": 62,
+          "visible_px": 62
+        }
+      },
+      {
+        "tick": 30,
+        "head": {
+          "projected_px": 106,
+          "visible_px": 106
+        },
+        "fixed": {
+          "projected_px": 62,
+          "visible_px": 62
+        }
+      },
+      {
+        "tick": 33,
+        "head": {
+          "projected_px": 107,
+          "visible_px": 105
+        },
+        "fixed": {
+          "projected_px": 62,
+          "visible_px": 61
+        }
+      },
+      {
+        "tick": 36,
+        "head": {
+          "projected_px": 109,
+          "visible_px": 99
+        },
+        "fixed": {
+          "projected_px": 62,
+          "visible_px": 62
+        }
+      },
+      {
+        "tick": 39,
+        "head": {
+          "projected_px": 109,
+          "visible_px": 99
+        },
+        "fixed": {
+          "projected_px": 62,
+          "visible_px": 62
+        }
+      },
+      {
+        "tick": 42,
+        "head": {
+          "projected_px": 109,
+          "visible_px": 97
+        },
+        "fixed": {
+          "projected_px": 62,
+          "visible_px": 61
+        }
+      },
+      {
+        "tick": 45,
+        "head": {
+          "projected_px": 110,
+          "visible_px": 98
+        },
+        "fixed": {
+          "projected_px": 62,
+          "visible_px": 59
+        }
+      },
+      {
+        "tick": 48,
+        "head": {
+          "projected_px": 109,
+          "visible_px": 96
+        },
+        "fixed": {
+          "projected_px": 61,
+          "visible_px": 58
+        }
+      },
+      {
+        "tick": 51,
+        "head": {
+          "projected_px": 112,
+          "visible_px": 97
+        },
+        "fixed": {
+          "projected_px": 58,
+          "visible_px": 55
+        }
+      },
+      {
+        "tick": 54,
+        "head": {
+          "projected_px": 112,
+          "visible_px": 95
+        },
+        "fixed": {
+          "projected_px": 58,
+          "visible_px": 55
+        }
+      },
+      {
+        "tick": 57,
+        "head": {
+          "projected_px": 107,
+          "visible_px": 93
+        },
+        "fixed": {
+          "projected_px": 57,
+          "visible_px": 55
+        }
+      },
+      {
+        "tick": 60,
+        "head": {
+          "projected_px": 103,
+          "visible_px": 87
+        },
+        "fixed": {
+          "projected_px": 56,
+          "visible_px": 53
+        }
+      },
+      {
+        "tick": 63,
+        "head": {
+          "projected_px": 105,
+          "visible_px": 85
+        },
+        "fixed": {
+          "projected_px": 61,
+          "visible_px": 57
+        }
+      },
+      {
+        "tick": 66,
+        "head": {
+          "projected_px": 108,
+          "visible_px": 88
+        },
+        "fixed": {
+          "projected_px": 57,
+          "visible_px": 54
+        }
+      },
+      {
+        "tick": 69,
+        "head": {
+          "projected_px": 107,
+          "visible_px": 90
+        },
+        "fixed": {
+          "projected_px": 61,
+          "visible_px": 56
+        }
+      },
+      {
+        "tick": 72,
+        "head": {
+          "projected_px": 104,
+          "visible_px": 86
+        },
+        "fixed": {
+          "projected_px": 55,
+          "visible_px": 52
+        }
+      },
+      {
+        "tick": 75,
+        "head": {
+          "projected_px": 107,
+          "visible_px": 87
+        },
+        "fixed": {
+          "projected_px": 58,
+          "visible_px": 53
+        }
+      },
+      {
+        "tick": 78,
+        "head": {
+          "projected_px": 109,
+          "visible_px": 88
+        },
+        "fixed": {
+          "projected_px": 53,
+          "visible_px": 50
+        }
+      },
+      {
+        "tick": 81,
+        "head": {
+          "projected_px": 115,
+          "visible_px": 94
+        },
+        "fixed": {
+          "projected_px": 54,
+          "visible_px": 49
+        }
+      },
+      {
+        "tick": 84,
+        "head": {
+          "projected_px": 114,
+          "visible_px": 91
+        },
+        "fixed": {
+          "projected_px": 53,
+          "visible_px": 49
+        }
+      },
+      {
+        "tick": 87,
+        "head": {
+          "projected_px": 107,
+          "visible_px": 84
+        },
+        "fixed": {
+          "projected_px": 56,
+          "visible_px": 53
+        }
+      },
+      {
+        "tick": 90,
+        "head": {
+          "projected_px": 105,
+          "visible_px": 80
+        },
+        "fixed": {
+          "projected_px": 53,
+          "visible_px": 49
+        }
+      },
+      {
+        "tick": 93,
+        "head": {
+          "projected_px": 105,
+          "visible_px": 80
+        },
+        "fixed": {
+          "projected_px": 54,
+          "visible_px": 52
+        }
+      },
+      {
+        "tick": 96,
+        "head": {
+          "projected_px": 104,
+          "visible_px": 80
+        },
+        "fixed": {
+          "projected_px": 55,
+          "visible_px": 50
+        }
+      },
+      {
+        "tick": 99,
+        "head": {
+          "projected_px": 105,
+          "visible_px": 79
+        },
+        "fixed": {
+          "projected_px": 52,
+          "visible_px": 49
+        }
+      },
+      {
+        "tick": 102,
+        "head": {
+          "projected_px": 103,
+          "visible_px": 76
+        },
+        "fixed": {
+          "projected_px": 51,
+          "visible_px": 45
+        }
+      },
+      {
+        "tick": 105,
+        "head": {
+          "projected_px": 103,
+          "visible_px": 78
+        },
+        "fixed": {
+          "projected_px": 47,
+          "visible_px": 43
+        }
+      },
+      {
+        "tick": 108,
+        "head": {
+          "projected_px": 106,
+          "visible_px": 85
+        },
+        "fixed": {
+          "projected_px": 49,
+          "visible_px": 46
+        }
+      },
+      {
+        "tick": 111,
+        "head": {
+          "projected_px": 105,
+          "visible_px": 96
+        },
+        "fixed": {
+          "projected_px": 49,
+          "visible_px": 47
+        }
+      },
+      {
+        "tick": 114,
+        "head": {
+          "projected_px": 106,
+          "visible_px": 106
+        },
+        "fixed": {
+          "projected_px": 49,
+          "visible_px": 49
+        }
+      },
+      {
+        "tick": 117,
+        "head": {
+          "projected_px": 105,
+          "visible_px": 105
+        },
+        "fixed": {
+          "projected_px": 49,
+          "visible_px": 49
+        }
+      },
+      {
+        "tick": 120,
+        "head": {
+          "projected_px": 105,
+          "visible_px": 105
+        },
+        "fixed": {
+          "projected_px": 49,
+          "visible_px": 49
+        }
+      },
+      {
+        "tick": 123,
+        "head": {
+          "projected_px": 104,
+          "visible_px": 104
+        },
+        "fixed": {
+          "projected_px": 49,
+          "visible_px": 49
+        }
+      }
+    ]
+  }
+}

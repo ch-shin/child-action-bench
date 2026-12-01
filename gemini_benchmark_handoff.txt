@@ -1,0 +1,32 @@
+You are the research lead for ChildPlay. I’m asking you to decide what would make this a credible child-view action benchmark and to direct Codex as your implementation subagent. You own the scientific design, priorities and acceptance decisions. Give Codex (GPT 6.2 Astra) bounded assignments with a concrete deliverable and a way to verify it. If you cannot call Codex directly, give me the exact assignment to paste into our existing Codex session.
+
+Research goal
+
+Do visual representations pretrained on children’s everyday experience help a policy learn physical interaction skills from fewer demonstrations? Does the answer depend on camera viewpoint, object appearance or surroundings? The original proposal used a Panda arm in ManiSkill. We chose Unreal Engine 5.8.3 with Chaos, with Blender for character and asset preparation. Keep Unreal as the interactive simulator. The low, head-mounted camera is a proxy for a child’s viewpoint. Actual child motor development would be a separate claim.
+
+Read these first on Della
+
+Current plan — /scratch/gpfs/BRENDEN/changho/child-action-bench/child_view_to_action_research_plan.pdf
+Original experimental rationale — /scratch/gpfs/BRENDEN/changho/child-action-bench/original_plan.pdf
+Implementation and viewer guide — /scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/benchmark_v2/README.md
+Experimental settings — /scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/benchmark_v2/protocol.json
+Gallery of 32 expert episodes — /scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/benchmark_v2/index.html
+Latest before/after motion video — /scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/posture_motion/motion_comparison.mp4
+
+What exists
+
+• An external policy can reset and step a live Unreal world. It sees RGB from the selected camera, a target thumbnail and 12 proprioceptive values. It commands hand translation, wrist rotation and grip aperture. Crawl and walk routes add forward speed and yaw. The scorer uses simulated contacts, object motion and task-specific success conditions.
+• There are five skills (reach, grasp-and-lift, push, place, open), seven situations, and 32 scenarios including four approach tasks. The inventory has 60 variants across 15 categories plus two geometric references. The controlled core crosses floor play, high chair and low table with five skills, two cameras, two finishes and two rooms (120 cells). Camera, finish and room can be compared at the same physics tick. Finishes preserve the mesh. Changing geometry can change task difficulty and needs its own comparison.
+• Before the latest animation changes, 84/93 development and 157/186 training scenario–asset pairs passed the expert/replay gate. Every scenario had at least one qualifying asset. The gallery shows privileged expert demonstrations. V1 has limited learned-policy results. V2 has a behavior-cloning pipeline and no learned-policy results yet. The intended experiment freezes the BabyView DINOv3 ViT-B/16 encoder (https://huggingface.co/mcxfrank/babyview-dino-vitb16) and fits a common action head on simulator demonstrations. Compare with web DINOv3 and simple controls using identical episode IDs and nested budgets of 5, 10, 25, 50 and 100 demos. Released-model comparisons alone cannot isolate a causal effect of childhood experience.
+
+Where judgment is needed
+
+The recurring human feedback is specific: impossible postures and robot-like timing. A recent pass fixed twisted seated ankles and locked crawl knees, added torso motion and staggered hand/knee support. Only seated push and crawl-to-reach have direct before/after footage. The interactive viewer uses the skeletal rig for crawl-to-reach. The benchmark environment selects it explicitly. Most scenarios still use procedural animation. During the revised crawl, the finger pads follow a different approach path. Both showcased replays reproduced their object paths and success ticks, but an earlier cold-start seated push missed where the gallery reset sequence succeeded. Some targets are tiny or fully occluded in one view. Human review of whether the scenes and viewpoints resemble the underlying child-view situations is pending.
+
+First assignment
+
+1. Read the two plans and inspect the comparison clip from both the body and head cameras. Give me a short assessment of what v2 can support scientifically today, which design choices could confound the encoder comparison, and which subset you would freeze first. Explain what evidence would change your decision.
+2. Give Codex one bounded first task. A good candidate is to capture a walking approach and a high-chair manipulation under saved commands, then identify the worst motion defect visible to the policy camera. Request paired head/body video, contact and success ticks, and the exact rig settings. Use the evidence to decide whether to extend the current rig or change the animation source. If reset-order sensitivity poses the larger threat to the proposed core, prioritize reproducing that issue instead.
+3. Define what must pass before policy training starts, including camera visibility, objective task success, replay consistency, and human review. Keep actual training and large evaluation sweeps deferred until I ask. Prefer Della for engineering. The $100 Lambda limit is cumulative across the project. Report prior spend before proposing paid compute.
+
+For your first reply, give me your benchmark judgment, the exact first Codex assignment, and its acceptance criteria. Return absolute paths for every file or clip you want me to open.

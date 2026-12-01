@@ -1,0 +1,222 @@
+{
+  "version": "childplay-v2-development-2026-11-30",
+  "status": "playable development release; human situation and camera review pending",
+  "engine": "Unreal Engine Linux 5.8.3 / Chaos",
+  "core_situations": [
+    "floor",
+    "highchair",
+    "table"
+  ],
+  "replication_situations": [
+    "shelf",
+    "book_nook",
+    "patio",
+    "stroller"
+  ],
+  "separate_approach_challenge": {
+    "crawl": "floor",
+    "walk": "shelf",
+    "skills": [
+      "reach",
+      "lift"
+    ],
+    "start_distance_cm": [
+      60,
+      120
+    ]
+  },
+  "factors": {
+    "camera": [
+      "head",
+      "fixed"
+    ],
+    "finish": [
+      "neutral",
+      "familiar"
+    ],
+    "room": [
+      "plain",
+      "playroom"
+    ]
+  },
+  "core_cell_count": 120,
+  "evidence": {
+    "active_hand_caption_matches": "../results/benchmark_v2/situation_evidence.json",
+    "human_candidate_review": "../results/benchmark_v2/annotation_review.json",
+    "clips_per_situation": 40,
+    "independent_reviewers": 2
+  },
+  "units": {
+    "distance": "cm",
+    "rotation": "degrees",
+    "time": "seconds"
+  },
+  "actions": {
+    "hand": [
+      "dx",
+      "dy",
+      "dz",
+      "rotation_vector_x",
+      "rotation_vector_y",
+      "rotation_vector_z",
+      "absolute_aperture"
+    ],
+    "route_append": [
+      "forward_speed",
+      "yaw_rate"
+    ],
+    "translation_norm_max_cm": 1.8,
+    "rotation_norm_max_deg": 12,
+    "aperture_normalized": [
+      0,
+      1
+    ],
+    "aperture_cm": [
+      1.05,
+      6
+    ],
+    "crawl_speed_max_cm_s": 18,
+    "walk_speed_max_cm_s": 32,
+    "yaw_rate_max_deg_s": 65,
+    "physics_hz": 30,
+    "physics_ticks_per_decision": 3
+  },
+  "horizon_decisions": {
+    "reach": 42,
+    "lift": 65,
+    "push": 85,
+    "place": 105,
+    "open": 85,
+    "route_add": 150
+  },
+  "camera": {
+    "horizontal_fov_deg": 90,
+    "native_pixels": [
+      384,
+      288
+    ],
+    "encoder_content_pixels": [
+      224,
+      168
+    ],
+    "letterbox_pixels": [
+      224,
+      224
+    ],
+    "stationary_head_pitch_deg": -82,
+    "jitter_yaw_deg": 2,
+    "jitter_pitch_deg": 1.5,
+    "approach_start_pitch_deg": -26
+  },
+  "success": {
+    "reach": "index centre within 1.05 cm of target collision for two physics ticks",
+    "lift": "opposed thumb and index grasp and entire collision geometry at least 5 cm above settled bottom for 15 ticks",
+    "push": "at least 1 cm goal-directed contact displacement, whole collision shape inside marker, fingers clear, stable for 15 ticks",
+    "place": "verified lifted, released, whole object in cavity, lowest point within floor tolerance and stable for 15 ticks",
+    "open": "target contact or grasp, hinge angle at least 60 degrees for 15 ticks",
+    "stable_linear_cm_s": 1,
+    "stable_angular_deg_s": 18,
+    "wrong_first": "first qualifying foil contact terminates with zero reward",
+    "approach": "stationary base within native arm reach plus skill success"
+  },
+  "split": {
+    "train_assets": [
+      0,
+      1
+    ],
+    "dev_asset": 2,
+    "heldout_instance": 3,
+    "heldout_categories": [
+      "animal",
+      "bin",
+      "case"
+    ],
+    "train_layouts": [
+      0,
+      1
+    ],
+    "dev_layout": 2,
+    "heldout_layout": 3,
+    "training_seed_range": [
+      0,
+      49999
+    ],
+    "development_tuning": [
+      64000,
+      64099
+    ],
+    "expert_qualification": [
+      64500,
+      64599
+    ],
+    "negative_controls": [
+      65400,
+      65402
+    ],
+    "heldout_policy_starts": {
+      "novel_start": 100000,
+      "instance_test": 110000,
+      "category_test": 120000,
+      "layout_test": 130000,
+      "family_test": 115000
+    },
+    "policy_resets_per_split": 100
+  },
+  "qualification": {
+    "per_asset_attempts": 100,
+    "minimum_success": 95,
+    "independent_replay_seed": 64500,
+    "position_tolerance_cm": 0.02,
+    "rotation_tolerance_deg": 0.15,
+    "exact_events": [
+      "tick",
+      "success",
+      "timeout",
+      "arrived",
+      "grip",
+      "lifted",
+      "contact_tick",
+      "hits",
+      "wrong_target",
+      "dwell"
+    ],
+    "human_review_required_before_confirmatory_use": true
+  },
+  "training": {
+    "nested_episode_budgets": [
+      5,
+      10,
+      25,
+      50,
+      100
+    ],
+    "policy_seeds": [
+      0,
+      1,
+      2
+    ],
+    "skill_head": "shared visual projection, spatial scene features, pooled cue and 12 proprioceptive scalars; 128 and 96 unit MLP",
+    "optimizer": "AdamW",
+    "learning_rate": 0.0008,
+    "weight_decay": 0.0002,
+    "updates": 400,
+    "batch_size": 96,
+    "primary_outcome": "closed-loop episode success on shared unseen starts"
+  },
+  "model_roles": {
+    "babyview": "from-scratch frozen DINOv3 ViT-B/16, 48d3c73ccaedcc4d63d3ec5945197994459fd211",
+    "web-dinov3": "architecture-matched descriptive checkpoint 5931719e67bbdb9737e363e781fb0c67687896bc",
+    "web-dinov2": "secondary cross-architecture reference f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+    "controls": [
+      "blind",
+      "state",
+      "rgb",
+      "random"
+    ],
+    "causal_comparison": "requires matched initialization, sampling and updates for child, adult-egocentric and generic exposure"
+  },
+  "cost": {
+    "new_lambda_usd": 0,
+    "user_lambda_ceiling_usd": 100
+  }
+}

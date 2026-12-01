@@ -1,0 +1,2274 @@
+{
+  "cell": "playroom/familiar/head",
+  "budget": 50,
+  "training_demos": {
+    "floor/reach": [
+      11,
+      3,
+      1,
+      0,
+      24,
+      2,
+      30,
+      25,
+      6,
+      7,
+      35,
+      8,
+      34,
+      29,
+      23,
+      15,
+      38,
+      12,
+      36,
+      32,
+      27,
+      16,
+      48,
+      18,
+      54,
+      44,
+      37,
+      39,
+      49,
+      19,
+      65,
+      53,
+      47,
+      40,
+      60,
+      20,
+      94,
+      75,
+      56,
+      43,
+      61,
+      22,
+      102,
+      85,
+      57,
+      45,
+      68,
+      26,
+      111,
+      88
+    ],
+    "floor/lift": [
+      11,
+      3,
+      4,
+      1,
+      0,
+      24,
+      2,
+      30,
+      25,
+      5,
+      6,
+      7,
+      35,
+      8,
+      34,
+      29,
+      10,
+      23,
+      15,
+      38,
+      12,
+      36,
+      32,
+      13,
+      27,
+      16,
+      48,
+      18,
+      54,
+      44,
+      17,
+      37,
+      39,
+      49,
+      19,
+      65,
+      53,
+      28,
+      47,
+      40,
+      60,
+      20,
+      94,
+      75,
+      31,
+      56,
+      43,
+      61,
+      22,
+      102
+    ],
+    "highchair/reach": [
+      9,
+      4,
+      11,
+      3,
+      1,
+      0,
+      24,
+      2,
+      14,
+      5,
+      30,
+      25,
+      6,
+      7,
+      35,
+      8,
+      21,
+      10,
+      34,
+      29,
+      23,
+      15,
+      38,
+      12,
+      42,
+      13,
+      36,
+      32,
+      27,
+      16,
+      48,
+      18,
+      51,
+      17,
+      54,
+      44,
+      37,
+      39,
+      49,
+      19,
+      74,
+      28,
+      65,
+      53,
+      47,
+      40,
+      60,
+      20,
+      77,
+      31
+    ],
+    "highchair/lift": [
+      11,
+      2,
+      1,
+      0,
+      24,
+      3,
+      6,
+      4,
+      30,
+      8,
+      9,
+      5,
+      34,
+      12,
+      14,
+      7,
+      35,
+      18,
+      21,
+      10,
+      36,
+      19,
+      23,
+      13,
+      38,
+      20,
+      27,
+      15,
+      48,
+      22,
+      37,
+      16,
+      49,
+      25,
+      42,
+      17,
+      54,
+      26,
+      47,
+      28,
+      60,
+      29,
+      51,
+      31,
+      61,
+      32,
+      56,
+      39,
+      65,
+      33
+    ]
+  },
+  "exemplar_indexes": {
+    "floor/reach": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/cue_exemplars/floor/reach/index.json",
+    "floor/lift": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/cue_exemplars/floor/lift/index.json",
+    "highchair/reach": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/cue_exemplars/highchair/reach/index.json",
+    "highchair/lift": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/cue_exemplars/highchair/lift/index.json"
+  },
+  "protocol": {
+    "scenarios": [
+      "floor/reach",
+      "floor/lift",
+      "highchair/reach",
+      "highchair/lift"
+    ],
+    "modes": [
+      "babyview",
+      "web-dinov2"
+    ],
+    "seed": [
+      0,
+      1,
+      2
+    ],
+    "action_head": {
+      "chunk_size": 4,
+      "exec_steps": 2,
+      "history": 1,
+      "body_encoding": "aligned",
+      "action_support": "demo"
+    },
+    "updates": 1600,
+    "training": "Cyclic next target crop from a different episode of the same asset.",
+    "evaluation": "First target crop for the requested asset from the ordered training set. For assets present only as foils, use the first training scene showing the asset as a foil.",
+    "crop": "Projected mesh bounds at frame zero, square RGB crop resized to 224 x 224, then frozen encoder patch tokens pooled to 8 x 8.",
+    "swap": "Task 6d novel-start resets with swap_cue=True, including its target/foil and scorer role reversal.",
+    "policies": 24,
+    "episodes_per_split": 1200
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 827,
+    "design": "Sample starts within scenario with shared draws across cue conditions, encoders, policy seeds and splits."
+  },
+  "splits": {
+    "novel_start": {
+      "groups": {
+        "overall": {
+          "success": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.32499999999999996,
+                "ci95": [
+                  0.2733333333333334,
+                  0.37500000000000006
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.35000000000000003,
+                "ci95": [
+                  0.29833333333333334,
+                  0.4033333333333333
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.025000000000000078,
+                "ci95": [
+                  -0.013333333333333364,
+                  0.06333333333333341
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.405,
+                "ci95": [
+                  0.355,
+                  0.455
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.37333333333333335,
+                "ci95": [
+                  0.32499999999999996,
+                  0.4233333333333333
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.031666666666666676,
+                "ci95": [
+                  -0.07333333333333325,
+                  0.010000000000000009
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": -0.08000000000000007,
+                "ci95": [
+                  -0.13166666666666665,
+                  -0.02999999999999997
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": -0.023333333333333317,
+                "ci95": [
+                  -0.07666666666666672,
+                  0.03166666666666662
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.056666666666666754,
+                "ci95": [
+                  -0.0016666666666666496,
+                  0.11666666666666664
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          },
+          "wrong_target": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.295,
+                "ci95": [
+                  0.24833333333333332,
+                  0.34333333333333327
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.2833333333333333,
+                "ci95": [
+                  0.235,
+                  0.33333333333333326
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.011666666666666659,
+                "ci95": [
+                  -0.041666666666666685,
+                  0.018333333333333313
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.19500000000000003,
+                "ci95": [
+                  0.15333333333333332,
+                  0.2383333333333333
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.18833333333333335,
+                "ci95": [
+                  0.14833333333333332,
+                  0.23000000000000004
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.006666666666666682,
+                "ci95": [
+                  -0.03499999999999995,
+                  0.01999999999999999
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": 0.09999999999999995,
+                "ci95": [
+                  0.05499999999999999,
+                  0.145
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.09499999999999997,
+                "ci95": [
+                  0.05166666666666661,
+                  0.1383333333333333
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.004999999999999977,
+                "ci95": [
+                  -0.046666666666666606,
+                  0.03666666666666671
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          }
+        },
+        "floor/reach": {
+          "success": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.4533333333333332,
+                "ci95": [
+                  0.33333333333333326,
+                  0.58
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.4266666666666667,
+                "ci95": [
+                  0.30666666666666664,
+                  0.5599999999999999
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.026666666666666505,
+                "ci95": [
+                  -0.08666666666666645,
+                  0.026666666666666672
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.4533333333333334,
+                "ci95": [
+                  0.3466666666666666,
+                  0.56
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.4933333333333334,
+                "ci95": [
+                  0.38,
+                  0.6066666666666667
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.03999999999999998,
+                "ci95": [
+                  -0.019999999999999907,
+                  0.09999999999999992
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": -2.220446049250313e-16,
+                "ci95": [
+                  -0.08666666666666678,
+                  0.08666666666666667
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": -0.06666666666666671,
+                "ci95": [
+                  -0.1733333333333334,
+                  0.039999999999999925
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.06666666666666649,
+                "ci95": [
+                  -0.1466666666666666,
+                  0.006666666666666821
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          },
+          "wrong_target": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.4133333333333333,
+                "ci95": [
+                  0.2866666666666666,
+                  0.5399999999999999
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.4066666666666666,
+                "ci95": [
+                  0.2866666666666666,
+                  0.5266666666666667
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.006666666666666654,
+                "ci95": [
+                  -0.053333333333333344,
+                  0.03999999999999998
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.34,
+                "ci95": [
+                  0.22666666666666668,
+                  0.45333333333333337
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.31333333333333335,
+                "ci95": [
+                  0.20666666666666667,
+                  0.42666666666666664
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.026666666666666672,
+                "ci95": [
+                  -0.09999999999999998,
+                  0.04666666666666669
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": 0.07333333333333325,
+                "ci95": [
+                  -0.040000000000000036,
+                  0.18666666666666668
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.09333333333333327,
+                "ci95": [
+                  -0.013333333333333308,
+                  0.2
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.020000000000000018,
+                "ci95": [
+                  -0.07333333333333358,
+                  0.11999999999999994
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          }
+        },
+        "floor/lift": {
+          "success": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.23999999999999996,
+                "ci95": [
+                  0.15333333333333332,
+                  0.33333333333333326
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.28,
+                "ci95": [
+                  0.18,
+                  0.38
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.04000000000000006,
+                "ci95": [
+                  -0.026666666666666644,
+                  0.11333333333333331
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.23999999999999996,
+                "ci95": [
+                  0.15333333333333332,
+                  0.34
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.20666666666666667,
+                "ci95": [
+                  0.12666666666666665,
+                  0.2933333333333334
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.0333333333333333,
+                "ci95": [
+                  -0.10666666666666663,
+                  0.03999999999999998
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": 0.0,
+                "ci95": [
+                  -0.11333333333333331,
+                  0.11333333333333326
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.07333333333333336,
+                "ci95": [
+                  -0.03333333333333327,
+                  0.18000000000000002
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.07333333333333336,
+                "ci95": [
+                  -0.026666666666666616,
+                  0.17333333333333337
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          },
+          "wrong_target": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.28666666666666674,
+                "ci95": [
+                  0.19333333333333336,
+                  0.38666666666666666
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.3066666666666667,
+                "ci95": [
+                  0.20000000000000004,
+                  0.41999999999999993
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.019999999999999962,
+                "ci95": [
+                  -0.040000000000000036,
+                  0.07999999999999996
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.17999999999999997,
+                "ci95": [
+                  0.1,
+                  0.2666666666666667
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.19333333333333336,
+                "ci95": [
+                  0.11333333333333334,
+                  0.28
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.013333333333333391,
+                "ci95": [
+                  -0.026666666666666672,
+                  0.05333333333333337
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": 0.10666666666666677,
+                "ci95": [
+                  0.019999999999999962,
+                  0.2
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.11333333333333334,
+                "ci95": [
+                  0.0266666666666667,
+                  0.2
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.006666666666666571,
+                "ci95": [
+                  -0.07333333333333325,
+                  0.08666666666666659
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          }
+        },
+        "highchair/reach": {
+          "success": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.2933333333333333,
+                "ci95": [
+                  0.19333333333333336,
+                  0.3999999999999999
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.34,
+                "ci95": [
+                  0.2333333333333333,
+                  0.4533333333333333
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.046666666666666745,
+                "ci95": [
+                  -0.053333333333333344,
+                  0.14666666666666667
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.4466666666666667,
+                "ci95": [
+                  0.3466666666666666,
+                  0.5466666666666667
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.41333333333333333,
+                "ci95": [
+                  0.31999999999999995,
+                  0.5133333333333333
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.03333333333333338,
+                "ci95": [
+                  -0.10666666666666663,
+                  0.039999999999999925
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": -0.15333333333333343,
+                "ci95": [
+                  -0.2466666666666667,
+                  -0.06000000000000005
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": -0.0733333333333333,
+                "ci95": [
+                  -0.16666666666666674,
+                  0.026666666666666672
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.08000000000000013,
+                "ci95": [
+                  -0.04666666666666652,
+                  0.20666666666666655
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          },
+          "wrong_target": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.46,
+                "ci95": [
+                  0.35333333333333333,
+                  0.5666666666666667
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.41333333333333333,
+                "ci95": [
+                  0.3066666666666667,
+                  0.52
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.04666666666666669,
+                "ci95": [
+                  -0.13333333333333341,
+                  0.046666666666666634
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.25333333333333335,
+                "ci95": [
+                  0.16666666666666663,
+                  0.3466666666666668
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.24666666666666665,
+                "ci95": [
+                  0.15333333333333335,
+                  0.34
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.00666666666666671,
+                "ci95": [
+                  -0.07333333333333339,
+                  0.06
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": 0.20666666666666667,
+                "ci95": [
+                  0.10000000000000006,
+                  0.30666666666666675
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.16666666666666669,
+                "ci95": [
+                  0.06,
+                  0.2733333333333334
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.03999999999999998,
+                "ci95": [
+                  -0.1466666666666666,
+                  0.07333333333333328
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          }
+        },
+        "highchair/lift": {
+          "success": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.3133333333333334,
+                "ci95": [
+                  0.22666666666666668,
+                  0.4000000000000001
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.3533333333333333,
+                "ci95": [
+                  0.26666666666666666,
+                  0.44666666666666666
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.03999999999999987,
+                "ci95": [
+                  -0.04666666666666666,
+                  0.12666666666666665
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.4800000000000001,
+                "ci95": [
+                  0.37999999999999995,
+                  0.5800000000000002
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.38000000000000006,
+                "ci95": [
+                  0.2866666666666667,
+                  0.4733333333333334
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.10000000000000003,
+                "ci95": [
+                  -0.21333333333333343,
+                  0.019999999999999907
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": -0.16666666666666669,
+                "ci95": [
+                  -0.2799999999999999,
+                  -0.053333333333333344
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": -0.026666666666666783,
+                "ci95": [
+                  -0.14666666666666672,
+                  0.09333333333333338
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.1399999999999999,
+                "ci95": [
+                  -0.01333333333333342,
+                  0.29999999999999993
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          },
+          "wrong_target": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.02,
+                "ci95": [
+                  0.0,
+                  0.04666666666666666
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.006666666666666666,
+                "ci95": [
+                  0.0,
+                  0.02
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.013333333333333334,
+                "ci95": [
+                  -0.04,
+                  0.013333333333333332
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.006666666666666666,
+                "ci95": [
+                  0.0,
+                  0.02
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.006666666666666666,
+                "ci95": [
+                  -0.02,
+                  0.0
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": 0.013333333333333334,
+                "ci95": [
+                  0.0,
+                  0.03333333333333333
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.006666666666666666,
+                "ci95": [
+                  0.0,
+                  0.02
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.006666666666666668,
+                "ci95": [
+                  -0.02666666666666667,
+                  0.013333333333333334
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          }
+        }
+      },
+      "pairing": {
+        "in_scene/50/floor/reach/babyview/0": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/reach/babyview/1600/0/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/floor/reach/babyview/0.jsonl",
+          "in_scene_sha256": "7283873a1db3ab2cd37dfd4278076b9a2faddfe384d2f053ce0e7cd7d5793c2c",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/reach/babyview/1": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/reach/babyview/1600/1/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/floor/reach/babyview/1.jsonl",
+          "in_scene_sha256": "f049ad923da5e50085fe6b50105a70ef971a0813487051ab23b85189fa708dbe",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/reach/babyview/2": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/reach/babyview/1600/2/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/floor/reach/babyview/2.jsonl",
+          "in_scene_sha256": "de3a18532cf8d3506a90384d93f33a3196aad57aa2e8964cdda7deb56f650262",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/reach/web-dinov2/0": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/reach/web-dinov2/1600/0/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/floor/reach/web-dinov2/0.jsonl",
+          "in_scene_sha256": "df903f651fc87703b76e086210ec7fe928cb88f3a1f2cdbf3047a6b7bd0bb56c",
+          "exact_physics": 50,
+          "exact_initial_frame": 49
+        },
+        "in_scene/50/floor/reach/web-dinov2/1": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/reach/web-dinov2/1600/1/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/floor/reach/web-dinov2/1.jsonl",
+          "in_scene_sha256": "8817d81bce286d58cca6f7df7f2807b35ef45fc945baaf1270944b5aafd6e535",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/reach/web-dinov2/2": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/reach/web-dinov2/1600/2/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/floor/reach/web-dinov2/2.jsonl",
+          "in_scene_sha256": "14dc3c6ce15fa169e50401731dd618235641fee2fadac3e1c88918b01eabe477",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/lift/babyview/0": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/lift/babyview/1600/0/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/floor/lift/babyview/0.jsonl",
+          "in_scene_sha256": "3c432ba8b775461683c433e4e2fd46796bc1ef6a8e21c825b209b4078533fac8",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/lift/babyview/1": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/lift/babyview/1600/1/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/floor/lift/babyview/1.jsonl",
+          "in_scene_sha256": "4c80a3411690a19ea56b1a5bee87d084ba0f104bd6566c43081d7f3d9b04e328",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/lift/babyview/2": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/lift/babyview/1600/2/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/floor/lift/babyview/2.jsonl",
+          "in_scene_sha256": "1a210286b82af15d38e01ede7020063d96629533ee4a36f92fe50f3073a59acb",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/lift/web-dinov2/0": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/lift/web-dinov2/1600/0/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/floor/lift/web-dinov2/0.jsonl",
+          "in_scene_sha256": "a1275e0b4189079a4be69594d3324346b20709a9657e3e85902287c1b554e532",
+          "exact_physics": 50,
+          "exact_initial_frame": 49
+        },
+        "in_scene/50/floor/lift/web-dinov2/1": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/lift/web-dinov2/1600/1/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/floor/lift/web-dinov2/1.jsonl",
+          "in_scene_sha256": "5c36a9ff07964110a3a3ddf5cda4a0e522b2a4da74faefe05ed1ba5274bd2a43",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/lift/web-dinov2/2": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/lift/web-dinov2/1600/2/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/floor/lift/web-dinov2/2.jsonl",
+          "in_scene_sha256": "4a7a07f0c094f36a9a3259a43834ce3013d85a2b6bc9d6c73c9f479d87d2c57e",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/reach/babyview/0": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/reach/babyview/1600/0/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/highchair/reach/babyview/0.jsonl",
+          "in_scene_sha256": "82ade3702657c996142d1f156854fe58682b978d9a5e20782973b7188d0865b0",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/reach/babyview/1": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/reach/babyview/1600/1/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/highchair/reach/babyview/1.jsonl",
+          "in_scene_sha256": "bcf842106dc29e4b5581da3d8cfa5dc3ddcb641d42d2623aff02dd2a7f13a052",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/reach/babyview/2": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/reach/babyview/1600/2/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/highchair/reach/babyview/2.jsonl",
+          "in_scene_sha256": "30d5bc31d4a63da07a23f2bfe30bc8a8c7f8274cab89a7b31b4d3b22281fd346",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/reach/web-dinov2/0": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/reach/web-dinov2/1600/0/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/highchair/reach/web-dinov2/0.jsonl",
+          "in_scene_sha256": "08d80331749029e301590b46909f49113955160161e22f6e7e4b6af972f60885",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/reach/web-dinov2/1": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/reach/web-dinov2/1600/1/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/highchair/reach/web-dinov2/1.jsonl",
+          "in_scene_sha256": "b030917a41d5aa8d799b8d07f583603c90fb05ad628b1d099f86a30dfd94c18b",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/reach/web-dinov2/2": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/reach/web-dinov2/1600/2/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/highchair/reach/web-dinov2/2.jsonl",
+          "in_scene_sha256": "dae9423081f7f9f0860bd0aa0fafbe468af224d2a800a433d1ae7678ce9664df",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/lift/babyview/0": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/lift/babyview/1600/0/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/highchair/lift/babyview/0.jsonl",
+          "in_scene_sha256": "51a7e9a149f00dc16c54e1180d12a751a81b83ebb4fa036549074a593fc0f01d",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/lift/babyview/1": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/lift/babyview/1600/1/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/highchair/lift/babyview/1.jsonl",
+          "in_scene_sha256": "5509255a1392fd65d0ebb7e4b7bdb4935c10304b7f2003262eea5baf7b08089d",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/lift/babyview/2": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/lift/babyview/1600/2/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/highchair/lift/babyview/2.jsonl",
+          "in_scene_sha256": "d41c463402ad5448ec156e4512bb517827ee4b4552e70868efc1b27bc5d2339f",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/lift/web-dinov2/0": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/lift/web-dinov2/1600/0/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/highchair/lift/web-dinov2/0.jsonl",
+          "in_scene_sha256": "950457917d86aadd70ce66b667c1fc5a4c0f0f02a103445f952cc82f5140d13b",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/lift/web-dinov2/1": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/lift/web-dinov2/1600/1/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/highchair/lift/web-dinov2/1.jsonl",
+          "in_scene_sha256": "186f6b371a1403e681e38803a4b15ae68af00c42aa3799d12da75f33aa5d8bd9",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/lift/web-dinov2/2": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/lift/web-dinov2/1600/2/original.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/novel_start/in_scene/50/highchair/lift/web-dinov2/2.jsonl",
+          "in_scene_sha256": "7308955cb008e7db90b8418aabe8c07901d82ced80cc4b2c4d213b8a291cced0",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        }
+      }
+    },
+    "swap_cue": {
+      "groups": {
+        "overall": {
+          "success": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.345,
+                "ci95": [
+                  0.295,
+                  0.3966666666666666
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.355,
+                "ci95": [
+                  0.30333333333333334,
+                  0.4066666666666667
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.010000000000000009,
+                "ci95": [
+                  -0.02833333333333332,
+                  0.04999999999999988
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.37500000000000006,
+                "ci95": [
+                  0.3233333333333334,
+                  0.425
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.37,
+                "ci95": [
+                  0.31999999999999995,
+                  0.4216666666666667
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.00500000000000006,
+                "ci95": [
+                  -0.03833333333333333,
+                  0.030000000000000027
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": -0.030000000000000082,
+                "ci95": [
+                  -0.08000000000000002,
+                  0.021666666666666667
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": -0.015000000000000013,
+                "ci95": [
+                  -0.07333333333333336,
+                  0.0417083333333328
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.015000000000000069,
+                "ci95": [
+                  -0.03999999999999987,
+                  0.06833333333333325
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          },
+          "wrong_target": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.2733333333333333,
+                "ci95": [
+                  0.22499999999999998,
+                  0.32170833333333276
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.275,
+                "ci95": [
+                  0.22833333333333333,
+                  0.32166666666666666
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.0016666666666667052,
+                "ci95": [
+                  -0.03833333333333333,
+                  0.04333333333333328
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.2033333333333333,
+                "ci95": [
+                  0.16,
+                  0.2466666666666667
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.22,
+                "ci95": [
+                  0.17999999999999997,
+                  0.26166666666666666
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.01666666666666669,
+                "ci95": [
+                  -0.013333333333333308,
+                  0.04666666666666666
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": 0.07,
+                "ci95": [
+                  0.020000000000000073,
+                  0.11833333333333335
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.05500000000000002,
+                "ci95": [
+                  0.013333333333333364,
+                  0.09666666666666665
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.014999999999999986,
+                "ci95": [
+                  -0.06499999999999995,
+                  0.03500000000000003
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          }
+        },
+        "floor/reach": {
+          "success": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.38666666666666666,
+                "ci95": [
+                  0.26666666666666666,
+                  0.5133333333333333
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.4599999999999999,
+                "ci95": [
+                  0.3399999999999999,
+                  0.5800000000000001
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.07333333333333325,
+                "ci95": [
+                  0.006666666666666821,
+                  0.13999999999999996
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.3666666666666668,
+                "ci95": [
+                  0.25333333333333335,
+                  0.48016666666666435
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.36666666666666664,
+                "ci95": [
+                  0.2533333333333333,
+                  0.48666666666666664
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -1.6653345369377348e-16,
+                "ci95": [
+                  -0.06,
+                  0.05999999999999994
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": 0.01999999999999985,
+                "ci95": [
+                  -0.09333333333333332,
+                  0.13333333333333325
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.09333333333333327,
+                "ci95": [
+                  -0.026666666666666783,
+                  0.21999999999999986
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.07333333333333342,
+                "ci95": [
+                  -0.019999999999999962,
+                  0.16666666666666657
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          },
+          "wrong_target": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.4466666666666667,
+                "ci95": [
+                  0.32666666666666666,
+                  0.5733333333333334
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.43333333333333335,
+                "ci95": [
+                  0.31999999999999995,
+                  0.5466666666666667
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.013333333333333364,
+                "ci95": [
+                  -0.10666666666666669,
+                  0.08000000000000013
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.4,
+                "ci95": [
+                  0.2866666666666666,
+                  0.52
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.4266666666666667,
+                "ci95": [
+                  0.31999999999999995,
+                  0.54
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.026666666666666672,
+                "ci95": [
+                  -0.033333333333333326,
+                  0.08666666666666673
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": 0.04666666666666669,
+                "ci95": [
+                  -0.0733333333333333,
+                  0.15999999999999998
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.006666666666666654,
+                "ci95": [
+                  -0.09333333333333343,
+                  0.10666666666666663
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.040000000000000036,
+                "ci95": [
+                  -0.14666666666666672,
+                  0.07333333333333336
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          }
+        },
+        "floor/lift": {
+          "success": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.2733333333333333,
+                "ci95": [
+                  0.18000000000000005,
+                  0.3666666666666667
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.2733333333333334,
+                "ci95": [
+                  0.18,
+                  0.3733333333333333
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 5.551115123125783e-17,
+                "ci95": [
+                  -0.07333333333333333,
+                  0.07333333333333336
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.19333333333333333,
+                "ci95": [
+                  0.1133333333333333,
+                  0.2866666666666666
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.20666666666666664,
+                "ci95": [
+                  0.12666666666666665,
+                  0.29333333333333333
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.013333333333333308,
+                "ci95": [
+                  -0.053333333333333316,
+                  0.08000000000000002
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": 0.07999999999999999,
+                "ci95": [
+                  -0.019999999999999962,
+                  0.18666666666666662
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.06666666666666674,
+                "ci95": [
+                  -0.046666666666666745,
+                  0.18000000000000008
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.013333333333333253,
+                "ci95": [
+                  -0.11333333333333334,
+                  0.08666666666666661
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          },
+          "wrong_target": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.34666666666666673,
+                "ci95": [
+                  0.24,
+                  0.45333333333333337
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.3466666666666668,
+                "ci95": [
+                  0.24666666666666667,
+                  0.4533333333333333
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 5.551115123125783e-17,
+                "ci95": [
+                  -0.08666666666666673,
+                  0.08666666666666673
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.2333333333333333,
+                "ci95": [
+                  0.14,
+                  0.33333333333333337
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.21333333333333335,
+                "ci95": [
+                  0.13333333333333333,
+                  0.2933333333333334
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.019999999999999962,
+                "ci95": [
+                  -0.09999999999999998,
+                  0.053333333333333344
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": 0.11333333333333342,
+                "ci95": [
+                  -0.006666666666666765,
+                  0.23333333333333345
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.13333333333333344,
+                "ci95": [
+                  0.03999999999999998,
+                  0.22666666666666674
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.020000000000000018,
+                "ci95": [
+                  -0.09999999999999992,
+                  0.14000000000000004
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          }
+        },
+        "highchair/reach": {
+          "success": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.4866666666666666,
+                "ci95": [
+                  0.37333333333333335,
+                  0.5933333333333334
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.41333333333333333,
+                "ci95": [
+                  0.3066666666666667,
+                  0.52
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.07333333333333325,
+                "ci95": [
+                  -0.16666666666666657,
+                  0.01333333333333342
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.5866666666666667,
+                "ci95": [
+                  0.4733333333333334,
+                  0.6933333333333335
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.54,
+                "ci95": [
+                  0.4200000000000001,
+                  0.6533333333333334
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.046666666666666634,
+                "ci95": [
+                  -0.1066666666666668,
+                  0.020000000000000018
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": -0.10000000000000009,
+                "ci95": [
+                  -0.20666666666666667,
+                  0.006666666666666711
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": -0.1266666666666667,
+                "ci95": [
+                  -0.24016666666666683,
+                  -0.01333333333333342
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.026666666666666616,
+                "ci95": [
+                  -0.1399999999999998,
+                  0.08000000000000013
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          },
+          "wrong_target": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.24666666666666665,
+                "ci95": [
+                  0.14666666666666667,
+                  0.3533333333333333
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.29333333333333333,
+                "ci95": [
+                  0.19333333333333336,
+                  0.3933333333333334
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.04666666666666669,
+                "ci95": [
+                  -0.04666666666666669,
+                  0.13999999999999999
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.18,
+                "ci95": [
+                  0.1,
+                  0.26666666666666666
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.2333333333333333,
+                "ci95": [
+                  0.14,
+                  0.33333333333333326
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.053333333333333316,
+                "ci95": [
+                  -0.006666666666666682,
+                  0.12000000000000001
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": 0.06666666666666665,
+                "ci95": [
+                  -0.0266666666666667,
+                  0.16
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.060000000000000026,
+                "ci95": [
+                  -0.020000000000000046,
+                  0.1466666666666666
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.006666666666666626,
+                "ci95": [
+                  -0.12000000000000002,
+                  0.10666666666666663
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          }
+        },
+        "highchair/lift": {
+          "success": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.23333333333333342,
+                "ci95": [
+                  0.16666666666666663,
+                  0.3066666666666667
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.2733333333333334,
+                "ci95": [
+                  0.19333333333333333,
+                  0.35333333333333333
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.03999999999999995,
+                "ci95": [
+                  -0.04000000000000001,
+                  0.12000000000000008
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.3533333333333333,
+                "ci95": [
+                  0.26666666666666666,
+                  0.43999999999999995
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.3666666666666667,
+                "ci95": [
+                  0.28,
+                  0.4599999999999999
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.01333333333333342,
+                "ci95": [
+                  -0.06666666666666665,
+                  0.09333333333333338
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": -0.11999999999999986,
+                "ci95": [
+                  -0.20666666666666664,
+                  -0.033333333333333326
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": -0.09333333333333332,
+                "ci95": [
+                  -0.20000000000000007,
+                  0.013333333333333308
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.026666666666666533,
+                "ci95": [
+                  -0.09333333333333349,
+                  0.1466666666666667
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          },
+          "wrong_target": {
+            "babyview": {
+              "studio": {
+                "estimate": 0.05333333333333333,
+                "ci95": [
+                  0.02,
+                  0.09333333333333334
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.026666666666666665,
+                "ci95": [
+                  0.006666666666666666,
+                  0.05333333333333333
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.026666666666666665,
+                "ci95": [
+                  -0.0733333333333333,
+                  0.013333333333333329
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "web-dinov2": {
+              "studio": {
+                "estimate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.006666666666666666,
+                "ci95": [
+                  0.0,
+                  0.02
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": 0.006666666666666666,
+                "ci95": [
+                  0.0,
+                  0.02
+                ],
+                "valid_resamples": 10000
+              }
+            },
+            "babyview_minus_web-dinov2": {
+              "studio": {
+                "estimate": 0.05333333333333333,
+                "ci95": [
+                  0.02,
+                  0.09333333333333334
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene": {
+                "estimate": 0.019999999999999997,
+                "ci95": [
+                  0.0,
+                  0.04666666666666666
+                ],
+                "valid_resamples": 10000
+              },
+              "in_scene_minus_studio": {
+                "estimate": -0.03333333333333333,
+                "ci95": [
+                  -0.07999999999999999,
+                  0.006666666666666666
+                ],
+                "valid_resamples": 10000
+              }
+            }
+          }
+        }
+      },
+      "pairing": {
+        "in_scene/50/floor/reach/babyview/0": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/reach/babyview/1600/0/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/floor/reach/babyview/0.jsonl",
+          "in_scene_sha256": "f8c1a958bd8b778da93cb8086e7fe71127bc57e3ac872b8adffe7554b18f22e6",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/reach/babyview/1": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/reach/babyview/1600/1/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/floor/reach/babyview/1.jsonl",
+          "in_scene_sha256": "e096f092a36844728307f5cfc6ac882dfd2f2682a6856731cd41fbec551af9a9",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/reach/babyview/2": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/reach/babyview/1600/2/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/floor/reach/babyview/2.jsonl",
+          "in_scene_sha256": "40b01eeeb138581d7e2c6943e9ea61c49a155f3679015654b3024f81fc13587b",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/reach/web-dinov2/0": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/reach/web-dinov2/1600/0/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/floor/reach/web-dinov2/0.jsonl",
+          "in_scene_sha256": "821179de38c24a7dff041d9c7ac86ef2e375955b2231870179a353c916071d8e",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/reach/web-dinov2/1": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/reach/web-dinov2/1600/1/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/floor/reach/web-dinov2/1.jsonl",
+          "in_scene_sha256": "8042b47b35fefe9c2de319e935e3c4d765c7fe4ea77067f4c9be5cf80f105477",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/reach/web-dinov2/2": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/reach/web-dinov2/1600/2/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/floor/reach/web-dinov2/2.jsonl",
+          "in_scene_sha256": "0927d50559833ddd9dcef4cca69fe84d5c2e7925ac67ff15379a0d57b1a96271",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/lift/babyview/0": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/lift/babyview/1600/0/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/floor/lift/babyview/0.jsonl",
+          "in_scene_sha256": "4d96cdb9e274c291212f1022c42849384b24b58ac507893ac95c7178563ea79a",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/lift/babyview/1": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/lift/babyview/1600/1/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/floor/lift/babyview/1.jsonl",
+          "in_scene_sha256": "cd8a8fe2f53d937b9c56eaff52e2b3063428eb24c1474ff70fe7df5b7ca5db9e",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/lift/babyview/2": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/lift/babyview/1600/2/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/floor/lift/babyview/2.jsonl",
+          "in_scene_sha256": "f5b94da87f284b6e20206f844d11fd0859a8bce0dda34ef4d1d0b65625a3a1ac",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/lift/web-dinov2/0": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/lift/web-dinov2/1600/0/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/floor/lift/web-dinov2/0.jsonl",
+          "in_scene_sha256": "92e7427ff83e634c98fcb437559234d1123f2d5e070cbc5d6f4e6abb5d720439",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/lift/web-dinov2/1": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/lift/web-dinov2/1600/1/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/floor/lift/web-dinov2/1.jsonl",
+          "in_scene_sha256": "6c19e5bbe866e234bd7ae482a2028f4338030a3922c7e19a242d389cc14b3365",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/floor/lift/web-dinov2/2": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/floor/lift/web-dinov2/1600/2/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/floor/lift/web-dinov2/2.jsonl",
+          "in_scene_sha256": "e186e87b323f969321f9c47764f0be656fd8db8f399f4d99b354c74e4a871865",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/reach/babyview/0": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/reach/babyview/1600/0/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/highchair/reach/babyview/0.jsonl",
+          "in_scene_sha256": "6f98ffaea6b6af0ee31f522b1dc65e5e6220caa6b4333a42a87dda3bcd9c80dc",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/reach/babyview/1": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/reach/babyview/1600/1/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/highchair/reach/babyview/1.jsonl",
+          "in_scene_sha256": "215bea58b0e5572d4270116ef4da37d1d5e85bd4362e507a381a51bf91ec211a",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/reach/babyview/2": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/reach/babyview/1600/2/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/highchair/reach/babyview/2.jsonl",
+          "in_scene_sha256": "8551bd3f3c92e1468c746cb1a406d0916a04b7b4b9ca70e6de0bb171f37d34cb",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/reach/web-dinov2/0": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/reach/web-dinov2/1600/0/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/highchair/reach/web-dinov2/0.jsonl",
+          "in_scene_sha256": "6beff00e49a7c2759bef1356adfeb78b53e2282676445c2a0dc8302caa03a7cb",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/reach/web-dinov2/1": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/reach/web-dinov2/1600/1/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/highchair/reach/web-dinov2/1.jsonl",
+          "in_scene_sha256": "07ad4111e6b26674dfcd0732e383ade0722803d0aa5005e5aab7ac01c1a4e346",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/reach/web-dinov2/2": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/reach/web-dinov2/1600/2/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/highchair/reach/web-dinov2/2.jsonl",
+          "in_scene_sha256": "d25df03dd8a3ebd1f5a7bc5dab25c708af0a2e8f91cd1d469c20df4d70af728e",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/lift/babyview/0": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/lift/babyview/1600/0/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/highchair/lift/babyview/0.jsonl",
+          "in_scene_sha256": "2bf4d9b182c3ef07804da0c317a41c479f80bf1575d86462e09fb75c8c96b7df",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/lift/babyview/1": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/lift/babyview/1600/1/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/highchair/lift/babyview/1.jsonl",
+          "in_scene_sha256": "f77ed4f408a2b7f358e9015f6ae7ea0bed7aa9177acfc233c33f3858c38361cd",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/lift/babyview/2": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/lift/babyview/1600/2/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/highchair/lift/babyview/2.jsonl",
+          "in_scene_sha256": "4bdde5b15fa6861de2d54f26181b88e7143a9ace8e96307f9b95908b3befa677",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/lift/web-dinov2/0": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/lift/web-dinov2/1600/0/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/highchair/lift/web-dinov2/0.jsonl",
+          "in_scene_sha256": "ed0d1d7289abfbfceea1f4dbd84e7ab3d7c8ce19d94e3814079e3f8f52de5322",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/lift/web-dinov2/1": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/lift/web-dinov2/1600/1/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/highchair/lift/web-dinov2/1.jsonl",
+          "in_scene_sha256": "cd1256b2de4f543dd28d295d89101c49b610bcdb708c07bbbcded8f8c0533968",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        },
+        "in_scene/50/highchair/lift/web-dinov2/2": {
+          "starts": 50,
+          "studio_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/sanity_v2a_cuefix/work/chunk-4-exec-2-history-1-aligned-demo/policies/highchair/lift/web-dinov2/1600/2/swapped.jsonl",
+          "in_scene_rollout": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/rollouts/swap_cue/in_scene/50/highchair/lift/web-dinov2/2.jsonl",
+          "in_scene_sha256": "de6e6b54ac3f9dcae678c5c9648010115ea45d62ae037f701ed8380420e9cbe5",
+          "exact_physics": 50,
+          "exact_initial_frame": 50
+        }
+      }
+    }
+  }
+}

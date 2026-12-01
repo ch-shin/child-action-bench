@@ -1,0 +1,165 @@
+% Build from the project root with xelatex child_view_to_action_research_plan.tex (twice).
+% The illustration is the native Unreal pilot output and is stored in the project.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.82in,right=.82in,top=.86in,bottom=.79in,headheight=16pt,headsep=17pt,footskip=27pt]{geometry}
+\usepackage{fontspec,graphicx,xcolor,tabularx,booktabs,array,fancyhdr,hyperref}
+\IfFontExistsTF{Georgia}{\setmainfont{Georgia}}{\setmainfont{TeX Gyre Pagella}}
+\IfFontExistsTF{DejaVu Sans}{\setsansfont[Scale=.92]{DejaVu Sans}}{\setsansfont{TeX Gyre Heros}}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont[Scale=.82]{DejaVu Sans Mono}}{\setmonofont[Scale=.86]{Latin Modern Mono}}
+\definecolor{ink}{HTML}{192B31}
+\definecolor{teal}{HTML}{00645F}
+\definecolor{quiet}{HTML}{486067}
+\definecolor{tint}{HTML}{EAF3F0}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Child-View AI},pdftitle={From Seeing to Acting},pdfsubject={Research plan for a child-view action benchmark in Unreal Engine}}
+\urlstyle{tt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{quiet}Child-View AI\enspace/\enspace Paper 1}
+\fancyhead[R]{\sffamily\small\color{quiet}Research plan\enspace·\enspace 29 November 2026}
+\fancyfoot[L]{\sffamily\small\color{quiet}From Seeing to Acting}
+\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\pagetitle}[1]{\par{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subhead}[1]{\par\addvspace{7pt}{\sffamily\bfseries\fontsize{14}{17}\selectfont\color{teal}#1\par}\nobreak\vspace{-2pt}}
+\newcommand{\key}[1]{\textsf{\textbf{#1}}}
+\newcommand{\smallnote}[1]{{\sffamily\fontsize{9.1}{11.3}\selectfont\color{quiet}#1\par}}
+\newcommand{\panel}[1]{\par\addvspace{4pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}\raggedright\sffamily #1\par\vspace{3pt}}}\par}
+\raggedbottom
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{37}{40}\selectfont From Seeing to Acting\par}
+{\sffamily\fontsize{16}{20}\selectfont Evaluating visual representations learned from children’s everyday experience\par}
+\panel{\key{Research question}\enspace Does visual pretraining on children’s everyday experience help an agent learn a new physical skill from fewer demonstrations? Does the benefit change when the agent sees the action from a seated child’s viewpoint?}
+Behavioral cloning gives this question a direct test. Freeze each visual encoder, teach an identical policy to act from the same demonstration episodes, then count successful reaches and pushes on shared, unseen starts. BabyView supplies visual experience. Experts in the simulator supply motor commands. Prior work connects frozen visual representations to manipulation and shows that their value varies by task. \href{https://proceedings.mlr.press/v205/nair23a.html}{R3M} · \href{https://eai-vc.github.io/}{CortexBench}
+
+\subhead{What already works in Unreal}
+Blender supplies the seated body, hand rig and room assets. In the editable Unreal Engine 5.8.3 project, Chaos advances the fingertips and free block. A hand-coded controller uses the rendered head-camera image to update its lateral aim. Four 96-step diagnostic runs used RGB on an NVIDIA A10. Four companion runs used known target coordinates.
+
+\begin{center}
+\includegraphics[width=.77\linewidth]{pilot/unreal/results/ue_5_8_3/rgb/reach_comparison.jpg}
+\end{center}
+\smallnote{Same start and 6.50 cm lateral shift in both rows. The image-guided reach adjusted its aim by 6.33 cm and pushed the block forward 2.15 cm. Replaying the original aim missed. In two additional RGB checks, the unshifted reach pushed 1.93 cm and a reach above the block missed.}
+
+The fixture covers one room, one red block and one head pose. It establishes that visual feedback can change contact in this scene. The next milestone is a live policy interface, a second camera and a scored task that works across randomized starts. Learned-policy performance and resemblance to BabyView remain open questions.
+
+\newpage
+\linespread{1.06}\selectfont
+\setlength{\parskip}{7pt}
+\renewcommand{\arraystretch}{1.23}
+\pagetitle{What makes a viewpoint child-like?}
+Define the first population narrowly as \textit{seated, near-field play}. The simulated head camera is a proxy for a child-worn camera. The first experiment asks about a change in what the agent sees while the same seated body performs the same task.
+
+\subhead{Cross two camera positions with two object appearances}
+{\sffamily\small
+\begin{tabularx}{\linewidth}{@{}L{.19\linewidth}YY@{}}
+\toprule
+\key{Plain workspace} & \key{Fixed external camera} & \key{Seated head camera}\\
+\midrule
+Standard finish & Plain block or rigid prop seen from outside the body. & Same prop, trajectory and surface seen from the head.\\
+Familiar finish & BabyView-informed toy or household finish on the same mesh. & Same reskinned prop seen from the head.\\
+\bottomrule
+\end{tabularx}\par}
+Keep the body, controller, task cues, room, lights, collision shape, mass, friction and reset distribution common across the four conditions. Mount both cameras simultaneously. Pair demonstration frames at the same physics tick and render reskins on the recorded states. Start development with 3–5 feasible rigid props. Select familiar finishes using the reference sample, and counterbalance target color and identity so that “reach for red” cannot solve every trial. A new shape changes contact mechanics and belongs in a separate transfer test.
+
+\subhead{Calibrate the head camera and room light}
+The pilot camera sits 42.1 cm above the mat, points 73° below horizontal and captures 384 × 288 pixels with a 90° horizontal field of view. Treat these as initial settings. Sample authorized seated-play clips across children. On a development subset, measure hand and target area, their positions in the frame, occlusion during approach and contact, and apparent head motion. Compare exposure, blown highlights, shadow direction and shadow softness with the rendered mat and hand. Use these measurements to choose pose ranges, materials and room-fixed lighting.
+
+Match resolution, aspect ratio and field of view across cameras. Check target and goal visibility at the \emph{encoder input} after resizing. Record unavoidable view differences. Hold the head pose fixed within each first-round episode and vary it modestly between episodes. Reserve active head movement and furnished-room distractors for a separate test.
+
+\subhead{Check the calibration on held-out examples}
+Split reference clips by child or household before adjustment and weight each child equally. Set acceptable ranges for the primary framing and visibility measures from development clips. On the reserved subset, ask reviewers blinded to the render settings to rate framing, hand scale, occlusion and lighting. Report the ratings alongside real and simulated distributions. If these disagree, identify the mismatch and describe the condition as a simulated head-mounted view.
+
+\newpage
+\pagetitle{Build the two scored tasks}
+Extend \texttt{pilot/unreal/ChildReach.uproject}. Author the rig in Blender and use a single Unreal world for actuation, contacts, rendering and scoring. The policy receives an initial frame, chooses a movement, and sees what that movement caused. Rendering from the resulting state makes it possible to change course mid-reach.
+
+\subhead{A minimal interface for an external policy}
+\key{\texttt{reset(seed, task, condition)}} samples reachable object and goal positions, an initial arm pose and camera settings from a versioned split. It returns the initial image from the selected camera and the agent’s own hand state. Vary targets across starts and give the agent an unambiguous visible cue when it must choose among objects.
+
+\key{\texttt{step(action)}} accepts a bounded three-dimensional displacement of the right index target in the seated body’s coordinate frame. Define axes, units (cm), bounds, control period, physics substeps and horizon in the task config. Drive the existing fingertip controller, advance a fixed number of substeps, then return aligned RGB, proprioception, reward, success termination and timeout status. Only RGB and proprioception enter the policy. Log privileged state and contact events separately for experts and scoring.
+
+\subhead{Define success before training}
+{\sffamily\small
+\begin{tabularx}{\linewidth}{@{}L{.15\linewidth}YY@{}}
+\toprule
+\key{Task} & \key{Score an episode when…} & \key{Challenge the scorer with…}\\
+\midrule
+Contact reach & The designated fingertip approaches and makes qualifying contact with the cued object within the horizon. Record component, impulse and first contact tick. & A near miss, contact with a distractor, and a shifted target approached using the old aim.\\
+Goal-directed push & After the designated fingertip contacts the prop, it pushes the prop into a visible goal region. The prop settles inside after separation for a fixed dwell time. & A wrong-direction push, crossing the goal without settling, and an intervention that moves the prop without a valid push.\\
+\bottomrule
+\end{tabularx}\par}
+Balance push directions and vary goal distance and location independently of the initial hand pose. Specify contact tolerance, goal boundary, settling speed, dwell time and horizon using development episodes. Freeze them across views and encoders. Exclude displacement from an imposed shift. The pilot’s forward-travel measurement and scripted contact window apply only to the diagnostic.
+
+\subhead{Verify that the action changes the next observation}
+Reset to the same seed and replay the same commands. Check state, contacts and projected hand position within recorded tolerances. Then branch from that start with an opposite reach and a near miss. Require corresponding changes in subsequent RGB and contact labels. Test shifts on both sides. Retain the current 2 mm checks on mat penetration and index-collider alignment as the starting tolerances for this fixture.
+
+\newpage
+\pagetitle{Learn from shared demonstrations}
+Write a state-aware expert for each Unreal task. It must act through the same bounded hand commands and timing as the learned policy. Log the seed, selected assets, camera poses, physics tick, pre-action RGB and proprioception, command and resulting contacts. Replay each candidate episode before accepting it. Report attempted and accepted seeds and failure reasons by task and condition. This replaces the earlier plan to reuse Panda demonstrations.
+
+\subhead{Define the split before generating episodes}
+Group meshes with their texture variants by asset family. Reserve independent train, development and test families and layout seeds. Keep every view, reskin and frame from one trajectory in one split. For novel-start testing, keep the training assets and draw new poses. For unseen-geometry testing, use reserved families and verify that the expert can solve the task on each. Report these two tests separately.
+
+\subhead{Train the same action head for every encoder}
+Cache frozen spatial patch features for the demonstrations. Use a shared spatial readout and a small MLP that also takes hand proprioception. Regress the expert’s next displacement using mean squared error. Keep encoder input size, crop, action scaling, training steps, optimizer and parameter budget fixed. Specify checkpoint normalization and verify that both implementations expose the same patch grid. A task-specific policy uses a visible goal marker for push.
+
+Train per task and visual condition. Count demonstrations as whole, successful, replay-verified episodes. Start with nested budgets of \key{10 and 50}, with the smaller set drawn from the larger one. Reuse the same episode IDs, camera pairs and policy seeds across encoders. Expand to 5, 10, 25, 50 and 100 demonstrations once the pilot has measurable headroom.
+
+\subhead{Measure closed-loop success}
+During testing, run online encoder inference after each action. Start competing policies from paired seeds and allow their trajectories to diverge. The primary outcome is the fraction of held-out episodes that meet the task predicate. Report by task, camera, appearance and budget, plus a task-balanced mean. Summarize the full demonstration curve by area under success versus log demonstration count.
+
+Start with three policy-training seeds and 100 paired evaluation starts per policy, task and condition. Target five training seeds for confirmation. Report paired success differences and 95\% intervals that account for training seeds and shared reset IDs. Resample held-out asset families when estimating geometry transfer. With few seeds or families, also show each seed or family result.
+
+\panel{\key{Pilot size}\enspace Two tasks × four visual conditions × two demonstration budgets × three training seeds gives 48 fits per encoder. At 100 starts per fit, that is 4,800 closed-loop episodes per encoder for one test distribution. Measure complete step and reset times on a small batch before scheduling this run.}
+
+\newpage
+\pagetitle{Which visual experience transfers?}
+The released BabyView DINOv3 ViT-B/16 was trained from scratch on children’s head-camera frames. Meta’s comparison checkpoint has the same nominal backbone and a much larger web-image training set. Their difference estimates transfer from the \emph{two released checkpoints}. Both data source and pretraining history vary. \href{https://huggingface.co/mcxfrank/babyview-dino-vitb16}{BabyView model card} · \href{https://huggingface.co/facebook/dinov3-vitb16-pretrain-lvd1689m}{Web model card}
+
+\subhead{Models and controls}
+{\sffamily\small
+\begin{tabularx}{\linewidth}{@{}L{.25\linewidth}Y@{}}
+\toprule
+\key{Comparison} & \key{Question it answers}\\
+\midrule
+BabyView vs.\ web DINOv3 ViT-B/16 & How well does each existing frozen representation support learning from the same motor demonstrations? Pin revisions, preprocessing and weight format. Confirm authorized access and patch-feature extraction before the sweep.\\
+Proprioception only and frozen random ViT & How much can arm state, reset regularities or a randomly initialized feature extractor explain? Use matching action heads.\\
+Known-state expert and state-input policy & Can the command interface solve each task? Can the same learning procedure acquire it when object and goal state are observable?\\
+Matched child, adult and generic pretraining & Start all three from the same initialization and match the objective, preprocessing, sampling, frame count, updates and compute. Adult egocentric video controls for first-person visual experience.\\
+\bottomrule
+\end{tabularx}\par}
+
+\subhead{Prespecified comparisons}
+\key{H1 · Demonstration efficiency.} Estimate BabyView minus web success at 10 demonstrations, then compare the gap at 50. Report the signed difference and uncertainty even if web pretraining wins.
+
+\key{H2 · Viewpoint and object appearance.} For each task and budget, compute the BabyView–web gap under the head camera minus that under the fixed camera, averaging over appearance. Compute the corresponding familiar-minus-standard interaction averaged over camera. Show all four cells.
+
+\key{H3 · Specificity to childhood experience.} Estimate child minus adult transfer in the matched-pretraining experiment. This additional comparison is necessary to attribute an observed advantage to the source of the training experience.
+
+\key{H4 · Generalization.} Test whether the gap persists on held-out starts and independent meshes. With sufficient coverage, reserve whole categories with shared affordances and test a furnished room with new layouts, distractors and lighting.
+
+If results are flat, first inspect expert and state-policy ceilings, the blind baseline, visibility at the patch scale and errors during approach or contact. A localization probe or alternative pooling head is a secondary diagnostic. Claims concern simulated skill acquisition. Human motor learning and real-world transfer require independent evidence.
+
+\newpage
+\pagetitle{Build order and decision gates}
+\key{1 · Run one reach from an external policy client.} Wrap the existing native fixture with seeded reset and step. Add the fixed camera and capture both views on the same tick. Accept when the client can reproduce a trajectory within tolerance and then change a hit into a miss from the same seed. Save paired frames, commands and contact logs for both branches. Preserve the original four diagnostic cases as regressions.
+
+\key{2 · Qualify reach and goal-directed push.} Add the visible goal, balanced starts, the 3–5 rigid props and paired appearance conditions. Audit contact labels, support penetration, timing, visibility and lighting on development examples. Target at least 95 successful expert replays per 100 attempts per task and condition. Require the known-negative tests to fail the success predicate. Finish the held-out camera review from page 2 before claiming child-view fidelity.
+
+\key{3 · Test whether the policy needs vision.} Fit the state-input, proprioception-only, random-feature and web-feature policies on development data. Verify that the state-input policy learns each task. A proposed screen is a visual advantage over proprioception alone in at least two of three training seeds, with both successes and failures at one budget. If a task is at floor or ceiling, inspect the episodes and revise its development distribution. Lock the thresholds before confirmatory testing.
+
+\key{4 · Freeze the experiment and compare encoders.} Version the assets, task config, cameras, scorer and split manifests. Run the 10/50-demonstration BabyView–web comparison on held-out seeds. Use CPU workers for geometry regressions, a tested Vulkan device for live RGB, and CUDA workers for feature extraction and head training. The A10 has rendered the native fixture. Use measured end-to-end throughput to budget the full sweep.
+
+\key{5 · Expand where the evidence supports it.} Add full demonstration curves, independent mesh families, furnished layouts and a larger inventory (eventually 10–20 categories). Grasp/lift and place require controllable grasp and release. Opening requires a validated articulated joint. Give each skill its own positive and negative controls. Prioritize matched child/adult pretraining for a developmental claim. Gemini-supervised adaptation is an optional follow-up.
+
+\subhead{Data use and release}
+The internal BabyView touch/social v1.0 release describes 4.41 million two-second clips from 51 children. Its automatic labels use three frames per clip. Rank candidate object–action pairs with child-balanced aggregates, distinguish active manipulation from passive touch, and human-check a stratified sample before selecting assets. Use authorized footage for calibration. Release synthetic assets and trajectories within their licenses, together with code, camera parameters, checkpoint IDs, seeds, per-episode scores, failures and analysis scripts. \href{https://babyview-project.github.io/access/}{BabyView access and use}
+
+\smallnote{See \texttt{pilot/unreal/README.md} for the native fixture and \texttt{pilot/unreal/results/ue\_5\_8\_3/} for the engine manifest, rendered episodes and scores. \href{https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-in-unreal-engine}{Epic physics documentation} · \href{https://arxiv.org/abs/2508.10104}{DINOv3} · \href{https://babyview-project.github.io/}{BabyView project}}
+\end{document}

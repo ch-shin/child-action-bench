@@ -1,0 +1,604 @@
+{
+  "bleed.floor_push.ring_2": {
+    "trace_evidence": {
+      "expert": {
+        "trace": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/reset_audit_v2/native.bleed.floor_push.ring_2.expert.jsonl",
+        "exact_socket_match": true,
+        "host": "della-h16n2",
+        "slurm_job_id": "18692778",
+        "cvar": {
+          "path": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/reset_audit_v2/logs/native.bleed.floor_push.ring_2.expert.log",
+          "assignments": [
+            "0"
+          ]
+        }
+      },
+      "zero": {
+        "trace": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/reset_audit_v2/native.bleed.floor_push.ring_2.zero.jsonl",
+        "exact_socket_match": true,
+        "host": "della-h16n2",
+        "slurm_job_id": "18692778",
+        "cvar": {
+          "path": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/reset_audit_v2/logs/native.bleed.floor_push.ring_2.zero.log",
+          "assignments": [
+            "0"
+          ]
+        }
+      },
+      "abba": {
+        "trace": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/reset_audit_v2/native.bleed.floor_push.ring_2.abba.jsonl",
+        "exact_socket_match": true,
+        "host": "della-h16n2",
+        "slurm_job_id": "18692778",
+        "cvar": {
+          "path": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/reset_audit_v2/logs/native.bleed.floor_push.ring_2.abba.log",
+          "assignments": [
+            "0"
+          ]
+        }
+      }
+    },
+    "fresh": {
+      "exact": true,
+      "ticks": [
+        123,
+        123
+      ],
+      "first_difference": null,
+      "max_absolute_delta_by_field": {
+        "decision": 0,
+        "object_position_cm": 0,
+        "object_quaternion": 0,
+        "foil_position_cm": 0,
+        "foil_quaternion": 0,
+        "palm_position_cm": 0,
+        "palm_quaternion": 0,
+        "finger_0_position_cm": 0,
+        "finger_0_quaternion": 0,
+        "finger_1_position_cm": 0,
+        "finger_1_quaternion": 0,
+        "finger_2_position_cm": 0,
+        "finger_2_quaternion": 0,
+        "finger_3_position_cm": 0,
+        "finger_3_quaternion": 0,
+        "finger_4_position_cm": 0,
+        "finger_4_quaternion": 0,
+        "object_linear_velocity_cm_s": 0,
+        "object_angular_velocity_rad_s": 0,
+        "foil_linear_velocity_cm_s": 0,
+        "foil_angular_velocity_rad_s": 0,
+        "contact_tick": 0,
+        "hits": 0,
+        "dwell": 0,
+        "progress": 0,
+        "success": 0,
+        "wrong_target": 0
+      }
+    },
+    "persistent": {
+      "k+1.0.expert vs k+1.1.zero": {
+        "exact": true,
+        "ticks": [
+          123,
+          123
+        ],
+        "first_difference": null,
+        "max_absolute_delta_by_field": {
+          "decision": 0,
+          "object_position_cm": 0,
+          "object_quaternion": 0,
+          "foil_position_cm": 0,
+          "foil_quaternion": 0,
+          "palm_position_cm": 0,
+          "palm_quaternion": 0,
+          "finger_0_position_cm": 0,
+          "finger_0_quaternion": 0,
+          "finger_1_position_cm": 0,
+          "finger_1_quaternion": 0,
+          "finger_2_position_cm": 0,
+          "finger_2_quaternion": 0,
+          "finger_3_position_cm": 0,
+          "finger_3_quaternion": 0,
+          "finger_4_position_cm": 0,
+          "finger_4_quaternion": 0,
+          "object_linear_velocity_cm_s": 0,
+          "object_angular_velocity_rad_s": 0,
+          "foil_linear_velocity_cm_s": 0,
+          "foil_angular_velocity_rad_s": 0,
+          "contact_tick": 0,
+          "hits": 0,
+          "dwell": 0,
+          "progress": 0,
+          "success": 0,
+          "wrong_target": 0
+        }
+      },
+      "k+1.0.expert vs k+1.2.zero": {
+        "exact": true,
+        "ticks": [
+          123,
+          123
+        ],
+        "first_difference": null,
+        "max_absolute_delta_by_field": {
+          "decision": 0,
+          "object_position_cm": 0,
+          "object_quaternion": 0,
+          "foil_position_cm": 0,
+          "foil_quaternion": 0,
+          "palm_position_cm": 0,
+          "palm_quaternion": 0,
+          "finger_0_position_cm": 0,
+          "finger_0_quaternion": 0,
+          "finger_1_position_cm": 0,
+          "finger_1_quaternion": 0,
+          "finger_2_position_cm": 0,
+          "finger_2_quaternion": 0,
+          "finger_3_position_cm": 0,
+          "finger_3_quaternion": 0,
+          "finger_4_position_cm": 0,
+          "finger_4_quaternion": 0,
+          "object_linear_velocity_cm_s": 0,
+          "object_angular_velocity_rad_s": 0,
+          "foil_linear_velocity_cm_s": 0,
+          "foil_angular_velocity_rad_s": 0,
+          "contact_tick": 0,
+          "hits": 0,
+          "dwell": 0,
+          "progress": 0,
+          "success": 0,
+          "wrong_target": 0
+        }
+      },
+      "k+1.0.expert vs k+1.3.expert": {
+        "exact": true,
+        "ticks": [
+          123,
+          123
+        ],
+        "first_difference": null,
+        "max_absolute_delta_by_field": {
+          "decision": 0,
+          "object_position_cm": 0,
+          "object_quaternion": 0,
+          "foil_position_cm": 0,
+          "foil_quaternion": 0,
+          "palm_position_cm": 0,
+          "palm_quaternion": 0,
+          "finger_0_position_cm": 0,
+          "finger_0_quaternion": 0,
+          "finger_1_position_cm": 0,
+          "finger_1_quaternion": 0,
+          "finger_2_position_cm": 0,
+          "finger_2_quaternion": 0,
+          "finger_3_position_cm": 0,
+          "finger_3_quaternion": 0,
+          "finger_4_position_cm": 0,
+          "finger_4_quaternion": 0,
+          "object_linear_velocity_cm_s": 0,
+          "object_angular_velocity_rad_s": 0,
+          "foil_linear_velocity_cm_s": 0,
+          "foil_angular_velocity_rad_s": 0,
+          "contact_tick": 0,
+          "hits": 0,
+          "dwell": 0,
+          "progress": 0,
+          "success": 0,
+          "wrong_target": 0
+        }
+      },
+      "k+1.1.zero vs k+1.2.zero": {
+        "exact": true,
+        "ticks": [
+          123,
+          123
+        ],
+        "first_difference": null,
+        "max_absolute_delta_by_field": {
+          "decision": 0,
+          "object_position_cm": 0,
+          "object_quaternion": 0,
+          "foil_position_cm": 0,
+          "foil_quaternion": 0,
+          "palm_position_cm": 0,
+          "palm_quaternion": 0,
+          "finger_0_position_cm": 0,
+          "finger_0_quaternion": 0,
+          "finger_1_position_cm": 0,
+          "finger_1_quaternion": 0,
+          "finger_2_position_cm": 0,
+          "finger_2_quaternion": 0,
+          "finger_3_position_cm": 0,
+          "finger_3_quaternion": 0,
+          "finger_4_position_cm": 0,
+          "finger_4_quaternion": 0,
+          "object_linear_velocity_cm_s": 0,
+          "object_angular_velocity_rad_s": 0,
+          "foil_linear_velocity_cm_s": 0,
+          "foil_angular_velocity_rad_s": 0,
+          "contact_tick": 0,
+          "hits": 0,
+          "dwell": 0,
+          "progress": 0,
+          "success": 0,
+          "wrong_target": 0
+        }
+      },
+      "k+1.1.zero vs k+1.3.expert": {
+        "exact": true,
+        "ticks": [
+          123,
+          123
+        ],
+        "first_difference": null,
+        "max_absolute_delta_by_field": {
+          "decision": 0,
+          "object_position_cm": 0,
+          "object_quaternion": 0,
+          "foil_position_cm": 0,
+          "foil_quaternion": 0,
+          "palm_position_cm": 0,
+          "palm_quaternion": 0,
+          "finger_0_position_cm": 0,
+          "finger_0_quaternion": 0,
+          "finger_1_position_cm": 0,
+          "finger_1_quaternion": 0,
+          "finger_2_position_cm": 0,
+          "finger_2_quaternion": 0,
+          "finger_3_position_cm": 0,
+          "finger_3_quaternion": 0,
+          "finger_4_position_cm": 0,
+          "finger_4_quaternion": 0,
+          "object_linear_velocity_cm_s": 0,
+          "object_angular_velocity_rad_s": 0,
+          "foil_linear_velocity_cm_s": 0,
+          "foil_angular_velocity_rad_s": 0,
+          "contact_tick": 0,
+          "hits": 0,
+          "dwell": 0,
+          "progress": 0,
+          "success": 0,
+          "wrong_target": 0
+        }
+      },
+      "k+1.2.zero vs k+1.3.expert": {
+        "exact": true,
+        "ticks": [
+          123,
+          123
+        ],
+        "first_difference": null,
+        "max_absolute_delta_by_field": {
+          "decision": 0,
+          "object_position_cm": 0,
+          "object_quaternion": 0,
+          "foil_position_cm": 0,
+          "foil_quaternion": 0,
+          "palm_position_cm": 0,
+          "palm_quaternion": 0,
+          "finger_0_position_cm": 0,
+          "finger_0_quaternion": 0,
+          "finger_1_position_cm": 0,
+          "finger_1_quaternion": 0,
+          "finger_2_position_cm": 0,
+          "finger_2_quaternion": 0,
+          "finger_3_position_cm": 0,
+          "finger_3_quaternion": 0,
+          "finger_4_position_cm": 0,
+          "finger_4_quaternion": 0,
+          "object_linear_velocity_cm_s": 0,
+          "object_angular_velocity_rad_s": 0,
+          "foil_linear_velocity_cm_s": 0,
+          "foil_angular_velocity_rad_s": 0,
+          "contact_tick": 0,
+          "hits": 0,
+          "dwell": 0,
+          "progress": 0,
+          "success": 0,
+          "wrong_target": 0
+        }
+      }
+    }
+  },
+  "bleed.highchair_push.cup_2": {
+    "trace_evidence": {
+      "expert": {
+        "trace": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/reset_audit_v2/native.bleed.highchair_push.cup_2.expert.jsonl",
+        "exact_socket_match": true,
+        "host": "della-h16n2",
+        "slurm_job_id": "18692778",
+        "cvar": {
+          "path": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/reset_audit_v2/logs/native.bleed.highchair_push.cup_2.expert.log",
+          "assignments": [
+            "0"
+          ]
+        }
+      },
+      "zero": {
+        "trace": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/reset_audit_v2/native.bleed.highchair_push.cup_2.zero.jsonl",
+        "exact_socket_match": true,
+        "host": "della-h16n2",
+        "slurm_job_id": "18692778",
+        "cvar": {
+          "path": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/reset_audit_v2/logs/native.bleed.highchair_push.cup_2.zero.log",
+          "assignments": [
+            "0"
+          ]
+        }
+      },
+      "abba": {
+        "trace": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/reset_audit_v2/native.bleed.highchair_push.cup_2.abba.jsonl",
+        "exact_socket_match": true,
+        "host": "della-h16n2",
+        "slurm_job_id": "18692778",
+        "cvar": {
+          "path": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/reset_audit_v2/logs/native.bleed.highchair_push.cup_2.abba.log",
+          "assignments": [
+            "0"
+          ]
+        }
+      }
+    },
+    "fresh": {
+      "exact": true,
+      "ticks": [
+        141,
+        141
+      ],
+      "first_difference": null,
+      "max_absolute_delta_by_field": {
+        "decision": 0,
+        "object_position_cm": 0,
+        "object_quaternion": 0,
+        "foil_position_cm": 0,
+        "foil_quaternion": 0,
+        "palm_position_cm": 0,
+        "palm_quaternion": 0,
+        "finger_0_position_cm": 0,
+        "finger_0_quaternion": 0,
+        "finger_1_position_cm": 0,
+        "finger_1_quaternion": 0,
+        "finger_2_position_cm": 0,
+        "finger_2_quaternion": 0,
+        "finger_3_position_cm": 0,
+        "finger_3_quaternion": 0,
+        "finger_4_position_cm": 0,
+        "finger_4_quaternion": 0,
+        "object_linear_velocity_cm_s": 0,
+        "object_angular_velocity_rad_s": 0,
+        "foil_linear_velocity_cm_s": 0,
+        "foil_angular_velocity_rad_s": 0,
+        "contact_tick": 0,
+        "hits": 0,
+        "dwell": 0,
+        "progress": 0,
+        "success": 0,
+        "wrong_target": 0
+      }
+    },
+    "persistent": {
+      "k+1.0.expert vs k+1.1.zero": {
+        "exact": true,
+        "ticks": [
+          141,
+          141
+        ],
+        "first_difference": null,
+        "max_absolute_delta_by_field": {
+          "decision": 0,
+          "object_position_cm": 0,
+          "object_quaternion": 0,
+          "foil_position_cm": 0,
+          "foil_quaternion": 0,
+          "palm_position_cm": 0,
+          "palm_quaternion": 0,
+          "finger_0_position_cm": 0,
+          "finger_0_quaternion": 0,
+          "finger_1_position_cm": 0,
+          "finger_1_quaternion": 0,
+          "finger_2_position_cm": 0,
+          "finger_2_quaternion": 0,
+          "finger_3_position_cm": 0,
+          "finger_3_quaternion": 0,
+          "finger_4_position_cm": 0,
+          "finger_4_quaternion": 0,
+          "object_linear_velocity_cm_s": 0,
+          "object_angular_velocity_rad_s": 0,
+          "foil_linear_velocity_cm_s": 0,
+          "foil_angular_velocity_rad_s": 0,
+          "contact_tick": 0,
+          "hits": 0,
+          "dwell": 0,
+          "progress": 0,
+          "success": 0,
+          "wrong_target": 0
+        }
+      },
+      "k+1.0.expert vs k+1.2.zero": {
+        "exact": true,
+        "ticks": [
+          141,
+          141
+        ],
+        "first_difference": null,
+        "max_absolute_delta_by_field": {
+          "decision": 0,
+          "object_position_cm": 0,
+          "object_quaternion": 0,
+          "foil_position_cm": 0,
+          "foil_quaternion": 0,
+          "palm_position_cm": 0,
+          "palm_quaternion": 0,
+          "finger_0_position_cm": 0,
+          "finger_0_quaternion": 0,
+          "finger_1_position_cm": 0,
+          "finger_1_quaternion": 0,
+          "finger_2_position_cm": 0,
+          "finger_2_quaternion": 0,
+          "finger_3_position_cm": 0,
+          "finger_3_quaternion": 0,
+          "finger_4_position_cm": 0,
+          "finger_4_quaternion": 0,
+          "object_linear_velocity_cm_s": 0,
+          "object_angular_velocity_rad_s": 0,
+          "foil_linear_velocity_cm_s": 0,
+          "foil_angular_velocity_rad_s": 0,
+          "contact_tick": 0,
+          "hits": 0,
+          "dwell": 0,
+          "progress": 0,
+          "success": 0,
+          "wrong_target": 0
+        }
+      },
+      "k+1.0.expert vs k+1.3.expert": {
+        "exact": true,
+        "ticks": [
+          141,
+          141
+        ],
+        "first_difference": null,
+        "max_absolute_delta_by_field": {
+          "decision": 0,
+          "object_position_cm": 0,
+          "object_quaternion": 0,
+          "foil_position_cm": 0,
+          "foil_quaternion": 0,
+          "palm_position_cm": 0,
+          "palm_quaternion": 0,
+          "finger_0_position_cm": 0,
+          "finger_0_quaternion": 0,
+          "finger_1_position_cm": 0,
+          "finger_1_quaternion": 0,
+          "finger_2_position_cm": 0,
+          "finger_2_quaternion": 0,
+          "finger_3_position_cm": 0,
+          "finger_3_quaternion": 0,
+          "finger_4_position_cm": 0,
+          "finger_4_quaternion": 0,
+          "object_linear_velocity_cm_s": 0,
+          "object_angular_velocity_rad_s": 0,
+          "foil_linear_velocity_cm_s": 0,
+          "foil_angular_velocity_rad_s": 0,
+          "contact_tick": 0,
+          "hits": 0,
+          "dwell": 0,
+          "progress": 0,
+          "success": 0,
+          "wrong_target": 0
+        }
+      },
+      "k+1.1.zero vs k+1.2.zero": {
+        "exact": true,
+        "ticks": [
+          141,
+          141
+        ],
+        "first_difference": null,
+        "max_absolute_delta_by_field": {
+          "decision": 0,
+          "object_position_cm": 0,
+          "object_quaternion": 0,
+          "foil_position_cm": 0,
+          "foil_quaternion": 0,
+          "palm_position_cm": 0,
+          "palm_quaternion": 0,
+          "finger_0_position_cm": 0,
+          "finger_0_quaternion": 0,
+          "finger_1_position_cm": 0,
+          "finger_1_quaternion": 0,
+          "finger_2_position_cm": 0,
+          "finger_2_quaternion": 0,
+          "finger_3_position_cm": 0,
+          "finger_3_quaternion": 0,
+          "finger_4_position_cm": 0,
+          "finger_4_quaternion": 0,
+          "object_linear_velocity_cm_s": 0,
+          "object_angular_velocity_rad_s": 0,
+          "foil_linear_velocity_cm_s": 0,
+          "foil_angular_velocity_rad_s": 0,
+          "contact_tick": 0,
+          "hits": 0,
+          "dwell": 0,
+          "progress": 0,
+          "success": 0,
+          "wrong_target": 0
+        }
+      },
+      "k+1.1.zero vs k+1.3.expert": {
+        "exact": true,
+        "ticks": [
+          141,
+          141
+        ],
+        "first_difference": null,
+        "max_absolute_delta_by_field": {
+          "decision": 0,
+          "object_position_cm": 0,
+          "object_quaternion": 0,
+          "foil_position_cm": 0,
+          "foil_quaternion": 0,
+          "palm_position_cm": 0,
+          "palm_quaternion": 0,
+          "finger_0_position_cm": 0,
+          "finger_0_quaternion": 0,
+          "finger_1_position_cm": 0,
+          "finger_1_quaternion": 0,
+          "finger_2_position_cm": 0,
+          "finger_2_quaternion": 0,
+          "finger_3_position_cm": 0,
+          "finger_3_quaternion": 0,
+          "finger_4_position_cm": 0,
+          "finger_4_quaternion": 0,
+          "object_linear_velocity_cm_s": 0,
+          "object_angular_velocity_rad_s": 0,
+          "foil_linear_velocity_cm_s": 0,
+          "foil_angular_velocity_rad_s": 0,
+          "contact_tick": 0,
+          "hits": 0,
+          "dwell": 0,
+          "progress": 0,
+          "success": 0,
+          "wrong_target": 0
+        }
+      },
+      "k+1.2.zero vs k+1.3.expert": {
+        "exact": true,
+        "ticks": [
+          141,
+          141
+        ],
+        "first_difference": null,
+        "max_absolute_delta_by_field": {
+          "decision": 0,
+          "object_position_cm": 0,
+          "object_quaternion": 0,
+          "foil_position_cm": 0,
+          "foil_quaternion": 0,
+          "palm_position_cm": 0,
+          "palm_quaternion": 0,
+          "finger_0_position_cm": 0,
+          "finger_0_quaternion": 0,
+          "finger_1_position_cm": 0,
+          "finger_1_quaternion": 0,
+          "finger_2_position_cm": 0,
+          "finger_2_quaternion": 0,
+          "finger_3_position_cm": 0,
+          "finger_3_quaternion": 0,
+          "finger_4_position_cm": 0,
+          "finger_4_quaternion": 0,
+          "object_linear_velocity_cm_s": 0,
+          "object_angular_velocity_rad_s": 0,
+          "foil_linear_velocity_cm_s": 0,
+          "foil_angular_velocity_rad_s": 0,
+          "contact_tick": 0,
+          "hits": 0,
+          "dwell": 0,
+          "progress": 0,
+          "success": 0,
+          "wrong_target": 0
+        }
+      }
+    }
+  }
+}

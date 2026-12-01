@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>ChildPlay simulator</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 1030px;
+      margin: 30px auto;
+      padding: 0 20px;
+      background: #f7f5ef;
+      color: #19342d;
+      font:
+        16px "Inter",
+        system-ui;
+    }
+    section,
+    fieldset {
+      background: white;
+      border: 1px solid #cdd7d0;
+      border-radius: 8px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+    fieldset {
+      display: flex;
+      gap: 10px;
+      align-items: end;
+      flex-wrap: wrap;
+    }
+    label {
+      display: grid;
+      gap: 3px;
+      font-size: 14px;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      padding: 6px;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:disabled {
+      cursor: default;
+    }
+    #view {
+      width: 100%;
+      aspect-ratio: 8/3;
+      background: #27382f;
+      display: block;
+    }
+    .labels {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 6px;
+    }
+    #cue {
+      width: 76px;
+      height: 76px;
+      vertical-align: middle;
+    }
+    #status {
+      margin-left: 14px;
+    }
+    h1 {
+      font-size: 26px;
+    }
+    #moves {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+  </style>
+  <h1>ChildPlay simulator</h1>
+  <fieldset>
+    <label>Situation and skill<select id="scenario"></select></label
+    ><label
+      >Asset split<select id="split">
+        <option value="dev">Development</option>
+        <option value="train">Training</option>
+        <option value="instance_test">Held-out instance</option>
+        <option value="category_test">Held-out category</option>
+      </select></label
+    ><label>Object<select id="asset"></select></label
+    ><label
+      >Surround<select id="room">
+        <option>everyday</option>
+        <option>plain</option>
+        <option>playroom</option>
+      </select></label
+    ><label
+      >Object finish<select id="finish">
+        <option>familiar</option>
+        <option>neutral</option>
+      </select></label
+    ><label
+      >Start seed<input
+        id="seed"
+        type="number"
+        value="64000"
+        min="0"
+        max="2147483647"
+        style="width: 9em" /></label
+    ><button id="reset">Reset</button>
+  </fieldset>
+  <section>
+    <div class="labels"><b>Child camera</b><b>Fixed camera</b></div>
+    <img id="view" alt="Paired Unreal cameras" />
+    <p>
+      Target <img id="cue" alt="Target thumbnail" /><strong
+        id="status"
+        role="status"
+        >Loading</strong
+      >
+    </p>
+  </section>
+  <fieldset>
+    <label
+      >Grip aperture<input
+        type="range"
+        id="ap"
+        min="0"
+        max="1"
+        step=".05"
+        value="1" /></label
+    ><button id="apply">Apply grip</button
+    ><button id="expert">Expert step</button
+    ><button id="play">Play expert</button>
+  </fieldset>
+  <section id="moves"></section>
+  <script>
+    const el = (id) => document.getElementById(id);
+    let busy = false,
+      ended = true,
+      auto = false,
+      options = {};
+    async function send(path, data) {
+      if (busy) return;
+      busy = true;
+      try {
+        const r = await fetch(path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        if (!r.ok) throw Error(await r.text());
+        const s = await r.json();
+        el("view").src = s.frame;
+        el("cue").src = s.cue;
+        el("status").textContent =
+          s.asset + (s.skeletal_rig ? " · skeletal crawl" : "") + " · " + s.status + " · decision " + s.decision;
+        ended = s.ended;
+      } catch (e) {
+        auto = false;
+        el("status").textContent = e.message;
+      } finally {
+        busy = false;
+      }
+    }
+    async function reset() {
+      auto = false;
+      while (busy) await new Promise((r) => setTimeout(r, 25));
+      el("play").textContent = "Play expert";
+      return send("/reset", {
+        scenario: el("scenario").value,
+        seed: el("seed").value,
+        split: el("split").value,
+        asset: el("asset").value,
+        room: el("room").value,
+        finish: el("finish").value,
+      });
+    }
+    function act(i, v) {
+      if (ended) return;
+      let a = [0, 0, 0, 0, 0, 0, Number(el("ap").value)];
+      if (/^(walk|crawl)\//.test(el("scenario").value)) a.push(0, 0);
+      if (i >= a.length) return;
+      if (i >= 0) a[i] = v;
+      send("/step", { action: a });
+    }
+    const controls = [
+      ["Forward", 0, 1.5],
+      ["Back", 0, -1.5],
+      ["Right", 1, 1.5],
+      ["Left", 1, -1.5],
+      ["Up", 2, 1.5],
+      ["Down", 2, -1.5],
+      ["Roll +", 3, 8],
+      ["Roll −", 3, -8],
+      ["Pitch +", 4, 8],
+      ["Pitch −", 4, -8],
+      ["Yaw +", 5, 8],
+      ["Yaw −", 5, -8],
+      ["Move base", 7, 1],
+      ["Reverse", 7, -1],
+      ["Turn left", 8, -1],
+      ["Turn right", 8, 1],
+    ];
+    for (const [name, i, v] of controls) {
+      let b = document.createElement("button");
+      b.textContent = name;
+      b.onclick = () => act(i, v);
+      if (i > 6) b.className = "base";
+      el("moves").append(b);
+    }
+    el("apply").onclick = () => act(-1, 0);
+    el("expert").onclick = () => {
+      if (!ended) send("/step", { expert: true });
+    };
+    el("play").onclick = async () => {
+      auto = !auto;
+      el("play").textContent = auto ? "Pause" : "Play expert";
+      while (auto && !ended) {
+        await send("/step", { expert: true });
+        await new Promise((r) => setTimeout(r, 95));
+      }
+      auto = false;
+      el("play").textContent = "Play expert";
+    };
+    function select() {
+      document
+        .querySelectorAll(".base")
+        .forEach(
+          (b) => (b.hidden = !/^(crawl|walk)\//.test(el("scenario").value)),
+        );
+      reset();
+    }
+    function updateObjects() {
+      const box = el("asset");
+      box.replaceChildren(new Option("Seeded selection", ""));
+      for (const name of options[el("scenario").value][el("split").value])
+        box.add(new Option(name.replace("_", " · "), name));
+      select();
+    }
+    el("reset").onclick = select;
+    el("scenario").onchange = updateObjects;
+    el("split").onchange = updateObjects;
+    el("asset").onchange = select;
+    fetch("/options")
+      .then((r) => r.json())
+      .then((data) => {
+        options = data;
+        for (const id of Object.keys(data))
+          el("scenario").add(new Option(id.replace("/", " · "), id));
+        updateObjects();
+      });
+  </script>
+</html>

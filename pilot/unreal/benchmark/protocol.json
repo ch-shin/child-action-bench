@@ -1,0 +1,18 @@
+{
+  "version": "seated-play-v1",
+  "engine": "Unreal Engine 5.8.3 Linux, changelist 58210709",
+  "population_proxy": "Seated near-field play",
+  "primary_tasks": ["reach", "push"],
+  "core_asset": "4 cm free rigid cube, 45 g",
+  "appearances": ["plain", "toy"],
+  "cameras": ["head", "fixed"],
+  "matched_observations": "Both cameras capture the same physics state. Independent rollouts start from shared seeds.",
+  "camera": {"native_pixels":[384,288],"input_content_pixels":[224,168],"input_letterbox":[224,224],"horizontal_fov_deg":90,"head_pitch_deg":-82,"head_pitch_jitter_deg":1.5,"head_yaw_jitter_deg":2,"head_height_jitter_cm":0.4,"lighting":"linen","color_gain":0.4,"exposure_bias":-1},
+  "action": {"units":"cm displacement of commanded right index, +X forward, +Y right, +Z up","max_norm_cm":1.8,"physics_ticks_per_decision":3,"ticks_per_second":30,"max_decisions":36,"max_physics_substep_s":0.008333333},
+  "scoring": {"reach":"A target collision with right index impulse above 0.01 during the episode.","push":"Accumulate at least 1 cm of net goal-directed displacement on physics ticks with index contact, then release all fingers and fit the entire collision shape inside the visible goal at linear speed under 1 cm/s and angular speed under 18 deg/s for five consecutive physics ticks.","goal_halfwidth_cm":"max horizontal object half extent + 2.2","negative_controls":["same-start elevated miss","wrong-direction push"],"expert_gate_minimum":0.95},
+  "training": {"demonstration_seeds":[0,53],"nested_budgets":[10,50],"policy_seeds":[0,1,2],"supervision":"accepted replay-verified simulation episodes","action_head":"spatial 8x8 features, learned shared 1x1 projection to 16 channels, 128/96-unit MLP with proprioception","updates":400,"optimizer":"AdamW","lr":0.0008,"weight_decay":0.0002,"batch":96},
+  "split": {"view_development":[14000,14004],"expert_development":[20000,20099],"camera_and_contact_audit":[21000,21005],"policy_development":[30000,30031],"primary_evaluation":[100000,100099],"mesh_transfer_evaluation":[110000,110099]},
+  "models": {"babyview":{"id":"mcxfrank/babyview-dino-vitb16","revision":"48d3c73ccaedcc4d63d3ec5945197994459fd211"},"random":{"architecture":"same BabyView config, frozen random parameters","seed":191},"web-dinov2":{"id":"facebook/dinov2-base","revision":"f9e44c814b77203eaa57a6bdbbd535f21ede1415","role":"secondary web-pretrained reference with a different architecture"},"web-dinov3":{"id":"facebook/dinov3-vitb16-pretrain-lvd1689m","role":"planned architecture-matched comparison, requires authorized weights"}},
+  "analysis": "Report episode successes per policy and task. Pair reset IDs and training seeds across conditions. Bootstrap both axes for checkpoint differences. Report the four cells, signed camera and appearance interactions, and macro-average across tasks. Two budgets are insufficient for a full demonstration-efficiency curve.",
+  "human_review": "A blinded human assessment and verification of toy familiarity remain separate from automatic camera calibration."
+}

@@ -1,0 +1,851 @@
+#include "ChildPlayMode.h"
+#include "Components/BoxComponent.h"
+#include "Components/SphereComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Components/SceneCaptureComponent2D.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#if WITH_EDITOR
+#include "AssetCompilingManager.h"
+#endif
+#include "EngineUtils.h"
+#include "ProceduralMeshComponent.h"
+#include "PhysicsEngine/PhysicsConstraintComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "Serialization/MemoryReader.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+#include <sys/socket.h>
+#include <cerrno>
+
+namespace
+{
+FVector Vec(const TArray<TSharedPtr<FJsonValue>> &A, int32 I = 0)
+{
+    return FVector(A[I]->AsNumber(), A[I + 1]->AsNumber(), A[I + 2]->AsNumber());
+}
+FVector BinaryVec(FMemoryReader &R)
+{
+    float X, Y, Z;
+    R << X << Y << Z;
+    return FVector(X, Y, Z);
+}
+FString JsonVec(FVector V)
+{
+    return FString::Printf(TEXT("[%.6f,%.6f,%.6f]"), V.X, V.Y, V.Z);
+}
+template <class T> T *Root(AActor *Actor)
+{
+    auto *M = NewObject<T>(Actor);
+    Actor->AddInstanceComponent(M);
+    Actor->SetRootComponent(M);
+    M->SetMobility(EComponentMobility::Movable);
+    M->RegisterComponent();
+    return M;
+}
+} // namespace
+
+void AChildPlayMode::StartPlay()
+{
+    Super::StartPlay();
+    BodyReview = FParse::Param(FCommandLine::Get(), TEXT("PlayBodyReview"));
+    if (!Ready)
+        return;
+    // V1's stage is replaced in v2. Keep its lights, character and camera components.
+    for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+    {
+        auto *R = It->GetRootComponent();
+        if (!R || *It == Fixture)
+            continue;
+        const FString N = R->GetName();
+        if (N == "Floor" || N == "Mat" || N == "MatSurface" || N == "BackWall" || N == "SideWall" || R == Block)
+        {
+            It->SetActorHiddenInGame(true);
+            It->SetActorEnableCollision(false);
+        }
+    }
+    TArray<UStaticMeshComponent *> Props;
+    Fixture->GetComponents(Props);
+    for (auto *P : Props)
+    {
+        P->SetVisibility(false);
+        P->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    }
+    TArray<UProceduralMeshComponent *> Meshes;
+    Fixture->GetComponents(Meshes);
+    for (auto *M : Meshes)
+        if (M != Skin)
+            AvatarHead = M;
+    Block->SetSimulatePhysics(false);
+    PaintMaterial = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Reach/Paint.Paint"));
+    ColorsMaterial = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/PlayV2/PropColor.PropColor"));
+    auto *Neutral = UMaterialInstanceDynamic::Create(PaintMaterial, this);
+    Neutral->SetVectorParameterValue(TEXT("Paint"), FLinearColor(.32, .36, .40));
+    NeutralMaterial = Neutral;
+    auto *Shirt = UMaterialInstanceDynamic::Create(PaintMaterial, Skin);
+    Shirt->SetVectorParameterValue(TEXT("Paint"), FLinearColor(.16, .34, .33));
+    Skin->SetMaterial(1, Shirt);
+    auto *HandActor = GetWorld()->SpawnActor<AActor>();
+    auto *AnchorMesh = Root<UBoxComponent>(HandActor);
+    AnchorMesh->SetBoxExtent(FVector(.2));
+    AnchorMesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+    AnchorMesh->SetCollisionResponseToAllChannels(ECR_Ignore);
+    Palm = AnchorMesh;
+    for (auto &F : Fingers)
+    {
+        F->SetSimulatePhysics(false);
+        F->SetSphereRadius(.55f);
+        F->SetCollisionObjectType(ECC_GameTraceChannel1);
+    }
+}
+
+void AChildPlayMode::ClearScene()
+{
+    if (Grip)
+    {
+        Grip->BreakConstraint();
+        Grip = nullptr;
+    }
+    FoilLid = nullptr;
+    Holding = false;
+    GraspBody = nullptr;
+    Object = nullptr;
+    Lid = nullptr;
+    Receptacle = nullptr;
+    for (auto &A : Scene)
+        if (IsValid(A))
+            A->Destroy();
+    Scene.Reset();
+    ShapeVertices.Reset();
+}
+
+UProceduralMeshComponent *AChildPlayMode::Prop(const FString &Key, FVector Position, bool Dynamic,
+                                               bool Collision, bool Neutral)
+{
+    if (Key.IsEmpty() || Key.Contains("/") || Key.Contains("\\") || Key.Contains(".."))
+        return nullptr;
+    TArray<uint8> Bytes;
+    if (!FFileHelper::LoadFileToArray(
+            Bytes, *(FPaths::ProjectContentDir() / TEXT("PlayV2") / (Key + TEXT(".mesh")))) ||
+        Bytes.Num() < 16)
+        return nullptr;
+    FMemoryReader R(Bytes);
+    uint32 Magic, N, F, H;
+    R << Magic << N << F << H;
+    if (Magic != 0x32565043 || !N || N > 500000 || !F || F % 3 || F > 3000000 || H > 1024 ||
+        36LL * N + 4LL * F > Bytes.Num() - 16)
+        return nullptr;
+    TArray<FVector> V, Normals;
+    TArray<FLinearColor> Colors;
+    TArray<int32> Indices;
+    TArray<TArray<FVector>> Hulls;
+    for (uint32 I = 0; I < N; ++I)
+    {
+        V.Add(BinaryVec(R));
+        Normals.Add(BinaryVec(R));
+        auto C = BinaryVec(R);
+        Colors.Add(FLinearColor::FromSRGBColor(FColor(uint8(255 * C.X), uint8(255 * C.Y), uint8(255 * C.Z))));
+    }
+    Indices.SetNum(F);
+    for (auto &I : Indices)
+    {
+        R << I;
+        if (I < 0 || I >= int32(N))
+            return nullptr;
+    }
+    for (uint32 I = 0; I < H; ++I)
+    {
+        uint32 Count;
+        R << Count;
+        if (Count < 4 || 12LL * Count > R.TotalSize() - R.Tell())
+            return nullptr;
+        auto &Hull = Hulls.AddDefaulted_GetRef();
+        for (uint32 J = 0; J < Count; ++J)
+            Hull.Add(BinaryVec(R));
+    }
+    if (R.IsError() || R.Tell() != R.TotalSize())
+        return nullptr;
+    auto *A = GetWorld()->SpawnActor<AActor>();
+    Scene.Add(A);
+    auto *M = Root<UProceduralMeshComponent>(A);
+    M->bUseComplexAsSimpleCollision = false;
+    M->CreateMeshSection_LinearColor(0, V, Indices, Normals, {}, Colors, {}, false, true);
+    if (Collision)
+        M->SetCollisionConvexMeshes(Hulls);
+    M->SetWorldLocation(Position);
+    M->SetCollisionProfileName(TEXT("PhysicsActor"));
+    M->SetCollisionEnabled(Collision ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
+    if (Neutral)
+    {
+        auto *Mat = UMaterialInstanceDynamic::Create(PaintMaterial, M);
+        Mat->SetVectorParameterValue(TEXT("Paint"), FLinearColor(.32, .36, .40));
+        M->SetMaterial(0, Mat);
+    }
+    else
+        M->SetMaterial(0, ColorsMaterial);
+    if (Dynamic)
+    {
+        M->SetNotifyRigidBodyCollision(true);
+        M->SetUseCCD(true);
+        M->SetSimulatePhysics(true);
+        M->SetMassOverrideInKg(NAME_None, .045f);
+        M->OnComponentHit.AddDynamic(this, &AChildPlayMode::PlayHit);
+        ShapeVertices.Reset();
+        for (const auto &Hull : Hulls)
+            ShapeVertices.Append(Hull);
+    }
+    return M;
+}
+
+bool AChildPlayMode::Decorate(const TArray<TSharedPtr<FJsonValue>> &Pieces, bool Physical)
+{
+    for (const auto &Value : Pieces)
+    {
+        const auto &P = Value->AsArray();
+        if (P.Num() != 14)
+            return false;
+        const FString K = P[0]->AsString();
+        const FVector At = Vec(P, 1), Size = Vec(P, 4), Color = Vec(P, 7);
+        const bool Hit = Physical && P[10]->AsNumber() != 0;
+        const FRotator Rot(P[12]->AsNumber(), P[11]->AsNumber(), P[13]->AsNumber());
+        FString Path, Material;
+        if (K == "cube" || K == "wood" || K == "linen")
+            Path = "/Engine/BasicShapes/Cube.Cube";
+        else if (K == "sphere")
+            Path = "/Engine/BasicShapes/Sphere.Sphere";
+        else if (K == "cylinder")
+            Path = "/Engine/BasicShapes/Cylinder.Cylinder";
+        else if (K == "sofa" || K == "chair")
+        {
+            Path = K == "sofa" ? "/Game/Reach/Sofa.Sofa" : "/Game/Reach/Chair.Chair";
+            Material = K == "sofa" ? "/Game/Reach/SofaCover.SofaCover" : "/Game/Reach/ChairPaint.ChairPaint";
+        }
+        else
+        {
+            auto *M = Prop(K, At, false, false, false);
+            if (!M)
+                return false;
+            M->SetWorldRotation(Rot);
+            M->SetWorldScale3D(Size);
+            continue;
+        }
+        auto *Mesh = LoadObject<UStaticMesh>(nullptr, *Path);
+        if (!Mesh)
+            return false;
+        auto *A = GetWorld()->SpawnActor<AActor>();
+        Scene.Add(A);
+        auto *M = Root<UStaticMeshComponent>(A);
+        M->SetStaticMesh(Mesh);
+        M->SetWorldRotation(Rot);
+        M->SetWorldLocation(At);
+        if (K == "sofa" || K == "chair")
+        {
+            auto Bounds = Mesh->GetBoundingBox();
+            double Scale = Size.X / Bounds.GetSize().GetMax();
+            M->SetWorldScale3D(FVector(Scale));
+            M->AddWorldOffset(FVector(0, 0, -Scale * Bounds.Min.Z));
+        }
+        else
+            M->SetWorldScale3D(Size / 100.);
+        M->SetCollisionEnabled(Hit ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
+        if (K == "wood")
+            Material = "/Game/Reach/WoodFloor.WoodFloor";
+        if (K == "linen")
+            Material = "/Game/Reach/FineWeave.FineWeave";
+        UMaterialInterface *Mat = nullptr;
+        if (Material.IsEmpty())
+        {
+            auto *D = UMaterialInstanceDynamic::Create(PaintMaterial, M);
+            D->SetVectorParameterValue(TEXT("Paint"), FLinearColor(Color.X, Color.Y, Color.Z));
+            Mat = D;
+        }
+        else
+            Mat = LoadObject<UMaterialInterface>(nullptr, *Material);
+        for (int I = 0; I < M->GetNumMaterials(); ++I)
+            M->SetMaterial(I, Mat);
+    }
+    return true;
+}
+
+UPhysicsConstraintComponent *AChildPlayMode::Joint(UPrimitiveComponent *Parent, UPrimitiveComponent *Child,
+                                                   FVector At, bool Hinge)
+{
+    auto *A = GetWorld()->SpawnActor<AActor>();
+    Scene.Add(A);
+    auto *J = Root<UPhysicsConstraintComponent>(A);
+    J->SetWorldLocationAndRotation(At, FRotator(0, Hinge ? 90. : 0., 0));
+    J->SetLinearXLimit(LCM_Locked, 0);
+    J->SetLinearYLimit(LCM_Locked, 0);
+    J->SetLinearZLimit(LCM_Locked, 0);
+    J->SetAngularSwing1Limit(ACM_Locked, 0);
+    J->SetAngularSwing2Limit(ACM_Locked, 0);
+    J->SetAngularTwistLimit(Hinge ? ACM_Limited : ACM_Locked, Hinge ? 112. : 0.);
+    J->SetDisableCollision(!Hinge);
+    if (!Hinge)
+        J->SetLinearBreakable(true, 2500);
+    J->SetConstrainedComponents(Parent, NAME_None, Child, NAME_None);
+    return J;
+}
+
+bool AChildPlayMode::ResetPlay(const TSharedPtr<FJsonObject> &S)
+{
+    ClearScene();
+    Situation = S->GetStringField(TEXT("situation"));
+    Pose = S->GetStringField(TEXT("pose"));
+    Skill = S->GetStringField(TEXT("skill"));
+    Asset = S->GetStringField(TEXT("asset"));
+    Route = S->GetStringField(TEXT("route"));
+    Limit = S->GetIntegerField(TEXT("horizon"));
+    Views = S->GetIntegerField(TEXT("views"));
+    if (Views < 0 || Views > 3 || (GeometryControl && Views))
+        return false;
+    const bool Neutral = S->GetStringField(TEXT("finish")) == "neutral";
+    if (Pose != "floor" && Pose != "stand" && Pose != "chair" && Pose != "crawl")
+        return false;
+    UseCrawlRig = Route == "crawl" && Skill == "reach" && FParse::Param(FCommandLine::Get(), TEXT("PlayCrawlRig"));
+    const FString File = TEXT("PlayV2/") + Pose + TEXT(".bin");
+    if (!LoadChild(false, *File) || ((!GeometryControl || UseCrawlRig) && (!LoadPlaySkin() || (!UseCrawlRig && !LoadStride()))))
+    {
+        UE_LOG(LogTemp, Error, TEXT("Invalid ChildPlay rig %s"), *File);
+        return false;
+    }
+    if (!Decorate(S->GetArrayField(TEXT("pieces"))))
+    {
+        UE_LOG(LogTemp, Error, TEXT("Invalid ChildPlay scenery"));
+        return false;
+    }
+    PrimaryStageEnd = Scene.Num();
+    PrimaryRoom = S->GetStringField(TEXT("room"));
+    OtherRoom.Empty();
+    if (S->HasField(TEXT("other_pieces")))
+    {
+        OtherRoom = S->GetStringField(TEXT("other_room"));
+        if (!Decorate(S->GetArrayField(TEXT("other_pieces")), false))
+            return false;
+    }
+    AlternateStageEnd = Scene.Num();
+    for (int I = PrimaryStageEnd; I < AlternateStageEnd; ++I)
+        Scene[I]->SetActorHiddenInGame(true);
+    Start = Vec(S->GetArrayField(TEXT("start")));
+    Goal = Vec(S->GetArrayField(TEXT("goal")));
+    Pivot = Vec(S->GetArrayField(TEXT("pivot")));
+    const auto &Bounds = S->GetArrayField(TEXT("bounds"));
+    SurfaceMin = Vec(Bounds[0]->AsArray());
+    SurfaceMax = Vec(Bounds[1]->AsArray());
+    const auto &Cavity = S->GetArrayField(TEXT("interior"));
+    Interior = Vec(Cavity);
+    InteriorTop = Cavity[3]->AsNumber();
+    Object = Prop(Asset, Start, Skill != "open", true, Neutral);
+    if (!Object)
+        return false;
+    if (Skill == "open")
+    {
+        Lid = Prop(Asset + "_lid", Start + Pivot, true, true, Neutral);
+        if (!Lid)
+            return false;
+        Joint(Object, Lid, Start + Pivot, true);
+        GraspBody = Lid;
+    }
+    else
+        GraspBody = Object;
+    if (Skill == "push") Object->SetCollisionResponseToChannel(ECC_GameTraceChannel1, ECR_Block);
+    const FString FoilKey = S->GetStringField(TEXT("foil"));
+    const FVector FoilAt = Vec(S->GetArrayField(TEXT("foil_at")));
+    auto TargetVertices = MoveTemp(ShapeVertices);
+    const auto &OtherPivot = S->GetArrayField(TEXT("foil_pivot"));
+    Foil = Prop(FoilKey, FoilAt, OtherPivot.IsEmpty(), true, Neutral);
+    if (!OtherPivot.IsEmpty())
+    {
+        const FVector At = FoilAt + Vec(OtherPivot);
+        FoilLid = Prop(FoilKey + "_lid", At, true, true, Neutral);
+        if (!FoilLid || !Foil)
+            return false;
+        Joint(Foil, FoilLid, At, true);
+    }
+    ShapeVertices = MoveTemp(TargetVertices);
+    if (!Foil)
+        return false;
+    if (Skill == "place")
+    {
+        Receptacle = Prop(S->GetStringField(TEXT("receiver")), Goal, false, true, Neutral);
+        if (!Receptacle)
+            return false;
+    }
+    GoalHalf = FMath::Max(4.8, FMath::Max(SurfaceMax.X - SurfaceMin.X, SurfaceMax.Y - SurfaceMin.Y) * .5 + 1.8);
+    for (int I = 0; I < 4; ++I)
+    {
+        GoalEdges[I]->SetVisibility(Skill == "push");
+        const FVector Edges[] = {{-GoalHalf, 0, 0}, {GoalHalf, 0, 0}, {0, -GoalHalf, 0}, {0, GoalHalf, 0}};
+        GoalEdges[I]->SetWorldLocation(Goal + Edges[I]);
+        GoalEdges[I]->SetWorldScale3D(
+            (I < 2 ? FVector(.35, 2 * GoalHalf, .08) : FVector(2 * GoalHalf, .35, .08)) / 100.);
+    }
+    BodyOffset = FVector(0, 0, Pose == "chair" ? -9. : Pose == "stand" ? -8. : Pose == "crawl" ? 5. : 0.);
+    Pitch = Pose == "crawl" ? -25. : 0.;
+    Heading = 0;
+    Stride = 0;
+    StrideBlend = 0;
+    if (!Route.IsEmpty())
+        BodyOffset.X -= S->GetNumberField(TEXT("distance"));
+    Hand = Vec(S->GetArrayField(TEXT("hand")));
+    RestingHand = Hand;
+    SeatedLean = FVector::ZeroVector;
+    HeadMotion = FTransform::Identity;
+    Aperture = 5.;
+    WristRotation = FQuat::Identity;
+    BaseSpeed = 0;
+    TurnSpeed = 0;
+    Jitter = S->GetNumberField(TEXT("yaw_jitter"));
+    MountPitch = (Route.IsEmpty() ? -82. : -26.) + S->GetNumberField(TEXT("pitch_jitter"));
+    Base = FTransform(FRotator(Pitch, Heading, 0), BodyOffset);
+    if (!ResetCrawlRig())
+        return false;
+    for (int I = 0; I < 5; ++I)
+        Fingers[I]->SetWorldLocation(Base.TransformPosition(LocalFinger(I)), false, nullptr,
+                                     ETeleportType::TeleportPhysics);
+    WrongTarget = false;
+    Arrived = false;
+    HeldEver = false;
+    Lifted = false;
+    Touched = false;
+    WasIndex = false;
+    Success = false;
+    Decision = Step = Hold = Hits = NearTicks = 0;
+    FirstContact = -1;
+    Progress = 0;
+    Remaining = 0;
+    Warmup = 12;
+#if WITH_EDITOR
+    if (Views && !ShadersReady)
+    {
+        FAssetCompilingManager::Get().FinishAllCompilation();
+        ShadersReady = true;
+    }
+#endif
+    InitialBody = LastBody = Object->GetComponentLocation();
+    ClientEpisode = true;
+    Control();
+    return true;
+}
+
+FVector AChildPlayMode::LocalFinger(int32 I) const
+{
+    const FVector Centre = (RestTips[1] + RestTips[0]) * .5;
+    FVector Offset = RestTips[I] - Centre;
+    const double Gap = Holding ? FMath::Max(LastDistance, Aperture) : Aperture;
+    if (I < 2)
+        Offset = FVector(0, I == 0 ? -Gap * .5 : Gap * .5, 0);
+    else
+        Offset = FVector(-2.7 - .45 * (I - 2), 2.3 + .75 * (I - 2), 2.8 + .2 * (I - 2));
+    const FVector TaskPad = Hand + WristRotation.RotateVector(Offset);
+    return UseCrawlRig ? FMath::Lerp(CrawlPad(I), TaskPad, ReachBlend) : TaskPad;
+}
+
+void AChildPlayMode::Control()
+{
+    const FRotator Facing(0, Heading, 0);
+    BodyOffset += Facing.Vector() * BaseSpeed / 30.;
+    BodyOffset.X = FMath::Clamp(BodyOffset.X, -145., 1.);
+    BodyOffset.Y = FMath::Clamp(BodyOffset.Y, -27., 27.);
+    Heading += TurnSpeed / 30.;
+    Stride += BaseSpeed / 30.;
+    StrideBlend = FMath::FInterpConstantTo(StrideBlend, FMath::Min(FMath::Abs(BaseSpeed) / 8., 1.), 1./30., 5.);
+    Base = FTransform(FRotator(Pitch, Heading, 0), BodyOffset);
+    if (UseCrawlRig)
+        AdvanceCrawlSupport();
+    if (Pose == "floor")
+    {
+        // Transfer the upper body toward a reaching hand over several ticks.
+        // Allow the support at the pelvis to stay still throughout the push.
+        const FVector D = Hand - RestingHand;
+        const FVector Desired(FMath::Clamp(.58 * D.X - .24 * D.Z, -3., 8.),
+                              FMath::Clamp(.48 * D.Y, -5., 5.), FMath::Clamp(.30 * D.X, -2., 4.));
+        SeatedLean = FMath::Lerp(SeatedLean, Desired, 1. - FMath::Exp(-1./(30.*.16)));
+    }
+    const FVector Centre = UseCrawlRig ? FMath::Lerp((CrawlPad(0) + CrawlPad(1)) * .5, Hand, ReachBlend) : Hand;
+    Palm->SetWorldLocationAndRotation(Base.TransformPosition(Centre), Base.GetRotation() * WristRotation);
+    for (int I = 0; I < 5; ++I)
+    {
+        auto *F = Fingers[I].Get();
+        const FVector Wanted = Base.TransformPosition(LocalFinger(I));
+        F->SetWorldLocation(F->GetComponentLocation() +
+                            (Wanted - F->GetComponentLocation()).GetClampedToMaxSize(1.15));
+    }
+    if (Skill == "push" && !Warmup && FVector::DistSquared(Fingers[1]->GetComponentLocation(),Object->GetComponentLocation())<64.)
+        Object->WakeAllRigidBodies();
+    if (Holding && (Aperture > LastDistance + .65 || (Grip && Grip->IsBroken())))
+    {
+        if (Grip)
+        {
+            Grip->BreakConstraint();
+            Grip->GetOwner()->Destroy();
+            Grip = nullptr;
+        }
+        Holding = false;
+        GraspBody->SetCollisionResponseToChannel(ECC_GameTraceChannel1, ECR_Block);
+    }
+    if (Holding && !Grip)
+    {
+        const FTransform Desired = HeldRelative * Palm->GetComponentTransform();
+        const FVector Error = Desired.GetLocation() - GraspBody->GetComponentLocation();
+        if (Error.Size() > 7.)
+        {
+            Holding = false;
+            GraspBody->SetCollisionResponseToChannel(ECC_GameTraceChannel1, ECR_Block);
+        }
+        else
+        {
+            GraspBody->WakeAllRigidBodies();
+            const FVector Acceleration =
+                (Error * 650. - GraspBody->GetPhysicsLinearVelocity() * 38. + FVector(0, 0, 980.))
+                    .GetClampedToMaxSize(4200.);
+            GraspBody->AddForce(Acceleration, NAME_None, true);
+            FQuat Q = (Desired.GetRotation() * GraspBody->GetComponentQuat().Inverse()).GetNormalized();
+            if (Q.W < 0)
+                Q = Q * -1.;
+            FVector Axis;
+            double Angle;
+            Q.ToAxisAndAngle(Axis, Angle);
+            GraspBody->AddTorqueInRadians(
+                (Axis * Angle * 140. - GraspBody->GetPhysicsAngularVelocityInRadians() * 21.)
+                    .GetClampedToMaxSize(190.),
+                NAME_None, true);
+        }
+    }
+    if (!Holding && Skill != "push" && Skill != "reach" && !Warmup)
+    {
+        FVector Points[2];
+        bool Both = true;
+        for (int I = 0; I < 2; ++I)
+        {
+            auto P = Fingers[I]->GetComponentLocation();
+            const double D = GraspBody->GetClosestPointOnCollision(P, Points[I]);
+            Both &= D >= 0 && D <= .64;
+        }
+        const FVector Axis =
+            (Fingers[1]->GetComponentLocation() - Fingers[0]->GetComponentLocation()).GetSafeNormal();
+        if (Both && Aperture < 4.8 && FVector::DotProduct(Points[1] - Points[0], Axis) > .60)
+        {
+            LastDistance = Aperture;
+            GripPoint = Palm->GetComponentLocation();
+            Holding = true;
+            HeldEver = true;
+            Touched = true;
+            if (FirstContact < 0)
+                FirstContact = Step;
+            if (Lid)
+                Grip = Joint(Palm, GraspBody, GripPoint, false);
+            else
+            {
+                HeldRelative =
+                    GraspBody->GetComponentTransform().GetRelativeTransform(Palm->GetComponentTransform());
+                GraspBody->SetCollisionResponseToChannel(ECC_GameTraceChannel1, ECR_Ignore);
+            }
+        }
+    }
+}
+
+void AChildPlayMode::PlayHit(UPrimitiveComponent *HitBody, AActor *, UPrimitiveComponent *P, FVector Impulse,
+                             const FHitResult &)
+{
+    if (Warmup || !ClientEpisode || Impulse.Size() < .005)
+        return;
+    for (int I = 0; I < 5; ++I)
+        if (P == Fingers[I])
+        {
+            if (HitBody != GraspBody)
+            {
+                if (FirstContact < 0 && (HitBody == Foil || HitBody == FoilLid))
+                    WrongTarget = true;
+                return;
+            }
+            Touched = true;
+            WasIndex |= I == 1;
+            ++Hits;
+            if (FirstContact < 0)
+                FirstContact = Step;
+            break;
+        }
+}
+
+void AChildPlayMode::Measure()
+{
+    const FVector Pos = Object->GetComponentLocation();
+    const FVector Delta = Pos - LastBody;
+    LastBody = Pos;
+    FVector Closest;
+    const double D = GraspBody->GetClosestPointOnCollision(Fingers[1]->GetComponentLocation(), Closest);
+    if (FirstContact < 0 && Foil)
+    {
+        FVector Point;
+        double ToFoil =
+            (FoilLid ? FoilLid : Foil)->GetClosestPointOnCollision(Fingers[1]->GetComponentLocation(), Point);
+        if (ToFoil >= 0 && ToFoil <= .55)
+            WrongTarget = true;
+    }
+    NearTicks = D >= 0 && D <= 1.05 ? NearTicks + 1 : 0;
+    if (WasIndex || (Touched && D >= 0 && D <= .61))
+        Progress += FVector::DotProduct(Delta, (Goal - Start).GetSafeNormal2D());
+    WasIndex = false;
+    FVector ReachPoint = Base.InverseTransformPosition(Pos + FVector(0, 0, 2));
+    Arrived |= FMath::Abs(BaseSpeed) < 1 && FVector::Dist(ReachableIndex(ReachPoint), ReachPoint) < .8;
+    bool Released = !Holding;
+    for (auto &F : Fingers)
+    {
+        double Dist = GraspBody->GetClosestPointOnCollision(F->GetComponentLocation(), Closest);
+        if (Dist >= 0 && Dist < .60)
+            Released = false;
+    }
+    FBox Bounds(ForceInit);
+    for (const FVector &V : ShapeVertices)
+        Bounds += GraspBody->GetComponentTransform().TransformPosition(V);
+    const bool Stable = Object->GetPhysicsLinearVelocity().Size() < 1 &&
+                        Object->GetPhysicsAngularVelocityInDegrees().Size() < 18;
+    Lifted |= Holding && Bounds.Min.Z >= InitialBody.Z + SurfaceMin.Z + 5.;
+    bool Pass = false;
+    if (Skill == "reach")
+        Pass = NearTicks >= 2 && !WrongTarget;
+    if (Skill == "lift")
+        Pass = Holding && Bounds.Min.Z >= InitialBody.Z + SurfaceMin.Z + 5.;
+    if (Skill == "push")
+        Pass = Progress >= 1 && Released && Stable && Bounds.Min.X >= Goal.X - GoalHalf &&
+               Bounds.Max.X <= Goal.X + GoalHalf && Bounds.Min.Y >= Goal.Y - GoalHalf &&
+               Bounds.Max.Y <= Goal.Y + GoalHalf;
+    if (Skill == "place")
+        Pass = Lifted && Released && Stable && Bounds.Min.X >= Goal.X - Interior.X &&
+               Bounds.Max.X <= Goal.X + Interior.X && Bounds.Min.Y >= Goal.Y - Interior.Y &&
+               Bounds.Max.Y <= Goal.Y + Interior.Y && Bounds.Min.Z >= Goal.Z + Interior.Z - .15 &&
+               Bounds.Min.Z <= Goal.Z + Interior.Z + .28 && Bounds.Max.Z <= Goal.Z + InteriorTop + .1;
+    if (Skill == "open")
+    {
+        FVector Front = Lid->GetComponentQuat().RotateVector(FVector(-1, 0, 0));
+        Progress = FMath::RadiansToDegrees(FMath::Atan2(Front.Z, -Front.X));
+        Pass = (Touched || HeldEver) && Progress >= 60.;
+    }
+    Hold = Pass && !WrongTarget ? Hold + 1 : 0;
+    Success = Hold >= (Skill == "reach" ? 1 : 15) && (Route.IsEmpty() || Arrived);
+}
+
+void AChildPlayMode::UpdateView()
+{
+    if (UseCrawlRig)
+        PoseCrawlRig();
+    if (!Camera)
+        return;
+    Skin->SetWorldTransform(Base);
+    if (!UseCrawlRig)
+        PoseLimbs();
+    const FTransform HeadWorld = HeadMotion * Base;
+    if (AvatarHead)
+        AvatarHead->SetWorldTransform(HeadWorld);
+    const FVector Eye = HeadWorld.TransformPosition(CameraMount);
+    double AimPitch = MountPitch;
+    if (!Route.IsEmpty())
+        AimPitch = FMath::Lerp(-82., MountPitch, FMath::Clamp(-BodyOffset.X / 45., 0., 1.));
+    const FQuat HeadDelta = HeadWorld.GetRotation() * Base.GetRotation().Inverse();
+    Camera->SetWorldLocationAndRotation(Eye, HeadDelta * FRotator(AimPitch, Heading + Jitter, 0).Quaternion());
+    FixedCamera->FOVAngle = Camera->FOVAngle;
+    if (BodyReview)
+    {
+        const FVector Centre = BodyOffset + FVector(8., 0., Pose == "stand" ? 4. : 17.);
+        const FVector Offset = FRotator(0, Heading, 0).RotateVector(FVector(56., 62., 27.));
+        FixedCamera->SetWorldLocationAndRotation(Centre + Offset, (-Offset).Rotation());
+    }
+    else if (Route.IsEmpty())
+    {
+        // Look down from the child's front left to clear the reaching right arm.
+        const bool Chair = Pose == "chair";
+        const FVector Look = Chair ? FVector(24., 9., 12.) : FVector(8., 5., 14.);
+        const FVector Location = Chair ? FVector(55., -7., 52.) : FVector(53., -16., 48.);
+        if (Chair)
+            FixedCamera->FOVAngle = 57.f;
+        else if (Pose == "floor")
+            FixedCamera->FOVAngle = 80.f;
+        FixedCamera->SetWorldLocationAndRotation(Location, (Look - Location).Rotation());
+    }
+    else
+    {
+        const FVector Look(-18., 3., 5.);
+        const FVector Location = Look + FVector(82., 115., 75.);
+        FixedCamera->SetWorldLocationAndRotation(Location, (Look - Location).Rotation());
+    }
+}
+
+bool AChildPlayMode::SendPlay()
+{
+    UpdateView();
+    const FVector Tip = Fingers[1]->GetComponentLocation();
+    const FVector Euler = WristRotation.Euler();
+    const FVector Local = Base.InverseTransformPosition(Tip);
+    FString HandState = FString::Printf(TEXT("[%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f]"),
+                                        Local.X, Local.Y, Local.Z, Hand.X, Hand.Y, Hand.Z, Euler.X, Euler.Y,
+                                        Euler.Z, Aperture, BaseSpeed, TurnSpeed);
+    FString H = FString::Printf(
+        TEXT("{\"views\":%d,\"step\":%d,\"tick\":%d,\"success\":%d,\"timeout\":%d,\"hand_state\":%s,\"tip\":%s,"
+             "\"palm\":%s,\"object\":%s,\"goal\":%s,\"base\":%s,\"arrived\":%d,\"grip\":%d,\"lifted\":%d,"
+             "\"contact_tick\":%d,\"hits\":%d,\"wrong_target\":%d,\"dwell\":%d,\"progress\":%.5f}\n"),
+        Views, Decision, Step, Success, !Success && Decision >= Limit, *HandState, *JsonVec(Tip),
+        *JsonVec(Palm->GetComponentLocation()), *JsonVec(Object->GetComponentLocation()), *JsonVec(Goal),
+        *JsonVec(BodyOffset), Arrived, Holding, Lifted, FirstContact, Hits, WrongTarget, Hold, Progress);
+    H.LeftChopInline(2);
+    H += FString::Printf(TEXT(",\"object_rotation\":%s,\"foil_position\":%s,\"foil_rotation\":%s,\"lid_"
+                              "rotation\":%s,\"base_yaw\":%.5f}\n"),
+                         *JsonVec(Object->GetComponentQuat().Euler()), *JsonVec(Foil->GetComponentLocation()),
+                         *JsonVec(Foil->GetComponentQuat().Euler()),
+                         *JsonVec(Lid ? Lid->GetComponentQuat().Euler() : FVector::ZeroVector), Heading);
+    if (UseCrawlRig)
+    {
+        H.LeftChopInline(2);
+        H += CrawlTelemetry() + TEXT("}\n");
+    }
+    if (DepthView)
+    {
+        TArray<TArray<UPrimitiveComponent *>> Groups;
+        Groups.Add({Object.Get()});
+        if (Lid)
+            Groups[0].Add(Lid);
+        if (Receptacle)
+            Groups.Add({Receptacle.Get()});
+        else if (Skill == "push")
+        {
+            auto &Edges = Groups.AddDefaulted_GetRef();
+            for (auto &Edge : GoalEdges)
+                Edges.Add(Edge.Get());
+        }
+        Groups.Add({Foil.Get()});
+        if (FoilLid)
+            Groups.Last().Add(FoilLid);
+        for (int Mask : {1, 2})
+            if (Views & Mask)
+            {
+                FString Counts;
+                auto *View = Mask == 1 ? Camera.Get() : FixedCamera.Get();
+                DepthView->FOVAngle = View->FOVAngle;
+                if (!MeasureVisibility(View, Counts, &Groups))
+                    return false;
+                H.LeftChopInline(2);
+                H += FString::Printf(TEXT(",\"%s_pixels\":%s}\n"), Mask == 1 ? TEXT("head") : TEXT("fixed"),
+                                     *Counts);
+            }
+    }
+    FTCHARToUTF8 Bytes(*H);
+    return SendBytes(Bytes.Get(), Bytes.Length()) && SendCameraFrames();
+}
+
+void AChildPlayMode::SelectStyle(bool Alternate, bool Neutral)
+{
+    for (int I = 0; I < AlternateStageEnd; ++I)
+        Scene[I]->SetActorHiddenInGame((I < PrimaryStageEnd) == Alternate);
+    UMaterialInterface *Material = Neutral ? NeutralMaterial.Get() : ColorsMaterial.Get();
+    for (auto *PropMesh : {Object.Get(), Lid.Get(), Foil.Get(), FoilLid.Get(), Receptacle.Get()})
+        if (PropMesh)
+            PropMesh->SetMaterial(0, Material);
+}
+
+bool AChildPlayMode::ReadAction()
+{
+    FString Line;
+    char C;
+    for (;;)
+    {
+        Line.Reset();
+        for (;;)
+        {
+            ssize_t N = recv(ClientFd, &C, 1, 0);
+            if (N < 0 && errno == EINTR)
+                continue;
+            if (N != 1 || Line.Len() > 64000)
+                return false;
+            if (C == '\n')
+                break;
+            Line.AppendChar(C);
+        }
+        if (!Line.StartsWith(TEXT("view ")))
+            break;
+        TArray<FString> Args;
+        Line.ParseIntoArrayWS(Args);
+        if (!ClientEpisode || Args.Num() != 4 || (Args[1] != PrimaryRoom && Args[1] != OtherRoom) ||
+            (Args[2] != "neutral" && Args[2] != "familiar"))
+            return false;
+        int Mask;
+        if (!LexTryParseString(Mask, *Args[3]) || Mask < 0 || Mask > 3 || (GeometryControl && Mask))
+            return false;
+        Views = Mask;
+        SelectStyle(Args[1] != PrimaryRoom, Args[2] == "neutral");
+        if (!SendPlay())
+            return false;
+    }
+    if (Line.StartsWith(TEXT("{")))
+    {
+        TSharedPtr<FJsonObject> S;
+        auto R = TJsonReaderFactory<>::Create(Line);
+        return FJsonSerializer::Deserialize(R, S) && S.IsValid() && ResetPlay(S);
+    }
+    TArray<FString> Tokens;
+    Line.ParseIntoArrayWS(Tokens);
+    const int Expected = Route.IsEmpty() ? 7 : 9;
+    if (Tokens.Num() != Expected + 1 || Tokens[0] != "step" || Success || WrongTarget || Decision >= Limit)
+        return false;
+    double A[9] = {};
+    for (int I = 0; I < Expected; ++I)
+        if (!LexTryParseString(A[I], *Tokens[I + 1]) || !FMath::IsFinite(A[I]))
+            return false;
+    const FVector D = FVector(A[0], A[1], A[2]).GetClampedToMaxSize(1.8);
+    FVector R = FVector(A[3], A[4], A[5]).GetClampedToMaxSize(12);
+    if (UseCrawlRig && (!D.IsNearlyZero() || !R.IsNearlyZero() || A[6] < .8))
+        HandRequested = true;
+    if (!R.IsNearlyZero())
+        WristRotation =
+            (FQuat(R.GetSafeNormal(), FMath::DegreesToRadians(R.Size())) * WristRotation).GetNormalized();
+    Aperture = FMath::Lerp(1.05, 6.0, FMath::Clamp(A[6], 0., 1.));
+    const FVector Centre = (RestTips[1] + RestTips[0]) * .5;
+    const FVector WristOffset = WristRotation.RotateVector(Centre - Wrist);
+    const FVector ToWrist = Hand + D - WristOffset - Shoulder;
+    const double L1 = FVector::Dist(Shoulder, Elbow), L2 = FVector::Dist(Elbow, Wrist);
+    Hand = Shoulder + ToWrist.GetClampedToSize(FMath::Abs(L1 - L2) + .001, L1 + L2 - .001) + WristOffset;
+    BaseSpeed = FMath::Clamp(A[7], -1., 1.) * (Route == "crawl" ? 18. : 32.);
+    TurnSpeed = FMath::Clamp(A[8], -1., 1.) * 65.;
+    ++Decision;
+    Remaining = 3;
+    Control();
+    return true;
+}
+
+void AChildPlayMode::Tick(float Dt)
+{
+    AGameModeBase::Tick(Dt);
+    if (!Ready)
+        return;
+    bool Okay = true;
+    if (ClientEpisode)
+    {
+        if (Warmup)
+        {
+            --Warmup;
+            if (!Warmup)
+            {
+                InitialBody = LastBody = Object->GetComponentLocation();
+            }
+        }
+        else
+        {
+            ++Step;
+            --Remaining;
+            Measure();
+        }
+        if ((Warmup || Remaining > 0) && !Success && !WrongTarget)
+        {
+            Control();
+            return;
+        }
+        Okay = SendPlay();
+    }
+    if (!Okay || !ReadAction())
+    {
+        Ready = false;
+        shutdown(ClientFd, SHUT_RDWR);
+        FPlatformMisc::RequestExit(false);
+    }
+}

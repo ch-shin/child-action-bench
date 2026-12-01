@@ -1,0 +1,20 @@
+{
+  "processed": {
+    "babyview": 400,
+    "web-dinov2": 400,
+    "random": 400,
+    "rgb": 400
+  },
+  "execution": {
+    "host": "della-i23g1",
+    "slurm": {
+      "job_id": "18734594",
+      "array_job_id": null,
+      "array_task_id": null,
+      "job_partition": "ailab",
+      "job_account": "ailab-c-brenden"
+    },
+    "gpu": "NVIDIA H200",
+    "uuid": "c25da7b3-fd94-f61c-4010-def0b8ef6336"
+  }
+}

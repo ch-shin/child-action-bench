@@ -1,0 +1,115 @@
+% Build from the project root with xelatex child_view_to_action_research_plan.tex (twice).
+% The illustration is the native Unreal pilot output and is stored in the project.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.82in,right=.82in,top=.86in,bottom=.79in,headheight=16pt,headsep=17pt,footskip=27pt]{geometry}
+\usepackage{fontspec,graphicx,xcolor,tabularx,booktabs,array,fancyhdr,hyperref}
+\IfFontExistsTF{Georgia}{\setmainfont{Georgia}}{\setmainfont{TeX Gyre Pagella}}
+\IfFontExistsTF{DejaVu Sans}{\setsansfont[Scale=.92]{DejaVu Sans}}{\setsansfont{TeX Gyre Heros}}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont[Scale=.82]{DejaVu Sans Mono}}{\setmonofont[Scale=.86]{Latin Modern Mono}}
+\definecolor{ink}{HTML}{192B31}
+\definecolor{teal}{HTML}{00645F}
+\definecolor{quiet}{HTML}{486067}
+\definecolor{tint}{HTML}{EAF3F0}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Child-View AI},pdftitle={From Seeing to Acting},pdfsubject={Research plan for a child-view action benchmark in Unreal Engine}}
+\urlstyle{tt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{quiet}Child-View AI\enspace/\enspace Paper 1}
+\fancyhead[R]{\sffamily\small\color{quiet}Research plan\enspace·\enspace 30 November 2026}
+\fancyfoot[L]{\sffamily\small\color{quiet}From Seeing to Acting}
+\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\pagetitle}[1]{\par{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\subhead}[1]{\par\addvspace{7pt}{\sffamily\bfseries\fontsize{14}{17}\selectfont\color{teal}#1\par}\nobreak\vspace{-2pt}}
+\newcommand{\key}[1]{\textsf{\textbf{#1}}}
+\newcommand{\smallnote}[1]{{\sffamily\fontsize{9.1}{11.3}\selectfont\color{quiet}#1\par}}
+\newcommand{\panel}[1]{\par\addvspace{4pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}\raggedright\sffamily #1\par\vspace{3pt}}}\par}
+\raggedbottom
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{36}{40}\selectfont From Seeing to Acting\par}
+{\sffamily\fontsize{15}{19}\selectfont A controlled child-view action benchmark in Unreal Engine\par}
+\panel{\key{Research question}\enspace Do frozen visual representations learned from children’s everyday experience help a policy acquire physical interaction skills from fewer demonstrations? How does the answer depend on viewpoint, object appearance and surroundings?}
+
+The simulator advances one Unreal Engine 5.8.3 Chaos world in response to an external policy. Blender supplies posed body geometry. The head and fixed cameras observe the same interaction. The simulator supplies motor supervision, contact events and scored outcomes. BabyView contributes visual pretraining and evidence for the situations to model.
+
+\begin{center}
+\includegraphics[width=\linewidth]{pilot/unreal/results/benchmark_v2/overview.jpg}
+\end{center}
+\smallnote{Unreal captures from the development catalog. Each pair shows the child camera and an external camera at the same instant. The last two pairs begin outside arm’s reach.}
+
+\subhead{Scope of the release}
+The catalog contains 28 stationary skill–situation pairs across seven situations and four separate approach scenarios. The core experiment uses floor play, high-chair play and a low table. The other situations test contextual generalization. The controlled comparison holds the hand controller constant. Compared with the original Panda-arm proposal, the child rig changes the interpretation of the embodiment. Human validation of camera fidelity and situations precedes any developmental claim.
+
+\smallnote{Open \texttt{pilot/unreal/results/benchmark\_v2/index.html} for recordings, goal cues and native episode logs. The November 29 seated-pilot design and the original six-page proposal remain available in the project archive.}
+
+\newpage
+\pagetitle{What the agent can do}
+\begin{tabularx}{\linewidth}{@{}L{.15\linewidth}Y@{}}
+\toprule
+\key{Skill} & \key{Objective success predicate}\\
+\midrule
+Reach & Designated index centre within 1.05 cm of the target collision surface for two consecutive physics ticks.\\
+Lift & Opposing thumb and index contacts establish a grasp. The lowest collision point rises at least 5 cm from its settled height while held for 15 ticks.\\
+Push & Accumulate at least 1 cm of goal-directed contact displacement. Release the object and keep the entire collision geometry stable in the marked goal for 15 ticks.\\
+Place & Lift and release the target. Its whole collision geometry fits inside the receptacle, rests near the cavity floor and stays stable for 15 ticks.\\
+Open & Following target contact or grasp, a rigid lid on a physical hinge remains at or above 60 degrees for 15 ticks.\\
+\bottomrule
+\end{tabularx}
+
+\subhead{One controller across visual conditions}
+Each decision commands a body-relative translation up to 1.8 cm, a wrist rotation vector up to 12 degrees, and an absolute grip aperture. The native simulator advances up to three 30 Hz ticks per decision. Stable objects move below 1 cm/s and rotate below 18 degrees/s. The rig uses a contact-qualified, force-limited assisted grip for rigid objects. Each reset places the cued target and foil in randomized slots. A wrong-first foil contact ends the trial. The scorer uses native rigid-body state.
+
+\subhead{Stationary and approach tasks}
+Floor, high-chair and low-table scenes support all five skills. The shelf supports reach, lift, place and open. The book nook supports reach, lift and place. The patio supports reach, lift, push and place. The stroller supports reach and lift. Scoring eligibility is established separately for each asset and situation.
+
+The crawl-to-floor and walk-to-shelf scenarios start 60–120 cm from the workspace. The policy controls forward speed and heading as well as the hand. Reaching or lifting succeeds only after the agent has stopped within arm’s reach. The native base is kinematic and the gait procedural. Report these longer-horizon results separately from stationary manipulation.
+
+\subhead{A check on every scorer}
+Run 100 engineering starts per asset–scenario pair. Require at least 95 expert successes and a separate action replay that reproduces event timing and geometry within tolerance. Inspect nonqualifying pairs and negative controls. Check target and goal visibility using depth silhouettes at the encoder input resolution. Keep failed trials alongside successes.
+
+\newpage
+\pagetitle{Separate the visual shifts}
+For each core situation and skill, render two finishes, two cameras and two rooms. This gives eight visual observations per state and 120 core cells overall. The same world can pause at each decision, switch the visible room and finish, capture both cameras and resume. All conditions share the action stream, contact history and success label. Independent closed-loop policies receive the same reset IDs and may choose different actions.
+
+\begin{tabularx}{\linewidth}{@{}L{.18\linewidth}YY@{}}
+\toprule
+\key{Factor} & \key{Reference} & \key{Child-inspired condition}\\
+\midrule
+Camera & Conventional fixed view of the workspace. & Low camera on the posed body with modest reset jitter.\\
+Object finish & Neutral surface on the task mesh. & Authored finish or scan colour on the identical mesh and collision.\\
+Room & Minimally furnished work area. & Furnished room and visual distractors around the same physical workspace.\\
+\bottomrule
+\end{tabularx}
+
+\subhead{Geometry and object identity}
+The asset catalog has 15 categories and 60 variants. It includes 14 Google Scanned Objects meshes, plus authored rigid props, hollow receptacles and hinged containers. Cuboid and cylinder controls provide simple reference geometries. A geometry change can alter physical difficulty, so it receives a new expert check. Each mesh records its lineage. Procedural variants of a shared design remain related even when shape or dimensions differ. \href{https://scanned-objects.google-research.com/}{Google Scanned Objects}
+
+\subhead{Transfer splits}
+Two instances per ordinary category supply training assets. Variant 2 supplies a development asset and variant 3 a held-out instance. A stricter family split retains only assets with training-disjoint source lineages. Animal figures, bins and cases provide novel target, receptacle and lid categories. Training uses layout IDs 0 and 1, development uses 2, and the layout test uses 3. Evaluate fresh-start, instance, independent-family, category and layout transfer separately. Freeze the eligible identities and common reset IDs before fitting confirmatory policies.
+
+\subhead{Observations}
+Each camera produces 384 by 288 RGB at a 90-degree horizontal field of view. Preserve aspect ratio at 224 by 168 and pad to the encoder’s 224-square input. A goal thumbnail identifies the object. Twelve proprioceptive values describe the hand and base. Privileged object coordinates stay on the expert and evaluator side of the interface.
+
+\newpage
+\pagetitle{Validate the situation and the experiment}
+The restricted touch/social annotations yield 580,967 candidate active-hand clips from 51 children. Floor/toy language matches 143,416 clips across 50 children. High-chair and feeding-object language matches 19,323 across 40. Explicit wearer-standing and table language matches 801 across 37. The corresponding shelf count is 556 across 32. These overlapping caption matches identify candidates for review. Sampling and reporting also weight children equally. \href{https://babyview-project.github.io/dataset/}{BabyView}
+
+Two reviewers receive the same 40 candidate clips per situation in independent orders. Code who acts, posture/support, object reachability and camera visibility. Record agreement and per-situation acceptance before adjudication. Review the simulated cameras separately for scale, framing, occlusion, hand shape and lighting. Keep source clips and identifying paths in the authorized private workspace. A poor match limits the population or removes the situation from the confirmatory set.
+
+\subhead{Frozen encoders and common policies}
+The released BabyView DINOv3 ViT-B/16 was trained from scratch on approximately 9.7 million frames at 1 fps, for 200,000 updates with batch size 512. Freeze it and train a common action head on expert demonstrations. Use architecture-matched web DINOv3 when authorized, web DINOv2 as a secondary reference, and random, RGB, proprioception-only and privileged-state controls. A comparison of released checkpoints measures their transfer under their respective training histories. An attribution to childhood experience requires separately matched child, adult-egocentric and generic training data and compute. \href{https://huggingface.co/mcxfrank/babyview-dino-vitb16}{BabyView model card}
+
+\subhead{Outcomes and release gates}
+For each skill use nested budgets of 5, 10, 25, 50 and 100 demonstrations, balanced as closely as possible across the three core situations. Use three policy seeds, the same demonstration IDs, a common readout, 400 updates and shared unseen reset IDs. Report closed-loop success, per-policy intervals, paired encoder differences, camera, finish and room interactions, and area under the log-budget learning curve. Preserve any ceilings, failures and cross-renderer differences.
+
+The published v1 pilot supplies historical learned-policy results for reach and push. V2 currently supplies the interactive catalog, expert validation, matched captures and the deferred training pipeline. Freeze the v2 scorer, asset allowlists, cameras, held-out starts and human review decisions before reporting model comparisons. The project’s Lambda ceiling is US\$100. V2 engineering used Della.
+
+\smallnote{Implementation, reproduction commands and audit files are linked from \texttt{pilot/unreal/benchmark\_v2/README.md}. The frozen v1 report remains under \texttt{pilot/unreal/results/benchmark\_v1/}.}
+\end{document}

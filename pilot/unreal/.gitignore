@@ -1,0 +1,10 @@
+/Binaries/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+__pycache__/
+/benchmark_data/*/models/feature-cache/
+/results/benchmark_v1/**/.locks/
+/results/benchmark_v1/**/*.partial
+
+/results/benchmark_v2/**/.locks/

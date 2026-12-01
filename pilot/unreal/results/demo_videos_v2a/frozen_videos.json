@@ -1,0 +1,242 @@
+[
+  {
+    "file": "demo_01_task_demonstrations.mp4",
+    "title": "The eight core tasks",
+    "fps": 15,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "duration_seconds": 21.933333333333334,
+    "frame_count": 329,
+    "sha256": "ce1bd79cd1cfc580f46e4beeeb3928f6dd51ebc59a1fc33d77a4f1b5f3e8c7a6",
+    "preview_frame": 226,
+    "clips": [
+      {
+        "scenario": "floor/reach",
+        "split": "train",
+        "start_seed": 37,
+        "policy_seed": null,
+        "mode": "expert",
+        "asset": "ring_0",
+        "source": "frozen_expert_capture",
+        "saved_replay_verified": true,
+        "captures": [
+          {
+            "path": "pilot/unreal/benchmark_data/v2a/demos/floor/reach/37/playroom-familiar.npz",
+            "sha256": "50736cf9674d0cbec2b553491e11a8b1721e066c2fad13cb72dc1ef79fb704ff"
+          }
+        ],
+        "terminal_tick": 26,
+        "last_captured_tick": 24,
+        "outcome": "Success",
+        "exact_same_ticks": true,
+        "first_frame": 0,
+        "last_frame": 23
+      },
+      {
+        "scenario": "floor/lift",
+        "split": "train",
+        "start_seed": 43,
+        "policy_seed": null,
+        "mode": "expert",
+        "asset": "ring_1",
+        "source": "frozen_expert_capture",
+        "saved_replay_verified": true,
+        "captures": [
+          {
+            "path": "pilot/unreal/benchmark_data/v2a/demos/floor/lift/43/playroom-familiar.npz",
+            "sha256": "2579c3e84242a7bd32a544ffd74b0081b6e1fa665af7fa8d3d8d3209de3522cb"
+          }
+        ],
+        "terminal_tick": 67,
+        "last_captured_tick": 66,
+        "outcome": "Success",
+        "exact_same_ticks": true,
+        "first_frame": 24,
+        "last_frame": 61
+      },
+      {
+        "scenario": "floor/push",
+        "split": "train",
+        "start_seed": 94,
+        "policy_seed": null,
+        "mode": "expert",
+        "asset": "block_0",
+        "source": "frozen_expert_capture",
+        "saved_replay_verified": true,
+        "captures": [
+          {
+            "path": "pilot/unreal/benchmark_data/v2a/demos/floor/push/94/playroom-familiar.npz",
+            "sha256": "971190f9e5dcf51305303ebd7b6f0ae4eb3d6034d4cc2a68f0f4a0481d6b1519"
+          }
+        ],
+        "terminal_tick": 125,
+        "last_captured_tick": 123,
+        "outcome": "Success",
+        "exact_same_ticks": true,
+        "first_frame": 62,
+        "last_frame": 118
+      },
+      {
+        "scenario": "floor/open",
+        "split": "train",
+        "start_seed": 1,
+        "policy_seed": null,
+        "mode": "expert",
+        "asset": "snackbox_0",
+        "source": "frozen_expert_capture",
+        "saved_replay_verified": true,
+        "captures": [
+          {
+            "path": "pilot/unreal/benchmark_data/v2a/demos/floor/open/1/playroom-familiar.npz",
+            "sha256": "da6e528bad6fb83b6a962c256abd0a23770f725bdf9d782d98a1b7b2542337c6"
+          }
+        ],
+        "terminal_tick": 84,
+        "last_captured_tick": 81,
+        "outcome": "Success",
+        "exact_same_ticks": true,
+        "first_frame": 119,
+        "last_frame": 161
+      },
+      {
+        "scenario": "highchair/reach",
+        "split": "train",
+        "start_seed": 68,
+        "policy_seed": null,
+        "mode": "expert",
+        "asset": "spoon_0",
+        "source": "frozen_expert_capture",
+        "saved_replay_verified": true,
+        "captures": [
+          {
+            "path": "pilot/unreal/benchmark_data/v2a/demos/highchair/reach/68/playroom-familiar.npz",
+            "sha256": "ee2845a45d55939ab506c5418421b2f51281120b250d759e9034a15158f7e906"
+          }
+        ],
+        "terminal_tick": 30,
+        "last_captured_tick": 27,
+        "outcome": "Success",
+        "exact_same_ticks": true,
+        "first_frame": 162,
+        "last_frame": 186
+      },
+      {
+        "scenario": "highchair/lift",
+        "split": "train",
+        "start_seed": 67,
+        "policy_seed": null,
+        "mode": "expert",
+        "asset": "cup_1",
+        "source": "frozen_expert_capture",
+        "saved_replay_verified": true,
+        "captures": [
+          {
+            "path": "pilot/unreal/benchmark_data/v2a/demos/highchair/lift/67/playroom-familiar.npz",
+            "sha256": "e326dec3650199b9d129c53c7fb97fce6cb2cd6ac2069f397e9b9167b5909ab0"
+          }
+        ],
+        "terminal_tick": 73,
+        "last_captured_tick": 72,
+        "outcome": "Success",
+        "exact_same_ticks": true,
+        "first_frame": 187,
+        "last_frame": 226
+      },
+      {
+        "scenario": "highchair/push",
+        "split": "train",
+        "start_seed": 261,
+        "policy_seed": null,
+        "mode": "expert",
+        "asset": "spoon_0",
+        "source": "frozen_expert_capture",
+        "saved_replay_verified": true,
+        "captures": [
+          {
+            "path": "pilot/unreal/benchmark_data/v2a/demos/highchair/push/261/playroom-familiar.npz",
+            "sha256": "8bdac595dc4aad8167209e4b98aec323d05749aad1b6592578c81d299ee82ff1"
+          }
+        ],
+        "terminal_tick": 130,
+        "last_captured_tick": 129,
+        "outcome": "Success",
+        "exact_same_ticks": true,
+        "first_frame": 227,
+        "last_frame": 285
+      },
+      {
+        "scenario": "highchair/open",
+        "split": "train",
+        "start_seed": 52,
+        "policy_seed": null,
+        "mode": "expert",
+        "asset": "snackbox_1",
+        "source": "frozen_expert_capture",
+        "saved_replay_verified": true,
+        "captures": [
+          {
+            "path": "pilot/unreal/benchmark_data/v2a/demos/highchair/open/52/playroom-familiar.npz",
+            "sha256": "0e18204e11e931bb4fe6c134d062da862b10fbbd13af0e6a51fb533a00253078"
+          }
+        ],
+        "terminal_tick": 84,
+        "last_captured_tick": 81,
+        "outcome": "Success",
+        "exact_same_ticks": true,
+        "first_frame": 286,
+        "last_frame": 328
+      }
+    ]
+  },
+  {
+    "file": "demo_02_visual_factorial_cells.mp4",
+    "title": "Same-tick visual factorial",
+    "fps": 15,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "duration_seconds": 3.8,
+    "frame_count": 57,
+    "sha256": "450923e6ca9f4ff08786ab5ce5a89333e0821423cf04cf9f5ec9a2be7b4900b7",
+    "preview_frame": 56,
+    "clips": [
+      {
+        "scenario": "floor/push",
+        "split": "train",
+        "start_seed": 94,
+        "policy_seed": null,
+        "mode": "expert",
+        "asset": "block_0",
+        "source": "frozen_expert_capture",
+        "saved_replay_verified": true,
+        "captures": [
+          {
+            "path": "pilot/unreal/benchmark_data/v2a/demos/floor/push/94/plain-neutral.npz",
+            "sha256": "e4bd523dba9c83f8104d9449ae986887b37648061d4b8ce61e67e1a49fced434"
+          },
+          {
+            "path": "pilot/unreal/benchmark_data/v2a/demos/floor/push/94/plain-familiar.npz",
+            "sha256": "5a25fd2362e3f2d8386e0521f571ad92848961982d25f06cb5f56da13fd5ebe5"
+          },
+          {
+            "path": "pilot/unreal/benchmark_data/v2a/demos/floor/push/94/playroom-neutral.npz",
+            "sha256": "531ee7b27745069c60f2dda1e8831823fb916b4bc8df58a32f546d561c8494ea"
+          },
+          {
+            "path": "pilot/unreal/benchmark_data/v2a/demos/floor/push/94/playroom-familiar.npz",
+            "sha256": "971190f9e5dcf51305303ebd7b6f0ae4eb3d6034d4cc2a68f0f4a0481d6b1519"
+          }
+        ],
+        "terminal_tick": 125,
+        "last_captured_tick": 123,
+        "outcome": "Success",
+        "exact_same_ticks": true,
+        "first_frame": 0,
+        "last_frame": 56
+      }
+    ]
+  }
+]

@@ -1,0 +1,148 @@
+{
+  "gate": "18732863",
+  "attempts": [
+    {
+      "gate": "18732863"
+    },
+    {
+      "probes": "18733030"
+    },
+    {
+      "probes": "18733284"
+    }
+  ],
+  "gate_requested_walltime": "01:01:00",
+  "gate_time_min": "00:20:00",
+  "gate_process_timeout": "00:20:00",
+  "probes": "18733284",
+  "scope": "full",
+  "demo_selection": "historical",
+  "production": [
+    {
+      "generation": 0,
+      "plan": {
+        "cache-missing": {
+          "entries": 1600
+        },
+        "probes-full": {},
+        "fit-gpu": {
+          "path": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/plans/wave-0/fit-gpu.json",
+          "tasks": 68,
+          "policies": 408
+        },
+        "fit-cpu": {
+          "path": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/plans/wave-0/fit-cpu.json",
+          "tasks": 24,
+          "policies": 192
+        },
+        "rollouts-8ab": {
+          "path": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/plans/wave-0/rollouts-8ab.json",
+          "tasks": 112,
+          "policies": 672
+        },
+        "rollouts-cpu-efficiency": {
+          "path": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/plans/wave-0/rollouts-cpu-efficiency.json",
+          "tasks": 64,
+          "policies": 192
+        },
+        "rollouts-cpu-transfer": {
+          "path": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/plans/wave-0/rollouts-cpu-transfer.json",
+          "tasks": 48,
+          "policies": 144
+        },
+        "rollouts-8d": {
+          "path": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/plans/wave-0/rollouts-8d.json",
+          "tasks": 8,
+          "policies": 48
+        }
+      },
+      "jobs": {
+        "cache-missing": "18734594",
+        "fit-gpu": "18734595",
+        "fit-cpu": "18734596",
+        "rollouts-cpu-transfer": "18734597",
+        "rollouts-cpu-efficiency": "18734598",
+        "probes-full": "18734599",
+        "rollouts-8d": "18734600",
+        "rollouts-8ab": "18734601",
+        "finish": "18734602"
+      },
+      "missing_policies": 1056,
+      "exclusions": [
+        "della-i19g[1-3]",
+        "della-i20g[1-3]",
+        "della-i21g1",
+        "della-i22g2"
+      ],
+      "retries_remaining": 3
+    },
+    {
+      "generation": 1,
+      "plan": {
+        "rollouts-8ab": {
+          "path": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/plans/wave-1/rollouts-8ab.json",
+          "tasks": 112,
+          "policies": 672
+        },
+        "rollouts-cpu-efficiency": {
+          "path": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/plans/wave-1/rollouts-cpu-efficiency.json",
+          "tasks": 64,
+          "policies": 192
+        },
+        "rollouts-cpu-transfer": {
+          "path": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/plans/wave-1/rollouts-cpu-transfer.json",
+          "tasks": 48,
+          "policies": 144
+        },
+        "rollouts-8d": {
+          "path": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/plans/wave-1/rollouts-8d.json",
+          "tasks": 8,
+          "policies": 48
+        }
+      },
+      "jobs": {
+        "rollouts-cpu-transfer": "18737623",
+        "rollouts-cpu-efficiency": "18737624",
+        "rollouts-8d": "18737625",
+        "rollouts-8ab": "18737626",
+        "finish": "18737627"
+      },
+      "missing_policies": 1056,
+      "exclusions": [
+        "della-i19g[1-3]",
+        "della-i20g[1-3]",
+        "della-i21g1",
+        "della-i22g2"
+      ],
+      "retries_remaining": 2
+    },
+    {
+      "generation": 2,
+      "plan": {
+        "rollouts-8ab": {
+          "path": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/plans/wave-2/rollouts-8ab.json",
+          "tasks": 5,
+          "policies": 27
+        },
+        "rollouts-cpu-transfer": {
+          "path": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/efficiency_transfer_v2a/plans/wave-2/rollouts-cpu-transfer.json",
+          "tasks": 30,
+          "policies": 90
+        }
+      },
+      "jobs": {
+        "rollouts-cpu-transfer": "18745293",
+        "rollouts-8ab": "18745294",
+        "finish": "18745295"
+      },
+      "missing_policies": 117,
+      "exclusions": [
+        "della-i19g[1-3]",
+        "della-i20g[1-3]",
+        "della-i21g1",
+        "della-i22g2"
+      ],
+      "retries_remaining": 1
+    }
+  ]
+}

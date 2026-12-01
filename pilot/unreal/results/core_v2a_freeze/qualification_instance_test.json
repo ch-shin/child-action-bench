@@ -1,0 +1,269 @@
+{
+  "split": "instance_test",
+  "starts": [
+    64500,
+    64599
+  ],
+  "replay_seeds": [
+    64500,
+    64501,
+    64502,
+    64503,
+    64504
+  ],
+  "checked": 25,
+  "expected": 25,
+  "passed": 21,
+  "pairs": [
+    {
+      "scenario": "floor/reach",
+      "asset": "block_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/floor_reach/block_3.json"
+    },
+    {
+      "scenario": "floor/reach",
+      "asset": "vehicle_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/floor_reach/vehicle_3.json"
+    },
+    {
+      "scenario": "floor/reach",
+      "asset": "ring_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/floor_reach/ring_3.json"
+    },
+    {
+      "scenario": "floor/reach",
+      "asset": "rattle_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/floor_reach/rattle_3.json"
+    },
+    {
+      "scenario": "floor/lift",
+      "asset": "block_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/floor_lift/block_3.json"
+    },
+    {
+      "scenario": "floor/lift",
+      "asset": "vehicle_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/floor_lift/vehicle_3.json"
+    },
+    {
+      "scenario": "floor/lift",
+      "asset": "ring_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/floor_lift/ring_3.json"
+    },
+    {
+      "scenario": "floor/lift",
+      "asset": "rattle_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/floor_lift/rattle_3.json"
+    },
+    {
+      "scenario": "floor/push",
+      "asset": "block_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/floor_push/block_3.json"
+    },
+    {
+      "scenario": "floor/push",
+      "asset": "vehicle_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/floor_push/vehicle_3.json"
+    },
+    {
+      "scenario": "floor/push",
+      "asset": "ring_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/floor_push/ring_3.json"
+    },
+    {
+      "scenario": "floor/push",
+      "asset": "rattle_3",
+      "successes": 76,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": false,
+      "evidence": "runtime/pairs/instance_test/floor_push/rattle_3.json"
+    },
+    {
+      "scenario": "floor/open",
+      "asset": "chest_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/floor_open/chest_3.json"
+    },
+    {
+      "scenario": "floor/open",
+      "asset": "snackbox_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/floor_open/snackbox_3.json"
+    },
+    {
+      "scenario": "highchair/reach",
+      "asset": "cup_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/highchair_reach/cup_3.json"
+    },
+    {
+      "scenario": "highchair/reach",
+      "asset": "spoon_3",
+      "successes": 95,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/highchair_reach/spoon_3.json"
+    },
+    {
+      "scenario": "highchair/reach",
+      "asset": "plate_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/highchair_reach/plate_3.json"
+    },
+    {
+      "scenario": "highchair/reach",
+      "asset": "bowl_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/highchair_reach/bowl_3.json"
+    },
+    {
+      "scenario": "highchair/lift",
+      "asset": "cup_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/highchair_lift/cup_3.json"
+    },
+    {
+      "scenario": "highchair/lift",
+      "asset": "spoon_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/highchair_lift/spoon_3.json"
+    },
+    {
+      "scenario": "highchair/push",
+      "asset": "cup_3",
+      "successes": 91,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": false,
+      "evidence": "runtime/pairs/instance_test/highchair_push/cup_3.json"
+    },
+    {
+      "scenario": "highchair/push",
+      "asset": "spoon_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/highchair_push/spoon_3.json"
+    },
+    {
+      "scenario": "highchair/push",
+      "asset": "plate_3",
+      "successes": 70,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": false,
+      "evidence": "runtime/pairs/instance_test/highchair_push/plate_3.json"
+    },
+    {
+      "scenario": "highchair/push",
+      "asset": "bowl_3",
+      "successes": 56,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": false,
+      "evidence": "runtime/pairs/instance_test/highchair_push/bowl_3.json"
+    },
+    {
+      "scenario": "highchair/open",
+      "asset": "snackbox_3",
+      "successes": 100,
+      "attempts": 100,
+      "replay_passes": 5,
+      "replay_ok": true,
+      "expert_gate": true,
+      "evidence": "runtime/pairs/instance_test/highchair_open/snackbox_3.json"
+    }
+  ]
+}

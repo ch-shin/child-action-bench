@@ -1,0 +1,225 @@
+{
+  "host": "della-h12n16",
+  "slurm_job_id": "18712671",
+  "python": "/home/cs1095/.conda/envs/dinov3/bin/python",
+  "python_version": "3.12.12",
+  "torch": "2.10.0+cu130",
+  "torch_compiled_cuda": "13.0",
+  "transformers": "5.2.0",
+  "huggingface_hub": "1.4.0",
+  "dinov3_model_class": "DINOv3ViTModel",
+  "device": "cpu",
+  "local_files_only": true,
+  "hf_hub_offline": true,
+  "loaded_modules": [
+    "anaconda3/2025.12"
+  ],
+  "python_environments": {
+    "/home/cs1095/.conda/envs/UMA/bin/python": {
+      "python": "3.10.19",
+      "torch": null,
+      "transformers": null,
+      "huggingface-hub": null
+    },
+    "/home/cs1095/.conda/envs/dinov2/bin/python": {
+      "python": "3.9.25",
+      "torch": "2.0.0+cu117",
+      "transformers": "4.57.6",
+      "huggingface-hub": "0.36.2"
+    },
+    "/home/cs1095/.conda/envs/dinov3/bin/python": {
+      "python": "3.12.12",
+      "torch": "2.10.0+cu130",
+      "transformers": "5.2.0",
+      "huggingface-hub": "1.4.0"
+    },
+    "/home/cs1095/.conda/envs/lbs/bin/python": {
+      "python": "3.10.19",
+      "torch": "2.5.1",
+      "transformers": "4.45.2",
+      "huggingface-hub": "0.36.2"
+    },
+    "/home/cs1095/.conda/envs/nanochat/bin/python": {
+      "python": "3.10.19",
+      "torch": "2.9.1+cu128",
+      "transformers": "5.1.0",
+      "huggingface-hub": "1.4.1"
+    },
+    "/home/cs1095/.conda/envs/torch-env/bin/python": {
+      "python": "3.12.12",
+      "torch": "2.10.0+cu130",
+      "transformers": "5.2.0",
+      "huggingface-hub": "1.4.0"
+    },
+    "/scratch/gpfs/BRENDEN/changho/egogen/.venv/bin/python": {
+      "python": "3.11.16",
+      "torch": null,
+      "transformers": null,
+      "huggingface-hub": "0.36.2"
+    },
+    "/usr/licensed/anaconda3/2025.12/bin/python": {
+      "python": "3.13.9",
+      "torch": null,
+      "transformers": null,
+      "huggingface-hub": "1.5.0"
+    }
+  },
+  "input_shape": [
+    2,
+    168,
+    224,
+    3
+  ],
+  "modes": {
+    "babyview": {
+      "repo": "mcxfrank/babyview-dino-vitb16",
+      "requested_revision_sha1": "48d3c73ccaedcc4d63d3ec5945197994459fd211",
+      "cached_revision_sha1": "48d3c73ccaedcc4d63d3ec5945197994459fd211",
+      "snapshot": "/scratch/gpfs/BRENDEN/changho/hf_home/hub/models--mcxfrank--babyview-dino-vitb16/snapshots/48d3c73ccaedcc4d63d3ec5945197994459fd211",
+      "weights": "checkpoint",
+      "expected_shape": [
+        2,
+        768,
+        8,
+        8
+      ],
+      "available_offline": true,
+      "visible_cached_revisions_sha1": [
+        "48d3c73ccaedcc4d63d3ec5945197994459fd211"
+      ],
+      "output_shape": [
+        2,
+        768,
+        8,
+        8
+      ],
+      "finite": true,
+      "frozen_eval": true,
+      "status": "pass"
+    },
+    "web-dinov3": {
+      "repo": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+      "requested_revision_sha1": "5931719e67bbdb9737e363e781fb0c67687896bc",
+      "cached_revision_sha1": null,
+      "snapshot": null,
+      "weights": "checkpoint",
+      "expected_shape": [
+        2,
+        768,
+        8,
+        8
+      ],
+      "available_offline": false,
+      "snapshot_lookup_error_type": "LocalEntryNotFoundError",
+      "status": "pinned_snapshot_unavailable",
+      "features_error_type": "LocalEntryNotFoundError"
+    },
+    "web-dinov2": {
+      "repo": "facebook/dinov2-base",
+      "requested_revision_sha1": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+      "cached_revision_sha1": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+      "snapshot": "/scratch/gpfs/BRENDEN/changho/hf_home/hub/models--facebook--dinov2-base/snapshots/f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+      "weights": "checkpoint",
+      "expected_shape": [
+        2,
+        768,
+        8,
+        8
+      ],
+      "available_offline": true,
+      "visible_cached_revisions_sha1": [
+        "f9e44c814b77203eaa57a6bdbbd535f21ede1415"
+      ],
+      "output_shape": [
+        2,
+        768,
+        8,
+        8
+      ],
+      "finite": true,
+      "frozen_eval": true,
+      "status": "pass"
+    },
+    "random": {
+      "repo": "mcxfrank/babyview-dino-vitb16",
+      "requested_revision_sha1": "48d3c73ccaedcc4d63d3ec5945197994459fd211",
+      "cached_revision_sha1": "48d3c73ccaedcc4d63d3ec5945197994459fd211",
+      "snapshot": "/scratch/gpfs/BRENDEN/changho/hf_home/hub/models--mcxfrank--babyview-dino-vitb16/snapshots/48d3c73ccaedcc4d63d3ec5945197994459fd211",
+      "weights": "random_seed_191",
+      "expected_shape": [
+        2,
+        768,
+        8,
+        8
+      ],
+      "available_offline": true,
+      "visible_cached_revisions_sha1": [
+        "48d3c73ccaedcc4d63d3ec5945197994459fd211"
+      ],
+      "output_shape": [
+        2,
+        768,
+        8,
+        8
+      ],
+      "finite": true,
+      "frozen_eval": true,
+      "status": "pass"
+    },
+    "rgb": {
+      "repo": null,
+      "requested_revision_sha1": null,
+      "cached_revision_sha1": null,
+      "snapshot": null,
+      "weights": "none",
+      "expected_shape": [
+        2,
+        3,
+        8,
+        8
+      ],
+      "available_offline": true,
+      "output_shape": [
+        2,
+        3,
+        8,
+        8
+      ],
+      "finite": true,
+      "frozen_eval": true,
+      "status": "pass"
+    }
+  },
+  "huggingface_cache": {
+    "effective_hub": "/scratch/gpfs/BRENDEN/changho/hf_home/hub",
+    "inspected_hubs": [
+      "/home/cs1095/.cache/huggingface/hub",
+      "/scratch/gpfs/BRENDEN/changho/hf_home/hub"
+    ],
+    "token_file_present": false,
+    "stored_tokens_file_present": false,
+    "token_environment_variable_present": true,
+    "dinov3_snapshots": [
+      {
+        "repo": "mcxfrank/babyview-dino-vitb16",
+        "revision": "48d3c73ccaedcc4d63d3ec5945197994459fd211",
+        "model_type": "dinov3_vit",
+        "config_present": true,
+        "weight_files": [
+          "model.safetensors"
+        ],
+        "snapshot": "/home/cs1095/.cache/huggingface/hub/models--mcxfrank--babyview-dino-vitb16/snapshots/48d3c73ccaedcc4d63d3ec5945197994459fd211"
+      },
+      {
+        "repo": "mcxfrank/babyview-dino-vitb16",
+        "revision": "48d3c73ccaedcc4d63d3ec5945197994459fd211",
+        "model_type": "dinov3_vit",
+        "config_present": true,
+        "weight_files": [
+          "model.safetensors"
+        ],
+        "snapshot": "/scratch/gpfs/BRENDEN/changho/hf_home/hub/models--mcxfrank--babyview-dino-vitb16/snapshots/48d3c73ccaedcc4d63d3ec5945197994459fd211"
+      }
+    ]
+  }
+}

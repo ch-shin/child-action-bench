@@ -1,0 +1,66 @@
+{
+  "verified": true,
+  "cases": [
+    {
+      "controller": "policy",
+      "mode": "babyview",
+      "cue_regime": "studio",
+      "seed": 100000,
+      "reset_tick": 0,
+      "observe_tick": 0,
+      "step_tick": 6,
+      "status": "Playing",
+      "http_status": 200
+    },
+    {
+      "controller": "policy",
+      "mode": "babyview",
+      "cue_regime": "in_scene",
+      "seed": 100000,
+      "reset_tick": 0,
+      "observe_tick": 0,
+      "step_tick": 6,
+      "status": "Playing",
+      "http_status": 200
+    },
+    {
+      "controller": "policy",
+      "mode": "web-dinov3",
+      "cue_regime": "studio",
+      "seed": 100000,
+      "reset_tick": 0,
+      "observe_tick": 0,
+      "step_tick": 6,
+      "status": "Playing",
+      "http_status": 200
+    },
+    {
+      "controller": "expert",
+      "mode": null,
+      "cue_regime": "studio",
+      "seed": 100000,
+      "reset_tick": 0,
+      "observe_tick": 0,
+      "step_tick": 3,
+      "status": "Playing",
+      "http_status": 200
+    },
+    {
+      "controller": "human",
+      "mode": null,
+      "cue_regime": "studio",
+      "seed": 100000,
+      "reset_tick": 0,
+      "observe_tick": 0,
+      "step_tick": 3,
+      "status": "Playing",
+      "http_status": 200
+    }
+  ],
+  "node": "della-i24g1",
+  "gpu": "NVIDIA H200",
+  "vulkan_adapter": 0,
+  "slurm_job_id": "18772210",
+  "timestamp": "2026-12-01T19:15:50.392257+00:00",
+  "unreal_log": "/scratch/gpfs/BRENDEN/changho/child-action-bench/pilot/unreal/results/demo_videos_v2a/runtime/studio-18772210/unreal.log"
+}

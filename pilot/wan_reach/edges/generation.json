@@ -1,0 +1,28 @@
+{
+  "model": "alibaba-pai/Wan2.2-Fun-5B-Control",
+  "revision": "03b7b533ee2580530b0a6d598cab6191e96c09f9",
+  "videox_revision": "6183d41df8fbeb44f24b6c617efb8ef0ab690052",
+  "prompt": "First-person head camera footage looking down at a seated child's own hands and legs on a beige woven floor mat in soft daylight. One small red painted wooden block. The right hand reaches across the mat and then withdraws. Natural finger motion, dark blue cotton pants, stable camera, ordinary realistic home video.",
+  "negative_prompt": "extra toys, duplicated hands, extra fingers, illustration, scene cut, camera zoom, text",
+  "seed": 43,
+  "steps": 30,
+  "cfg": 6,
+  "condition": "edges",
+  "fps": 20,
+  "frames": 105,
+  "size_hw": [
+    384,
+    512
+  ],
+  "gpu": "NVIDIA RTX A6000",
+  "runs": {
+    "touch": {
+      "seconds": 87.39401373100003,
+      "peak_allocated_gib": 13.423531532287598
+    },
+    "miss": {
+      "seconds": 85.36066438199998,
+      "peak_allocated_gib": 13.426209449768066
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "level": "SuburbNeighborhood_Day",
+  "controller": "head RGB",
+  "episodes": {
+    "static": {
+      "minimum_corner_height_cm": -0.516,
+      "median_capture_ms": 42.0,
+      "shift_cm": 0.0,
+      "aim_change_cm": 0.0,
+      "initial_drift_cm": 0.0,
+      "forward_before_index_cm": 0.0,
+      "forward_cm": 2.497,
+      "max_xy_travel_cm": 4.886,
+      "center_height_range_cm": [
+        1.88,
+        2.798
+      ],
+      "first_index_step": 22,
+      "contacted_digits": [
+        2
+      ],
+      "contact_outside_push": false,
+      "observed_after_shift": true
+    },
+    "adaptive": {
+      "minimum_corner_height_cm": -0.631,
+      "median_capture_ms": 44.8,
+      "shift_cm": -6.5,
+      "aim_change_cm": -6.309,
+      "initial_drift_cm": 0.0,
+      "forward_before_index_cm": 0.0,
+      "forward_cm": 4.229,
+      "max_xy_travel_cm": 4.738,
+      "center_height_range_cm": [
+        1.399,
+        2.377
+      ],
+      "first_index_step": 22,
+      "contacted_digits": [
+        2
+      ],
+      "contact_outside_push": false,
+      "observed_after_shift": true
+    },
+    "replay": {
+      "minimum_corner_height_cm": -0.0,
+      "median_capture_ms": 42.0,
+      "shift_cm": -6.5,
+      "aim_change_cm": 0.0,
+      "initial_drift_cm": 0.0,
+      "forward_before_index_cm": 0.0,
+      "forward_cm": 0.0,
+      "max_xy_travel_cm": 0.0,
+      "center_height_range_cm": [
+        2.0,
+        2.0
+      ],
+      "first_index_step": null,
+      "contacted_digits": [],
+      "contact_outside_push": false,
+      "observed_after_shift": true
+    },
+    "high": {
+      "minimum_corner_height_cm": -0.0,
+      "median_capture_ms": 42.0,
+      "shift_cm": -6.5,
+      "aim_change_cm": -6.309,
+      "initial_drift_cm": 0.0,
+      "forward_before_index_cm": 0.0,
+      "forward_cm": 0.0,
+      "max_xy_travel_cm": 0.0,
+      "center_height_range_cm": [
+        2.0,
+        2.0
+      ],
+      "first_index_step": null,
+      "contacted_digits": [],
+      "contact_outside_push": false,
+      "observed_after_shift": true
+    }
+  },
+  "criteria": {
+    "static_stable_start": true,
+    "static_supported_block": true,
+    "static_intervention": true,
+    "static_index_push": true,
+    "adaptive_stable_start": true,
+    "adaptive_supported_block": true,
+    "adaptive_intervention": true,
+    "adaptive_index_push": true,
+    "replay_stable_start": true,
+    "replay_supported_block": true,
+    "replay_intervention": true,
+    "replay_miss": true,
+    "high_stable_start": true,
+    "high_supported_block": true,
+    "high_intervention": true,
+    "high_miss": true,
+    "correction": true,
+    "replay_holds_direction": true,
+    "matched_initial_images": true
+  },
+  "initial_rgb_mae": {
+    "static": 0.0,
+    "adaptive": 1.311,
+    "replay": 1.445,
+    "high": 1.478
+  },
+  "task_checks_passed": true,
+  "corner_within_2mm_of_mat": {
+    "static": false,
+    "adaptive": false,
+    "replay": true,
+    "high": true
+  },
+  "passed": false
+}

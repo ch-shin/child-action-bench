@@ -1,0 +1,42 @@
+{
+  "touch": [
+    {
+      "tick": 10,
+      "rgb_sha256": "d85335b550904f2d095bdd4bffcf1be5a6996e7748888923b3f9be3602f5acd6",
+      "render_seconds": 4.803539902961347,
+      "horizontal_travel_mm": 5.594315114139762e-14
+    },
+    {
+      "tick": 54,
+      "rgb_sha256": "fe61629c24d24c3ed822a9ccded9b8702a65c86408c5798fc88acd80d3882b4e",
+      "render_seconds": 4.182629782997537,
+      "horizontal_travel_mm": 9.70210762278375
+    },
+    {
+      "tick": 104,
+      "rgb_sha256": "8e0a7e40da1fcc25e8a6323b4bbd5c3c54d485087d737e6f570a1c8fea1be68d",
+      "render_seconds": 4.262259530019946,
+      "horizontal_travel_mm": 35.44428730915204
+    }
+  ],
+  "miss": [
+    {
+      "tick": 10,
+      "rgb_sha256": "d85335b550904f2d095bdd4bffcf1be5a6996e7748888923b3f9be3602f5acd6",
+      "render_seconds": 4.596403522999026,
+      "horizontal_travel_mm": 5.594315114139762e-14
+    },
+    {
+      "tick": 54,
+      "rgb_sha256": "107ce9cf6fd099aa8f87f5f025924edb20c9f5305a157abb914e72baa590c3d3",
+      "render_seconds": 4.609999961045105,
+      "horizontal_travel_mm": 5.594315114139762e-14
+    },
+    {
+      "tick": 104,
+      "rgb_sha256": "bb822fc8a013888865d2c63a02a6bfac0daea651957ac77e9075adf0b30649ed",
+      "render_seconds": 4.492218188999686,
+      "horizontal_travel_mm": 5.594315114139762e-14
+    }
+  ]
+}

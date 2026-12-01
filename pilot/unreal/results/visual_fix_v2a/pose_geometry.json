@@ -1,0 +1,36 @@
+{
+  "ankles": {
+    "R": {
+      "relative_ankle_rotation_deg": 23.99998529993521,
+      "knee_flexion_deg": 152.99805423860485,
+      "knee_blender_m": [
+        0.2208886444568634,
+        -0.054818131029605865,
+        0.08417272567749023
+      ],
+      "ankle_blender_m": [
+        0.10399994999170303,
+        0.06799998134374619,
+        0.05500000715255737
+      ]
+    },
+    "L": {
+      "relative_ankle_rotation_deg": 22.99998071864823,
+      "knee_flexion_deg": 153.00224797475522,
+      "knee_blender_m": [
+        -0.2199632078409195,
+        -0.05714663863182068,
+        0.08613476157188416
+      ],
+      "ankle_blender_m": [
+        -0.10499998927116394,
+        0.06700005382299423,
+        0.05500003695487976
+      ]
+    }
+  },
+  "leg_minimum_z_cm": 0.3462255001068115,
+  "lowest_vertex_cm": 0.024999957531690598,
+  "shared_rig_header_byte_identical": true,
+  "arm_skin_and_left_support_byte_identical": true
+}

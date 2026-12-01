@@ -1,0 +1,9116 @@
+{
+  "frozen_simulator_sha256": {
+    "Binaries/Linux/libUnrealEditor-ChildReach.so": "9e6a158f3738c2028219f4c7103bb33b70e748e2bc553bee5381e15de968afde",
+    "Config/DefaultEngine.ini": "6d44727dfed517530ff1fe7918b804717c0eb7167b9a5b0af41fc3deb32ff896",
+    "benchmark/environment.py": "3b1b0f3be683cfb1d6496d288f8f0494224884644c4cd2de5f7699e0998d6470",
+    "benchmark_v2/environment.py": "9b3c43dac2def5276293149329564626a56bdc2c4d7aaedc37650c7c6c0e9f75",
+    "benchmark_v2/scenery.py": "8e699f92f824eb0187040db437c58936d50f96e51c4765a7ac1fee19a924dca2",
+    "benchmark_v2/catalog.py": "aa6a8844784405ddae581c56ca69f6cfccee59bdb04ed6cb70fea78a75d5476f",
+    "benchmark_v2/expert.py": "f4564a40f3f0bdfe1b25703311d4d5dc58fe6172b31bf45d7c3a2df23d23215c",
+    "benchmark_v2/qualify.py": "14ebec63b5d97615d562bc2f3e6ca3968dbe4e10960441bf403e2ceb693a6304",
+    "benchmark_v2/negative_controls.py": "07fef5d2a787445a343ec04869a4b1ed396247f16e96bb7fb5ee8857e0757d8b",
+    "benchmark_v2/qualify_core_v2a.py": "803ccade95b342a74736c7a6be158e8e537727cc41044ac5b223d6f73505dc11",
+    "Content/PlayV2/assets.json": "45a32d5bd765ff4b7721e9261e7d98436850a5ba517f43a86ea3cb9a2d412cf0",
+    "Content/PlayV2/floor.bin": "cc5ee1f0442b779f6f750ed2b19c9fcb203dead6fd07973c8d9c062483922837",
+    "Content/PlayV2/chair.bin": "bcf3e17776757e59525f7b94bfcd07c8019cdfa8fbb56be1d21e156a3ee6f01d",
+    "Content/PlayV2/arm_skin.bin": "306b585e72b5d8bd3a267b2d2e3ff5cd8dfe1357e2980bfdd3cdd15a3d547dde"
+  },
+  "reused_checkpoint_count": 144,
+  "verified_h200_novel_start_episodes": 4800,
+  "start_counts": {
+    "novel_start/floor/reach": 50,
+    "novel_start/floor/lift": 50,
+    "novel_start/floor/push": 50,
+    "novel_start/floor/open": 50,
+    "novel_start/highchair/reach": 50,
+    "novel_start/highchair/lift": 50,
+    "novel_start/highchair/push": 50,
+    "novel_start/highchair/open": 50,
+    "instance_test/floor/reach": 50,
+    "instance_test/floor/lift": 50,
+    "instance_test/floor/push": 50,
+    "instance_test/floor/open": 50,
+    "instance_test/highchair/reach": 50,
+    "instance_test/highchair/lift": 50,
+    "instance_test/highchair/push": 50,
+    "instance_test/highchair/open": 50,
+    "category_test/floor/reach": 50,
+    "category_test/floor/lift": 50,
+    "category_test/floor/push": 50,
+    "category_test/floor/open": 50,
+    "category_test/highchair/reach": 50,
+    "category_test/highchair/lift": 50,
+    "category_test/highchair/push": 50,
+    "category_test/highchair/open": 50,
+    "layout_test/floor/reach": 50,
+    "layout_test/floor/lift": 50,
+    "layout_test/floor/push": 50,
+    "layout_test/floor/open": 50,
+    "layout_test/highchair/reach": 50,
+    "layout_test/highchair/lift": 50,
+    "layout_test/highchair/push": 50,
+    "layout_test/highchair/open": 50,
+    "swap_cue/floor/reach": 50,
+    "swap_cue/floor/lift": 50,
+    "swap_cue/highchair/reach": 50,
+    "swap_cue/highchair/lift": 50
+  },
+  "frozen_demo_manifest_sha256": "394f72e2762c5adde5c9cdbacc1a95dae64ea844f61fc5d0c6596c43fc158b48",
+  "budget_50_manifest_comparison": {
+    "floor/reach": {
+      "sequence_identical": false,
+      "historical_only": [
+        68,
+        75,
+        85,
+        88,
+        94,
+        102,
+        111
+      ],
+      "manifest_only": [
+        33,
+        52,
+        58,
+        59,
+        62,
+        63,
+        67
+      ],
+      "historical_ids": [
+        11,
+        3,
+        1,
+        0,
+        24,
+        2,
+        30,
+        25,
+        6,
+        7,
+        35,
+        8,
+        34,
+        29,
+        23,
+        15,
+        38,
+        12,
+        36,
+        32,
+        27,
+        16,
+        48,
+        18,
+        54,
+        44,
+        37,
+        39,
+        49,
+        19,
+        65,
+        53,
+        47,
+        40,
+        60,
+        20,
+        94,
+        75,
+        56,
+        43,
+        61,
+        22,
+        102,
+        85,
+        57,
+        45,
+        68,
+        26,
+        111,
+        88
+      ],
+      "manifest_prefix_ids": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        11,
+        12,
+        15,
+        16,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29,
+        30,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        43,
+        44,
+        45,
+        47,
+        48,
+        49,
+        52,
+        53,
+        54,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        65,
+        67
+      ]
+    },
+    "floor/lift": {
+      "sequence_identical": false,
+      "historical_only": [
+        56,
+        60,
+        61,
+        65,
+        75,
+        94,
+        102
+      ],
+      "manifest_only": [
+        26,
+        33,
+        41,
+        45,
+        46,
+        50,
+        52
+      ],
+      "historical_ids": [
+        11,
+        3,
+        4,
+        1,
+        0,
+        24,
+        2,
+        30,
+        25,
+        5,
+        6,
+        7,
+        35,
+        8,
+        34,
+        29,
+        10,
+        23,
+        15,
+        38,
+        12,
+        36,
+        32,
+        13,
+        27,
+        16,
+        48,
+        18,
+        54,
+        44,
+        17,
+        37,
+        39,
+        49,
+        19,
+        65,
+        53,
+        28,
+        47,
+        40,
+        60,
+        20,
+        94,
+        75,
+        31,
+        56,
+        43,
+        61,
+        22,
+        102
+      ],
+      "manifest_prefix_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        52,
+        53,
+        54
+      ]
+    },
+    "floor/push": {
+      "sequence_identical": false,
+      "historical_only": [
+        56,
+        60,
+        61,
+        65,
+        75,
+        94,
+        102
+      ],
+      "manifest_only": [
+        26,
+        33,
+        41,
+        45,
+        46,
+        50,
+        52
+      ],
+      "historical_ids": [
+        11,
+        3,
+        4,
+        1,
+        0,
+        24,
+        2,
+        30,
+        25,
+        5,
+        6,
+        7,
+        35,
+        8,
+        34,
+        29,
+        10,
+        23,
+        15,
+        38,
+        12,
+        36,
+        32,
+        13,
+        27,
+        16,
+        48,
+        18,
+        54,
+        44,
+        17,
+        37,
+        39,
+        49,
+        19,
+        65,
+        53,
+        28,
+        47,
+        40,
+        60,
+        20,
+        94,
+        75,
+        31,
+        56,
+        43,
+        61,
+        22,
+        102
+      ],
+      "manifest_prefix_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        52,
+        53,
+        54
+      ]
+    },
+    "floor/open": {
+      "sequence_identical": false,
+      "historical_only": [
+        51,
+        54,
+        56,
+        60,
+        61,
+        65
+      ],
+      "manifest_only": [
+        40,
+        41,
+        43,
+        44,
+        45,
+        46
+      ],
+      "historical_ids": [
+        11,
+        2,
+        1,
+        0,
+        24,
+        3,
+        6,
+        4,
+        30,
+        8,
+        9,
+        5,
+        34,
+        12,
+        14,
+        7,
+        35,
+        18,
+        21,
+        10,
+        36,
+        19,
+        23,
+        13,
+        38,
+        20,
+        27,
+        15,
+        48,
+        22,
+        37,
+        16,
+        49,
+        25,
+        42,
+        17,
+        54,
+        26,
+        47,
+        28,
+        60,
+        29,
+        51,
+        31,
+        61,
+        32,
+        56,
+        39,
+        65,
+        33
+      ],
+      "manifest_prefix_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ]
+    },
+    "highchair/reach": {
+      "sequence_identical": false,
+      "historical_only": [
+        51,
+        53,
+        54,
+        60,
+        65,
+        74,
+        77
+      ],
+      "manifest_only": [
+        22,
+        26,
+        33,
+        41,
+        43,
+        45,
+        46
+      ],
+      "historical_ids": [
+        9,
+        4,
+        11,
+        3,
+        1,
+        0,
+        24,
+        2,
+        14,
+        5,
+        30,
+        25,
+        6,
+        7,
+        35,
+        8,
+        21,
+        10,
+        34,
+        29,
+        23,
+        15,
+        38,
+        12,
+        42,
+        13,
+        36,
+        32,
+        27,
+        16,
+        48,
+        18,
+        51,
+        17,
+        54,
+        44,
+        37,
+        39,
+        49,
+        19,
+        74,
+        28,
+        65,
+        53,
+        47,
+        40,
+        60,
+        20,
+        77,
+        31
+      ],
+      "manifest_prefix_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ]
+    },
+    "highchair/lift": {
+      "sequence_identical": false,
+      "historical_only": [
+        51,
+        54,
+        56,
+        60,
+        61,
+        65
+      ],
+      "manifest_only": [
+        40,
+        41,
+        43,
+        44,
+        45,
+        46
+      ],
+      "historical_ids": [
+        11,
+        2,
+        1,
+        0,
+        24,
+        3,
+        6,
+        4,
+        30,
+        8,
+        9,
+        5,
+        34,
+        12,
+        14,
+        7,
+        35,
+        18,
+        21,
+        10,
+        36,
+        19,
+        23,
+        13,
+        38,
+        20,
+        27,
+        15,
+        48,
+        22,
+        37,
+        16,
+        49,
+        25,
+        42,
+        17,
+        54,
+        26,
+        47,
+        28,
+        60,
+        29,
+        51,
+        31,
+        61,
+        32,
+        56,
+        39,
+        65,
+        33
+      ],
+      "manifest_prefix_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ]
+    },
+    "highchair/push": {
+      "sequence_identical": false,
+      "historical_only": [
+        127,
+        132,
+        136,
+        139,
+        150,
+        155,
+        157
+      ],
+      "manifest_only": [
+        71,
+        73,
+        78,
+        83,
+        90,
+        91,
+        103
+      ],
+      "historical_ids": [
+        11,
+        3,
+        24,
+        2,
+        30,
+        25,
+        35,
+        8,
+        34,
+        29,
+        38,
+        12,
+        36,
+        32,
+        48,
+        18,
+        54,
+        44,
+        49,
+        19,
+        65,
+        53,
+        60,
+        20,
+        94,
+        75,
+        61,
+        22,
+        102,
+        85,
+        68,
+        26,
+        111,
+        88,
+        81,
+        33,
+        112,
+        127,
+        139,
+        58,
+        113,
+        132,
+        155,
+        67,
+        116,
+        136,
+        157,
+        70,
+        126,
+        150
+      ],
+      "manifest_prefix_ids": [
+        2,
+        3,
+        8,
+        11,
+        12,
+        18,
+        19,
+        20,
+        22,
+        24,
+        25,
+        26,
+        29,
+        30,
+        32,
+        33,
+        34,
+        35,
+        36,
+        38,
+        44,
+        48,
+        49,
+        53,
+        54,
+        58,
+        60,
+        61,
+        65,
+        67,
+        68,
+        70,
+        71,
+        73,
+        75,
+        78,
+        81,
+        83,
+        85,
+        88,
+        90,
+        91,
+        94,
+        102,
+        103,
+        111,
+        112,
+        113,
+        116,
+        126
+      ]
+    },
+    "highchair/open": {
+      "sequence_identical": false,
+      "historical_only": [
+        51,
+        54,
+        56,
+        57,
+        60,
+        61
+      ],
+      "manifest_only": [
+        40,
+        41,
+        43,
+        44,
+        45,
+        46
+      ],
+      "historical_ids": [
+        1,
+        0,
+        6,
+        2,
+        9,
+        3,
+        11,
+        4,
+        14,
+        5,
+        21,
+        7,
+        23,
+        8,
+        24,
+        10,
+        27,
+        12,
+        30,
+        13,
+        34,
+        15,
+        35,
+        16,
+        36,
+        17,
+        37,
+        18,
+        38,
+        19,
+        42,
+        20,
+        47,
+        22,
+        48,
+        25,
+        49,
+        26,
+        51,
+        28,
+        54,
+        29,
+        56,
+        31,
+        57,
+        32,
+        60,
+        33,
+        61,
+        39
+      ],
+      "manifest_prefix_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ]
+    }
+  },
+  "feature_episode_coverage": {
+    "plain/neutral/head": {
+      "babyview": 400,
+      "web-dinov2": 400,
+      "random": 400
+    },
+    "plain/neutral/fixed": {
+      "babyview": 400,
+      "web-dinov2": 400,
+      "random": 400
+    },
+    "plain/familiar/head": {
+      "babyview": 400,
+      "web-dinov2": 400,
+      "random": 400
+    },
+    "plain/familiar/fixed": {
+      "babyview": 400,
+      "web-dinov2": 400,
+      "random": 400
+    },
+    "playroom/neutral/head": {
+      "babyview": 400,
+      "web-dinov2": 400,
+      "random": 400
+    },
+    "playroom/neutral/fixed": {
+      "babyview": 400,
+      "web-dinov2": 400,
+      "random": 400
+    },
+    "playroom/familiar/head": {
+      "babyview": 400,
+      "web-dinov2": 400,
+      "random": 400,
+      "rgb": 400
+    },
+    "playroom/familiar/fixed": {
+      "babyview": 400,
+      "web-dinov2": 400,
+      "random": 400,
+      "rgb": 400
+    }
+  },
+  "missing_efficiency_visual_features": [
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 112
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 112
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 112
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 112
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 127
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 127
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 127
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 127
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 62
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 62
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 62
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 62
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 52
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 52
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 52
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 52
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 81
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 81
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 81
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 81
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 33
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 33
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 33
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 33
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 113
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 113
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 113
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 113
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 132
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 132
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 132
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 132
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 63
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 63
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 63
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 63
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 59
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 59
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 59
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 59
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 139
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 139
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 139
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 139
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 58
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 58
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 58
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 58
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 116
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 116
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 116
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 116
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 136
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 136
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 136
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 136
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 69
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 69
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 69
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 69
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 80
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 80
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 80
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 80
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 155
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 155
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 155
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 155
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 67
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 67
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 67
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 67
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 126
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 126
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 126
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 126
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 150
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 150
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 150
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 150
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 92
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 92
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 92
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 92
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 84
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 84
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 84
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 84
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 157
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 157
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 157
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 157
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 70
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 70
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 70
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 70
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 142
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 142
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 142
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 142
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 152
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 152
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 152
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 152
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 95
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 95
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 95
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 95
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 86
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 86
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 86
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 86
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 168
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 168
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 168
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 168
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 71
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 71
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 71
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 71
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 149
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 149
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 149
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 149
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 156
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 156
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 156
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 156
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 97
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 97
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 97
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 97
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 87
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 87
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 87
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 87
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 189
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 189
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 189
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 189
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 73
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 73
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 73
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 73
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 172
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 172
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 172
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 172
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 162
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 162
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 162
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 162
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 105
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 105
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 105
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 105
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 89
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 89
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 89
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 89
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 202
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 202
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 202
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 202
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 78
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 78
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 78
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 78
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 184
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 184
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 184
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 184
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 164
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 164
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 164
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 164
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 107
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 107
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 107
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 107
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 96
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 96
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 96
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 96
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 207
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 207
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 207
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 207
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 83
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 83
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 83
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 83
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 114
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 114
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 114
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 114
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "babyview",
+      "seed": 99
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "web-dinov2",
+      "seed": 99
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "random",
+      "seed": 99
+    },
+    {
+      "scenario": "floor/reach",
+      "mode": "rgb",
+      "seed": 99
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 111
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 111
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 111
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 111
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 85
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 85
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 85
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 85
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 41
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 41
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 41
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 41
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 57
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 57
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 57
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 57
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 45
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 45
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 45
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 45
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 68
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 68
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 68
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 68
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 26
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 26
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 26
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 26
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 112
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 112
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 112
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 112
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 88
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 88
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 88
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 88
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 46
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 46
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 46
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 46
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 62
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 62
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 62
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 62
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 52
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 52
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 52
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 52
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 81
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 81
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 81
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 81
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 33
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 33
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 33
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 33
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 113
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 113
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 113
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 113
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 127
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 127
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 127
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 127
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 50
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 50
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 50
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 50
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 63
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 63
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 63
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 63
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 59
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 59
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 59
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 59
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 139
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 139
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 139
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 139
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 58
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 58
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 58
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 58
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 116
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 116
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 116
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 116
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 132
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 132
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 132
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 132
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 55
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 55
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 55
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 55
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 69
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 69
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 69
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 69
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 80
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 80
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 80
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 80
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 155
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 155
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 155
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 155
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 67
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 67
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 67
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 67
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 126
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 126
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 126
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 126
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 136
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 136
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 136
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 136
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 64
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 64
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 64
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 64
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 92
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 92
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 92
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 92
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 84
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 84
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 84
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 84
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 157
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 157
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 157
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 157
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 70
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 70
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 70
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 70
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 142
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 142
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 142
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 142
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 150
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 150
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 150
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 150
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 66
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 66
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 66
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 66
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 95
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 95
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 95
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 95
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 86
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 86
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 86
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 86
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 168
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 168
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 168
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 168
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 71
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 71
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 71
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 71
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 149
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 149
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 149
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 149
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 152
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 152
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 152
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 152
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 72
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 72
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 72
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 72
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 97
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 97
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 97
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 97
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 87
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 87
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 87
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 87
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 189
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 189
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 189
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 189
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 73
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 73
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 73
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 73
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "babyview",
+      "seed": 156
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "web-dinov2",
+      "seed": 156
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "random",
+      "seed": 156
+    },
+    {
+      "scenario": "floor/lift",
+      "mode": "rgb",
+      "seed": 156
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 111
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 111
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 111
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 111
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 85
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 85
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 85
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 85
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 41
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 41
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 41
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 41
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 57
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 57
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 57
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 57
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 45
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 45
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 45
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 45
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 68
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 68
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 68
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 68
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 26
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 26
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 26
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 26
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 112
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 112
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 112
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 112
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 88
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 88
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 88
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 88
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 46
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 46
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 46
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 46
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 62
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 62
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 62
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 62
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 52
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 52
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 52
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 52
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 81
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 81
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 81
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 81
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 33
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 33
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 33
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 33
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 113
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 113
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 113
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 113
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 127
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 127
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 127
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 127
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 50
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 50
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 50
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 50
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 63
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 63
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 63
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 63
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 59
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 59
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 59
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 59
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 139
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 139
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 139
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 139
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 58
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 58
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 58
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 58
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 116
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 116
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 116
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 116
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 132
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 132
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 132
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 132
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 55
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 55
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 55
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 55
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 69
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 69
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 69
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 69
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 80
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 80
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 80
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 80
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 155
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 155
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 155
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 155
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 67
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 67
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 67
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 67
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 126
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 126
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 126
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 126
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 136
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 136
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 136
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 136
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 64
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 64
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 64
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 64
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 92
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 92
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 92
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 92
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 84
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 84
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 84
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 84
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 157
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 157
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 157
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 157
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 70
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 70
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 70
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 70
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 142
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 142
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 142
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 142
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 150
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 150
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 150
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 150
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 66
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 66
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 66
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 66
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 95
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 95
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 95
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 95
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 86
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 86
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 86
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 86
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 168
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 168
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 168
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 168
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 71
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 71
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 71
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 71
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 149
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 149
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 149
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 149
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 152
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 152
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 152
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 152
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 72
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 72
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 72
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 72
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 97
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 97
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 97
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 97
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 87
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 87
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 87
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 87
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 189
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 189
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 189
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 189
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 73
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 73
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 73
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 73
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "babyview",
+      "seed": 156
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "web-dinov2",
+      "seed": 156
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "random",
+      "seed": 156
+    },
+    {
+      "scenario": "floor/push",
+      "mode": "rgb",
+      "seed": 156
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 68
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 68
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 68
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 68
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 44
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 44
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 44
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 44
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 57
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 57
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 57
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 57
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 40
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 40
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 40
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 40
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 81
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 81
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 81
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 81
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 53
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 53
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 53
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 53
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 62
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 62
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 62
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 62
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 41
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 41
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 41
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 41
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 94
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 94
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 94
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 94
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 58
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 58
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 58
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 58
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 63
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 63
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 63
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 63
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 43
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 43
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 43
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 43
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 102
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 102
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 102
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 102
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 67
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 67
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 67
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 67
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 69
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 69
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 69
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 69
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 45
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 45
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 45
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 45
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 111
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 111
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 111
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 111
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 70
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 70
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 70
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 70
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 74
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 74
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 74
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 74
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 46
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 46
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 46
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 46
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 112
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 112
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 112
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 112
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 71
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 71
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 71
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 71
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 77
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 77
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 77
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 77
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 50
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 50
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 50
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 50
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 113
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 113
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 113
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 113
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 73
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 73
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 73
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 73
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 79
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 79
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 79
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 79
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 52
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 52
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 52
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 52
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 116
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 116
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 116
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 116
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 75
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 75
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 75
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 75
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 92
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 92
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 92
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 92
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 55
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 55
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 55
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 55
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 126
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 126
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 126
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 126
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 78
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 78
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 78
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 78
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 95
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 95
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 95
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 95
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 59
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 59
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 59
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 59
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 139
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 139
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 139
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 139
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 83
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 83
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 83
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 83
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 97
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 97
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 97
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 97
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 64
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 64
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 64
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 64
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 142
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 142
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 142
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 142
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 85
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 85
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 85
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 85
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 98
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 98
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 98
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 98
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 66
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 66
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 66
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 66
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 149
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 149
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 149
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 149
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 88
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 88
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 88
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 88
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 101
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 101
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 101
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 101
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 72
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 72
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 72
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 72
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 105
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 105
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 105
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 105
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "babyview",
+      "seed": 76
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "web-dinov2",
+      "seed": 76
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "random",
+      "seed": 76
+    },
+    {
+      "scenario": "floor/open",
+      "mode": "rgb",
+      "seed": 76
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 79
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 79
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 79
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 79
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 41
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 41
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 41
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 41
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 94
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 94
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 94
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 94
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 75
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 75
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 75
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 75
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 56
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 56
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 56
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 56
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 43
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 43
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 43
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 43
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 61
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 61
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 61
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 61
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 22
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 22
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 22
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 22
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 98
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 98
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 98
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 98
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 46
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 46
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 46
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 46
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 102
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 102
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 102
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 102
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 85
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 85
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 85
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 85
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 57
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 57
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 57
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 57
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 45
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 45
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 45
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 45
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 68
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 68
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 68
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 68
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 26
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 26
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 26
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 26
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 101
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 101
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 101
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 101
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 50
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 50
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 50
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 50
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 111
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 111
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 111
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 111
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 88
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 88
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 88
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 88
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 62
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 62
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 62
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 62
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 52
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 52
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 52
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 52
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 81
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 81
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 81
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 81
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 33
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 33
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 33
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 33
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 108
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 108
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 108
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 108
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 55
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 55
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 55
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 55
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 112
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 112
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 112
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 112
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 127
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 127
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 127
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 127
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 63
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 63
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 63
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 63
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 59
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 59
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 59
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 59
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 139
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 139
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 139
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 139
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 58
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 58
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 58
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 58
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 117
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 117
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 117
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 117
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 64
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 64
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 64
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 64
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 113
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 113
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 113
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 113
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 132
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 132
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 132
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 132
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 69
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 69
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 69
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 69
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 80
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 80
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 80
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 80
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 155
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 155
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 155
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 155
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 67
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 67
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 67
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 67
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 118
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 118
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 118
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 118
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 66
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 66
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 66
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 66
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 116
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 116
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 116
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 116
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 136
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 136
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 136
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 136
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 92
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 92
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 92
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 92
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 84
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 84
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 84
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 84
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 157
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 157
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 157
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 157
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 70
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 70
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 70
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 70
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 126
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 126
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 126
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 126
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "babyview",
+      "seed": 150
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "web-dinov2",
+      "seed": 150
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "random",
+      "seed": 150
+    },
+    {
+      "scenario": "highchair/reach",
+      "mode": "rgb",
+      "seed": 150
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 68
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 68
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 68
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 68
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 44
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 44
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 44
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 44
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 57
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 57
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 57
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 57
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 40
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 40
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 40
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 40
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 81
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 81
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 81
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 81
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 53
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 53
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 53
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 53
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 62
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 62
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 62
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 62
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 41
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 41
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 41
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 41
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 94
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 94
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 94
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 94
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 58
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 58
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 58
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 58
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 63
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 63
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 63
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 63
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 43
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 43
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 43
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 43
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 102
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 102
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 102
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 102
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 67
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 67
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 67
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 67
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 69
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 69
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 69
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 69
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 45
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 45
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 45
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 45
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 111
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 111
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 111
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 111
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 70
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 70
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 70
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 70
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 74
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 74
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 74
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 74
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 46
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 46
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 46
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 46
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 112
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 112
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 112
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 112
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 71
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 71
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 71
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 71
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 77
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 77
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 77
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 77
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 50
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 50
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 50
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 50
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 113
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 113
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 113
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 113
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 73
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 73
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 73
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 73
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 79
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 79
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 79
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 79
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 52
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 52
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 52
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 52
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 116
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 116
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 116
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 116
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 75
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 75
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 75
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 75
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 92
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 92
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 92
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 92
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 55
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 55
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 55
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 55
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 126
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 126
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 126
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 126
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 78
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 78
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 78
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 78
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 95
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 95
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 95
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 95
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 59
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 59
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 59
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 59
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 139
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 139
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 139
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 139
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 83
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 83
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 83
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 83
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 97
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 97
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 97
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 97
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 64
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 64
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 64
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 64
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 142
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 142
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 142
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 142
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 85
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 85
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 85
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 85
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 98
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 98
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 98
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 98
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 66
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 66
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 66
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 66
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 149
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 149
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 149
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 149
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 88
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 88
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 88
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 88
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 101
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 101
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 101
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 101
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 72
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 72
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 72
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 72
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 105
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 105
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 105
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 105
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "babyview",
+      "seed": 76
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "web-dinov2",
+      "seed": 76
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "random",
+      "seed": 76
+    },
+    {
+      "scenario": "highchair/lift",
+      "mode": "rgb",
+      "seed": 76
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 142
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 142
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 142
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 142
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 152
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 152
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 152
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 152
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 168
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 168
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 168
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 168
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 71
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 71
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 71
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 71
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 149
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 149
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 149
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 149
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 156
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 156
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 156
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 156
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 189
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 189
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 189
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 189
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 73
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 73
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 73
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 73
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 172
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 172
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 172
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 172
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 162
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 162
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 162
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 162
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 202
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 202
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 202
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 202
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 78
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 78
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 78
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 78
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 184
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 184
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 184
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 184
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 164
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 164
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 164
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 164
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 207
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 207
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 207
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 207
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 83
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 83
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 83
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 83
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 185
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 185
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 185
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 185
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 167
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 167
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 167
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 167
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 211
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 211
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 211
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 211
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 90
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 90
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 90
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 90
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 188
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 188
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 188
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 188
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 171
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 171
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 171
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 171
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 221
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 221
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 221
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 221
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 91
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 91
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 91
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 91
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 195
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 195
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 195
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 195
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 173
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 173
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 173
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 173
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 222
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 222
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 222
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 222
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 103
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 103
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 103
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 103
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 214
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 214
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 214
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 214
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 182
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 182
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 182
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 182
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 227
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 227
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 227
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 227
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 129
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 129
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 129
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 129
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 233
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 233
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 233
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 233
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 230
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 230
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 230
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 230
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 254
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 254
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 254
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 254
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 130
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 130
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 130
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 130
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 241
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 241
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 241
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 241
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 239
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 239
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 239
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 239
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 261
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 261
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 261
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 261
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 143
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 143
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 143
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 143
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 250
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 250
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 250
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 250
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 242
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 242
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 242
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 242
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 264
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 264
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 264
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 264
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 151
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 151
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 151
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 151
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 266
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 266
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 266
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 266
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 244
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 244
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 244
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 244
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 272
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 272
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 272
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 272
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 161
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 161
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 161
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 161
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 286
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 286
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 286
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 286
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "babyview",
+      "seed": 165
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "web-dinov2",
+      "seed": 165
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "random",
+      "seed": 165
+    },
+    {
+      "scenario": "highchair/push",
+      "mode": "rgb",
+      "seed": 165
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 62
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 62
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 62
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 62
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 40
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 40
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 40
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 40
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 63
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 63
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 63
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 63
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 41
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 41
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 41
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 41
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 65
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 65
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 65
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 65
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 43
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 43
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 43
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 43
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 68
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 68
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 68
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 68
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 44
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 44
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 44
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 44
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 69
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 69
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 69
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 69
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 45
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 45
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 45
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 45
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 74
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 74
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 74
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 74
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 46
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 46
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 46
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 46
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 77
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 77
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 77
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 77
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 50
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 50
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 50
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 50
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 79
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 79
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 79
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 79
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 52
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 52
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 52
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 52
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 81
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 81
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 81
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 81
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 53
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 53
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 53
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 53
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 92
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 92
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 92
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 92
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 55
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 55
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 55
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 55
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 94
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 94
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 94
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 94
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 58
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 58
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 58
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 58
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 95
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 95
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 95
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 95
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 59
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 59
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 59
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 59
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 97
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 97
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 97
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 97
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 64
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 64
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 64
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 64
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 98
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 98
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 98
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 98
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 66
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 66
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 66
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 66
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 101
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 101
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 101
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 101
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 67
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 67
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 67
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 67
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 102
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 102
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 102
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 102
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 70
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 70
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 70
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 70
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 105
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 105
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 105
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 105
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 71
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 71
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 71
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 71
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 107
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 107
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 107
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 107
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 72
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 72
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 72
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 72
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 108
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 108
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 108
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 108
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 73
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 73
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 73
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 73
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 111
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 111
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 111
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 111
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 75
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 75
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 75
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 75
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 112
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 112
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 112
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 112
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 76
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 76
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 76
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 76
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 113
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 113
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 113
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 113
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 78
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 78
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 78
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 78
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 114
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 114
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 114
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 114
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 80
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 80
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 80
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 80
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 116
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 116
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 116
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 116
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 82
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 82
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 82
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 82
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 117
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 117
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 117
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 117
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "babyview",
+      "seed": 83
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "web-dinov2",
+      "seed": 83
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "random",
+      "seed": 83
+    },
+    {
+      "scenario": "highchair/open",
+      "mode": "rgb",
+      "seed": 83
+    }
+  ],
+  "scope": "full",
+  "demo_selection": "historical",
+  "reused_h200_novel_start_policies": 96,
+  "rollout_counts": {
+    "novel_start/gpu": 384,
+    "novel_start/cpu": 192,
+    "instance_test/gpu": 96,
+    "instance_test/cpu": 48,
+    "category_test/gpu": 96,
+    "category_test/cpu": 48,
+    "layout_test/gpu": 96,
+    "layout_test/cpu": 48,
+    "8d/novel_start/gpu": 24,
+    "8d/swap_cue/gpu": 24
+  }
+}

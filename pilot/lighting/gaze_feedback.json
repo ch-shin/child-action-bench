@@ -1,0 +1,35 @@
+{
+  "width": 256,
+  "height": 192,
+  "hz": 20,
+  "intervention_tick": 30,
+  "policy": "RGB centroid on native MuJoCo RGB, yaw and pitch commands",
+  "feedback": [
+    {
+      "block_shift_m": -0.045,
+      "initial_error_px": 23.53720459187964,
+      "final_ten_mean_error_px": 0.0,
+      "lost_frames": 0
+    },
+    {
+      "block_shift_m": 0.045,
+      "initial_error_px": 25.079872407968907,
+      "final_ten_mean_error_px": 0.0,
+      "lost_frames": 0
+    }
+  ],
+  "opposite_branch_replay": [
+    {
+      "block_shift_m": -0.045,
+      "initial_error_px": 23.53720459187964,
+      "final_ten_mean_error_px": 48.507731342539614,
+      "lost_frames": 0
+    },
+    {
+      "block_shift_m": 0.045,
+      "initial_error_px": 25.079872407968907,
+      "final_ten_mean_error_px": 45.967379738244816,
+      "lost_frames": 0
+    }
+  ]
+}

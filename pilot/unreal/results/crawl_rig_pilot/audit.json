@@ -1,0 +1,66 @@
+{
+  "scenario": "crawl/reach",
+  "asset": "ring_2",
+  "seed": 64000,
+  "commands": 59,
+  "archived_episode": "results/benchmark_v2/crawl_reach/episode.json",
+  "capture_inputs_sha256": {
+    "Binaries/Linux/libUnrealEditor-ChildReach.so": "50047cd3f8930795416335ad3e00639d28a4b81578c6a8f0047a6dbf6b2d1e91",
+    "results/benchmark_v2/crawl_reach/episode.json": "add7efd004bd83fb9f69db838a9bfe2c6fb4ff3bd6b164a55a33ce12375c70cc",
+    "Content/PlayV2/Crawl/CR_Crawl.uasset": "430a1b1f4824e0c5bb0374a4145042a3fbca53039289b2e151378e9aee39df7b",
+    "Content/PlayV2/Crawl/CrawlAvatar.uasset": "ad78940da66f587489dc0f697f473736761d9e45a50c125316ff8b63cb23d4a1",
+    "Content/PlayV2/Crawl/CrawlAvatar_Skeleton.uasset": "32f7a52bade800b7d93f9d0d871f62cb95938394d5c66e7bc5fbd445cae68f67",
+    "Content/PlayV2/Crawl/MI_CrawlShirt.uasset": "afcf2362cf17ed3b64c9acaeec9380e887c289cce91cfe98a4ac6f0eae11fe2b",
+    "Content/PlayV2/Crawl/MI_CrawlTrousers.uasset": "45f477a714a61754f06c74f82b6803fc8c397c389487c633c9c7f4f46586a3b3",
+    "Content/PlayV2/Crawl/M_CrawlCloth.uasset": "d04f7744d15ef41b8c87e9cd65b6c42eeaf41175f9470de297045c80c1ee704d",
+    "Content/PlayV2/Crawl/M_CrawlSkin.uasset": "d5f824800d8d0948f80f48758ded60ebbd9cc8558a8ed04c5f8d1ec9deb378b1"
+  },
+  "matched_events_at_every_decision": [
+    "step",
+    "tick",
+    "contact_tick",
+    "hits",
+    "success",
+    "wrong_target",
+    "dwell",
+    "arrived",
+    "timeout"
+  ],
+  "baseline_reproduces_archive": true,
+  "pilot_body_and_fixed_replays_agree": true,
+  "max_target_center_difference_cm": 0.0,
+  "max_base_center_difference_cm": 0.0,
+  "handoff_decisions": [
+    42,
+    45
+  ],
+  "left_planted_at_handoff_samples": true,
+  "left_planted_through_contact": true,
+  "max_palm_displacement_from_release_through_contact_cm": 0.03127976695885101,
+  "max_palm_displacement_from_first_handoff_sample_cm": 0.02381865499981063,
+  "max_palm_landmark_height_at_handoff_samples_cm": 0.101316,
+  "max_thumb_marker_to_pad_cm": 0.01116,
+  "max_index_marker_to_pad_cm": 5e-05,
+  "first_contact_tick": 175,
+  "first_postcontact_observation_tick": 176,
+  "contact_decision": 59,
+  "success": true,
+  "first_postcontact_index_skin_to_ring_cm": 0.37475,
+  "index_skin_vertex_count": 127,
+  "distance_method": "Minimum distance from sampled skinned distal index vertices to rendered target triangles.",
+  "sample_rate": "One sample per returned decision. Native contact events retain their physics tick.",
+  "minimum_sampled_foot_clearance_cm": [
+    0.2305,
+    0.227
+  ],
+  "knee_flexion_range_deg": [
+    [
+      84.337,
+      65.062
+    ],
+    [
+      120.891,
+      117.758
+    ]
+  ]
+}
