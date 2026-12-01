@@ -6,7 +6,7 @@ from PIL import Image
 from ..benchmark.environment import ChildReach, VIEWS
 from .catalog import PROJECT, resolve
 from .goals import GOAL_MODES, in_scene_goal, instructions
-from .scenery import furnish
+from .scenery import drawer_frame, furnish
 from .visual_randomization import jitter_camera, parameters, randomize_pieces
 
 
@@ -52,6 +52,8 @@ class ChildPlay(ChildReach):
         spec["views"] = VIEWS[camera]
         spec["pieces"] = randomize_pieces(spec, furnish(spec, photoreal=photoreal), config)
         jitter_camera(spec, config)
+        if spec["skill"] == "pull_drawer":
+            spec["fixture"] = drawer_frame(spec)
         if match_rooms:
             if room not in ("plain", "playroom"):
                 raise ValueError("matched capture uses the plain and playroom settings")

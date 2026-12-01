@@ -6,12 +6,37 @@ import numpy as np
 
 PROJECT = Path(__file__).resolve().parents[1]
 ASSETS = json.loads((PROJECT / "Content/PlayV2/assets.json").read_text())
-SKILLS = ("reach", "lift", "push", "place", "open")
+CLASSIC_SKILLS = ("reach", "lift", "push", "place", "open")
+NEW_SKILLS = ("stack", "insert", "pull_drawer")
+SKILLS = CLASSIC_SKILLS + NEW_SKILLS
+NEW_SCENARIOS = {
+    "floor": NEW_SKILLS,
+    "highchair": ("stack", "insert"),
+    "table": ("pull_drawer",),
+}
 # Counts are overlapping caption matches within 580,967 active-hand clips.
 SITUATIONS = {
-    "floor": ("floor", SKILLS, 143416, 50, ["block", "vehicle", "ring", "rattle"]),
-    "highchair": ("chair", SKILLS, 19323, 40, ["cup", "spoon", "plate", "bowl"]),
-    "table": ("stand", SKILLS, 801, 37, ["block", "book", "vehicle", "ring"]),
+    "floor": (
+        "floor",
+        CLASSIC_SKILLS + NEW_SCENARIOS["floor"],
+        143416,
+        50,
+        ["block", "vehicle", "ring", "rattle"],
+    ),
+    "highchair": (
+        "chair",
+        CLASSIC_SKILLS + NEW_SCENARIOS["highchair"],
+        19323,
+        40,
+        ["cup", "spoon", "plate", "bowl"],
+    ),
+    "table": (
+        "stand",
+        CLASSIC_SKILLS + NEW_SCENARIOS["table"],
+        801,
+        37,
+        ["block", "book", "vehicle", "ring"],
+    ),
     "shelf": (
         "stand",
         ("reach", "lift", "place", "open"),
@@ -64,7 +89,9 @@ def eligible_categories(sit, skill, split):
         cats = ["snackbox"] if sit == "highchair" else ["chest", "snackbox"]
     if skill == "lift" or skill == "place":
         cats = [c for c in cats if c not in ("bowl", "plate")]
-    if split == "category_test":
+    if skill in NEW_SKILLS:
+        cats = [{"stack": "block", "insert": "ring", "pull_drawer": "drawer"}[skill]]
+    elif split == "category_test":
         cats = ["case"] if skill == "open" else ["animal"]
     if split == "family_test":
         cats = [
@@ -107,7 +134,7 @@ def resolve(
     if not cats:
         raise ValueError(f"{scenario_id} has no independently sourced holdout family")
     if geometry not in ("catalog", "cuboid", "cylinder") or (
-        geometry != "catalog" and skill == "open"
+        geometry != "catalog" and skill in ("open", *NEW_SKILLS)
     ):
         raise ValueError("simple reference geometry requires a rigid-object skill")
     variant = int(rng.choice(SPLITS[split]))
@@ -205,6 +232,15 @@ def resolve(
         )
     if skill == "place":
         goal = np.array([25.0, -6.8])
+    goal_z = 0.02
+    start_z = 0.06
+    if skill in ("stack", "insert"):
+        goal = np.array([23.0 + rng.uniform(-0.5, 0.5), -6.6 + rng.uniform(-0.6, 0.6)])
+        goal_z = 2.6 if skill == "stack" else 1.15
+    if skill == "pull_drawer":
+        xy = np.array([34 + rng.uniform(-0.5, 0.5), -7.5 + rng.uniform(-0.7, 0.7)])
+        goal = xy - [10, 0]
+        start_z = goal_z = 0.45
     d = ASSETS[target]
     return dict(
         scenario=scenario_id,
@@ -230,22 +266,31 @@ def resolve(
         asset=target,
         receiver=receiver,
         layout=layout,
-        start=[*xy, 0.06],
-        goal=[*goal, 0.02],
+        start=[*xy, start_z],
+        goal=[*goal, goal_z],
         bounds=d["bounds"],
         pivot=d.get("pivot", [0, 0, 0]),
         interior=ASSETS[receiver]["interior"],
         distance=float(rng.uniform(60, 120)),
         yaw_jitter=float(rng.uniform(-2, 2)),
         pitch_jitter=float(rng.uniform(-1.5, 1.5)),
-        horizon={"reach": 42, "push": 85, "lift": 65, "place": 105, "open": 85}[skill]
+        horizon={
+            "reach": 42,
+            "push": 85,
+            "lift": 65,
+            "place": 105,
+            "open": 85,
+            "stack": 130,
+            "insert": 150,
+            "pull_drawer": 100,
+        }[skill]
         + (150 if route in ROUTES else 0),
     )
 
 
 def core_conditions():
     for sit in CORE:
-        for skill in SKILLS:
+        for skill in CLASSIC_SKILLS:
             for room in ("plain", "playroom"):
                 for finish in ("neutral", "familiar"):
                     for view in ("head", "fixed"):

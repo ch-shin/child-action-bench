@@ -508,3 +508,19 @@ def home_groups(program, density):
             (index * 33, 0, 0),
         )
     return groups
+
+
+def drawer_frame(spec):
+    """Build a cubby with a front opening, around the drawer's X-axis track."""
+    x, y, _ = spec["start"]
+    wood = (0.50, 0.29, 0.13)
+    return [
+        ["cube", x + dx, y + dy, z, *size, *wood, 1, 0, 0, 0]
+        for dx, dy, z, size in (
+            (0.9, 0, 0.17, (10.7, 10.6, 0.34)),
+            (0.9, 0, 5.5, (10.7, 10.6, 0.7)),
+            (0.9, -4.9, 2.8, (10.7, 0.8, 5.6)),
+            (0.9, 4.9, 2.8, (10.7, 0.8, 5.6)),
+            (5.95, 0, 2.8, (0.6, 9.0, 5.6)),
+        )
+    ]

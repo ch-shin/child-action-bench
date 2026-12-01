@@ -1920,5 +1920,85 @@
     "lineage": "procedural:plush",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "drawer_0": {
+    "bounds": [
+      [
+        -6.575,
+        -4.425,
+        0.0
+      ],
+      [
+        4.4,
+        4.425,
+        4.4
+      ]
+    ],
+    "category": "drawer",
+    "split": "train",
+    "source": "procedural:drawer",
+    "lineage": "procedural:drawer",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "drawer_1": {
+    "bounds": [
+      [
+        -6.575,
+        -4.425,
+        0.0
+      ],
+      [
+        4.4,
+        4.425,
+        4.4
+      ]
+    ],
+    "category": "drawer",
+    "split": "train",
+    "source": "procedural:drawer",
+    "lineage": "procedural:drawer",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "drawer_2": {
+    "bounds": [
+      [
+        -6.575,
+        -4.425,
+        0.0
+      ],
+      [
+        4.4,
+        4.425,
+        4.4
+      ]
+    ],
+    "category": "drawer",
+    "split": "dev",
+    "source": "procedural:drawer",
+    "lineage": "procedural:drawer",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "drawer_3": {
+    "bounds": [
+      [
+        -6.575,
+        -4.425,
+        0.0
+      ],
+      [
+        4.4,
+        4.425,
+        4.4
+      ]
+    ],
+    "category": "drawer",
+    "split": "instance_test",
+    "source": "procedural:drawer",
+    "lineage": "procedural:drawer",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
   }
 }

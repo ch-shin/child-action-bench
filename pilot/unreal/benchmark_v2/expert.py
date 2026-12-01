@@ -3,6 +3,8 @@
 import numpy as np
 from scipy.spatial.transform import Rotation
 
+from .catalog import NEW_SKILLS
+
 # Local collision-hull contacts in centimeters for scans whose bounding-box
 # center misses the solid geometry after the object settles.
 REACH_POINTS = {
@@ -92,7 +94,9 @@ class Expert:
                 1.0, 10.0 / max(np.linalg.norm(delta_rotation), 0.001)
             )
             tip = np.asarray(a["tip"])
-            height = max(0.52, min(1.15, bounds[1, 2] * 0.32))
+            height = s.get(
+                "push_contact_height", max(0.52, min(1.15, bounds[1, 2] * 0.32))
+            )
             desired = np.r_[behind, height]
             if self.phase == 0:
                 desired[2] = bounds[1, 2] + 4.0
@@ -126,6 +130,8 @@ class Expert:
                 pinch[0] += 1.5
             if self.scan_contacts and self.phase < 3 and s["asset"] in PINCH_POINTS:
                 pinch = object_point(a, obj, PINCH_POINTS[s["asset"]])
+            if skill == "pull_drawer":
+                pinch = obj + [-6.25, 0, 2.6]
             if skill == "open":
                 pinch = obj + np.array([bounds[0, 0] - 0.48, 0, bounds[1, 2] + 0.55])
             if self.phase == 0:
@@ -142,6 +148,7 @@ class Expert:
                 if a["grip"]:
                     self.phase = 3
                     self.pick = palm.copy()
+                    self.pick_offset = palm - obj
             elif skill == "open":
                 grip = 0.0
                 pivot = obj + np.asarray(s["pivot"])
@@ -155,6 +162,29 @@ class Expert:
                     ]
                 )
                 turn = min(6, max(0, 82 - a["progress"]))
+            elif skill in NEW_SKILLS:
+                grip = 0.0
+                if skill == "pull_drawer":
+                    target = self.initial + self.pick_offset - [10.7, 0, 0]
+                elif self.phase == 3:
+                    target = self.initial + self.pick_offset + [0, 0, 8.4]
+                    if obj[2] >= 7.8:
+                        self.phase = 4
+                elif self.phase == 4:
+                    target = np.r_[goal[:2], self.initial[2] + 8.4] + self.pick_offset
+                    if (
+                        a["carried_over_goal"]
+                        and np.linalg.norm(obj[:2] - goal[:2]) < 0.16
+                    ):
+                        self.phase = 5
+                elif self.phase == 5:
+                    target = goal + self.pick_offset + [0, 0, 0.15]
+                    if abs(obj[2] - goal[2]) < 0.23:
+                        self.phase = 6
+                        self.release = palm.copy()
+                else:
+                    grip = 1.0
+                    target = self.release + [0, 0, 5.0]
             elif self.phase == 3:
                 grip = 0.0
                 target = self.pick + [0, 0, 10.0]
@@ -179,5 +209,9 @@ class Expert:
             turn = np.clip(22.0 + a["hand_state"][7], -9.0, 9.0)
         delta = rot.T @ (target - cmd)
         speed = 0.32 if skill == "push" and self.phase == 2 else 1.8
+        if skill in ("stack", "insert") and self.phase >= 3:
+            speed = 0.52 if self.phase <= 5 else 1.0
+        if skill == "pull_drawer" and self.phase >= 3:
+            speed = 0.68
         delta *= min(1, speed / max(np.linalg.norm(delta), 1e-8))
         return np.r_[delta, roll, turn, yaw, grip, ([0, 0] if s["route"] else [])]

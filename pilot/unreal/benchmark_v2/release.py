@@ -4,7 +4,7 @@ import argparse, hashlib, html, json
 from pathlib import Path
 from .audit_catalog import summarize
 from .capture import gallery
-from .catalog import ASSETS, CORE, PROJECT, SKILLS, scenario_ids, core_conditions
+from .catalog import ASSETS, CORE, PROJECT, CLASSIC_SKILLS, scenario_ids, core_conditions
 
 
 def digest(path):
@@ -55,7 +55,7 @@ def main():
     ):
         raise ValueError("Incomplete matched visual matrix")
     for sit in CORE:
-        for skill in SKILLS:
+        for skill in CLASSIC_SKILLS:
             rows = [r for r in match if r["scenario"] == sit + "/" + skill]
             if len({tuple(r["ticks"]) for r in rows}) != 1:
                 raise ValueError("Mismatched tick sequence")

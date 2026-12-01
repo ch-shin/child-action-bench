@@ -11,8 +11,12 @@ from .environment import ChildPlay
 from .expert import Expert
 
 
+NEW_CONTROLS = ("no_action", "random_jitter", "wrong_first", "push_only")
+
+
 def one(world, sit, skill, seed, control, *, split="dev"):
     world.reset(f"{sit}/{skill}", seed, "none", split=split)
+    rng = np.random.default_rng(seed)
     expert = Expert(world.spec)
     while not world.ended:
         state = world.audit
@@ -33,6 +37,19 @@ def one(world, sit, skill, seed, control, *, split="dev"):
             action = expert.action(
                 dict(state, object=aim, object_rotation=state["foil_rotation"])
             )
+        elif control == "random_jitter":
+            action[:3] = rng.uniform(-1.0, 1.0, 3)
+            action[3:6] = rng.uniform(-4.0, 4.0, 3)
+            action[6] = rng.random()
+        elif control == "push_only":
+            expert.s = dict(world.spec, skill="push")
+            if skill == "pull_drawer":
+                # Push the visible handle toward the closed stop without grasping.
+                handle = np.asarray(state["object"]) + [-6.25, 0, 2.6]
+                expert.s["bounds"] = [[-0.325, -1.375, 0], [0.325, 1.375, 1.35]]
+                expert.s["push_contact_height"] = handle[2]
+                state = dict(state, object=handle, goal=handle + [10, 0, 0])
+            action = expert.action(state)
         elif control == "open_grip":
             action = expert.action(state)
             action[6] = 1.0

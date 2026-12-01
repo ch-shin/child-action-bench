@@ -298,20 +298,23 @@ bool AChildPlayMode::Decorate(const TArray<TSharedPtr<FJsonValue>> &Pieces, bool
 }
 
 UPhysicsConstraintComponent *AChildPlayMode::Joint(UPrimitiveComponent *Parent, UPrimitiveComponent *Child,
-                                                   FVector At, bool Hinge)
+                                                   FVector At, bool Hinge, bool Slider)
 {
     auto *A = GetWorld()->SpawnActor<AActor>();
     Scene.Add(A);
     auto *J = Root<UPhysicsConstraintComponent>(A);
     J->SetWorldLocationAndRotation(At, FRotator(0, Hinge ? 90. : 0., 0));
-    J->SetLinearXLimit(LCM_Locked, 0);
+    if (Slider)
+        J->ConstraintInstance.ProfileInstance.LinearLimit.bSoftConstraint = false;
     J->SetLinearYLimit(LCM_Locked, 0);
     J->SetLinearZLimit(LCM_Locked, 0);
+    // Chaos shares one limit distance across all three axes.
+    J->SetLinearXLimit(Slider ? LCM_Limited : LCM_Locked, Slider ? 6.5 : 0.);
     J->SetAngularSwing1Limit(ACM_Locked, 0);
     J->SetAngularSwing2Limit(ACM_Locked, 0);
     J->SetAngularTwistLimit(Hinge ? ACM_Limited : ACM_Locked, Hinge ? 112. : 0.);
-    J->SetDisableCollision(!Hinge);
-    if (!Hinge)
+    J->SetDisableCollision(!Hinge && !Slider);
+    if (!Hinge && !Slider)
         J->SetLinearBreakable(true, 2500);
     J->SetConstrainedComponents(Parent, NAME_None, Child, NAME_None);
     return J;
@@ -426,6 +429,16 @@ bool AChildPlayMode::ResetPlay(const TSharedPtr<FJsonObject> &S)
     const auto &Cavity = S->GetArrayField(TEXT("interior"));
     Interior = Vec(Cavity);
     InteriorTop = Cavity[3]->AsNumber();
+    UPrimitiveComponent *DrawerFrame = nullptr;
+    if (Skill == "pull_drawer")
+    {
+        const int32 FrameStart = Scene.Num();
+        if (!Decorate(S->GetArrayField(TEXT("fixture"))) || Scene.Num() == FrameStart)
+            return false;
+        DrawerFrame = Cast<UPrimitiveComponent>(Scene[FrameStart]->GetRootComponent());
+        if (!DrawerFrame)
+            return false;
+    }
     Object = Prop(Asset, Start, Skill != "open", true, Neutral);
     if (!Object)
         return false;
@@ -439,7 +452,21 @@ bool AChildPlayMode::ResetPlay(const TSharedPtr<FJsonObject> &S)
     }
     else
         GraspBody = Object;
-    if (Skill == "push") Object->SetCollisionResponseToChannel(ECC_GameTraceChannel1, ECR_Block);
+    if (Skill == "pull_drawer")
+    {
+        // The drawer starts at the positive stop of a 13 cm X-only slide.
+        auto *Slide = Joint(DrawerFrame, Object, Start - FVector(6.5, 0, 0), false, true);
+        Slide->SetConstraintReferencePosition(EConstraintFrame::Frame2, FVector::ZeroVector);
+    }
+    if (Skill == "stack" || Skill == "insert")
+    {
+        Receptacle = Prop(Skill == "stack" ? TEXT("stack_base") : TEXT("ring_peg"),
+                          FVector(Goal.X, Goal.Y, 0), false, true, Neutral);
+        if (!Receptacle)
+            return false;
+    }
+    if (Skill == "push" || Skill == "pull_drawer")
+        Object->SetCollisionResponseToChannel(ECC_GameTraceChannel1, ECR_Block);
     const FString FoilKey = S->GetStringField(TEXT("foil"));
     const FVector FoilAt = Vec(S->GetArrayField(TEXT("foil_at")));
     auto TargetVertices = MoveTemp(ShapeVertices);
@@ -498,6 +525,7 @@ bool AChildPlayMode::ResetPlay(const TSharedPtr<FJsonObject> &S)
     Arrived = false;
     HeldEver = false;
     Lifted = false;
+    CarriedOverGoal = SupportedByFixture = false;
     Touched = false;
     WasIndex = false;
     Success = false;
@@ -615,6 +643,11 @@ void AChildPlayMode::Control()
         }
         const FVector Axis =
             (Fingers[1]->GetComponentLocation() - Fingers[0]->GetComponentLocation()).GetSafeNormal();
+        if (Skill == "pull_drawer")
+        {
+            const FVector Handle = GraspBody->GetComponentTransform().TransformPosition(FVector(-6.25, 0, 2.6));
+            Both &= FVector::DistSquared(Palm->GetComponentLocation(), Handle) < 1.;
+        }
         if (Both && Aperture < 4.8 && FVector::DotProduct(Points[1] - Points[0], Axis) > .60)
         {
             LastDistance = Aperture;
@@ -641,6 +674,8 @@ void AChildPlayMode::PlayHit(UPrimitiveComponent *HitBody, AActor *, UPrimitiveC
 {
     if (Warmup || !ClientEpisode || Impulse.Size() < .005)
         return;
+    if (CarriedOverGoal && HitBody == GraspBody && P == Receptacle)
+        SupportedByFixture = true;
     for (int I = 0; I < 5; ++I)
         if (P == Fingers[I])
         {
@@ -707,6 +742,22 @@ void AChildPlayMode::Measure()
                Bounds.Max.X <= Goal.X + Interior.X && Bounds.Min.Y >= Goal.Y - Interior.Y &&
                Bounds.Max.Y <= Goal.Y + Interior.Y && Bounds.Min.Z >= Goal.Z + Interior.Z - .15 &&
                Bounds.Min.Z <= Goal.Z + Interior.Z + .28 && Bounds.Max.Z <= Goal.Z + InteriorTop + .1;
+    if (Skill == "stack" || Skill == "insert")
+    {
+        Progress = FVector::Dist2D(Pos, Goal);
+        const bool Stacking = Skill == "stack";
+        const double Alignment = Stacking ? 1.0 : .32;
+        CarriedOverGoal |= Holding && Progress <= Alignment &&
+                           Bounds.Min.Z >= (Stacking ? Goal.Z + .35 : 6.1);
+        const double Up = Object->GetUpVector().Z;
+        Pass = Lifted && CarriedOverGoal && SupportedByFixture && Released && Stable && Progress <= Alignment &&
+               Up >= .99 && FMath::Abs(Bounds.Min.Z - Goal.Z) <= .16;
+    }
+    if (Skill == "pull_drawer")
+    {
+        Progress = Start.X - Pos.X;
+        Pass = HeldEver && Progress >= 9. && Stable;
+    }
     if (Skill == "open")
     {
         FVector Front = Lid->GetComponentQuat().RotateVector(FVector(-1, 0, 0));
@@ -743,6 +794,14 @@ void AChildPlayMode::UpdateView()
         const FVector Centre = BodyOffset + FVector(8., 0., Pose == "stand" ? 4. : 17.);
         const FVector Offset = FRotator(0, Heading, 0).RotateVector(FVector(56., 62., 27.));
         FixedCamera->SetWorldLocationAndRotation(Centre + Offset, (-Offset).Rotation());
+    }
+    else if (Skill == "stack" || Skill == "insert" || Skill == "pull_drawer")
+    {
+        const FVector Look = Skill == "pull_drawer" ? (Goal + Start) * .5 + FVector(0, 0, 3) :
+                                                       (Goal + Start) * .5 + FVector(0, 0, 4);
+        const FVector Offset = Skill == "pull_drawer" ? FVector(-22, -29, 26) : FVector(25, -27, 28);
+        FixedCamera->FOVAngle = 64.f;
+        FixedCamera->SetWorldLocationAndRotation(Look + Offset, (-Offset).Rotation());
     }
     else if (Route.IsEmpty() && (Skill == "place" || (Situation != "floor" && Situation != "highchair")))
     {
@@ -795,6 +854,12 @@ bool AChildPlayMode::SendPlay()
                          *JsonVec(Object->GetComponentQuat().Euler()), *JsonVec(Foil->GetComponentLocation()),
                          *JsonVec(Foil->GetComponentQuat().Euler()),
                          *JsonVec(Lid ? Lid->GetComponentQuat().Euler() : FVector::ZeroVector), Heading);
+    if (Skill == "stack" || Skill == "insert")
+    {
+        H.LeftChopInline(2);
+        H += FString::Printf(TEXT(",\"carried_over_goal\":%d,\"fixture_contact\":%d}\n"),
+                             CarriedOverGoal, SupportedByFixture);
+    }
     if (UseCrawlRig)
     {
         H.LeftChopInline(2);

@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 from PIL import Image
 from ..benchmark.collect import policy_frame
-from .catalog import CORE, SKILLS, resolve, scenario_ids
+from .catalog import CORE, CLASSIC_SKILLS, resolve, scenario_ids
 from .environment import ChildPlay
 from .qualify import run, same_trajectory
 from .expert import Expert
@@ -191,7 +191,7 @@ def main():
         "--scenarios",
         nargs="+",
         choices=list(scenario_ids()),
-        default=[f"{sit}/{skill}" for sit in CORE for skill in SKILLS],
+        default=[f"{sit}/{skill}" for sit in CORE for skill in CLASSIC_SKILLS],
     )
     p.add_argument("--per-scenario", type=int, default=100)
     p.add_argument("--start", type=int, default=0)
