@@ -316,7 +316,7 @@ bool AChildReachMode::SendBytes(const void* Data, int32 Size)
     return true;
 }
 
-bool AChildReachMode::MeasureVisibility(USceneCaptureComponent2D* View, FString& Result, const TArray<TArray<UPrimitiveComponent*>>* Groups, FString* Masks)
+bool AChildReachMode::MeasureVisibility(USceneCaptureComponent2D* View, FString& Result, const TArray<TArray<UPrimitiveComponent*>>* Groups, FString* Masks, FString* Luma)
 {
     DepthView->SetWorldTransform(View->GetComponentTransform());
     DepthView->ClearShowOnlyComponents();
@@ -332,10 +332,27 @@ bool AChildReachMode::MeasureVisibility(USceneCaptureComponent2D* View, FString&
     TArray<FFloat16Color> Scene,Silhouette;
     if (!Read(Scene)) return false;
     DepthView->PrimitiveRenderMode=ESceneCapturePrimitiveRenderMode::PRM_UseShowOnlyList;
-    Result=TEXT("[");
-    if (Masks) *Masks=TEXT("[");
-    for (int32 Kind=0; Kind<(Groups ? Groups->Num() : (PushTask ? 2 : 1)); ++Kind)
+    constexpr int32 DepthWidth = 224, DepthHeight = 168;
+    FIntRect TargetRect(DepthWidth, DepthHeight, 0, 0);
+    TArray<FColor> RGB;
+    TArray<float> TargetLuma, SupportLuma;
+    if (Luma)
     {
+        View->CaptureScene();
+        auto* Resource = View->TextureTarget->GameThread_GetRenderTargetResource();
+        FReadSurfaceDataFlags Flags(RCM_UNorm);
+        Flags.SetLinearToGamma(false);
+        if (!Resource || !Resource->ReadPixels(RGB, Flags) || RGB.Num() != Width * Height)
+            return false;
+    }
+    if (Masks) *Masks=TEXT("[");
+    const int32 Kinds = Groups ? Groups->Num() : (PushTask ? 2 : 1);
+    Result=TEXT("[");
+    for (int32 Kind=0; Kind<Kinds; ++Kind)
+    {
+        const bool SampleSupport = Luma && Kind == Kinds - 1;
+        if (SampleSupport)
+            TargetRect.InflateRect(10);
         DepthView->ClearShowOnlyComponents();
         if (Groups){for(auto* Component:(*Groups)[Kind]) DepthView->ShowOnlyComponent(Component);}
         else if (Kind==0)
@@ -362,7 +379,26 @@ bool AChildReachMode::MeasureVisibility(USceneCaptureComponent2D* View, FString&
                 Packed[I/8] |= Bit;
                 if (Seen) Packed[MaskBytes+I/8] |= Bit;
             }
+            if (!Seen || !Luma)
+                continue;
+            const int32 X = I % DepthWidth, Y = I / DepthWidth;
+            const auto& Color = RGB[((2 * Y + 1) * Height / (2 * DepthHeight)) * Width
+                                   + (2 * X + 1) * Width / (2 * DepthWidth)];
+            const float Value = (.2126f * Color.R + .7152f * Color.G + .0722f * Color.B) / 255.f;
+            if (Kind == 0)
+            {
+                TargetRect.Min.X = FMath::Min(X, TargetRect.Min.X);
+                TargetRect.Min.Y = FMath::Min(Y, TargetRect.Min.Y);
+                TargetRect.Max.X = FMath::Max(X + 1, TargetRect.Max.X);
+                TargetRect.Max.Y = FMath::Max(Y + 1, TargetRect.Max.Y);
+                TargetLuma.Add(Value);
+            }
+            else if (SampleSupport && TargetRect.Contains(FIntPoint(X, Y)))
+                SupportLuma.Add(Value);
         }
+        // The last group in a contrast audit is the support surface, not a prop.
+        if (SampleSupport)
+            continue;
         if (Kind) Result+=TEXT(",");
         Result+=FString::Printf(TEXT("[%d,%d]"),Projected,Visible);
         if (Masks)
@@ -370,6 +406,20 @@ bool AChildReachMode::MeasureVisibility(USceneCaptureComponent2D* View, FString&
     }
     Result+=TEXT("]");
     if (Masks) *Masks+=TEXT("]");
+    if (Luma)
+    {
+        TargetLuma.Sort();
+        SupportLuma.Sort();
+        if (TargetLuma.IsEmpty() || SupportLuma.IsEmpty())
+            *Luma = TEXT("null");
+        else
+        {
+            const float TargetMedian = TargetLuma[TargetLuma.Num() / 2];
+            const float SupportMedian = SupportLuma[SupportLuma.Num() / 2];
+            *Luma = FString::Printf(TEXT("[%.5f,%.5f,%.5f,%d,%d]"), TargetMedian,
+                SupportMedian, FMath::Abs(TargetMedian - SupportMedian), TargetLuma.Num(), SupportLuma.Num());
+        }
+    }
     return true;
 }
 

@@ -3,9 +3,26 @@
 import numpy as np
 from scipy.spatial.transform import Rotation
 
+# Local collision-hull contacts in centimeters for scans whose bounding-box
+# center misses the solid geometry after the object settles.
+REACH_POINTS = {
+    "rattle_0": (-0.2901, 1.9186, 3.3412),
+    "rattle_1": (-0.4415, 1.5561, 4.5274),
+    "animal_1": (-1.2836, -0.9736, 4.2060),
+}
+PINCH_POINTS = {"rattle_0": (-0.1240, 0.2838, 1.8645)}
+
+
+def object_point(state, origin, local):
+    angles = np.asarray(state["object_rotation"]) * [-1, -1, 1]
+    return origin + Rotation.from_euler("xyz", angles, degrees=True).apply(local)
+
 
 class Expert:
     def __init__(self, spec):
+        self.scan_contacts = not spec["route"] and (
+            spec["situation"] not in ("floor", "highchair") or spec["skill"] == "place"
+        )
         self.s = spec
         self.phase = 0
         self.initial = None
@@ -48,10 +65,14 @@ class Expert:
             self.release = goal.copy()
         if skill == "reach":
             offset = np.array([0, 3, 0])
-            p = obj.copy()
-            p[2] += bounds[1, 2] - 0.12
-            if s["asset"].startswith(("ring_", "bowl_", "plate_", "cup_")):
-                p[0] += 0.78 * bounds[1, 0]
+            local = REACH_POINTS.get(s["asset"]) if self.scan_contacts else None
+            if local is not None:
+                p = object_point(a, obj, local)
+            else:
+                p = obj.copy()
+                p[2] += bounds[1, 2] - 0.12
+                if s["asset"].startswith(("ring_", "bowl_", "plate_", "cup_")):
+                    p[0] += 0.78 * bounds[1, 0]
             target = p - offset
             if self.phase == 0:
                 target[2] += 4
@@ -103,6 +124,8 @@ class Expert:
                 pinch[0] += 0.75 * bounds[1, 0]
             if s["asset"].startswith("spoon_"):
                 pinch[0] += 1.5
+            if self.scan_contacts and self.phase < 3 and s["asset"] in PINCH_POINTS:
+                pinch = object_point(a, obj, PINCH_POINTS[s["asset"]])
             if skill == "open":
                 pinch = obj + np.array([bounds[0, 0] - 0.48, 0, bounds[1, 2] + 0.55])
             if self.phase == 0:

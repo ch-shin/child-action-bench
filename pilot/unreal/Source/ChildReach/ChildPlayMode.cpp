@@ -131,6 +131,7 @@ void AChildPlayMode::ClearScene()
         if (IsValid(A))
             A->Destroy();
     Scene.Reset();
+    AuditSupports.Reset();
     ShapeVertices.Reset();
 }
 
@@ -265,6 +266,8 @@ bool AChildPlayMode::Decorate(const TArray<TSharedPtr<FJsonValue>> &Pieces, bool
         else
             M->SetWorldScale3D(Size / 100.);
         M->SetCollisionEnabled(Hit ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
+        if (P[10]->AsNumber() != 0 && FMath::IsNearlyZero(At.Z + .5 * Size.Z))
+            AuditSupports.Add(M);
         if (K == "wood")
             Material = "/Game/Reach/WoodFloor.WoodFloor";
         if (K == "linen")
@@ -732,12 +735,23 @@ void AChildPlayMode::UpdateView()
         AimPitch = FMath::Lerp(-82., MountPitch, FMath::Clamp(-BodyOffset.X / 45., 0., 1.));
     const FQuat HeadDelta = HeadWorld.GetRotation() * Base.GetRotation().Inverse();
     Camera->SetWorldLocationAndRotation(Eye, HeadDelta * FRotator(AimPitch, Heading + Jitter, 0).Quaternion());
+    const bool FloorCloseup = Route.IsEmpty() && Pose == "floor" && (Skill == "place" || Situation == "patio");
+    Camera->FOVAngle = FloorCloseup ? 74.f : 90.f;
     FixedCamera->FOVAngle = Camera->FOVAngle;
     if (BodyReview)
     {
         const FVector Centre = BodyOffset + FVector(8., 0., Pose == "stand" ? 4. : 17.);
         const FVector Offset = FRotator(0, Heading, 0).RotateVector(FVector(56., 62., 27.));
         FixedCamera->SetWorldLocationAndRotation(Centre + Offset, (-Offset).Rotation());
+    }
+    else if (Route.IsEmpty() && (Skill == "place" || (Situation != "floor" && Situation != "highchair")))
+    {
+        // Look toward the near slot from the opposite side of the receiver.
+        // The elevated-support view also clears the avatar's head and shelf lip.
+        const FVector Look(24., 2., 5.);
+        const FVector Location = Pose == "floor" ? FVector(42., -11., 53.) : FVector(44., 24., 53.);
+        FixedCamera->FOVAngle = Pose == "floor" ? 48.f : 44.f;
+        FixedCamera->SetWorldLocationAndRotation(Location, (Look - Location).Rotation());
     }
     else if (Route.IsEmpty())
     {
@@ -803,14 +817,22 @@ bool AChildPlayMode::SendPlay()
         Groups.Add({Foil.Get()});
         if (FoilLid)
             Groups.Last().Add(FoilLid);
+        const bool Contrast = FParse::Param(FCommandLine::Get(), TEXT("BenchSurfaceContrast"));
+        if (Contrast)
+        {
+            auto &Supports = Groups.AddDefaulted_GetRef();
+            for (auto &Support : AuditSupports)
+                if (!Support->GetOwner()->IsHidden())
+                    Supports.Add(Support.Get());
+        }
         for (int Mask : {1, 2})
             if (Views & Mask)
             {
-                FString Counts;
+                FString Counts, Luma;
                 auto *View = Mask == 1 ? Camera.Get() : FixedCamera.Get();
                 DepthView->FOVAngle = View->FOVAngle;
                 FString Masks;
-                if (!MeasureVisibility(View, Counts, &Groups, AuditMasks ? &Masks : nullptr))
+                if (!MeasureVisibility(View, Counts, &Groups, AuditMasks ? &Masks : nullptr, Contrast ? &Luma : nullptr))
                     return false;
                 H.LeftChopInline(2);
                 H += FString::Printf(TEXT(",\"%s_pixels\":%s}\n"), Mask == 1 ? TEXT("head") : TEXT("fixed"),
@@ -820,6 +842,12 @@ bool AChildPlayMode::SendPlay()
                     H.LeftChopInline(2);
                     H += FString::Printf(TEXT(",\"%s_masks\":%s}\n"),
                                          Mask == 1 ? TEXT("head") : TEXT("fixed"), *Masks);
+                }
+                if (Contrast)
+                {
+                    H.LeftChopInline(2);
+                    H += FString::Printf(TEXT(",\"%s_luma\":%s}\n"),
+                        Mask == 1 ? TEXT("head") : TEXT("fixed"), *Luma);
                 }
             }
     }

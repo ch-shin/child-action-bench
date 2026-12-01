@@ -44,7 +44,7 @@ protected:
     bool ResetClient(int32 Seed, bool Push, int32 Finish, int32 Views, int32 Asset, int32 Shift);
     bool SelectClientBody(int32 Asset);
     bool SendObservation();
-    bool MeasureVisibility(USceneCaptureComponent2D* View, FString& Result, const TArray<TArray<UPrimitiveComponent*>>* Groups=nullptr, FString* Masks=nullptr);
+    bool MeasureVisibility(USceneCaptureComponent2D* View, FString& Result, const TArray<TArray<UPrimitiveComponent*>>* Groups=nullptr, FString* Masks=nullptr, FString* Luma=nullptr);
     bool ReadClientCommand();
     bool SendBytes(const void* Data, int32 Size);
     UFUNCTION()
