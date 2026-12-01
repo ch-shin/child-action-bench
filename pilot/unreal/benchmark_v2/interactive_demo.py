@@ -2,26 +2,36 @@
 
 import argparse
 import base64
+import json
+import os
+import re
+import shutil
+import signal
+import sys
 from collections import deque
 from functools import lru_cache
 from hashlib import file_digest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
 from itertools import product
-import json
-import os
 from pathlib import Path
-import re
-import shutil
-import signal
 from threading import Lock, Thread
 from urllib.parse import parse_qs, urlsplit
 from urllib.request import Request, urlopen
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    __package__ = "pilot.unreal.benchmark_v2"
+
+from .babyview_envs import home_options
 
 PROJECT = Path(__file__).resolve().parents[1]
 RESULTS = PROJECT / "results"
 DEMOS = PROJECT / "benchmark_data/v2a/demos"
 MEDIA = {"videos": RESULTS / "demo_videos_v2a", "figures": RESULTS / "core_v2a_report"}
+MEDIA["homes"] = RESULTS / "babyview_envs_v2b"
+HOME_MEDIA = ("babyview_envs_showcase.png", "babyview_envs_tour.mp4")
+HOME_SCENARIOS = ("book_nook/reach", "patio/push", "table/reach")
 REFERENCE = ("playroom", "familiar", "head")
 CONDITIONS = tuple(product(("plain", "playroom"), ("neutral", "familiar")))
 CELLS = tuple((*cell, view) for cell in CONDITIONS for view in ("head", "fixed"))
@@ -178,46 +188,47 @@ def scrub(scenario, frame):
         cells[f"{room}/{finish}"] = {
             view: jpeg(capture[view][frame]) for view in ("head", "fixed")
         } | {"cue": jpeg(capture["cue"])}
-    return dict(
-        scenario=scenario,
-        frame=frame,
-        frame_count=episode["n"],
-        tick=int(captures(scenario)[0]["tick"][frame]),
-        seed=episode["seed"],
-        asset=episode["asset"],
-        cells=cells,
-        cue=cells["playroom/familiar"]["cue"],
-    )
+    return {
+        "scenario": scenario,
+        "frame": frame,
+        "frame_count": episode["n"],
+        "tick": int(captures(scenario)[0]["tick"][frame]),
+        "seed": episode["seed"],
+        "asset": episode["asset"],
+        "cells": cells,
+        "cue": cells["playroom/familiar"]["cue"],
+    }
 
 
 def presets():
     return [
-        dict(
-            title=title,
-            variants=[
-                dict(
-                    scenario=scenario,
-                    split=split,
-                    room="playroom",
-                    finish="familiar",
-                    view=view,
-                    mode=mode,
-                    budget=budget,
-                    cue_regime=cue,
-                    controller="policy",
-                    policy_seed=policy_seed,
-                    seed=seed,
-                )
+        {
+            "title": title,
+            "variants": [
+                {
+                    "scenario": scenario,
+                    "split": split,
+                    "room": "playroom",
+                    "finish": "familiar",
+                    "view": view,
+                    "mode": mode,
+                    "budget": budget,
+                    "cue_regime": cue,
+                    "controller": "policy",
+                    "policy_seed": policy_seed,
+                    "seed": seed,
+                }
                 for mode, budget, cue, view in variants
             ],
-        )
+        }
         for title, scenario, split, seed, policy_seed, variants in PRESETS
     ]
 
 
 class Arena:
     def __init__(self, matrix, device):
-        from . import learning, run_efficiency_transfer_v2a as task8
+        from . import learning
+        from . import run_efficiency_transfer_v2a as task8
 
         self.learning, self.task8 = learning, task8
         self.matrix, self.device = matrix, device
@@ -228,6 +239,7 @@ class Arena:
     def reset(self, data):
         import numpy as np
         import torch
+
         from .environment import ChildPlay
         from .expert import Expert
 
@@ -241,6 +253,7 @@ class Arena:
         mode = data.get("mode", "babyview")
         if (
             scenario not in examples()
+            and scenario not in HOME_SCENARIOS
             or (room, finish, view) not in CELLS
             or split not in SPLITS
             or cue not in ("studio", "in_scene")
@@ -280,7 +293,9 @@ class Arena:
         simulator_split = "novel_start" if split == "swap_cue" else split
         seed = data.get("seed")
         if seed is None or seed == "":
-            if split in ("novel_start", "swap_cue"):
+            if scenario not in examples():
+                seed = 100000
+            elif split in ("novel_start", "swap_cue"):
                 seed = self.task8.starts(scenario, split)[0][0]
             else:
                 qualified = {
@@ -325,6 +340,15 @@ class Arena:
         )
         self.goal_crop = obs["goal_rgb"] if cue == "in_scene" else None
         self.expert = Expert(self.world.spec)
+        self.reset_args = (scenario, seed)
+        self.reset_style = {
+            "room": room,
+            "finish": finish,
+            "split": simulator_split,
+            "swap_cue": split == "swap_cue",
+        }
+        self.actions = []
+        self.native_states = [dict(self.world.audit)]
         self.head, self.encoder = head, encoder
         self.controller, self.mode, self.view = controller, mode, view
         self.room, self.finish, self.seed, self.cue = room, finish, seed, cue
@@ -360,13 +384,13 @@ class Arena:
             nonlocal attention
             # ActionHead concatenates these exact tensors before its MLP.
             signals = args[0][0, -133:]
-            attention = dict(
-                cue_xy=signals[:2].tolist(),
-                cue_peak=signals[2].item(),
-                raw_sim_8x8=signals[3:67].reshape(8, 8).tolist(),
-                learned_xy=signals[67:69].tolist(),
-                learned_sim_8x8=signals[69:].reshape(8, 8).tolist(),
-            )
+            attention = {
+                "cue_xy": signals[:2].tolist(),
+                "cue_peak": signals[2].item(),
+                "raw_sim_8x8": signals[3:67].reshape(8, 8).tolist(),
+                "learned_xy": signals[67:69].tolist(),
+                "learned_sim_8x8": signals[69:].reshape(8, 8).tolist(),
+            }
 
         with torch.inference_mode():
             pixels = (
@@ -416,11 +440,90 @@ class Arena:
         self.require_episode()
         room, finish = data.get("room", self.room), data.get("finish", self.finish)
         ended = self.world.ended
-        obs = self.world.observe(room, finish)
+        if finish not in ("familiar", "neutral"):
+            raise ValueError("Unknown finish")
+        allowed = {home["id"] for home in self.room_options()}
+        if room not in allowed:
+            raise ValueError("Room does not match the active situation")
+        if room in (self.world.spec["room"], self.world.spec.get("other_room")):
+            obs = self.world.observe(room, finish)
+        else:
+            original_home = next(
+                (
+                    option
+                    for option in (
+                        self.world.spec["room"],
+                        self.world.spec.get("other_room"),
+                    )
+                    if option and option.startswith("bv_")
+                ),
+                None,
+            )
+            try:
+                obs = self.replay_room(room, finish)
+            except (RuntimeError, ValueError):
+                try:
+                    self.replay_room(self.room, self.finish, alternate=original_home)
+                except (RuntimeError, ValueError):
+                    self.close()
+                raise
         self.world.ended |= ended
         self.room, self.finish = room, finish
         self.set_observation(obs, refresh_cue=True)
         return self.response()
+
+    def room_options(self):
+        situation = self.reset_args[0].split("/")[0]
+        return [
+            {"id": "plain", "title": "Plain"},
+            {"id": "playroom", "title": "Playroom"},
+            *home_options().get(situation, ()),
+        ]
+
+    def replay_room(self, room, finish, alternate=None):
+        """Rebuild the alternate stage, then resume at the verified native tick."""
+        from .babyview_envs import reset_babyview_env
+
+        style = dict(self.reset_style)
+        original = style.pop("room")
+        camera = "none" if self.actions else "both"
+        home = room if room.startswith("bv_") else alternate
+        if home:
+            reset_babyview_env(
+                self.world,
+                *self.reset_args,
+                home,
+                camera,
+                primary_room=original,
+                **style,
+            )
+        else:
+            self.world.reset(
+                *self.reset_args, camera, room=original, match_rooms=True, **style
+            )
+
+        # During rewind no counterfactual images are needed, only exact telemetry.
+        def check(expected):
+            current = self.world.audit
+            if any(
+                current[key] != value
+                for key, value in expected.items()
+                if key != "views"
+            ):
+                raise RuntimeError(
+                    "The room could not be reconstructed at the same physical tick"
+                )
+
+        check(self.native_states[0])
+        for action, expected in zip(self.actions, self.native_states[1:], strict=True):
+            self.world.step(action)
+            check(expected)
+        return self.world.observe(room, finish)
+
+    def apply_action(self, action):
+        self.obs, *_ = self.world.step(action)
+        self.actions.append(action.copy())
+        self.native_states.append(dict(self.world.audit))
 
     def require_episode(self):
         if self.obs is None or self.world is None:
@@ -449,7 +552,7 @@ class Arena:
                         )
                     )
                 applied = action * scale
-                self.obs, *_ = self.world.step(applied)
+                self.apply_action(applied)
                 self.prev = action
                 if self.world.ended:
                     break
@@ -460,7 +563,7 @@ class Arena:
                 if self.controller == "expert"
                 else np.asarray(data["action"], dtype=float)
             )
-            self.obs, *_ = self.world.step(applied)
+            self.apply_action(applied)
         self.set_observation(self.obs)
         return self.response(chunk, applied, decision_attention)
 
@@ -482,6 +585,7 @@ class Arena:
             tick=audit["tick"],
             step=audit["step"],
             room=self.room,
+            rooms=self.room_options(),
             finish=self.finish,
             view=self.view,
             seed=self.seed,
@@ -506,15 +610,20 @@ class StudioServer(ThreadingHTTPServer):
         matrix = checkpoints()
         self.arena = Arena(matrix, device) if live else None
         videos = read(MEDIA["videos"] / "video_manifest.json")["videos"]
-        self.meta = dict(
-            mode="live" if live else "replay-only",
-            scenarios=list(examples()),
-            demos={s: e["n"] for s, e in examples().items()},
-            cells=CELLS,
-            modes=MODES,
-            budgets=BUDGETS,
-            splits=SPLITS,
-            checkpoint_fields=(
+        self.meta = {
+            "mode": "live" if live else "replay-only",
+            "scenarios": list(examples()),
+            "arena_scenarios": list(dict.fromkeys((*examples(), *HOME_SCENARIOS))),
+            "babyview_homes": home_options(),
+            "home_media": [
+                name for name in HOME_MEDIA if (MEDIA["homes"] / name).is_file()
+            ],
+            "demos": {s: e["n"] for s, e in examples().items()},
+            "cells": CELLS,
+            "modes": MODES,
+            "budgets": BUDGETS,
+            "splits": SPLITS,
+            "checkpoint_fields": (
                 "scenario",
                 "room",
                 "finish",
@@ -524,15 +633,15 @@ class StudioServer(ThreadingHTTPServer):
                 "cue_regime",
                 "policy_seed",
             ),
-            checkpoints=list(matrix),
-            presets=presets(),
-            metrics=read(MEDIA["figures"] / "unified_metrics.json"),
-            videos=[
+            "checkpoints": list(matrix),
+            "presets": presets(),
+            "metrics": read(MEDIA["figures"] / "unified_metrics.json"),
+            "videos": [
                 {k: video[k] for k in ("file", "title", "duration_seconds")}
                 for video in videos
             ],
-            figures=sorted(p.name for p in MEDIA["figures"].glob("fig*.png")),
-        )
+            "figures": sorted(p.name for p in MEDIA["figures"].glob("fig*.png")),
+        }
         self.metadata = json.dumps(self.meta, separators=(",", ":")).encode()
         super().__init__(address, Handler)
 
@@ -583,19 +692,21 @@ class Handler(BaseHTTPRequestHandler):
             self.json({"error": str(exc)}, 500)
 
     def media(self, url):
-        match = re.fullmatch(r"/media/(videos|figures)/([\w.-]+)", url)
+        match = re.fullmatch(r"/media/(videos|figures|homes)/([\w.-]+)", url)
         if not match:
             return self.json({"error": "Unknown media"}, 404)
         kind, name = match.groups()
         allowed = (
             self.server.meta["figures"]
             if kind == "figures"
+            else HOME_MEDIA
+            if kind == "homes"
             else [video["file"] for video in self.server.meta["videos"]]
         )
         path = MEDIA[kind] / name
         if name not in allowed or not path.is_file():
             return self.json({"error": "Unknown media"}, 404)
-        mime = "video/mp4" if kind == "videos" else "image/png"
+        mime = "video/mp4" if path.suffix == ".mp4" else "image/png"
         with path.open("rb") as stream:
             size = os.fstat(stream.fileno()).st_size
             start, end, status = 0, size - 1, 200
@@ -640,7 +751,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("Invalid request length")
             data = json.loads(self.rfile.read(length))
             if not isinstance(data, dict):
-                raise ValueError("Expected a JSON object")
+                raise TypeError("Expected a JSON object")
             with self.server.lock:
                 try:
                     result = getattr(arena, endpoint.rsplit("/", 1)[1])(data)
@@ -706,12 +817,12 @@ def live_smoke(server, receipt):
         ):
             initial = post(
                 "reset",
-                dict(
-                    controller=controller,
-                    mode=mode,
-                    cue_regime=cue,
-                    scenario="floor/reach",
-                ),
+                {
+                    "controller": controller,
+                    "mode": mode,
+                    "cue_regime": cue,
+                    "scenario": "floor/reach",
+                },
             )
             altered = post("observe", {"room": "plain", "finish": "neutral"})
             assert (
@@ -739,33 +850,33 @@ def live_smoke(server, receipt):
                     for row in step["action_chunk"]
                 )
             cases.append(
-                dict(
-                    controller=controller,
-                    mode=mode,
-                    cue_regime=cue,
-                    seed=initial["seed"],
-                    reset_tick=initial["tick"],
-                    observe_tick=altered["tick"],
-                    step_tick=step["tick"],
-                    status=step["status"],
-                    http_status=200,
-                )
+                {
+                    "controller": controller,
+                    "mode": mode,
+                    "cue_regime": cue,
+                    "seed": initial["seed"],
+                    "reset_tick": initial["tick"],
+                    "observe_tick": altered["tick"],
+                    "step_tick": step["tick"],
+                    "status": step["status"],
+                    "http_status": 200,
+                }
             )
             print("Verified", cases[-1], flush=True)
         from . import sanity_v2a
 
         device, adapter = sanity_v2a.vulkan_log_device(server.arena.world.log, "ailab")
         assert adapter == int(os.environ["CHILD_VULKAN_ADAPTER"])
-        result = dict(
-            verified=True,
-            cases=cases,
-            node=socket.gethostname(),
-            gpu=device,
-            vulkan_adapter=adapter,
-            slurm_job_id=os.environ.get("SLURM_JOB_ID"),
-            timestamp=datetime.now(timezone.utc).isoformat(),
-            unreal_log=str(server.arena.world.log),
-        )
+        result = {
+            "verified": True,
+            "cases": cases,
+            "node": socket.gethostname(),
+            "gpu": device,
+            "vulkan_adapter": adapter,
+            "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "unreal_log": str(server.arena.world.log),
+        }
         tmp = receipt.with_suffix(".tmp")
         tmp.write_text(json.dumps(result, indent=2) + "\n")
         tmp.replace(receipt)

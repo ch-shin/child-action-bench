@@ -1,0 +1,21 @@
+{
+  "programs": 20,
+  "valid_json_schema": true,
+  "collision_geometry_matches": 20,
+  "visual_pieces_min_max": [
+    116,
+    244
+  ],
+  "blender_syntax_checked": 20,
+  "catalog_assets_supported": 62,
+  "frozen_sha256": {
+    "Binaries/Linux/libUnrealEditor-ChildReach.so": "9e6a158f3738c2028219f4c7103bb33b70e748e2bc553bee5381e15de968afde",
+    "Config/DefaultEngine.ini": "6d44727dfed517530ff1fe7918b804717c0eb7167b9a5b0af41fc3deb32ff896",
+    "Content/PlayV2/floor.bin": "cc5ee1f0442b779f6f750ed2b19c9fcb203dead6fd07973c8d9c062483922837"
+  },
+  "priors_extraction": {
+    "released_full_scan_wall_seconds": 64.19,
+    "bounded_scan_wall_seconds": 5.74,
+    "bounded_scan_repeat_byte_identical": true
+  }
+}

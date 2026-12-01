@@ -1,0 +1,262 @@
+{
+  "schema": "scene_program_v1",
+  "id": "bv_patio_wood_deck",
+  "title": "Wood Deck",
+  "situation": "patio",
+  "order": 1,
+  "palette_style": "chalk",
+  "coordinates": "Unreal centimetres, x forward, y right, z up",
+  "palette": {
+    "wall": [
+      0.823,
+      0.847,
+      0.823
+    ],
+    "ink": [
+      0.434,
+      0.462,
+      0.479
+    ],
+    "wood": [
+      0.546,
+      0.366,
+      0.223
+    ],
+    "accent": [
+      0.147,
+      0.309,
+      0.578
+    ],
+    "secondary": [
+      0.258,
+      0.178,
+      0.12
+    ],
+    "trim": [
+      0.823,
+      0.847,
+      0.823
+    ],
+    "light": [
+      0.823,
+      0.847,
+      0.823
+    ],
+    "glass": [
+      0.147,
+      0.309,
+      0.578
+    ],
+    "lichen": [
+      0.082,
+      0.122,
+      0.033
+    ],
+    "leaf": [
+      0.045,
+      0.122,
+      0.042
+    ],
+    "earth": [
+      0.337,
+      0.072,
+      0.041
+    ],
+    "shadow": [
+      0.007,
+      0.006,
+      0.006
+    ],
+    "oat": [
+      0.258,
+      0.178,
+      0.12
+    ],
+    "slate": [
+      0.027,
+      0.04,
+      0.078
+    ],
+    "gold": [
+      0.402,
+      0.371,
+      0.061
+    ],
+    "support": [
+      0.13,
+      0.065,
+      0.036
+    ]
+  },
+  "support_swatch": "support",
+  "groups": {
+    "Floor finish and rug border": [
+      ["Floor underlay", "wood", [0, 0, -0.135], [357, 310, 0.07], "wood"],
+      ["Floor strip", "cube", [0, -112, -0.079], [336, 11.7, 0.04], "wood"],
+      ["Floor strip", "cube", [0, -100, -0.079], [336, 11.7, 0.04], "oat"],
+      ["Floor strip", "cube", [0, -88, -0.079], [336, 11.7, 0.04], "secondary"],
+      ["Floor strip", "cube", [0, -76, -0.079], [336, 11.7, 0.04], "wood"],
+      ["Floor strip", "cube", [0, -64, -0.079], [336, 11.7, 0.04], "oat"],
+      ["Floor strip", "cube", [0, -52, -0.079], [336, 11.7, 0.04], "secondary"],
+      ["Floor strip", "cube", [0, -40, -0.079], [336, 11.7, 0.04], "wood"],
+      ["Floor strip", "cube", [0, -28, -0.079], [336, 11.7, 0.04], "oat"],
+      ["Floor strip", "cube", [0, -16, -0.079], [336, 11.7, 0.04], "secondary"],
+      ["Floor strip", "cube", [0, -4, -0.079], [336, 11.7, 0.04], "wood"],
+      ["Floor strip", "cube", [0, 8, -0.079], [336, 11.7, 0.04], "oat"],
+      ["Floor strip", "cube", [0, 20, -0.079], [336, 11.7, 0.04], "secondary"],
+      ["Floor strip", "cube", [0, 32, -0.079], [336, 11.7, 0.04], "wood"],
+      ["Floor strip", "cube", [0, 44, -0.079], [336, 11.7, 0.04], "oat"],
+      ["Floor strip", "cube", [0, 56, -0.079], [336, 11.7, 0.04], "secondary"],
+      ["Floor strip", "cube", [0, 68, -0.079], [336, 11.7, 0.04], "wood"],
+      ["Floor strip", "cube", [0, 80, -0.079], [336, 11.7, 0.04], "oat"],
+      ["Floor strip", "cube", [0, 92, -0.079], [336, 11.7, 0.04], "secondary"],
+      ["Floor strip", "cube", [0, 104, -0.079], [336, 11.7, 0.04], "wood"]
+    ],
+    "Walls and trim": [
+      ["Cedar picket", "cube", [149, -132, 33], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, -123, 34], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, -114, 35], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, -105, 33], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, -96, 34], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, -87, 35], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, -78, 33], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, -69, 34], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, -60, 35], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, -51, 33], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, -42, 34], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, -33, 35], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, -24, 33], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, -15, 34], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, -6, 35], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, 3, 33], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, 12, 34], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, 21, 35], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, 30, 33], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, 39, 34], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, 48, 35], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, 57, 33], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, 66, 34], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, 75, 35], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, 84, 33], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, 93, 34], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, 102, 35], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, 111, 33], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, 120, 34], [3, 8.6, 66], "wood"],
+      ["Cedar picket", "cube", [149, 129, 35], [3, 8.6, 66], "wood"],
+      ["Fence rail", "cube", [146, 0, 15], [4, 282, 5], "secondary"],
+      ["Fence rail", "cube", [146, 0, 48], [4, 282, 5], "secondary"]
+    ],
+    "Window, display and garden details": [
+      ["Planter", "cylinder", [111, -63, 6.24], [18.2, 18.2, 12.48], "earth"],
+      ["Foliage", "sphere", [112.8053939986913, -65.92848384008185, 17.94], [16.64, 15.6, 21.84], "leaf"],
+      ["Foliage", "sphere", [108.14761202282745, -60.70115100148475, 20.28], [16.64, 15.6, 21.84], "lichen"],
+      ["Foliage", "sphere", [106.33028265716075, -60.27214392326584, 22.62], [16.64, 15.6, 21.84], "leaf"],
+      ["Foliage", "sphere", [110.2548292945362, -67.3594066018841, 17.94], [16.64, 15.6, 21.84], "lichen"],
+      ["Foliage", "sphere", [111.59453009685963, -67.45282343756665, 20.28], [16.64, 15.6, 21.84], "leaf"],
+      ["Planter", "cylinder", [135, 52, 6.24], [18.2, 18.2, 12.48], "earth"],
+      ["Foliage", "sphere", [131.25580719207633, 57.210108224651904, 17.94], [16.64, 15.6, 21.84], "leaf"],
+      ["Foliage", "sphere", [138.20437539865583, 49.07992457893638, 20.28], [16.64, 15.6, 21.84], "lichen"],
+      ["Foliage", "sphere", [136.56481694670998, 50.82029173801585, 22.62], [16.64, 15.6, 21.84], "leaf"],
+      ["Foliage", "sphere", [132.19545260506447, 56.11598075384167, 17.94], [16.64, 15.6, 21.84], "lichen"],
+      ["Foliage", "sphere", [135.67084374086156, 59.73141839187168, 20.28], [16.64, 15.6, 21.84], "leaf"],
+      ["Planter", "cylinder", [-75, 52, 6.24], [18.2, 18.2, 12.48], "earth"],
+      ["Foliage", "sphere", [-78.64130248281444, 59.574861719328275, 17.94], [16.64, 15.6, 21.84], "leaf"],
+      ["Foliage", "sphere", [-76.59090474939549, 47.7501246987408, 20.28], [16.64, 15.6, 21.84], "lichen"],
+      ["Foliage", "sphere", [-71.48961872679187, 49.3758595779627, 22.62], [16.64, 15.6, 21.84], "leaf"],
+      ["Foliage", "sphere", [-70.99786934098947, 59.36784213264889, 17.94], [16.64, 15.6, 21.84], "lichen"],
+      ["Foliage", "sphere", [-79.75476095603602, 45.375643650104216, 20.28], [16.64, 15.6, 21.84], "leaf"],
+      ["Planter", "cylinder", [138, -104, 6.24], [18.2, 18.2, 12.48], "earth"],
+      ["Foliage", "sphere", [142.5264196190477, -105.1537360636434, 17.94], [16.64, 15.6, 21.84], "leaf"],
+      ["Foliage", "sphere", [133.0881744776133, -101.70253304819552, 20.28], [16.64, 15.6, 21.84], "lichen"],
+      ["Foliage", "sphere", [143.42818160013292, -110.7286114010437, 22.62], [16.64, 15.6, 21.84], "leaf"],
+      ["Foliage", "sphere", [142.4711670354405, -104.24254189384091, 17.94], [16.64, 15.6, 21.84], "lichen"],
+      ["Foliage", "sphere", [137.5805814232721, -104.43601033338902, 20.28], [16.64, 15.6, 21.84], "leaf"]
+    ],
+    "Seating and household furniture": [
+      ["Furniture tabletop", "cube", [93, -73, 24], [42, 42, 3], "wood"],
+      ["Furniture leg", "cube", [76.0, -90.0, 12.0], [3.5, 3.5, 24], "secondary"],
+      ["Furniture leg", "cube", [76.0, -56.0, 12.0], [3.5, 3.5, 24], "secondary"],
+      ["Furniture leg", "cube", [110.0, -90.0, 12.0], [3.5, 3.5, 24], "secondary"],
+      ["Furniture leg", "cube", [110.0, -56.0, 12.0], [3.5, 3.5, 24], "secondary"],
+      ["Furniture tabletop", "cube", [100, -109, 19], [24, 22, 3], "oat"],
+      ["Furniture leg", "cube", [92.0, -116.0, 9.5], [3.5, 3.5, 19], "secondary"],
+      ["Furniture leg", "cube", [92.0, -102.0, 9.5], [3.5, 3.5, 19], "secondary"],
+      ["Furniture leg", "cube", [108.0, -116.0, 9.5], [3.5, 3.5, 19], "secondary"],
+      ["Furniture leg", "cube", [108.0, -102.0, 9.5], [3.5, 3.5, 19], "secondary"],
+      ["Chair back", "cube", [111, -109, 30], [3, 22, 22], "trim"],
+      ["Furniture tabletop", "cube", [126, -72, 21], [24, 22, 3], "oat"],
+      ["Furniture leg", "cube", [118.0, -79.0, 10.5], [3.5, 3.5, 21], "secondary"],
+      ["Furniture leg", "cube", [118.0, -65.0, 10.5], [3.5, 3.5, 21], "secondary"],
+      ["Furniture leg", "cube", [134.0, -79.0, 10.5], [3.5, 3.5, 21], "secondary"],
+      ["Furniture leg", "cube", [134.0, -65.0, 10.5], [3.5, 3.5, 21], "secondary"],
+      ["Chair back", "cube", [137, -72, 32], [3, 22, 22], "trim"],
+      ["Furniture tabletop", "cube", [-72, -56, 15], [24, 22, 3], "oat"],
+      ["Furniture leg", "cube", [-80.0, -63.0, 7.5], [3.5, 3.5, 15], "secondary"],
+      ["Furniture leg", "cube", [-80.0, -49.0, 7.5], [3.5, 3.5, 15], "secondary"],
+      ["Furniture leg", "cube", [-64.0, -63.0, 7.5], [3.5, 3.5, 15], "secondary"],
+      ["Furniture leg", "cube", [-64.0, -49.0, 7.5], [3.5, 3.5, 15], "secondary"],
+      ["Chair back", "cube", [-61, -56, 26], [3, 22, 22], "trim"],
+      ["cup 1", "cup_1", [88, -79, 26], [1.25, 1.25, 1.25], "oat"],
+      ["plate 2", "plate_2", [101, -79, 26], [1.25, 1.25, 1.25], "oat", [21, 0, 0]],
+      ["book 0", "book_0", [88, -64, 26], [1.25, 1.25, 1.25], "oat", [42, 0, 0]],
+      ["block 1", "block_1", [101, -64, 26], [1.25, 1.25, 1.25], "oat", [63, 0, 0]]
+    ],
+    "Toy perimeter and household clutter": [
+      ["basket 1", "basket_1", [-74, -75, 0], [1.25, 1.25, 1.25], "oat", [30, 0, 0]],
+      ["vehicle 0", "vehicle_0", [-71, -60, 0.12], [1.37, 1.37, 1.37], "oat", [-18, 0, 0]],
+      ["ring 2", "ring_2", [-75, 61, 0.12], [1.49, 1.49, 1.49], "oat", [6, 0, 0]],
+      ["block 1", "block_1", [-74, 77, 0], [1.25, 1.25, 1.25], "oat", [56, 0, 0]],
+      ["cup 2", "cup_2", [-54, -75, 0], [1.37, 1.37, 1.37], "oat"],
+      ["animal 1", "animal_1", [-56, -60, 0.12], [1.49, 1.49, 1.49], "oat", [15, 0, 0]],
+      ["book 0", "book_0", [-57, 61, 0.12], [1.25, 1.25, 1.25], "oat", [36, 0, 0]],
+      ["rattle 3", "rattle_3", [-57, 77, 0], [1.37, 1.37, 1.37], "oat", [9, 0, 0]],
+      ["bin 2", "bin_2", [81, -72, 0], [1.49, 1.49, 1.49], "oat", [95, 0, 0]],
+      ["book 2", "book_2", [80, -72, 0], [1.25, 1.25, 1.25], "oat", [62, 0, 0]],
+      ["vehicle 3", "vehicle_3", [80, 78, 0], [1.37, 1.37, 1.37], "oat", [6, 0, 0]],
+      ["ring 0", "ring_0", [84, 73, 0], [1.49, 1.49, 1.49], "oat", [95, 0, 0]],
+      ["animal 2", "animal_2", [100, -72, 0], [1.25, 1.25, 1.25], "oat", [-12, 0, 0]],
+      ["block 3", "block_3", [101, -72, 0], [1.37, 1.37, 1.37], "oat", [-38, 0, 0]],
+      ["case 0", "case_0", [103, 78, 0], [1.49, 1.49, 1.49], "oat", [-44, 0, 0]],
+      ["plate 1", "plate_1", [100, 73, 0], [1.25, 1.25, 1.25], "oat", [29, 0, 0]]
+    ],
+    "Reverse view architecture": [
+      ["Garden screen slat", "cube", [-67, -95, 22], [3, 9.6, 48], "earth"],
+      ["Garden screen slat", "cube", [-67, -85, 23], [3, 9.6, 48], "wood"],
+      ["Garden screen slat", "cube", [-67, -75, 24], [3, 9.6, 48], "wood"],
+      ["Garden screen slat", "cube", [-67, -65, 22], [3, 9.6, 48], "earth"],
+      ["Garden screen slat", "cube", [-67, -55, 23], [3, 9.6, 48], "wood"],
+      ["Garden screen slat", "cube", [-67, -45, 24], [3, 9.6, 48], "wood"],
+      ["Garden screen slat", "cube", [-67, -35, 22], [3, 9.6, 48], "earth"],
+      ["Garden screen slat", "cube", [-67, -25, 23], [3, 9.6, 48], "wood"],
+      ["Garden screen slat", "cube", [-67, -15, 24], [3, 9.6, 48], "wood"],
+      ["Garden screen slat", "cube", [-67, -5, 22], [3, 9.6, 48], "earth"],
+      ["Garden screen slat", "cube", [-67, 5, 23], [3, 9.6, 48], "wood"],
+      ["Garden screen slat", "cube", [-67, 15, 24], [3, 9.6, 48], "wood"],
+      ["Garden screen slat", "cube", [-67, 25, 22], [3, 9.6, 48], "earth"],
+      ["Garden screen slat", "cube", [-67, 35, 23], [3, 9.6, 48], "wood"],
+      ["Garden screen slat", "cube", [-67, 45, 24], [3, 9.6, 48], "wood"],
+      ["Garden screen slat", "cube", [-67, 55, 22], [3, 9.6, 48], "earth"],
+      ["Garden screen slat", "cube", [-67, 65, 23], [3, 9.6, 48], "wood"],
+      ["Garden screen slat", "cube", [-67, 75, 24], [3, 9.6, 48], "wood"],
+      ["Garden screen slat", "cube", [-67, 85, 22], [3, 9.6, 48], "earth"],
+      ["Garden screen slat", "cube", [-67, 95, 23], [3, 9.6, 48], "wood"],
+      ["Garden screen slat", "cube", [-67, 105, 24], [3, 9.6, 48], "wood"],
+      ["Garden screen rail", "cube", [-65, 6, 35], [3, 204, 4], "oat"]
+    ],
+    "Far edge of the play area": [
+      ["Far textile band", "cube", [96, 0, 0.1], [15, 116, 0.17], "secondary"],
+      ["Woven far edge", "cube", [94, -47, 0.19], [9, 15.5, 0.035], "trim"],
+      ["Woven far edge", "cube", [94, -31, 0.19], [9, 15.5, 0.035], "earth"],
+      ["Woven far edge", "cube", [94, -15, 0.19], [9, 15.5, 0.035], "oat"],
+      ["Woven far edge", "cube", [94, 1, 0.19], [9, 15.5, 0.035], "accent"],
+      ["Woven far edge", "cube", [94, 17, 0.19], [9, 15.5, 0.035], "trim"],
+      ["Woven far edge", "cube", [94, 33, 0.19], [9, 15.5, 0.035], "earth"],
+      ["Woven far edge", "cube", [94, 49, 0.19], [9, 15.5, 0.035], "oat"],
+      ["block 0", "block_0", [92, -28, 0.04], [1.12, 1.12, 1.12], "oat"],
+      ["vehicle 1", "vehicle_1", [85, -14, 0.04], [1.12, 1.12, 1.12], "oat", [21, 0, 0]],
+      ["ring 1", "ring_1", [92, 0, 0.04], [1.12, 1.12, 1.12], "oat", [42, 0, 0]],
+      ["book 2", "book_2", [85, 14, 0.04], [1.12, 1.12, 1.12], "oat", [63, 0, 0]],
+      ["rattle 1", "rattle_1", [92, 28, 0.04], [1.12, 1.12, 1.12], "oat", [84, 0, 0]]
+    ]
+  }
+}

@@ -1,0 +1,5304 @@
+{
+  "schema": "babyview_env_audit_v1",
+  "slurm_job": "18775568",
+  "partition": "ailab",
+  "renderer": "Vulkan",
+  "gpu": "NVIDIA H200",
+  "exact_replays": 20,
+  "visibility_contrast_pass": 20,
+  "environments": 20,
+  "matched_states": 532,
+  "contrasts": {
+    "minimum_absolute_delta_luma": 25,
+    "units": "8-bit Rec.709",
+    "evaluation": "familiar target vs local support ring at reset, both cameras"
+  },
+  "visibility": {
+    "events": [
+      "start",
+      "first observed contact",
+      "terminal"
+    ],
+    "evaluation": "native silhouettes, no loss from plain"
+  },
+  "metrics": {
+    "real_edge_density": 0.18545041396688267,
+    "real_local_luma_contrast": 23.271521298030347,
+    "palette_distance": "mean bidirectional nearest-neighbor CIE76",
+    "synthetic": {
+      "plain": {
+        "head": {
+          "edge_density": 0.047210223182145426,
+          "edge_density_gap": 0.13824019078473723,
+          "palette_delta_e": 12.888955909782714,
+          "local_luma_contrast": 9.996430859775648,
+          "local_luma_contrast_gap": 13.275090438254699
+        },
+        "fixed": {
+          "edge_density": 0.07609791216702663,
+          "edge_density_gap": 0.10935250179985603,
+          "palette_delta_e": 8.81923692300104,
+          "local_luma_contrast": 15.665381271423232,
+          "local_luma_contrast_gap": 7.606140026607116
+        }
+      },
+      "playroom": {
+        "head": {
+          "edge_density": 0.061249100071994245,
+          "edge_density_gap": 0.12420131389488842,
+          "palette_delta_e": 9.038027160774273,
+          "local_luma_contrast": 12.77947429004555,
+          "local_luma_contrast_gap": 10.492047007984798
+        },
+        "fixed": {
+          "edge_density": 0.07462203023758099,
+          "edge_density_gap": 0.11082838372930168,
+          "palette_delta_e": 8.502758067555204,
+          "local_luma_contrast": 15.145732490836327,
+          "local_luma_contrast_gap": 8.125788807194018
+        }
+      },
+      "babyview": {
+        "head": {
+          "edge_density": 0.06299946004319654,
+          "edge_density_gap": 0.12245095392368614,
+          "palette_delta_e": 9.388648939880712,
+          "local_luma_contrast": 11.154190265213476,
+          "local_luma_contrast_gap": 12.117331032816871
+        },
+        "fixed": {
+          "edge_density": 0.10568304535637148,
+          "edge_density_gap": 0.07976736861051117,
+          "palette_delta_e": 7.436639141780728,
+          "local_luma_contrast": 16.981283520157152,
+          "local_luma_contrast_gap": 6.290237777873194
+        }
+      }
+    }
+  },
+  "baselines": {
+    "floor/push": {
+      "seed": 64000,
+      "asset": "ring_2",
+      "plain": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 95,
+                "visible": 95
+              },
+              "goal": {
+                "projected": 123,
+                "visible": 102
+              },
+              "foil": {
+                "projected": 69,
+                "visible": 69
+              }
+            },
+            "contrast": {
+              "target_samples": 95,
+              "background_samples": 194,
+              "target_median_luma": 193.595,
+              "background_median_luma": 201.5576,
+              "signed_luma_delta": -7.962600000000009,
+              "abs_luma_delta": 7.962600000000009,
+              "mean_rgb_euclidean": 36.4577837263871,
+              "severe": false
+            },
+            "edge_density": 0.026727861771058316,
+            "edge_density_gap": 0.15872255219582435,
+            "local_luma_contrast": 6.462733436642566,
+            "local_luma_contrast_gap": 16.80878786138778,
+            "palette_delta_e": 15.25446815772813,
+            "regional_palette_delta_e": {
+              "lower": 8.138130650768849,
+              "upper": 22.37080566468741
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 62,
+                "visible": 62
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 54
+              },
+              "foil": {
+                "projected": 49,
+                "visible": 49
+              }
+            },
+            "contrast": {
+              "target_samples": 62,
+              "background_samples": 156,
+              "target_median_luma": 189.6632,
+              "background_median_luma": 200.4854,
+              "signed_luma_delta": -10.82220000000001,
+              "abs_luma_delta": 10.82220000000001,
+              "mean_rgb_euclidean": 42.43191826593774,
+              "severe": false
+            },
+            "edge_density": 0.06380489560835133,
+            "edge_density_gap": 0.12164551835853134,
+            "local_luma_contrast": 14.615160904731624,
+            "local_luma_contrast_gap": 8.656360393298723,
+            "palette_delta_e": 8.718568877742824,
+            "regional_palette_delta_e": {
+              "lower": 9.254159462845019,
+              "upper": 8.182978292640628
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 110,
+                "visible": 98
+              },
+              "goal": {
+                "projected": 121,
+                "visible": 78
+              },
+              "foil": {
+                "projected": 86,
+                "visible": 86
+              }
+            },
+            "contrast": {
+              "target_samples": 98,
+              "background_samples": 213,
+              "target_median_luma": 186.9239,
+              "background_median_luma": 192.6258,
+              "signed_luma_delta": -5.701899999999995,
+              "abs_luma_delta": 5.701899999999995,
+              "mean_rgb_euclidean": 40.10270598594408,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 62,
+                "visible": 59
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 47
+              },
+              "foil": {
+                "projected": 49,
+                "visible": 49
+              }
+            },
+            "contrast": {
+              "target_samples": 59,
+              "background_samples": 160,
+              "target_median_luma": 185.246,
+              "background_median_luma": 195.38569999999999,
+              "signed_luma_delta": -10.139699999999976,
+              "abs_luma_delta": 10.139699999999976,
+              "mean_rgb_euclidean": 46.390018619758045,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 104,
+                "visible": 104
+              },
+              "goal": {
+                "projected": 117,
+                "visible": 96
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 104,
+              "background_samples": 218,
+              "target_median_luma": 187.84769999999997,
+              "background_median_luma": 196.20059999999998,
+              "signed_luma_delta": -8.352900000000005,
+              "abs_luma_delta": 8.352900000000005,
+              "mean_rgb_euclidean": 37.20246848456439,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 49,
+                "visible": 49
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 52
+              },
+              "foil": {
+                "projected": 49,
+                "visible": 49
+              }
+            },
+            "contrast": {
+              "target_samples": 49,
+              "background_samples": 147,
+              "target_median_luma": 191.52280000000002,
+              "background_median_luma": 200.34499999999997,
+              "signed_luma_delta": -8.822199999999953,
+              "abs_luma_delta": 8.822199999999953,
+              "mean_rgb_euclidean": 40.25423903927101,
+              "severe": false
+            }
+          }
+        }
+      },
+      "playroom": {
+        "head": {
+          "nonblank": true,
+          "masks": {
+            "target": {
+              "projected": 95,
+              "visible": 95
+            },
+            "goal": {
+              "projected": 123,
+              "visible": 102
+            },
+            "foil": {
+              "projected": 69,
+              "visible": 69
+            }
+          },
+          "contrast": {
+            "target_samples": 95,
+            "background_samples": 194,
+            "target_median_luma": 183.01219999999998,
+            "background_median_luma": 117.06819999999999,
+            "signed_luma_delta": 65.94399999999999,
+            "abs_luma_delta": 65.94399999999999,
+            "mean_rgb_euclidean": 100.17091011953687,
+            "severe": false
+          },
+          "edge_density": 0.03050755939524838,
+          "edge_density_gap": 0.1549428545716343,
+          "local_luma_contrast": 7.4420753784534535,
+          "local_luma_contrast_gap": 15.829445919576894,
+          "palette_delta_e": 8.860938488966795,
+          "regional_palette_delta_e": {
+            "lower": 7.299470252067076,
+            "upper": 10.422406725866512
+          }
+        },
+        "fixed": {
+          "nonblank": true,
+          "masks": {
+            "target": {
+              "projected": 62,
+              "visible": 62
+            },
+            "goal": {
+              "projected": 54,
+              "visible": 54
+            },
+            "foil": {
+              "projected": 49,
+              "visible": 49
+            }
+          },
+          "contrast": {
+            "target_samples": 62,
+            "background_samples": 156,
+            "target_median_luma": 178.9761,
+            "background_median_luma": 116.3937,
+            "signed_luma_delta": 62.58240000000001,
+            "abs_luma_delta": 62.58240000000001,
+            "mean_rgb_euclidean": 91.44263558886301,
+            "severe": false
+          },
+          "edge_density": 0.059305255579553635,
+          "edge_density_gap": 0.12614515838732904,
+          "local_luma_contrast": 13.487712207124604,
+          "local_luma_contrast_gap": 9.783809090905743,
+          "palette_delta_e": 7.9252620589601985,
+          "regional_palette_delta_e": {
+            "lower": 7.445363608185868,
+            "upper": 8.405160509734529
+          }
+        }
+      }
+    },
+    "highchair/lift": {
+      "seed": 64000,
+      "asset": "spoon_2",
+      "plain": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 71,
+                "visible": 71
+              },
+              "foil": {
+                "projected": 173,
+                "visible": 173
+              }
+            },
+            "contrast": {
+              "target_samples": 71,
+              "background_samples": 220,
+              "target_median_luma": 198.52679999999998,
+              "background_median_luma": 111.90539999999999,
+              "signed_luma_delta": 86.6214,
+              "abs_luma_delta": 86.6214,
+              "mean_rgb_euclidean": 137.97294810362945,
+              "severe": false
+            },
+            "edge_density": 0.06344492440604751,
+            "edge_density_gap": 0.12200548956083515,
+            "local_luma_contrast": 12.333797128408243,
+            "local_luma_contrast_gap": 10.937724169622104,
+            "palette_delta_e": 9.789005550300551,
+            "regional_palette_delta_e": {
+              "lower": 6.747139193981135,
+              "upper": 12.830871906619969
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 60,
+                "visible": 60
+              },
+              "foil": {
+                "projected": 146,
+                "visible": 146
+              }
+            },
+            "contrast": {
+              "target_samples": 60,
+              "background_samples": 184,
+              "target_median_luma": 200.6612,
+              "background_median_luma": 113.69279999999999,
+              "signed_luma_delta": 86.96840000000002,
+              "abs_luma_delta": 86.96840000000002,
+              "mean_rgb_euclidean": 135.24709694726184,
+              "severe": false
+            },
+            "edge_density": 0.09566234701223902,
+            "edge_density_gap": 0.08978806695464364,
+            "local_luma_contrast": 16.896086424781323,
+            "local_luma_contrast_gap": 6.375434873249024,
+            "palette_delta_e": 7.412065040843465,
+            "regional_palette_delta_e": {
+              "lower": 6.7828370668933164,
+              "upper": 8.041293014793613
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 71,
+                "visible": 44
+              },
+              "foil": {
+                "projected": 173,
+                "visible": 173
+              }
+            },
+            "contrast": {
+              "target_samples": 44,
+              "background_samples": 220,
+              "target_median_luma": 205.2327,
+              "background_median_luma": 104.118,
+              "signed_luma_delta": 101.1147,
+              "abs_luma_delta": 101.1147,
+              "mean_rgb_euclidean": 152.10053166682184,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 60,
+                "visible": 41
+              },
+              "foil": {
+                "projected": 146,
+                "visible": 146
+              }
+            },
+            "contrast": {
+              "target_samples": 41,
+              "background_samples": 184,
+              "target_median_luma": 204.12439999999998,
+              "background_median_luma": 106.3647,
+              "signed_luma_delta": 97.75969999999998,
+              "abs_luma_delta": 97.75969999999998,
+              "mean_rgb_euclidean": 149.02160008192004,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 151,
+                "visible": 102
+              },
+              "foil": {
+                "projected": 173,
+                "visible": 173
+              }
+            },
+            "contrast": {
+              "target_samples": 102,
+              "background_samples": 300,
+              "target_median_luma": 206.7006,
+              "background_median_luma": 105.2624,
+              "signed_luma_delta": 101.43820000000001,
+              "abs_luma_delta": 101.43820000000001,
+              "mean_rgb_euclidean": 151.57380508637266,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 72,
+                "visible": 50
+              },
+              "foil": {
+                "projected": 146,
+                "visible": 146
+              }
+            },
+            "contrast": {
+              "target_samples": 50,
+              "background_samples": 197,
+              "target_median_luma": 203.2688,
+              "background_median_luma": 80.9134,
+              "signed_luma_delta": 122.3554,
+              "abs_luma_delta": 122.3554,
+              "mean_rgb_euclidean": 188.63680645091813,
+              "severe": false
+            }
+          }
+        }
+      },
+      "playroom": {
+        "head": {
+          "nonblank": true,
+          "masks": {
+            "target": {
+              "projected": 71,
+              "visible": 71
+            },
+            "foil": {
+              "projected": 173,
+              "visible": 173
+            }
+          },
+          "contrast": {
+            "target_samples": 71,
+            "background_samples": 220,
+            "target_median_luma": 198.52679999999998,
+            "background_median_luma": 111.90539999999999,
+            "signed_luma_delta": 86.6214,
+            "abs_luma_delta": 86.6214,
+            "mean_rgb_euclidean": 137.96496046993602,
+            "severe": false
+          },
+          "edge_density": 0.09089272858171346,
+          "edge_density_gap": 0.0945576853851692,
+          "local_luma_contrast": 16.582066844448732,
+          "local_luma_contrast_gap": 6.6894544535816145,
+          "palette_delta_e": 7.469947669817117,
+          "regional_palette_delta_e": {
+            "lower": 6.744765506594387,
+            "upper": 8.195129833039847
+          }
+        },
+        "fixed": {
+          "nonblank": true,
+          "masks": {
+            "target": {
+              "projected": 60,
+              "visible": 60
+            },
+            "foil": {
+              "projected": 146,
+              "visible": 146
+            }
+          },
+          "contrast": {
+            "target_samples": 60,
+            "background_samples": 184,
+            "target_median_luma": 200.6612,
+            "background_median_luma": 113.26239999999999,
+            "signed_luma_delta": 87.39880000000002,
+            "abs_luma_delta": 87.39880000000002,
+            "mean_rgb_euclidean": 135.84026726308886,
+            "severe": false
+          },
+          "edge_density": 0.0974622030237581,
+          "edge_density_gap": 0.08798821094312456,
+          "local_luma_contrast": 17.095740744983956,
+          "local_luma_contrast_gap": 6.1757805530463905,
+          "palette_delta_e": 7.418158652384589,
+          "regional_palette_delta_e": {
+            "lower": 6.79482809707557,
+            "upper": 8.041489207693608
+          }
+        }
+      }
+    },
+    "book_nook/reach": {
+      "seed": 64000,
+      "asset": "book_2",
+      "plain": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 263,
+                "visible": 263
+              },
+              "foil": {
+                "projected": 167,
+                "visible": 167
+              }
+            },
+            "contrast": {
+              "target_samples": 263,
+              "background_samples": 292,
+              "target_median_luma": 207.52679999999998,
+              "background_median_luma": 189.2396,
+              "signed_luma_delta": 18.287199999999984,
+              "abs_luma_delta": 18.287199999999984,
+              "mean_rgb_euclidean": 30.54334289541302,
+              "severe": false
+            },
+            "edge_density": 0.06884449244060475,
+            "edge_density_gap": 0.11660592152627791,
+            "local_luma_contrast": 14.77495445253769,
+            "local_luma_contrast_gap": 8.496566845492657,
+            "palette_delta_e": 11.19637607928145,
+            "regional_palette_delta_e": {
+              "lower": 7.7456012559536855,
+              "upper": 14.647150902609212
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 227,
+                "visible": 227
+              },
+              "foil": {
+                "projected": 129,
+                "visible": 129
+              }
+            },
+            "contrast": {
+              "target_samples": 227,
+              "background_samples": 252,
+              "target_median_luma": 208.4546,
+              "background_median_luma": 191.45219999999998,
+              "signed_luma_delta": 17.002400000000023,
+              "abs_luma_delta": 17.002400000000023,
+              "mean_rgb_euclidean": 33.06494171087908,
+              "severe": false
+            },
+            "edge_density": 0.10772138228941684,
+            "edge_density_gap": 0.07772903167746582,
+            "local_luma_contrast": 20.153300113123745,
+            "local_luma_contrast_gap": 3.118221184906602,
+            "palette_delta_e": 8.01522704359158,
+            "regional_palette_delta_e": {
+              "lower": 8.24379000419248,
+              "upper": 7.786664082990679
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 265,
+                "visible": 150
+              },
+              "foil": {
+                "projected": 167,
+                "visible": 167
+              }
+            },
+            "contrast": {
+              "target_samples": 150,
+              "background_samples": 296,
+              "target_median_luma": 198.98809999999997,
+              "background_median_luma": 185.62869999999998,
+              "signed_luma_delta": 13.359399999999994,
+              "abs_luma_delta": 13.359399999999994,
+              "mean_rgb_euclidean": 28.03317573887184,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 227,
+                "visible": 163
+              },
+              "foil": {
+                "projected": 129,
+                "visible": 129
+              }
+            },
+            "contrast": {
+              "target_samples": 163,
+              "background_samples": 252,
+              "target_median_luma": 192.80759999999998,
+              "background_median_luma": 186.59259999999998,
+              "signed_luma_delta": 6.215000000000003,
+              "abs_luma_delta": 6.215000000000003,
+              "mean_rgb_euclidean": 31.51967821336558,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 265,
+                "visible": 150
+              },
+              "foil": {
+                "projected": 167,
+                "visible": 167
+              }
+            },
+            "contrast": {
+              "target_samples": 150,
+              "background_samples": 296,
+              "target_median_luma": 198.98809999999997,
+              "background_median_luma": 185.62869999999998,
+              "signed_luma_delta": 13.359399999999994,
+              "abs_luma_delta": 13.359399999999994,
+              "mean_rgb_euclidean": 28.03317573887184,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 227,
+                "visible": 163
+              },
+              "foil": {
+                "projected": 129,
+                "visible": 129
+              }
+            },
+            "contrast": {
+              "target_samples": 163,
+              "background_samples": 252,
+              "target_median_luma": 192.80759999999998,
+              "background_median_luma": 186.59259999999998,
+              "signed_luma_delta": 6.215000000000003,
+              "abs_luma_delta": 6.215000000000003,
+              "mean_rgb_euclidean": 31.51967821336558,
+              "severe": false
+            }
+          }
+        }
+      },
+      "playroom": {
+        "head": {
+          "nonblank": true,
+          "masks": {
+            "target": {
+              "projected": 263,
+              "visible": 263
+            },
+            "foil": {
+              "projected": 167,
+              "visible": 167
+            }
+          },
+          "contrast": {
+            "target_samples": 263,
+            "background_samples": 292,
+            "target_median_luma": 207.52679999999998,
+            "background_median_luma": 189.2396,
+            "signed_luma_delta": 18.287199999999984,
+            "abs_luma_delta": 18.287199999999984,
+            "mean_rgb_euclidean": 30.539210163528143,
+            "severe": false
+          },
+          "edge_density": 0.093772498200144,
+          "edge_density_gap": 0.09167791576673867,
+          "local_luma_contrast": 17.7426409767211,
+          "local_luma_contrast_gap": 5.528880321309249,
+          "palette_delta_e": 8.975817363515008,
+          "regional_palette_delta_e": {
+            "lower": 7.754682941827425,
+            "upper": 10.19695178520259
+          }
+        },
+        "fixed": {
+          "nonblank": true,
+          "masks": {
+            "target": {
+              "projected": 227,
+              "visible": 227
+            },
+            "foil": {
+              "projected": 129,
+              "visible": 129
+            }
+          },
+          "contrast": {
+            "target_samples": 227,
+            "background_samples": 252,
+            "target_median_luma": 208.4546,
+            "background_median_luma": 191.23959999999997,
+            "signed_luma_delta": 17.215000000000032,
+            "abs_luma_delta": 17.215000000000032,
+            "mean_rgb_euclidean": 33.30443084336116,
+            "severe": false
+          },
+          "edge_density": 0.10943124550035997,
+          "edge_density_gap": 0.0760191684665227,
+          "local_luma_contrast": 20.277234226767042,
+          "local_luma_contrast_gap": 2.9942870712633045,
+          "palette_delta_e": 7.998351697209519,
+          "regional_palette_delta_e": {
+            "lower": 8.20975543241926,
+            "upper": 7.786947961999777
+          }
+        }
+      }
+    },
+    "patio/push": {
+      "seed": 64000,
+      "asset": "vehicle_2",
+      "plain": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 125,
+                "visible": 125
+              },
+              "goal": {
+                "projected": 123,
+                "visible": 96
+              },
+              "foil": {
+                "projected": 96,
+                "visible": 96
+              }
+            },
+            "contrast": {
+              "target_samples": 125,
+              "background_samples": 204,
+              "target_median_luma": 140.737,
+              "background_median_luma": 200.34499999999997,
+              "signed_luma_delta": -59.607999999999976,
+              "abs_luma_delta": 59.607999999999976,
+              "mean_rgb_euclidean": 98.71018453271294,
+              "severe": false
+            },
+            "edge_density": 0.031047516198704102,
+            "edge_density_gap": 0.15440289776817856,
+            "local_luma_contrast": 6.8394299867876915,
+            "local_luma_contrast_gap": 16.432091311242655,
+            "palette_delta_e": 15.288937670977838,
+            "regional_palette_delta_e": {
+              "lower": 8.207069677268265,
+              "upper": 22.37080566468741
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 105,
+                "visible": 105
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 49
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 105,
+              "background_samples": 172,
+              "target_median_luma": 129.8704,
+              "background_median_luma": 198.345,
+              "signed_luma_delta": -68.47460000000001,
+              "abs_luma_delta": 68.47460000000001,
+              "mean_rgb_euclidean": 109.98434209541945,
+              "severe": false
+            },
+            "edge_density": 0.06938444924406048,
+            "edge_density_gap": 0.11606596472282218,
+            "local_luma_contrast": 15.280058574212743,
+            "local_luma_contrast_gap": 7.9914627238176035,
+            "palette_delta_e": 8.859139741000533,
+            "regional_palette_delta_e": {
+              "lower": 9.623112893982267,
+              "upper": 8.095166588018799
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 156,
+                "visible": 152
+              },
+              "goal": {
+                "projected": 123,
+                "visible": 74
+              },
+              "foil": {
+                "projected": 115,
+                "visible": 115
+              }
+            },
+            "contrast": {
+              "target_samples": 152,
+              "background_samples": 223,
+              "target_median_luma": 135.41989999999998,
+              "background_median_luma": 196.2728,
+              "signed_luma_delta": -60.852900000000005,
+              "abs_luma_delta": 60.852900000000005,
+              "mean_rgb_euclidean": 105.73735712824609,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 108,
+                "visible": 105
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 42
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 105,
+              "background_samples": 173,
+              "target_median_luma": 127.86859999999999,
+              "background_median_luma": 196.2728,
+              "signed_luma_delta": -68.4042,
+              "abs_luma_delta": 68.4042,
+              "mean_rgb_euclidean": 112.9558028839686,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 144,
+                "visible": 144
+              },
+              "goal": {
+                "projected": 116,
+                "visible": 94
+              },
+              "foil": {
+                "projected": 104,
+                "visible": 104
+              }
+            },
+            "contrast": {
+              "target_samples": 144,
+              "background_samples": 221,
+              "target_median_luma": 133.5222,
+              "background_median_luma": 194.4854,
+              "signed_luma_delta": -60.9632,
+              "abs_luma_delta": 60.9632,
+              "mean_rgb_euclidean": 101.7484102103461,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 79,
+                "visible": 79
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 51
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 79,
+              "background_samples": 156,
+              "target_median_luma": 129.8818,
+              "background_median_luma": 196.3791,
+              "signed_luma_delta": -66.4973,
+              "abs_luma_delta": 66.4973,
+              "mean_rgb_euclidean": 109.61418667827691,
+              "severe": false
+            }
+          }
+        }
+      },
+      "playroom": {
+        "head": {
+          "nonblank": true,
+          "masks": {
+            "target": {
+              "projected": 125,
+              "visible": 125
+            },
+            "goal": {
+              "projected": 123,
+              "visible": 96
+            },
+            "foil": {
+              "projected": 96,
+              "visible": 96
+            }
+          },
+          "contrast": {
+            "target_samples": 125,
+            "background_samples": 204,
+            "target_median_luma": 124.63119999999998,
+            "background_median_luma": 108.3003,
+            "signed_luma_delta": 16.330899999999986,
+            "abs_luma_delta": 16.330899999999986,
+            "mean_rgb_euclidean": 54.200314820819116,
+            "severe": false
+          },
+          "edge_density": 0.031227501799856013,
+          "edge_density_gap": 0.15422291216702666,
+          "local_luma_contrast": 7.130962496937399,
+          "local_luma_contrast_gap": 16.140558801092947,
+          "palette_delta_e": 9.673441225010388,
+          "regional_palette_delta_e": {
+            "lower": 7.727340448147758,
+            "upper": 11.619542001873018
+          }
+        },
+        "fixed": {
+          "nonblank": true,
+          "masks": {
+            "target": {
+              "projected": 105,
+              "visible": 105
+            },
+            "goal": {
+              "projected": 54,
+              "visible": 49
+            },
+            "foil": {
+              "projected": 77,
+              "visible": 77
+            }
+          },
+          "contrast": {
+            "target_samples": 105,
+            "background_samples": 172,
+            "target_median_luma": 118.0274,
+            "background_median_luma": 109.98080000000002,
+            "signed_luma_delta": 8.046599999999984,
+            "abs_luma_delta": 8.046599999999984,
+            "mean_rgb_euclidean": 44.72837785555021,
+            "severe": false
+          },
+          "edge_density": 0.061105111591072715,
+          "edge_density_gap": 0.12434530237580996,
+          "local_luma_contrast": 13.334549216050448,
+          "local_luma_contrast_gap": 9.9369720819799,
+          "palette_delta_e": 8.191679808856225,
+          "regional_palette_delta_e": {
+            "lower": 8.194267476826562,
+            "upper": 8.189092140885887
+          }
+        }
+      }
+    },
+    "table/reach": {
+      "seed": 64000,
+      "asset": "block_2",
+      "plain": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 167,
+                "visible": 167
+              },
+              "foil": {
+                "projected": 153,
+                "visible": 153
+              }
+            },
+            "contrast": {
+              "target_samples": 167,
+              "background_samples": 244,
+              "target_median_luma": 207.52679999999998,
+              "background_median_luma": 189.2396,
+              "signed_luma_delta": 18.287199999999984,
+              "abs_luma_delta": 18.287199999999984,
+              "mean_rgb_euclidean": 28.186670610177337,
+              "severe": false
+            },
+            "edge_density": 0.04598632109431246,
+            "edge_density_gap": 0.13946409287257022,
+            "local_luma_contrast": 9.57123929450205,
+            "local_luma_contrast_gap": 13.700282003528297,
+            "palette_delta_e": 12.915992090625608,
+            "regional_palette_delta_e": {
+              "lower": 9.413223653049133,
+              "upper": 16.418760528202082
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 70,
+                "visible": 70
+              },
+              "foil": {
+                "projected": 46,
+                "visible": 46
+              }
+            },
+            "contrast": {
+              "target_samples": 70,
+              "background_samples": 156,
+              "target_median_luma": 195.09640000000002,
+              "background_median_luma": 190.52439999999999,
+              "signed_luma_delta": 4.572000000000031,
+              "abs_luma_delta": 4.572000000000031,
+              "mean_rgb_euclidean": 40.42453722442207,
+              "severe": false
+            },
+            "edge_density": 0.043916486681065514,
+            "edge_density_gap": 0.14153392728581715,
+            "local_luma_contrast": 11.382300340266722,
+            "local_luma_contrast_gap": 11.889220957763625,
+            "palette_delta_e": 11.091183911826807,
+            "regional_palette_delta_e": {
+              "lower": 9.493993065652647,
+              "upper": 12.688374758000965
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 175,
+                "visible": 94
+              },
+              "foil": {
+                "projected": 153,
+                "visible": 153
+              }
+            },
+            "contrast": {
+              "target_samples": 94,
+              "background_samples": 244,
+              "target_median_luma": 186.3437,
+              "background_median_luma": 186.0224,
+              "signed_luma_delta": 0.3213000000000079,
+              "abs_luma_delta": 0.3213000000000079,
+              "mean_rgb_euclidean": 28.21174081967972,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 70,
+                "visible": 52
+              },
+              "foil": {
+                "projected": 46,
+                "visible": 46
+              }
+            },
+            "contrast": {
+              "target_samples": 52,
+              "background_samples": 160,
+              "target_median_luma": 170.1259,
+              "background_median_luma": 186.66479999999999,
+              "signed_luma_delta": -16.538899999999984,
+              "abs_luma_delta": 16.538899999999984,
+              "mean_rgb_euclidean": 39.84012410605684,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 175,
+                "visible": 94
+              },
+              "foil": {
+                "projected": 153,
+                "visible": 153
+              }
+            },
+            "contrast": {
+              "target_samples": 94,
+              "background_samples": 244,
+              "target_median_luma": 186.3437,
+              "background_median_luma": 186.0224,
+              "signed_luma_delta": 0.3213000000000079,
+              "abs_luma_delta": 0.3213000000000079,
+              "mean_rgb_euclidean": 28.21174081967972,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 70,
+                "visible": 52
+              },
+              "foil": {
+                "projected": 46,
+                "visible": 46
+              }
+            },
+            "contrast": {
+              "target_samples": 52,
+              "background_samples": 160,
+              "target_median_luma": 170.1259,
+              "background_median_luma": 186.66479999999999,
+              "signed_luma_delta": -16.538899999999984,
+              "abs_luma_delta": 16.538899999999984,
+              "mean_rgb_euclidean": 39.84012410605684,
+              "severe": false
+            }
+          }
+        }
+      },
+      "playroom": {
+        "head": {
+          "nonblank": true,
+          "masks": {
+            "target": {
+              "projected": 167,
+              "visible": 167
+            },
+            "foil": {
+              "projected": 153,
+              "visible": 153
+            }
+          },
+          "contrast": {
+            "target_samples": 167,
+            "background_samples": 244,
+            "target_median_luma": 207.52679999999998,
+            "background_median_luma": 189.2396,
+            "signed_luma_delta": 18.287199999999984,
+            "abs_luma_delta": 18.287199999999984,
+            "mean_rgb_euclidean": 28.178099008350532,
+            "severe": false
+          },
+          "edge_density": 0.05984521238300936,
+          "edge_density_gap": 0.1256052015838733,
+          "local_luma_contrast": 14.999625753667068,
+          "local_luma_contrast_gap": 8.271895544363279,
+          "palette_delta_e": 10.209991056562064,
+          "regional_palette_delta_e": {
+            "lower": 9.412281401127439,
+            "upper": 11.007700711996687
+          }
+        },
+        "fixed": {
+          "nonblank": true,
+          "masks": {
+            "target": {
+              "projected": 70,
+              "visible": 70
+            },
+            "foil": {
+              "projected": 46,
+              "visible": 46
+            }
+          },
+          "contrast": {
+            "target_samples": 70,
+            "background_samples": 156,
+            "target_median_luma": 195.09640000000002,
+            "background_median_luma": 190.52439999999999,
+            "signed_luma_delta": 4.572000000000031,
+            "abs_luma_delta": 4.572000000000031,
+            "mean_rgb_euclidean": 40.42139502919262,
+            "severe": false
+          },
+          "edge_density": 0.045806335493160544,
+          "edge_density_gap": 0.13964407847372212,
+          "local_luma_contrast": 11.53342605925559,
+          "local_luma_contrast_gap": 11.738095238774758,
+          "palette_delta_e": 10.98033812036549,
+          "regional_palette_delta_e": {
+            "lower": 9.271940803504815,
+            "upper": 12.688735437226164
+          }
+        }
+      }
+    }
+  },
+  "homes": [
+    {
+      "env_id": "bv_floor_sunlit_playmat",
+      "scenario": "floor/push",
+      "seed": 64000,
+      "asset": "ring_2",
+      "matched_states": 42,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 95,
+          "contrast_at_reset": 73.2054,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 62,
+          "contrast_at_reset": 71.06899999999999,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 95,
+                "visible": 95
+              },
+              "goal": {
+                "projected": 123,
+                "visible": 102
+              },
+              "foil": {
+                "projected": 69,
+                "visible": 69
+              }
+            },
+            "contrast": {
+              "target_samples": 95,
+              "background_samples": 194,
+              "target_median_luma": 182.94,
+              "background_median_luma": 109.7346,
+              "signed_luma_delta": 73.2054,
+              "abs_luma_delta": 73.2054,
+              "mean_rgb_euclidean": 107.77882183636895,
+              "severe": false
+            },
+            "edge_density": 0.020068394528437724,
+            "edge_density_gap": 0.16538201943844494,
+            "local_luma_contrast": 3.9301581631433056,
+            "local_luma_contrast_gap": 19.34136313488704,
+            "palette_delta_e": 10.551232279596718,
+            "regional_palette_delta_e": {
+              "lower": 7.911586719422738,
+              "upper": 13.190877839770696
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 62,
+                "visible": 62
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 54
+              },
+              "foil": {
+                "projected": 49,
+                "visible": 49
+              }
+            },
+            "contrast": {
+              "target_samples": 62,
+              "background_samples": 156,
+              "target_median_luma": 178.9099,
+              "background_median_luma": 107.8409,
+              "signed_luma_delta": 71.06899999999999,
+              "abs_luma_delta": 71.06899999999999,
+              "mean_rgb_euclidean": 100.55252841743722,
+              "severe": false
+            },
+            "edge_density": 0.10106191504679625,
+            "edge_density_gap": 0.08438849892008642,
+            "local_luma_contrast": 16.53679342438544,
+            "local_luma_contrast_gap": 6.734727873644907,
+            "palette_delta_e": 7.020245632273329,
+            "regional_palette_delta_e": {
+              "lower": 8.20866837681191,
+              "upper": 5.831822887734747
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 110,
+                "visible": 98
+              },
+              "goal": {
+                "projected": 121,
+                "visible": 78
+              },
+              "foil": {
+                "projected": 86,
+                "visible": 86
+              }
+            },
+            "contrast": {
+              "target_samples": 98,
+              "background_samples": 213,
+              "target_median_luma": 178.04829999999998,
+              "background_median_luma": 104.9472,
+              "signed_luma_delta": 73.10109999999999,
+              "abs_luma_delta": 73.10109999999999,
+              "mean_rgb_euclidean": 106.9834971940423,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 62,
+                "visible": 59
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 47
+              },
+              "foil": {
+                "projected": 49,
+                "visible": 49
+              }
+            },
+            "contrast": {
+              "target_samples": 59,
+              "background_samples": 160,
+              "target_median_luma": 174.8076,
+              "background_median_luma": 103.66239999999999,
+              "signed_luma_delta": 71.14520000000002,
+              "abs_luma_delta": 71.14520000000002,
+              "mean_rgb_euclidean": 101.99547784100052,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 104,
+                "visible": 104
+              },
+              "goal": {
+                "projected": 117,
+                "visible": 96
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 104,
+              "background_samples": 218,
+              "target_median_luma": 180.3718,
+              "background_median_luma": 102.6624,
+              "signed_luma_delta": 77.7094,
+              "abs_luma_delta": 77.7094,
+              "mean_rgb_euclidean": 112.95738775627517,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 49,
+                "visible": 49
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 52
+              },
+              "foil": {
+                "projected": 49,
+                "visible": 49
+              }
+            },
+            "contrast": {
+              "target_samples": 49,
+              "background_samples": 147,
+              "target_median_luma": 172.22480000000002,
+              "background_median_luma": 107.5902,
+              "signed_luma_delta": 64.63460000000002,
+              "abs_luma_delta": 64.63460000000002,
+              "mean_rgb_euclidean": 98.35243486883417,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_floor_living_rug",
+      "scenario": "floor/push",
+      "seed": 64000,
+      "asset": "ring_2",
+      "matched_states": 42,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 95,
+          "contrast_at_reset": 91.45060000000001,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 62,
+          "contrast_at_reset": 89.5635,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 95,
+                "visible": 95
+              },
+              "goal": {
+                "projected": 123,
+                "visible": 102
+              },
+              "foil": {
+                "projected": 69,
+                "visible": 69
+              }
+            },
+            "contrast": {
+              "target_samples": 95,
+              "background_samples": 194,
+              "target_median_luma": 182.0122,
+              "background_median_luma": 90.5616,
+              "signed_luma_delta": 91.45060000000001,
+              "abs_luma_delta": 91.45060000000001,
+              "mean_rgb_euclidean": 138.31985623496445,
+              "severe": false
+            },
+            "edge_density": 0.020968322534197264,
+            "edge_density_gap": 0.1644820914326854,
+            "local_luma_contrast": 4.140597199443667,
+            "local_luma_contrast_gap": 19.13092409858668,
+            "palette_delta_e": 9.718518754025489,
+            "regional_palette_delta_e": {
+              "lower": 7.328236274051148,
+              "upper": 12.108801233999827
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 62,
+                "visible": 62
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 54
+              },
+              "foil": {
+                "projected": 49,
+                "visible": 49
+              }
+            },
+            "contrast": {
+              "target_samples": 62,
+              "background_samples": 156,
+              "target_median_luma": 177.2695,
+              "background_median_luma": 87.70599999999999,
+              "signed_luma_delta": 89.5635,
+              "abs_luma_delta": 89.5635,
+              "mean_rgb_euclidean": 131.7194062264799,
+              "severe": false
+            },
+            "edge_density": 0.08855291576673865,
+            "edge_density_gap": 0.09689749820014401,
+            "local_luma_contrast": 13.512753404705647,
+            "local_luma_contrast_gap": 9.7587678933247,
+            "palette_delta_e": 6.713850028995157,
+            "regional_palette_delta_e": {
+              "lower": 6.974094866350011,
+              "upper": 6.453605191640303
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 110,
+                "visible": 98
+              },
+              "goal": {
+                "projected": 121,
+                "visible": 78
+              },
+              "foil": {
+                "projected": 86,
+                "visible": 86
+              }
+            },
+            "contrast": {
+              "target_samples": 98,
+              "background_samples": 213,
+              "target_median_luma": 177.08439999999996,
+              "background_median_luma": 87.8464,
+              "signed_luma_delta": 89.23799999999996,
+              "abs_luma_delta": 89.23799999999996,
+              "mean_rgb_euclidean": 135.4623186171679,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 62,
+                "visible": 59
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 47
+              },
+              "foil": {
+                "projected": 49,
+                "visible": 49
+              }
+            },
+            "contrast": {
+              "target_samples": 59,
+              "background_samples": 160,
+              "target_median_luma": 173.1526,
+              "background_median_luma": 84.7,
+              "signed_luma_delta": 88.4526,
+              "abs_luma_delta": 88.4526,
+              "mean_rgb_euclidean": 132.3053981830642,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 104,
+                "visible": 104
+              },
+              "goal": {
+                "projected": 117,
+                "visible": 96
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 104,
+              "background_samples": 218,
+              "target_median_luma": 179.37380000000002,
+              "background_median_luma": 83.8083,
+              "signed_luma_delta": 95.56550000000001,
+              "abs_luma_delta": 95.56550000000001,
+              "mean_rgb_euclidean": 142.71759413423962,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 49,
+                "visible": 49
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 52
+              },
+              "foil": {
+                "projected": 49,
+                "visible": 49
+              }
+            },
+            "contrast": {
+              "target_samples": 49,
+              "background_samples": 147,
+              "target_median_luma": 171.3864,
+              "background_median_luma": 87.56159999999998,
+              "signed_luma_delta": 83.82480000000002,
+              "abs_luma_delta": 83.82480000000002,
+              "mean_rgb_euclidean": 129.1725877389562,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_floor_nursery_warm",
+      "scenario": "floor/push",
+      "seed": 64000,
+      "asset": "ring_2",
+      "matched_states": 42,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 95,
+          "contrast_at_reset": 106.7682,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 62,
+          "contrast_at_reset": 103.77420000000001,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 95,
+                "visible": 95
+              },
+              "goal": {
+                "projected": 123,
+                "visible": 102
+              },
+              "foil": {
+                "projected": 69,
+                "visible": 69
+              }
+            },
+            "contrast": {
+              "target_samples": 95,
+              "background_samples": 194,
+              "target_median_luma": 181.94,
+              "background_median_luma": 75.1718,
+              "signed_luma_delta": 106.7682,
+              "abs_luma_delta": 106.7682,
+              "mean_rgb_euclidean": 158.92396737455098,
+              "severe": false
+            },
+            "edge_density": 0.025557955363570913,
+            "edge_density_gap": 0.15989245860331175,
+            "local_luma_contrast": 4.643842189202575,
+            "local_luma_contrast_gap": 18.62767910882777,
+            "palette_delta_e": 12.273458192791516,
+            "regional_palette_delta_e": {
+              "lower": 8.812321825223144,
+              "upper": 15.73459456035989
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 62,
+                "visible": 62
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 54
+              },
+              "foil": {
+                "projected": 49,
+                "visible": 49
+              }
+            },
+            "contrast": {
+              "target_samples": 62,
+              "background_samples": 156,
+              "target_median_luma": 176.4821,
+              "background_median_luma": 72.7079,
+              "signed_luma_delta": 103.77420000000001,
+              "abs_luma_delta": 103.77420000000001,
+              "mean_rgb_euclidean": 150.7798556957879,
+              "severe": false
+            },
+            "edge_density": 0.0964722822174226,
+            "edge_density_gap": 0.08897813174946007,
+            "local_luma_contrast": 14.481491390137688,
+            "local_luma_contrast_gap": 8.79002990789266,
+            "palette_delta_e": 7.367365460080813,
+            "regional_palette_delta_e": {
+              "lower": 8.419838504137239,
+              "upper": 6.314892416024387
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 110,
+                "visible": 98
+              },
+              "goal": {
+                "projected": 121,
+                "visible": 78
+              },
+              "foil": {
+                "projected": 86,
+                "visible": 86
+              }
+            },
+            "contrast": {
+              "target_samples": 98,
+              "background_samples": 213,
+              "target_median_luma": 177.1205,
+              "background_median_luma": 73.3844,
+              "signed_luma_delta": 103.7361,
+              "abs_luma_delta": 103.7361,
+              "mean_rgb_euclidean": 155.0613076607565,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 62,
+                "visible": 59
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 47
+              },
+              "foil": {
+                "projected": 49,
+                "visible": 49
+              }
+            },
+            "contrast": {
+              "target_samples": 59,
+              "background_samples": 160,
+              "target_median_luma": 172.0924,
+              "background_median_luma": 69.81219999999999,
+              "signed_luma_delta": 102.28020000000001,
+              "abs_luma_delta": 102.28020000000001,
+              "mean_rgb_euclidean": 152.0876495818752,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 104,
+                "visible": 104
+              },
+              "goal": {
+                "projected": 117,
+                "visible": 96
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 104,
+              "background_samples": 218,
+              "target_median_luma": 178.944,
+              "background_median_luma": 68.7414,
+              "signed_luma_delta": 110.20259999999999,
+              "abs_luma_delta": 110.20259999999999,
+              "mean_rgb_euclidean": 162.60038661061859,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 49,
+                "visible": 49
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 52
+              },
+              "foil": {
+                "projected": 49,
+                "visible": 49
+              }
+            },
+            "contrast": {
+              "target_samples": 49,
+              "background_samples": 147,
+              "target_median_luma": 169.8116,
+              "background_median_luma": 71.45660000000001,
+              "signed_luma_delta": 98.35499999999999,
+              "abs_luma_delta": 98.35499999999999,
+              "mean_rgb_euclidean": 148.9361798682601,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_floor_kitchen_play",
+      "scenario": "floor/push",
+      "seed": 64000,
+      "asset": "ring_2",
+      "matched_states": 42,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 95,
+          "contrast_at_reset": 92.20080000000002,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 62,
+          "contrast_at_reset": 90.3879,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 95,
+                "visible": 95
+              },
+              "goal": {
+                "projected": 123,
+                "visible": 102
+              },
+              "foil": {
+                "projected": 69,
+                "visible": 69
+              }
+            },
+            "contrast": {
+              "target_samples": 95,
+              "background_samples": 194,
+              "target_median_luma": 182.0122,
+              "background_median_luma": 89.81139999999999,
+              "signed_luma_delta": 92.20080000000002,
+              "abs_luma_delta": 92.20080000000002,
+              "mean_rgb_euclidean": 140.02590124236818,
+              "severe": false
+            },
+            "edge_density": 0.02132829373650108,
+            "edge_density_gap": 0.16412212023038159,
+            "local_luma_contrast": 4.142980235382389,
+            "local_luma_contrast_gap": 19.128541062647958,
+            "palette_delta_e": 13.250945944951425,
+            "regional_palette_delta_e": {
+              "lower": 9.302553178134334,
+              "upper": 17.19933871176852
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 62,
+                "visible": 62
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 54
+              },
+              "foil": {
+                "projected": 49,
+                "visible": 49
+              }
+            },
+            "contrast": {
+              "target_samples": 62,
+              "background_samples": 156,
+              "target_median_luma": 177.30759999999998,
+              "background_median_luma": 86.91969999999998,
+              "signed_luma_delta": 90.3879,
+              "abs_luma_delta": 90.3879,
+              "mean_rgb_euclidean": 134.086566508978,
+              "severe": false
+            },
+            "edge_density": 0.07883369330453564,
+            "edge_density_gap": 0.10661672066234702,
+            "local_luma_contrast": 13.581009681613853,
+            "local_luma_contrast_gap": 9.690511616416494,
+            "palette_delta_e": 8.416130990720626,
+            "regional_palette_delta_e": {
+              "lower": 10.056663542786218,
+              "upper": 6.7755984386550345
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 110,
+                "visible": 98
+              },
+              "goal": {
+                "projected": 121,
+                "visible": 78
+              },
+              "foil": {
+                "projected": 86,
+                "visible": 86
+              }
+            },
+            "contrast": {
+              "target_samples": 98,
+              "background_samples": 213,
+              "target_median_luma": 177.1927,
+              "background_median_luma": 87.11459999999998,
+              "signed_luma_delta": 90.07810000000002,
+              "abs_luma_delta": 90.07810000000002,
+              "mean_rgb_euclidean": 137.4249812282756,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 62,
+                "visible": 59
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 47
+              },
+              "foil": {
+                "projected": 49,
+                "visible": 49
+              }
+            },
+            "contrast": {
+              "target_samples": 59,
+              "background_samples": 160,
+              "target_median_luma": 173.1526,
+              "background_median_luma": 84.0581,
+              "signed_luma_delta": 89.09450000000001,
+              "abs_luma_delta": 89.09450000000001,
+              "mean_rgb_euclidean": 134.12188347549065,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 104,
+                "visible": 104
+              },
+              "goal": {
+                "projected": 117,
+                "visible": 96
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 104,
+              "background_samples": 218,
+              "target_median_luma": 179.3397,
+              "background_median_luma": 83.36439999999999,
+              "signed_luma_delta": 95.9753,
+              "abs_luma_delta": 95.9753,
+              "mean_rgb_euclidean": 144.0621096468275,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 49,
+                "visible": 49
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 52
+              },
+              "foil": {
+                "projected": 49,
+                "visible": 49
+              }
+            },
+            "contrast": {
+              "target_samples": 49,
+              "background_samples": 147,
+              "target_median_luma": 171.3904,
+              "background_median_luma": 86.74319999999999,
+              "signed_luma_delta": 84.64720000000001,
+              "abs_luma_delta": 84.64720000000001,
+              "mean_rgb_euclidean": 131.41431761919634,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_highchair_kitchen_morning",
+      "scenario": "highchair/lift",
+      "seed": 64000,
+      "asset": "spoon_2",
+      "matched_states": 27,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 71,
+          "contrast_at_reset": 86.54919999999998,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 60,
+          "contrast_at_reset": 86.68360000000003,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 71,
+                "visible": 71
+              },
+              "foil": {
+                "projected": 173,
+                "visible": 173
+              }
+            },
+            "contrast": {
+              "target_samples": 71,
+              "background_samples": 220,
+              "target_median_luma": 198.52679999999998,
+              "background_median_luma": 111.9776,
+              "signed_luma_delta": 86.54919999999998,
+              "abs_luma_delta": 86.54919999999998,
+              "mean_rgb_euclidean": 137.971416207011,
+              "severe": false
+            },
+            "edge_density": 0.11870050395968322,
+            "edge_density_gap": 0.06674991000719945,
+            "local_luma_contrast": 18.021564936507875,
+            "local_luma_contrast_gap": 5.249956361522472,
+            "palette_delta_e": 6.285614627572987,
+            "regional_palette_delta_e": {
+              "lower": 6.181349177713738,
+              "upper": 6.389880077432236
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 60,
+                "visible": 60
+              },
+              "foil": {
+                "projected": 146,
+                "visible": 146
+              }
+            },
+            "contrast": {
+              "target_samples": 60,
+              "background_samples": 184,
+              "target_median_luma": 200.6612,
+              "background_median_luma": 113.97759999999998,
+              "signed_luma_delta": 86.68360000000003,
+              "abs_luma_delta": 86.68360000000003,
+              "mean_rgb_euclidean": 134.82419938391806,
+              "severe": false
+            },
+            "edge_density": 0.13327933765298777,
+            "edge_density_gap": 0.05217107631389489,
+            "local_luma_contrast": 20.328251445939227,
+            "local_luma_contrast_gap": 2.9432698520911202,
+            "palette_delta_e": 6.308819525601874,
+            "regional_palette_delta_e": {
+              "lower": 6.401234404689946,
+              "upper": 6.216404646513801
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 71,
+                "visible": 44
+              },
+              "foil": {
+                "projected": 173,
+                "visible": 173
+              }
+            },
+            "contrast": {
+              "target_samples": 44,
+              "background_samples": 220,
+              "target_median_luma": 205.2327,
+              "background_median_luma": 104.118,
+              "signed_luma_delta": 101.1147,
+              "abs_luma_delta": 101.1147,
+              "mean_rgb_euclidean": 152.13919220217213,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 60,
+                "visible": 41
+              },
+              "foil": {
+                "projected": 146,
+                "visible": 146
+              }
+            },
+            "contrast": {
+              "target_samples": 41,
+              "background_samples": 184,
+              "target_median_luma": 204.12439999999998,
+              "background_median_luma": 106.4028,
+              "signed_luma_delta": 97.72159999999998,
+              "abs_luma_delta": 97.72159999999998,
+              "mean_rgb_euclidean": 148.8054305219678,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 151,
+                "visible": 102
+              },
+              "foil": {
+                "projected": 173,
+                "visible": 173
+              }
+            },
+            "contrast": {
+              "target_samples": 102,
+              "background_samples": 300,
+              "target_median_luma": 206.7006,
+              "background_median_luma": 105.5071,
+              "signed_luma_delta": 101.19350000000001,
+              "abs_luma_delta": 101.19350000000001,
+              "mean_rgb_euclidean": 151.12490943368283,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 72,
+                "visible": 50
+              },
+              "foil": {
+                "projected": 146,
+                "visible": 146
+              }
+            },
+            "contrast": {
+              "target_samples": 50,
+              "background_samples": 197,
+              "target_median_luma": 203.2688,
+              "background_median_luma": 81.126,
+              "signed_luma_delta": 122.1428,
+              "abs_luma_delta": 122.1428,
+              "mean_rgb_euclidean": 188.70165231864144,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_highchair_dining_wood",
+      "scenario": "highchair/lift",
+      "seed": 64000,
+      "asset": "spoon_2",
+      "matched_states": 27,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 71,
+          "contrast_at_reset": 87.26439999999998,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 60,
+          "contrast_at_reset": 87.41820000000001,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 71,
+                "visible": 71
+              },
+              "foil": {
+                "projected": 173,
+                "visible": 173
+              }
+            },
+            "contrast": {
+              "target_samples": 71,
+              "background_samples": 220,
+              "target_median_luma": 198.52679999999998,
+              "background_median_luma": 111.2624,
+              "signed_luma_delta": 87.26439999999998,
+              "abs_luma_delta": 87.26439999999998,
+              "mean_rgb_euclidean": 138.57130789268683,
+              "severe": false
+            },
+            "edge_density": 0.1111411087113031,
+            "edge_density_gap": 0.07430930525557956,
+            "local_luma_contrast": 18.43279303643351,
+            "local_luma_contrast_gap": 4.838728261596838,
+            "palette_delta_e": 6.693828224534424,
+            "regional_palette_delta_e": {
+              "lower": 6.308571228090342,
+              "upper": 7.079085220978506
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 60,
+                "visible": 60
+              },
+              "foil": {
+                "projected": 146,
+                "visible": 146
+              }
+            },
+            "contrast": {
+              "target_samples": 60,
+              "background_samples": 184,
+              "target_median_luma": 200.8958,
+              "background_median_luma": 113.4776,
+              "signed_luma_delta": 87.41820000000001,
+              "abs_luma_delta": 87.41820000000001,
+              "mean_rgb_euclidean": 135.5603237854569,
+              "severe": false
+            },
+            "edge_density": 0.13408927285817135,
+            "edge_density_gap": 0.05136114110871132,
+            "local_luma_contrast": 20.39954027147242,
+            "local_luma_contrast_gap": 2.8719810265579255,
+            "palette_delta_e": 6.848940321914798,
+            "regional_palette_delta_e": {
+              "lower": 6.413584590017322,
+              "upper": 7.284296053812273
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 71,
+                "visible": 44
+              },
+              "foil": {
+                "projected": 173,
+                "visible": 173
+              }
+            },
+            "contrast": {
+              "target_samples": 44,
+              "background_samples": 220,
+              "target_median_luma": 205.2327,
+              "background_median_luma": 104.118,
+              "signed_luma_delta": 101.1147,
+              "abs_luma_delta": 101.1147,
+              "mean_rgb_euclidean": 152.10053166682184,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 60,
+                "visible": 41
+              },
+              "foil": {
+                "projected": 146,
+                "visible": 146
+              }
+            },
+            "contrast": {
+              "target_samples": 41,
+              "background_samples": 184,
+              "target_median_luma": 204.12439999999998,
+              "background_median_luma": 106.3647,
+              "signed_luma_delta": 97.75969999999998,
+              "abs_luma_delta": 97.75969999999998,
+              "mean_rgb_euclidean": 149.02160008192004,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 151,
+                "visible": 102
+              },
+              "foil": {
+                "projected": 173,
+                "visible": 173
+              }
+            },
+            "contrast": {
+              "target_samples": 102,
+              "background_samples": 300,
+              "target_median_luma": 206.7006,
+              "background_median_luma": 105.2624,
+              "signed_luma_delta": 101.43820000000001,
+              "abs_luma_delta": 101.43820000000001,
+              "mean_rgb_euclidean": 151.80665514612048,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 72,
+                "visible": 50
+              },
+              "foil": {
+                "projected": 146,
+                "visible": 146
+              }
+            },
+            "contrast": {
+              "target_samples": 50,
+              "background_samples": 197,
+              "target_median_luma": 203.2688,
+              "background_median_luma": 80.9134,
+              "signed_luma_delta": 122.3554,
+              "abs_luma_delta": 122.3554,
+              "mean_rgb_euclidean": 189.18094452582721,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_highchair_open_living",
+      "scenario": "highchair/lift",
+      "seed": 64000,
+      "asset": "spoon_2",
+      "matched_states": 27,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 71,
+          "contrast_at_reset": 87.26439999999998,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 60,
+          "contrast_at_reset": 86.96840000000002,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 71,
+                "visible": 71
+              },
+              "foil": {
+                "projected": 173,
+                "visible": 173
+              }
+            },
+            "contrast": {
+              "target_samples": 71,
+              "background_samples": 220,
+              "target_median_luma": 198.52679999999998,
+              "background_median_luma": 111.2624,
+              "signed_luma_delta": 87.26439999999998,
+              "abs_luma_delta": 87.26439999999998,
+              "mean_rgb_euclidean": 138.58847125917111,
+              "severe": false
+            },
+            "edge_density": 0.11708063354931605,
+            "edge_density_gap": 0.06836978041756661,
+            "local_luma_contrast": 17.925771110113246,
+            "local_luma_contrast_gap": 5.345750187917101,
+            "palette_delta_e": 6.993344383873802,
+            "regional_palette_delta_e": {
+              "lower": 6.601208476005937,
+              "upper": 7.385480291741667
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 60,
+                "visible": 60
+              },
+              "foil": {
+                "projected": 146,
+                "visible": 146
+              }
+            },
+            "contrast": {
+              "target_samples": 60,
+              "background_samples": 184,
+              "target_median_luma": 200.6612,
+              "background_median_luma": 113.69279999999999,
+              "signed_luma_delta": 86.96840000000002,
+              "abs_luma_delta": 86.96840000000002,
+              "mean_rgb_euclidean": 135.24709694726184,
+              "severe": false
+            },
+            "edge_density": 0.1420086393088553,
+            "edge_density_gap": 0.04344177465802737,
+            "local_luma_contrast": 20.624214465165306,
+            "local_luma_contrast_gap": 2.6473068328650413,
+            "palette_delta_e": 6.701325075885386,
+            "regional_palette_delta_e": {
+              "lower": 6.731528329124616,
+              "upper": 6.671121822646155
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 71,
+                "visible": 44
+              },
+              "foil": {
+                "projected": 173,
+                "visible": 173
+              }
+            },
+            "contrast": {
+              "target_samples": 44,
+              "background_samples": 220,
+              "target_median_luma": 205.2327,
+              "background_median_luma": 104.118,
+              "signed_luma_delta": 101.1147,
+              "abs_luma_delta": 101.1147,
+              "mean_rgb_euclidean": 152.10053166682184,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 60,
+                "visible": 41
+              },
+              "foil": {
+                "projected": 146,
+                "visible": 146
+              }
+            },
+            "contrast": {
+              "target_samples": 41,
+              "background_samples": 184,
+              "target_median_luma": 204.12439999999998,
+              "background_median_luma": 106.3647,
+              "signed_luma_delta": 97.75969999999998,
+              "abs_luma_delta": 97.75969999999998,
+              "mean_rgb_euclidean": 148.74640466031528,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 151,
+                "visible": 102
+              },
+              "foil": {
+                "projected": 173,
+                "visible": 173
+              }
+            },
+            "contrast": {
+              "target_samples": 102,
+              "background_samples": 300,
+              "target_median_luma": 206.7006,
+              "background_median_luma": 105.2624,
+              "signed_luma_delta": 101.43820000000001,
+              "abs_luma_delta": 101.43820000000001,
+              "mean_rgb_euclidean": 151.81908153705706,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 72,
+                "visible": 50
+              },
+              "foil": {
+                "projected": 146,
+                "visible": 146
+              }
+            },
+            "contrast": {
+              "target_samples": 50,
+              "background_samples": 197,
+              "target_median_luma": 203.2688,
+              "background_median_luma": 80.9134,
+              "signed_luma_delta": 122.3554,
+              "abs_luma_delta": 122.3554,
+              "mean_rgb_euclidean": 188.62513948886598,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_highchair_nook_cozy",
+      "scenario": "highchair/lift",
+      "seed": 64000,
+      "asset": "spoon_2",
+      "matched_states": 27,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 71,
+          "contrast_at_reset": 86.6214,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 60,
+          "contrast_at_reset": 86.96840000000002,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 71,
+                "visible": 71
+              },
+              "foil": {
+                "projected": 173,
+                "visible": 173
+              }
+            },
+            "contrast": {
+              "target_samples": 71,
+              "background_samples": 220,
+              "target_median_luma": 198.52679999999998,
+              "background_median_luma": 111.90539999999999,
+              "signed_luma_delta": 86.6214,
+              "abs_luma_delta": 86.6214,
+              "mean_rgb_euclidean": 137.97843623205983,
+              "severe": false
+            },
+            "edge_density": 0.09413246940244781,
+            "edge_density_gap": 0.09131794456443486,
+            "local_luma_contrast": 14.315200682685662,
+            "local_luma_contrast_gap": 8.956320615344685,
+            "palette_delta_e": 8.468122989026334,
+            "regional_palette_delta_e": {
+              "lower": 7.112592788175274,
+              "upper": 9.823653189877394
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 60,
+                "visible": 60
+              },
+              "foil": {
+                "projected": 146,
+                "visible": 146
+              }
+            },
+            "contrast": {
+              "target_samples": 60,
+              "background_samples": 184,
+              "target_median_luma": 200.6612,
+              "background_median_luma": 113.69279999999999,
+              "signed_luma_delta": 86.96840000000002,
+              "abs_luma_delta": 86.96840000000002,
+              "mean_rgb_euclidean": 135.2578239565505,
+              "severe": false
+            },
+            "edge_density": 0.11771058315334773,
+            "edge_density_gap": 0.06773983081353493,
+            "local_luma_contrast": 19.116833923148604,
+            "local_luma_contrast_gap": 4.154687374881743,
+            "palette_delta_e": 6.84392610506351,
+            "regional_palette_delta_e": {
+              "lower": 6.478159778014175,
+              "upper": 7.2096924321128455
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 71,
+                "visible": 44
+              },
+              "foil": {
+                "projected": 173,
+                "visible": 173
+              }
+            },
+            "contrast": {
+              "target_samples": 44,
+              "background_samples": 220,
+              "target_median_luma": 205.2327,
+              "background_median_luma": 104.118,
+              "signed_luma_delta": 101.1147,
+              "abs_luma_delta": 101.1147,
+              "mean_rgb_euclidean": 152.10053166682184,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 60,
+                "visible": 41
+              },
+              "foil": {
+                "projected": 146,
+                "visible": 146
+              }
+            },
+            "contrast": {
+              "target_samples": 41,
+              "background_samples": 184,
+              "target_median_luma": 204.12439999999998,
+              "background_median_luma": 106.3647,
+              "signed_luma_delta": 97.75969999999998,
+              "abs_luma_delta": 97.75969999999998,
+              "mean_rgb_euclidean": 148.74640466031528,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 151,
+                "visible": 102
+              },
+              "foil": {
+                "projected": 173,
+                "visible": 173
+              }
+            },
+            "contrast": {
+              "target_samples": 102,
+              "background_samples": 300,
+              "target_median_luma": 206.7006,
+              "background_median_luma": 105.2624,
+              "signed_luma_delta": 101.43820000000001,
+              "abs_luma_delta": 101.43820000000001,
+              "mean_rgb_euclidean": 151.32661118269098,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 72,
+                "visible": 50
+              },
+              "foil": {
+                "projected": 146,
+                "visible": 146
+              }
+            },
+            "contrast": {
+              "target_samples": 50,
+              "background_samples": 197,
+              "target_median_luma": 203.2688,
+              "background_median_luma": 80.9134,
+              "signed_luma_delta": 122.3554,
+              "abs_luma_delta": 122.3554,
+              "mean_rgb_euclidean": 188.65194795701544,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_booknook_library_corner",
+      "scenario": "book_nook/reach",
+      "seed": 64000,
+      "asset": "book_2",
+      "matched_states": 10,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 263,
+          "contrast_at_reset": 18.287199999999984,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 227,
+          "contrast_at_reset": 17.002400000000023,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 263,
+                "visible": 263
+              },
+              "foil": {
+                "projected": 167,
+                "visible": 167
+              }
+            },
+            "contrast": {
+              "target_samples": 263,
+              "background_samples": 292,
+              "target_median_luma": 207.52679999999998,
+              "background_median_luma": 189.2396,
+              "signed_luma_delta": 18.287199999999984,
+              "abs_luma_delta": 18.287199999999984,
+              "mean_rgb_euclidean": 30.54028237920751,
+              "severe": false
+            },
+            "edge_density": 0.10556155507559395,
+            "edge_density_gap": 0.07988885889128872,
+            "local_luma_contrast": 18.295595811262345,
+            "local_luma_contrast_gap": 4.975925486768002,
+            "palette_delta_e": 7.415704334095876,
+            "regional_palette_delta_e": {
+              "lower": 7.616992523239373,
+              "upper": 7.21441614495238
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 227,
+                "visible": 227
+              },
+              "foil": {
+                "projected": 129,
+                "visible": 129
+              }
+            },
+            "contrast": {
+              "target_samples": 227,
+              "background_samples": 252,
+              "target_median_luma": 208.4546,
+              "background_median_luma": 191.45219999999998,
+              "signed_luma_delta": 17.002400000000023,
+              "abs_luma_delta": 17.002400000000023,
+              "mean_rgb_euclidean": 33.07307172324581,
+              "severe": false
+            },
+            "edge_density": 0.13471922246220303,
+            "edge_density_gap": 0.05073119150467964,
+            "local_luma_contrast": 20.848968527222585,
+            "local_luma_contrast_gap": 2.422552770807762,
+            "palette_delta_e": 7.154301871517203,
+            "regional_palette_delta_e": {
+              "lower": 7.957148516068602,
+              "upper": 6.351455226965803
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 265,
+                "visible": 150
+              },
+              "foil": {
+                "projected": 167,
+                "visible": 167
+              }
+            },
+            "contrast": {
+              "target_samples": 150,
+              "background_samples": 296,
+              "target_median_luma": 198.98809999999997,
+              "background_median_luma": 185.62869999999998,
+              "signed_luma_delta": 13.359399999999994,
+              "abs_luma_delta": 13.359399999999994,
+              "mean_rgb_euclidean": 28.010658361311847,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 227,
+                "visible": 163
+              },
+              "foil": {
+                "projected": 129,
+                "visible": 129
+              }
+            },
+            "contrast": {
+              "target_samples": 163,
+              "background_samples": 252,
+              "target_median_luma": 192.8798,
+              "background_median_luma": 186.59259999999998,
+              "signed_luma_delta": 6.287200000000013,
+              "abs_luma_delta": 6.287200000000013,
+              "mean_rgb_euclidean": 31.49618573715641,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 265,
+                "visible": 150
+              },
+              "foil": {
+                "projected": 167,
+                "visible": 167
+              }
+            },
+            "contrast": {
+              "target_samples": 150,
+              "background_samples": 296,
+              "target_median_luma": 198.98809999999997,
+              "background_median_luma": 185.62869999999998,
+              "signed_luma_delta": 13.359399999999994,
+              "abs_luma_delta": 13.359399999999994,
+              "mean_rgb_euclidean": 28.010658361311847,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 227,
+                "visible": 163
+              },
+              "foil": {
+                "projected": 129,
+                "visible": 129
+              }
+            },
+            "contrast": {
+              "target_samples": 163,
+              "background_samples": 252,
+              "target_median_luma": 192.8798,
+              "background_median_luma": 186.59259999999998,
+              "signed_luma_delta": 6.287200000000013,
+              "abs_luma_delta": 6.287200000000013,
+              "mean_rgb_euclidean": 31.49618573715641,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_booknook_window_seat",
+      "scenario": "book_nook/reach",
+      "seed": 64000,
+      "asset": "book_2",
+      "matched_states": 10,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 263,
+          "contrast_at_reset": 18.287199999999984,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 227,
+          "contrast_at_reset": 17.002400000000023,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 263,
+                "visible": 263
+              },
+              "foil": {
+                "projected": 167,
+                "visible": 167
+              }
+            },
+            "contrast": {
+              "target_samples": 263,
+              "background_samples": 292,
+              "target_median_luma": 207.52679999999998,
+              "background_median_luma": 189.2396,
+              "signed_luma_delta": 18.287199999999984,
+              "abs_luma_delta": 18.287199999999984,
+              "mean_rgb_euclidean": 30.530378340050827,
+              "severe": false
+            },
+            "edge_density": 0.11285097192224622,
+            "edge_density_gap": 0.07259944204463645,
+            "local_luma_contrast": 22.6657287010043,
+            "local_luma_contrast_gap": 0.6057925970260456,
+            "palette_delta_e": 7.921599977644649,
+            "regional_palette_delta_e": {
+              "lower": 7.243583238571334,
+              "upper": 8.599616716717964
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 227,
+                "visible": 227
+              },
+              "foil": {
+                "projected": 129,
+                "visible": 129
+              }
+            },
+            "contrast": {
+              "target_samples": 227,
+              "background_samples": 252,
+              "target_median_luma": 208.4546,
+              "background_median_luma": 191.45219999999998,
+              "signed_luma_delta": 17.002400000000023,
+              "abs_luma_delta": 17.002400000000023,
+              "mean_rgb_euclidean": 33.05804495258845,
+              "severe": false
+            },
+            "edge_density": 0.1351691864650828,
+            "edge_density_gap": 0.05028122750179986,
+            "local_luma_contrast": 21.826050250616724,
+            "local_luma_contrast_gap": 1.4454710474136228,
+            "palette_delta_e": 7.597307772939798,
+            "regional_palette_delta_e": {
+              "lower": 7.959593671685426,
+              "upper": 7.235021874194169
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 265,
+                "visible": 150
+              },
+              "foil": {
+                "projected": 167,
+                "visible": 167
+              }
+            },
+            "contrast": {
+              "target_samples": 150,
+              "background_samples": 296,
+              "target_median_luma": 198.95199999999997,
+              "background_median_luma": 185.62869999999998,
+              "signed_luma_delta": 13.323299999999989,
+              "abs_luma_delta": 13.323299999999989,
+              "mean_rgb_euclidean": 27.93247799411073,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 227,
+                "visible": 163
+              },
+              "foil": {
+                "projected": 129,
+                "visible": 129
+              }
+            },
+            "contrast": {
+              "target_samples": 163,
+              "background_samples": 252,
+              "target_median_luma": 192.80759999999998,
+              "background_median_luma": 186.59259999999998,
+              "signed_luma_delta": 6.215000000000003,
+              "abs_luma_delta": 6.215000000000003,
+              "mean_rgb_euclidean": 31.528710844252036,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 265,
+                "visible": 150
+              },
+              "foil": {
+                "projected": 167,
+                "visible": 167
+              }
+            },
+            "contrast": {
+              "target_samples": 150,
+              "background_samples": 296,
+              "target_median_luma": 198.95199999999997,
+              "background_median_luma": 185.62869999999998,
+              "signed_luma_delta": 13.323299999999989,
+              "abs_luma_delta": 13.323299999999989,
+              "mean_rgb_euclidean": 27.93247799411073,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 227,
+                "visible": 163
+              },
+              "foil": {
+                "projected": 129,
+                "visible": 129
+              }
+            },
+            "contrast": {
+              "target_samples": 163,
+              "background_samples": 252,
+              "target_median_luma": 192.80759999999998,
+              "background_median_luma": 186.59259999999998,
+              "signed_luma_delta": 6.215000000000003,
+              "abs_luma_delta": 6.215000000000003,
+              "mean_rgb_euclidean": 31.528710844252036,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_booknook_bedroom_cozy",
+      "scenario": "book_nook/reach",
+      "seed": 64000,
+      "asset": "book_2",
+      "matched_states": 10,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 263,
+          "contrast_at_reset": 18.287199999999984,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 227,
+          "contrast_at_reset": 17.002400000000023,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 263,
+                "visible": 263
+              },
+              "foil": {
+                "projected": 167,
+                "visible": 167
+              }
+            },
+            "contrast": {
+              "target_samples": 263,
+              "background_samples": 292,
+              "target_median_luma": 207.52679999999998,
+              "background_median_luma": 189.2396,
+              "signed_luma_delta": 18.287199999999984,
+              "abs_luma_delta": 18.287199999999984,
+              "mean_rgb_euclidean": 30.53960324907155,
+              "severe": false
+            },
+            "edge_density": 0.10385169186465083,
+            "edge_density_gap": 0.08159872210223183,
+            "local_luma_contrast": 19.252631704718315,
+            "local_luma_contrast_gap": 4.018889593312032,
+            "palette_delta_e": 8.03011847081967,
+            "regional_palette_delta_e": {
+              "lower": 7.750291036617467,
+              "upper": 8.309945905021873
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 227,
+                "visible": 227
+              },
+              "foil": {
+                "projected": 129,
+                "visible": 129
+              }
+            },
+            "contrast": {
+              "target_samples": 227,
+              "background_samples": 252,
+              "target_median_luma": 208.4546,
+              "background_median_luma": 191.45219999999998,
+              "signed_luma_delta": 17.002400000000023,
+              "abs_luma_delta": 17.002400000000023,
+              "mean_rgb_euclidean": 33.058339595353594,
+              "severe": false
+            },
+            "edge_density": 0.1351691864650828,
+            "edge_density_gap": 0.05028122750179986,
+            "local_luma_contrast": 21.076682435235103,
+            "local_luma_contrast_gap": 2.194838862795244,
+            "palette_delta_e": 7.684481408785736,
+            "regional_palette_delta_e": {
+              "lower": 7.995105020610152,
+              "upper": 7.373857796961319
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 265,
+                "visible": 150
+              },
+              "foil": {
+                "projected": 167,
+                "visible": 167
+              }
+            },
+            "contrast": {
+              "target_samples": 150,
+              "background_samples": 296,
+              "target_median_luma": 198.95199999999997,
+              "background_median_luma": 185.62869999999998,
+              "signed_luma_delta": 13.323299999999989,
+              "abs_luma_delta": 13.323299999999989,
+              "mean_rgb_euclidean": 27.954623181455602,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 227,
+                "visible": 163
+              },
+              "foil": {
+                "projected": 129,
+                "visible": 129
+              }
+            },
+            "contrast": {
+              "target_samples": 163,
+              "background_samples": 252,
+              "target_median_luma": 192.80759999999998,
+              "background_median_luma": 186.59259999999998,
+              "signed_luma_delta": 6.215000000000003,
+              "abs_luma_delta": 6.215000000000003,
+              "mean_rgb_euclidean": 31.52620582379848,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 265,
+                "visible": 150
+              },
+              "foil": {
+                "projected": 167,
+                "visible": 167
+              }
+            },
+            "contrast": {
+              "target_samples": 150,
+              "background_samples": 296,
+              "target_median_luma": 198.95199999999997,
+              "background_median_luma": 185.62869999999998,
+              "signed_luma_delta": 13.323299999999989,
+              "abs_luma_delta": 13.323299999999989,
+              "mean_rgb_euclidean": 27.954623181455602,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 227,
+                "visible": 163
+              },
+              "foil": {
+                "projected": 129,
+                "visible": 129
+              }
+            },
+            "contrast": {
+              "target_samples": 163,
+              "background_samples": 252,
+              "target_median_luma": 192.80759999999998,
+              "background_median_luma": 186.59259999999998,
+              "signed_luma_delta": 6.215000000000003,
+              "abs_luma_delta": 6.215000000000003,
+              "mean_rgb_euclidean": 31.52620582379848,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_booknook_daycare_circle",
+      "scenario": "book_nook/reach",
+      "seed": 64000,
+      "asset": "book_2",
+      "matched_states": 10,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 263,
+          "contrast_at_reset": 18.287199999999984,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 227,
+          "contrast_at_reset": 17.002400000000023,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 263,
+                "visible": 263
+              },
+              "foil": {
+                "projected": 167,
+                "visible": 167
+              }
+            },
+            "contrast": {
+              "target_samples": 263,
+              "background_samples": 292,
+              "target_median_luma": 207.52679999999998,
+              "background_median_luma": 189.2396,
+              "signed_luma_delta": 18.287199999999984,
+              "abs_luma_delta": 18.287199999999984,
+              "mean_rgb_euclidean": 30.545941722426374,
+              "severe": false
+            },
+            "edge_density": 0.09683225341972643,
+            "edge_density_gap": 0.08861816054715624,
+            "local_luma_contrast": 17.505064433456905,
+            "local_luma_contrast_gap": 5.766456864573442,
+            "palette_delta_e": 8.146043796143779,
+            "regional_palette_delta_e": {
+              "lower": 7.927204206544147,
+              "upper": 8.364883385743411
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 227,
+                "visible": 227
+              },
+              "foil": {
+                "projected": 129,
+                "visible": 129
+              }
+            },
+            "contrast": {
+              "target_samples": 227,
+              "background_samples": 252,
+              "target_median_luma": 208.4546,
+              "background_median_luma": 191.45219999999998,
+              "signed_luma_delta": 17.002400000000023,
+              "abs_luma_delta": 17.002400000000023,
+              "mean_rgb_euclidean": 33.053214955612454,
+              "severe": false
+            },
+            "edge_density": 0.12760979121670266,
+            "edge_density_gap": 0.05784062275018001,
+            "local_luma_contrast": 20.06245792970406,
+            "local_luma_contrast_gap": 3.2090633683262872,
+            "palette_delta_e": 7.580824345222711,
+            "regional_palette_delta_e": {
+              "lower": 8.452142824140836,
+              "upper": 6.709505866304585
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 265,
+                "visible": 150
+              },
+              "foil": {
+                "projected": 167,
+                "visible": 167
+              }
+            },
+            "contrast": {
+              "target_samples": 150,
+              "background_samples": 296,
+              "target_median_luma": 198.98809999999997,
+              "background_median_luma": 185.62869999999998,
+              "signed_luma_delta": 13.359399999999994,
+              "abs_luma_delta": 13.359399999999994,
+              "mean_rgb_euclidean": 28.008965506510407,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 227,
+                "visible": 163
+              },
+              "foil": {
+                "projected": 129,
+                "visible": 129
+              }
+            },
+            "contrast": {
+              "target_samples": 163,
+              "background_samples": 252,
+              "target_median_luma": 192.8798,
+              "background_median_luma": 186.59259999999998,
+              "signed_luma_delta": 6.287200000000013,
+              "abs_luma_delta": 6.287200000000013,
+              "mean_rgb_euclidean": 31.51158324555452,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 265,
+                "visible": 150
+              },
+              "foil": {
+                "projected": 167,
+                "visible": 167
+              }
+            },
+            "contrast": {
+              "target_samples": 150,
+              "background_samples": 296,
+              "target_median_luma": 198.98809999999997,
+              "background_median_luma": 185.62869999999998,
+              "signed_luma_delta": 13.359399999999994,
+              "abs_luma_delta": 13.359399999999994,
+              "mean_rgb_euclidean": 28.008965506510407,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 227,
+                "visible": 163
+              },
+              "foil": {
+                "projected": 129,
+                "visible": 129
+              }
+            },
+            "contrast": {
+              "target_samples": 163,
+              "background_samples": 252,
+              "target_median_luma": 192.8798,
+              "background_median_luma": 186.59259999999998,
+              "signed_luma_delta": 6.287200000000013,
+              "abs_luma_delta": 6.287200000000013,
+              "mean_rgb_euclidean": 31.51158324555452,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_patio_wood_deck",
+      "scenario": "patio/push",
+      "seed": 64000,
+      "asset": "vehicle_2",
+      "matched_states": 44,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 125,
+          "contrast_at_reset": 16.625,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 105,
+          "contrast_at_reset": 12.337000000000018,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 125,
+                "visible": 125
+              },
+              "goal": {
+                "projected": 123,
+                "visible": 96
+              },
+              "foil": {
+                "projected": 96,
+                "visible": 96
+              }
+            },
+            "contrast": {
+              "target_samples": 125,
+              "background_samples": 204,
+              "target_median_luma": 124.3596,
+              "background_median_luma": 107.7346,
+              "signed_luma_delta": 16.625,
+              "abs_luma_delta": 16.625,
+              "mean_rgb_euclidean": 48.616221622998225,
+              "severe": false
+            },
+            "edge_density": 0.01745860331173506,
+            "edge_density_gap": 0.1679918106551476,
+            "local_luma_contrast": 3.709497860773886,
+            "local_luma_contrast_gap": 19.56202343725646,
+            "palette_delta_e": 10.163773906145046,
+            "regional_palette_delta_e": {
+              "lower": 7.136669972519394,
+              "upper": 13.190877839770696
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 105,
+                "visible": 105
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 49
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 105,
+              "background_samples": 172,
+              "target_median_luma": 117.28420000000001,
+              "background_median_luma": 104.9472,
+              "signed_luma_delta": 12.337000000000018,
+              "abs_luma_delta": 12.337000000000018,
+              "mean_rgb_euclidean": 42.15278043289041,
+              "severe": false
+            },
+            "edge_density": 0.09944204463642908,
+            "edge_density_gap": 0.08600836933045358,
+            "local_luma_contrast": 15.6228919447002,
+            "local_luma_contrast_gap": 7.648629353330147,
+            "palette_delta_e": 7.626004571342929,
+            "regional_palette_delta_e": {
+              "lower": 8.085762292772573,
+              "upper": 7.166246849913286
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 156,
+                "visible": 152
+              },
+              "goal": {
+                "projected": 123,
+                "visible": 74
+              },
+              "foil": {
+                "projected": 115,
+                "visible": 115
+              }
+            },
+            "contrast": {
+              "target_samples": 152,
+              "background_samples": 223,
+              "target_median_luma": 119.4369,
+              "background_median_luma": 102.9472,
+              "signed_luma_delta": 16.4897,
+              "abs_luma_delta": 16.4897,
+              "mean_rgb_euclidean": 46.42257696372876,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 108,
+                "visible": 105
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 42
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 105,
+              "background_samples": 173,
+              "target_median_luma": 114.5694,
+              "background_median_luma": 101.9472,
+              "signed_luma_delta": 12.622200000000007,
+              "abs_luma_delta": 12.622200000000007,
+              "mean_rgb_euclidean": 40.97550841205458,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 144,
+                "visible": 144
+              },
+              "goal": {
+                "projected": 116,
+                "visible": 94
+              },
+              "foil": {
+                "projected": 104,
+                "visible": 104
+              }
+            },
+            "contrast": {
+              "target_samples": 144,
+              "background_samples": 221,
+              "target_median_luma": 116.0918,
+              "background_median_luma": 100.87499999999999,
+              "signed_luma_delta": 15.21680000000002,
+              "abs_luma_delta": 15.21680000000002,
+              "mean_rgb_euclidean": 45.75872910147487,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 79,
+                "visible": 79
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 51
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 79,
+              "background_samples": 156,
+              "target_median_luma": 118.0078,
+              "background_median_luma": 104.0876,
+              "signed_luma_delta": 13.920200000000008,
+              "abs_luma_delta": 13.920200000000008,
+              "mean_rgb_euclidean": 40.688341498298556,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_patio_garden_lawn",
+      "scenario": "patio/push",
+      "seed": 64000,
+      "asset": "vehicle_2",
+      "matched_states": 44,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 125,
+          "contrast_at_reset": 36.696500000000015,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 105,
+          "contrast_at_reset": 31.00739999999999,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 125,
+                "visible": 125
+              },
+              "goal": {
+                "projected": 123,
+                "visible": 96
+              },
+              "foil": {
+                "projected": 96,
+                "visible": 96
+              }
+            },
+            "contrast": {
+              "target_samples": 125,
+              "background_samples": 204,
+              "target_median_luma": 124.4366,
+              "background_median_luma": 87.74009999999998,
+              "signed_luma_delta": 36.696500000000015,
+              "abs_luma_delta": 36.696500000000015,
+              "mean_rgb_euclidean": 79.056211411355,
+              "severe": false
+            },
+            "edge_density": 0.018898488120950324,
+            "edge_density_gap": 0.16655192584593234,
+            "local_luma_contrast": 3.9115335660841577,
+            "local_luma_contrast_gap": 19.35998773194619,
+            "palette_delta_e": 9.231101962987358,
+            "regional_palette_delta_e": {
+              "lower": 6.35340269197489,
+              "upper": 12.108801233999827
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 105,
+                "visible": 105
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 49
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 105,
+              "background_samples": 172,
+              "target_median_luma": 116.3564,
+              "background_median_luma": 85.349,
+              "signed_luma_delta": 31.00739999999999,
+              "abs_luma_delta": 31.00739999999999,
+              "mean_rgb_euclidean": 71.15671920298097,
+              "severe": false
+            },
+            "edge_density": 0.06965442764578833,
+            "edge_density_gap": 0.11579598632109434,
+            "local_luma_contrast": 11.910071924416958,
+            "local_luma_contrast_gap": 11.36144937361339,
+            "palette_delta_e": 6.970569567790763,
+            "regional_palette_delta_e": {
+              "lower": 6.573727661403796,
+              "upper": 7.3674114741777315
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 156,
+                "visible": 152
+              },
+              "goal": {
+                "projected": 123,
+                "visible": 74
+              },
+              "foil": {
+                "projected": 115,
+                "visible": 115
+              }
+            },
+            "contrast": {
+              "target_samples": 152,
+              "background_samples": 223,
+              "target_median_luma": 118.72649999999999,
+              "background_median_luma": 86.1386,
+              "signed_luma_delta": 32.58789999999999,
+              "abs_luma_delta": 32.58789999999999,
+              "mean_rgb_euclidean": 73.5560333243648,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 108,
+                "visible": 105
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 42
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 105,
+              "background_samples": 173,
+              "target_median_luma": 113.21119999999999,
+              "background_median_luma": 82.7742,
+              "signed_luma_delta": 30.436999999999998,
+              "abs_luma_delta": 30.436999999999998,
+              "mean_rgb_euclidean": 68.56628754642355,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 144,
+                "visible": 144
+              },
+              "goal": {
+                "projected": 116,
+                "visible": 94
+              },
+              "foil": {
+                "projected": 104,
+                "visible": 104
+              }
+            },
+            "contrast": {
+              "target_samples": 144,
+              "background_samples": 221,
+              "target_median_luma": 114.3844,
+              "background_median_luma": 81.7742,
+              "signed_luma_delta": 32.610200000000006,
+              "abs_luma_delta": 32.610200000000006,
+              "mean_rgb_euclidean": 74.30072094609166,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 79,
+                "visible": 79
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 51
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 79,
+              "background_samples": 156,
+              "target_median_luma": 115.31,
+              "background_median_luma": 84.0321,
+              "signed_luma_delta": 31.277900000000002,
+              "abs_luma_delta": 31.277900000000002,
+              "mean_rgb_euclidean": 69.57564317088678,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_patio_porch_covered",
+      "scenario": "patio/push",
+      "seed": 64000,
+      "asset": "vehicle_2",
+      "matched_states": 44,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 125,
+          "contrast_at_reset": 51.25999999999999,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 105,
+          "contrast_at_reset": 47.22959999999999,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 125,
+                "visible": 125
+              },
+              "goal": {
+                "projected": 123,
+                "visible": 96
+              },
+              "foil": {
+                "projected": 96,
+                "visible": 96
+              }
+            },
+            "contrast": {
+              "target_samples": 125,
+              "background_samples": 204,
+              "target_median_luma": 123.64439999999999,
+              "background_median_luma": 72.3844,
+              "signed_luma_delta": 51.25999999999999,
+              "abs_luma_delta": 51.25999999999999,
+              "mean_rgb_euclidean": 94.44091210045119,
+              "severe": false
+            },
+            "edge_density": 0.023938084953203743,
+            "edge_density_gap": 0.16151232901367893,
+            "local_luma_contrast": 4.435536089860627,
+            "local_luma_contrast_gap": 18.83598520816972,
+            "palette_delta_e": 11.833670477683249,
+            "regional_palette_delta_e": {
+              "lower": 7.932746395006607,
+              "upper": 15.73459456035989
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 105,
+                "visible": 105
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 49
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 105,
+              "background_samples": 172,
+              "target_median_luma": 115.97099999999999,
+              "background_median_luma": 68.7414,
+              "signed_luma_delta": 47.22959999999999,
+              "abs_luma_delta": 47.22959999999999,
+              "mean_rgb_euclidean": 86.44876520183594,
+              "severe": false
+            },
+            "edge_density": 0.10718142548596113,
+            "edge_density_gap": 0.07826898848092154,
+            "local_luma_contrast": 16.881713798961012,
+            "local_luma_contrast_gap": 6.3898074990693345,
+            "palette_delta_e": 7.62520967182763,
+            "regional_palette_delta_e": {
+              "lower": 8.123085739706742,
+              "upper": 7.127333603948518
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 156,
+                "visible": 152
+              },
+              "goal": {
+                "projected": 123,
+                "visible": 74
+              },
+              "foil": {
+                "projected": 115,
+                "visible": 115
+              }
+            },
+            "contrast": {
+              "target_samples": 152,
+              "background_samples": 223,
+              "target_median_luma": 118.67399999999999,
+              "background_median_luma": 71.45660000000001,
+              "signed_luma_delta": 47.217399999999984,
+              "abs_luma_delta": 47.217399999999984,
+              "mean_rgb_euclidean": 87.65479919388197,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 108,
+                "visible": 105
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 42
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 105,
+              "background_samples": 173,
+              "target_median_luma": 112.496,
+              "background_median_luma": 67.66919999999999,
+              "signed_luma_delta": 44.826800000000006,
+              "abs_luma_delta": 44.826800000000006,
+              "mean_rgb_euclidean": 83.43733269853803,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 144,
+                "visible": 144
+              },
+              "goal": {
+                "projected": 116,
+                "visible": 94
+              },
+              "foil": {
+                "projected": 104,
+                "visible": 104
+              }
+            },
+            "contrast": {
+              "target_samples": 144,
+              "background_samples": 221,
+              "target_median_luma": 113.2781,
+              "background_median_luma": 65.954,
+              "signed_luma_delta": 47.3241,
+              "abs_luma_delta": 47.3241,
+              "mean_rgb_euclidean": 89.10849347532007,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 79,
+                "visible": 79
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 51
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 79,
+              "background_samples": 156,
+              "target_median_luma": 113.88959999999999,
+              "background_median_luma": 67.74799999999999,
+              "signed_luma_delta": 46.1416,
+              "abs_luma_delta": 46.1416,
+              "mean_rgb_euclidean": 84.52035701153099,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_patio_courtyard_tile",
+      "scenario": "patio/push",
+      "seed": 64000,
+      "asset": "vehicle_2",
+      "matched_states": 44,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 125,
+          "contrast_at_reset": 37.589100000000016,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 105,
+          "contrast_at_reset": 31.685399999999987,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 125,
+                "visible": 125
+              },
+              "goal": {
+                "projected": 123,
+                "visible": 96
+              },
+              "foil": {
+                "projected": 96,
+                "visible": 96
+              }
+            },
+            "contrast": {
+              "target_samples": 125,
+              "background_samples": 204,
+              "target_median_luma": 124.5088,
+              "background_median_luma": 86.91969999999998,
+              "signed_luma_delta": 37.589100000000016,
+              "abs_luma_delta": 37.589100000000016,
+              "mean_rgb_euclidean": 85.1838618724413,
+              "severe": false
+            },
+            "edge_density": 0.01925845932325414,
+            "edge_density_gap": 0.16619195464362851,
+            "local_luma_contrast": 3.914652727875763,
+            "local_luma_contrast_gap": 19.356868570154585,
+            "palette_delta_e": 12.909825099583996,
+            "regional_palette_delta_e": {
+              "lower": 8.619086487792405,
+              "upper": 17.200563711375587
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 105,
+                "visible": 105
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 49
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 105,
+              "background_samples": 172,
+              "target_median_luma": 116.42859999999999,
+              "background_median_luma": 84.7432,
+              "signed_luma_delta": 31.685399999999987,
+              "abs_luma_delta": 31.685399999999987,
+              "mean_rgb_euclidean": 78.57469903633628,
+              "severe": false
+            },
+            "edge_density": 0.06695464362850972,
+            "edge_density_gap": 0.11849577033837294,
+            "local_luma_contrast": 12.137534611162884,
+            "local_luma_contrast_gap": 11.133986686867463,
+            "palette_delta_e": 8.591688394991042,
+            "regional_palette_delta_e": {
+              "lower": 10.016845686998627,
+              "upper": 7.166531102983459
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 156,
+                "visible": 152
+              },
+              "goal": {
+                "projected": 123,
+                "visible": 74
+              },
+              "foil": {
+                "projected": 115,
+                "visible": 115
+              }
+            },
+            "contrast": {
+              "target_samples": 152,
+              "background_samples": 223,
+              "target_median_luma": 119.0299,
+              "background_median_luma": 85.53059999999999,
+              "signed_luma_delta": 33.499300000000005,
+              "abs_luma_delta": 33.499300000000005,
+              "mean_rgb_euclidean": 78.75821127381705,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 108,
+                "visible": 105
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 42
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 105,
+              "background_samples": 173,
+              "target_median_luma": 112.4238,
+              "background_median_luma": 81.9558,
+              "signed_luma_delta": 30.468000000000004,
+              "abs_luma_delta": 30.468000000000004,
+              "mean_rgb_euclidean": 75.68209314719975,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 144,
+                "visible": 144
+              },
+              "goal": {
+                "projected": 116,
+                "visible": 94
+              },
+              "foil": {
+                "projected": 104,
+                "visible": 104
+              }
+            },
+            "contrast": {
+              "target_samples": 144,
+              "background_samples": 221,
+              "target_median_luma": 114.4225,
+              "background_median_luma": 80.9558,
+              "signed_luma_delta": 33.4667,
+              "abs_luma_delta": 33.4667,
+              "mean_rgb_euclidean": 80.62491937230148,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 79,
+                "visible": 79
+              },
+              "goal": {
+                "projected": 54,
+                "visible": 51
+              },
+              "foil": {
+                "projected": 77,
+                "visible": 77
+              }
+            },
+            "contrast": {
+              "target_samples": 79,
+              "background_samples": 156,
+              "target_median_luma": 115.17760000000001,
+              "background_median_luma": 83.23859999999999,
+              "signed_luma_delta": 31.93900000000002,
+              "abs_luma_delta": 31.93900000000002,
+              "mean_rgb_euclidean": 77.38982524300353,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_table_playroom_craft",
+      "scenario": "table/reach",
+      "seed": 64000,
+      "asset": "block_2",
+      "matched_states": 10,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 167,
+          "contrast_at_reset": 18.287199999999984,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 70,
+          "contrast_at_reset": 4.572000000000031,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 167,
+                "visible": 167
+              },
+              "foil": {
+                "projected": 153,
+                "visible": 153
+              }
+            },
+            "contrast": {
+              "target_samples": 167,
+              "background_samples": 244,
+              "target_median_luma": 207.52679999999998,
+              "background_median_luma": 189.2396,
+              "signed_luma_delta": 18.287199999999984,
+              "abs_luma_delta": 18.287199999999984,
+              "mean_rgb_euclidean": 28.178099008350532,
+              "severe": false
+            },
+            "edge_density": 0.05687544996400288,
+            "edge_density_gap": 0.1285749640028798,
+            "local_luma_contrast": 10.162855539537144,
+            "local_luma_contrast_gap": 13.108665758493203,
+            "palette_delta_e": 9.960426902369324,
+            "regional_palette_delta_e": {
+              "lower": 8.979078696239155,
+              "upper": 10.941775108499495
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 70,
+                "visible": 70
+              },
+              "foil": {
+                "projected": 46,
+                "visible": 46
+              }
+            },
+            "contrast": {
+              "target_samples": 70,
+              "background_samples": 156,
+              "target_median_luma": 195.09640000000002,
+              "background_median_luma": 190.52439999999999,
+              "signed_luma_delta": 4.572000000000031,
+              "abs_luma_delta": 4.572000000000031,
+              "mean_rgb_euclidean": 40.49349622370003,
+              "severe": false
+            },
+            "edge_density": 0.0884629229661627,
+            "edge_density_gap": 0.09698749100071996,
+            "local_luma_contrast": 15.598748725685015,
+            "local_luma_contrast_gap": 7.672772572345332,
+            "palette_delta_e": 7.523657633545866,
+            "regional_palette_delta_e": {
+              "lower": 9.101330602358496,
+              "upper": 5.945984664733235
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 175,
+                "visible": 94
+              },
+              "foil": {
+                "projected": 153,
+                "visible": 153
+              }
+            },
+            "contrast": {
+              "target_samples": 94,
+              "background_samples": 244,
+              "target_median_luma": 186.3437,
+              "background_median_luma": 186.0224,
+              "signed_luma_delta": 0.3213000000000079,
+              "abs_luma_delta": 0.3213000000000079,
+              "mean_rgb_euclidean": 28.210633489247968,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 70,
+                "visible": 52
+              },
+              "foil": {
+                "projected": 46,
+                "visible": 46
+              }
+            },
+            "contrast": {
+              "target_samples": 52,
+              "background_samples": 160,
+              "target_median_luma": 170.1259,
+              "background_median_luma": 186.66479999999999,
+              "signed_luma_delta": -16.538899999999984,
+              "abs_luma_delta": 16.538899999999984,
+              "mean_rgb_euclidean": 39.69868716669423,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 175,
+                "visible": 94
+              },
+              "foil": {
+                "projected": 153,
+                "visible": 153
+              }
+            },
+            "contrast": {
+              "target_samples": 94,
+              "background_samples": 244,
+              "target_median_luma": 186.3437,
+              "background_median_luma": 186.0224,
+              "signed_luma_delta": 0.3213000000000079,
+              "abs_luma_delta": 0.3213000000000079,
+              "mean_rgb_euclidean": 28.210633489247968,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 70,
+                "visible": 52
+              },
+              "foil": {
+                "projected": 46,
+                "visible": 46
+              }
+            },
+            "contrast": {
+              "target_samples": 52,
+              "background_samples": 160,
+              "target_median_luma": 170.1259,
+              "background_median_luma": 186.66479999999999,
+              "signed_luma_delta": -16.538899999999984,
+              "abs_luma_delta": 16.538899999999984,
+              "mean_rgb_euclidean": 39.69868716669423,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_table_living_coffee",
+      "scenario": "table/reach",
+      "seed": 64000,
+      "asset": "block_2",
+      "matched_states": 10,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 167,
+          "contrast_at_reset": 18.287199999999984,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 70,
+          "contrast_at_reset": 4.572000000000031,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 167,
+                "visible": 167
+              },
+              "foil": {
+                "projected": 153,
+                "visible": 153
+              }
+            },
+            "contrast": {
+              "target_samples": 167,
+              "background_samples": 244,
+              "target_median_luma": 207.52679999999998,
+              "background_median_luma": 189.2396,
+              "signed_luma_delta": 18.287199999999984,
+              "abs_luma_delta": 18.287199999999984,
+              "mean_rgb_euclidean": 28.178099008350532,
+              "severe": false
+            },
+            "edge_density": 0.05939524838012959,
+            "edge_density_gap": 0.12605516558675306,
+            "local_luma_contrast": 12.40491690396202,
+            "local_luma_contrast_gap": 10.866604394068327,
+            "palette_delta_e": 9.470092983231051,
+            "regional_palette_delta_e": {
+              "lower": 8.8403145852983,
+              "upper": 10.099871381163805
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 70,
+                "visible": 70
+              },
+              "foil": {
+                "projected": 46,
+                "visible": 46
+              }
+            },
+            "contrast": {
+              "target_samples": 70,
+              "background_samples": 156,
+              "target_median_luma": 195.09640000000002,
+              "background_median_luma": 190.52439999999999,
+              "signed_luma_delta": 4.572000000000031,
+              "abs_luma_delta": 4.572000000000031,
+              "mean_rgb_euclidean": 40.546804300081874,
+              "severe": false
+            },
+            "edge_density": 0.08675305975521959,
+            "edge_density_gap": 0.09869735421166308,
+            "local_luma_contrast": 14.66728072501072,
+            "local_luma_contrast_gap": 8.604240573019627,
+            "palette_delta_e": 7.9469431158552775,
+            "regional_palette_delta_e": {
+              "lower": 8.313621857089377,
+              "upper": 7.580264374621178
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 175,
+                "visible": 94
+              },
+              "foil": {
+                "projected": 153,
+                "visible": 153
+              }
+            },
+            "contrast": {
+              "target_samples": 94,
+              "background_samples": 244,
+              "target_median_luma": 186.3437,
+              "background_median_luma": 186.0224,
+              "signed_luma_delta": 0.3213000000000079,
+              "abs_luma_delta": 0.3213000000000079,
+              "mean_rgb_euclidean": 28.21174081967972,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 70,
+                "visible": 52
+              },
+              "foil": {
+                "projected": 46,
+                "visible": 46
+              }
+            },
+            "contrast": {
+              "target_samples": 52,
+              "background_samples": 160,
+              "target_median_luma": 170.1259,
+              "background_median_luma": 186.66479999999999,
+              "signed_luma_delta": -16.538899999999984,
+              "abs_luma_delta": 16.538899999999984,
+              "mean_rgb_euclidean": 39.85317680871343,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 175,
+                "visible": 94
+              },
+              "foil": {
+                "projected": 153,
+                "visible": 153
+              }
+            },
+            "contrast": {
+              "target_samples": 94,
+              "background_samples": 244,
+              "target_median_luma": 186.3437,
+              "background_median_luma": 186.0224,
+              "signed_luma_delta": 0.3213000000000079,
+              "abs_luma_delta": 0.3213000000000079,
+              "mean_rgb_euclidean": 28.21174081967972,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 70,
+                "visible": 52
+              },
+              "foil": {
+                "projected": 46,
+                "visible": 46
+              }
+            },
+            "contrast": {
+              "target_samples": 52,
+              "background_samples": 160,
+              "target_median_luma": 170.1259,
+              "background_median_luma": 186.66479999999999,
+              "signed_luma_delta": -16.538899999999984,
+              "abs_luma_delta": 16.538899999999984,
+              "mean_rgb_euclidean": 39.85317680871343,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_table_kitchen_snack",
+      "scenario": "table/reach",
+      "seed": 64000,
+      "asset": "block_2",
+      "matched_states": 10,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 167,
+          "contrast_at_reset": 18.287199999999984,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 70,
+          "contrast_at_reset": 4.572000000000031,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 167,
+                "visible": 167
+              },
+              "foil": {
+                "projected": 153,
+                "visible": 153
+              }
+            },
+            "contrast": {
+              "target_samples": 167,
+              "background_samples": 244,
+              "target_median_luma": 207.52679999999998,
+              "background_median_luma": 189.2396,
+              "signed_luma_delta": 18.287199999999984,
+              "abs_luma_delta": 18.287199999999984,
+              "mean_rgb_euclidean": 28.186503314324153,
+              "severe": false
+            },
+            "edge_density": 0.06128509719222462,
+            "edge_density_gap": 0.12416531677465804,
+            "local_luma_contrast": 11.747565200652543,
+            "local_luma_contrast_gap": 11.523956097377804,
+            "palette_delta_e": 9.044032507869977,
+            "regional_palette_delta_e": {
+              "lower": 8.565400429076105,
+              "upper": 9.522664586663849
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 70,
+                "visible": 70
+              },
+              "foil": {
+                "projected": 46,
+                "visible": 46
+              }
+            },
+            "contrast": {
+              "target_samples": 70,
+              "background_samples": 156,
+              "target_median_luma": 195.09640000000002,
+              "background_median_luma": 190.52439999999999,
+              "signed_luma_delta": 4.572000000000031,
+              "abs_luma_delta": 4.572000000000031,
+              "mean_rgb_euclidean": 40.48997709535863,
+              "severe": false
+            },
+            "edge_density": 0.10178185745140389,
+            "edge_density_gap": 0.08366855651547878,
+            "local_luma_contrast": 17.319837669717717,
+            "local_luma_contrast_gap": 5.9516836283126295,
+            "palette_delta_e": 7.802134140408943,
+            "regional_palette_delta_e": {
+              "lower": 8.328937705721914,
+              "upper": 7.275330575095971
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 175,
+                "visible": 94
+              },
+              "foil": {
+                "projected": 153,
+                "visible": 153
+              }
+            },
+            "contrast": {
+              "target_samples": 94,
+              "background_samples": 244,
+              "target_median_luma": 186.3437,
+              "background_median_luma": 186.0224,
+              "signed_luma_delta": 0.3213000000000079,
+              "abs_luma_delta": 0.3213000000000079,
+              "mean_rgb_euclidean": 28.210633489247968,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 70,
+                "visible": 52
+              },
+              "foil": {
+                "projected": 46,
+                "visible": 46
+              }
+            },
+            "contrast": {
+              "target_samples": 52,
+              "background_samples": 160,
+              "target_median_luma": 170.1259,
+              "background_median_luma": 186.66479999999999,
+              "signed_luma_delta": -16.538899999999984,
+              "abs_luma_delta": 16.538899999999984,
+              "mean_rgb_euclidean": 39.72579214682643,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 175,
+                "visible": 94
+              },
+              "foil": {
+                "projected": 153,
+                "visible": 153
+              }
+            },
+            "contrast": {
+              "target_samples": 94,
+              "background_samples": 244,
+              "target_median_luma": 186.3437,
+              "background_median_luma": 186.0224,
+              "signed_luma_delta": 0.3213000000000079,
+              "abs_luma_delta": 0.3213000000000079,
+              "mean_rgb_euclidean": 28.210633489247968,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 70,
+                "visible": 52
+              },
+              "foil": {
+                "projected": 46,
+                "visible": 46
+              }
+            },
+            "contrast": {
+              "target_samples": 52,
+              "background_samples": 160,
+              "target_median_luma": 170.1259,
+              "background_median_luma": 186.66479999999999,
+              "signed_luma_delta": -16.538899999999984,
+              "abs_luma_delta": 16.538899999999984,
+              "mean_rgb_euclidean": 39.72579214682643,
+              "severe": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "env_id": "bv_table_preschool_station",
+      "scenario": "table/reach",
+      "seed": 64000,
+      "asset": "block_2",
+      "matched_states": 10,
+      "expert_success": true,
+      "same_trajectory": true,
+      "exact_native": true,
+      "visibility_contrast_pass": true,
+      "views": {
+        "head": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 167,
+          "contrast_at_reset": 18.287199999999984,
+          "occlusion_losses": []
+        },
+        "fixed": {
+          "nonblank": true,
+          "target_visible_pixels_at_reset": 70,
+          "contrast_at_reset": 4.572000000000031,
+          "occlusion_losses": []
+        }
+      },
+      "events": {
+        "start": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 167,
+                "visible": 167
+              },
+              "foil": {
+                "projected": 153,
+                "visible": 153
+              }
+            },
+            "contrast": {
+              "target_samples": 167,
+              "background_samples": 244,
+              "target_median_luma": 207.52679999999998,
+              "background_median_luma": 189.2396,
+              "signed_luma_delta": 18.287199999999984,
+              "abs_luma_delta": 18.287199999999984,
+              "mean_rgb_euclidean": 28.18880569666975,
+              "severe": false
+            },
+            "edge_density": 0.05480561555075594,
+            "edge_density_gap": 0.13064479841612672,
+            "local_luma_contrast": 9.525319212169252,
+            "local_luma_contrast_gap": 13.746202085861094,
+            "palette_delta_e": 9.411522982667528,
+            "regional_palette_delta_e": {
+              "lower": 8.679783085945578,
+              "upper": 10.143262879389477
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 70,
+                "visible": 70
+              },
+              "foil": {
+                "projected": 46,
+                "visible": 46
+              }
+            },
+            "contrast": {
+              "target_samples": 70,
+              "background_samples": 156,
+              "target_median_luma": 195.09640000000002,
+              "background_median_luma": 190.52439999999999,
+              "signed_luma_delta": 4.572000000000031,
+              "abs_luma_delta": 4.572000000000031,
+              "mean_rgb_euclidean": 40.48997709535863,
+              "severe": false
+            },
+            "edge_density": 0.0687544996400288,
+            "edge_density_gap": 0.11669591432685386,
+            "local_luma_contrast": 13.092543854141892,
+            "local_luma_contrast_gap": 10.178977443888455,
+            "palette_delta_e": 8.409057200851162,
+            "regional_palette_delta_e": {
+              "lower": 8.050351195855562,
+              "upper": 8.767763205846762
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 175,
+                "visible": 94
+              },
+              "foil": {
+                "projected": 153,
+                "visible": 153
+              }
+            },
+            "contrast": {
+              "target_samples": 94,
+              "background_samples": 244,
+              "target_median_luma": 186.3437,
+              "background_median_luma": 186.0224,
+              "signed_luma_delta": 0.3213000000000079,
+              "abs_luma_delta": 0.3213000000000079,
+              "mean_rgb_euclidean": 28.18701348806214,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 70,
+                "visible": 52
+              },
+              "foil": {
+                "projected": 46,
+                "visible": 46
+              }
+            },
+            "contrast": {
+              "target_samples": 52,
+              "background_samples": 160,
+              "target_median_luma": 170.1259,
+              "background_median_luma": 186.66479999999999,
+              "signed_luma_delta": -16.538899999999984,
+              "abs_luma_delta": 16.538899999999984,
+              "mean_rgb_euclidean": 39.74428479396466,
+              "severe": false
+            }
+          }
+        },
+        "terminal": {
+          "head": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 175,
+                "visible": 94
+              },
+              "foil": {
+                "projected": 153,
+                "visible": 153
+              }
+            },
+            "contrast": {
+              "target_samples": 94,
+              "background_samples": 244,
+              "target_median_luma": 186.3437,
+              "background_median_luma": 186.0224,
+              "signed_luma_delta": 0.3213000000000079,
+              "abs_luma_delta": 0.3213000000000079,
+              "mean_rgb_euclidean": 28.18701348806214,
+              "severe": false
+            }
+          },
+          "fixed": {
+            "nonblank": true,
+            "masks": {
+              "target": {
+                "projected": 70,
+                "visible": 52
+              },
+              "foil": {
+                "projected": 46,
+                "visible": 46
+              }
+            },
+            "contrast": {
+              "target_samples": 52,
+              "background_samples": 160,
+              "target_median_luma": 170.1259,
+              "background_median_luma": 186.66479999999999,
+              "signed_luma_delta": -16.538899999999984,
+              "abs_luma_delta": 16.538899999999984,
+              "mean_rgb_euclidean": 39.74428479396466,
+              "severe": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "showcase": {
+    "width": 2228,
+    "height": 3477,
+    "panels": 50
+  },
+  "tour": {
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "decoded_frames": 1126,
+    "fps": 24,
+    "duration_seconds": 46.916666666666664,
+    "expert_clips": 20,
+    "same_tick_styles": 6
+  }
+}

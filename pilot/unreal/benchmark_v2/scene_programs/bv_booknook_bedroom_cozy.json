@@ -1,0 +1,235 @@
+{
+  "schema": "scene_program_v1",
+  "id": "bv_booknook_bedroom_cozy",
+  "title": "Bedroom Reading Corner",
+  "situation": "book_nook",
+  "order": 3,
+  "palette_style": "rose",
+  "coordinates": "Unreal centimetres, x forward, y right, z up",
+  "palette": {
+    "wall": [
+      0.254,
+      0.254,
+      0.238
+    ],
+    "ink": [
+      0.418,
+      0.309,
+      0.202
+    ],
+    "wood": [
+      0.546,
+      0.366,
+      0.223
+    ],
+    "accent": [
+      0.235,
+      0.06,
+      0.03
+    ],
+    "secondary": [
+      0.13,
+      0.065,
+      0.036
+    ],
+    "trim": [
+      0.022,
+      0.048,
+      0.114
+    ],
+    "light": [
+      0.823,
+      0.847,
+      0.823
+    ],
+    "glass": [
+      0.147,
+      0.309,
+      0.578
+    ],
+    "lichen": [
+      0.082,
+      0.122,
+      0.033
+    ],
+    "leaf": [
+      0.045,
+      0.122,
+      0.042
+    ],
+    "earth": [
+      0.337,
+      0.072,
+      0.041
+    ],
+    "shadow": [
+      0.007,
+      0.006,
+      0.006
+    ],
+    "oat": [
+      0.258,
+      0.178,
+      0.12
+    ],
+    "slate": [
+      0.027,
+      0.04,
+      0.078
+    ],
+    "gold": [
+      0.402,
+      0.371,
+      0.061
+    ]
+  },
+  "groups": {
+    "Floor finish and rug border": [
+      ["Floor underlay", "cube", [0, 0, -34.135], [357, 310, 0.07], "trim"],
+      ["Floor strip", "cube", [0, -112, -34.079], [336, 11.7, 0.04], "trim"],
+      ["Floor strip", "cube", [0, -100, -34.079], [336, 11.7, 0.04], "earth"],
+      ["Floor strip", "cube", [0, -88, -34.079], [336, 11.7, 0.04], "oat"],
+      ["Floor strip", "cube", [0, -76, -34.079], [336, 11.7, 0.04], "secondary"],
+      ["Floor strip", "cube", [0, -64, -34.079], [336, 11.7, 0.04], "trim"],
+      ["Floor strip", "cube", [0, -52, -34.079], [336, 11.7, 0.04], "earth"],
+      ["Floor strip", "cube", [0, -40, -34.079], [336, 11.7, 0.04], "oat"],
+      ["Floor strip", "cube", [0, -28, -34.079], [336, 11.7, 0.04], "secondary"],
+      ["Floor strip", "cube", [0, -16, -34.079], [336, 11.7, 0.04], "trim"],
+      ["Floor strip", "cube", [0, -4, -34.079], [336, 11.7, 0.04], "earth"],
+      ["Floor strip", "cube", [0, 8, -34.079], [336, 11.7, 0.04], "oat"],
+      ["Floor strip", "cube", [0, 20, -34.079], [336, 11.7, 0.04], "secondary"],
+      ["Floor strip", "cube", [0, 32, -34.079], [336, 11.7, 0.04], "trim"],
+      ["Floor strip", "cube", [0, 44, -34.079], [336, 11.7, 0.04], "earth"],
+      ["Floor strip", "cube", [0, 56, -34.079], [336, 11.7, 0.04], "oat"],
+      ["Floor strip", "cube", [0, 68, -34.079], [336, 11.7, 0.04], "secondary"],
+      ["Floor strip", "cube", [0, 80, -34.079], [336, 11.7, 0.04], "trim"],
+      ["Floor strip", "cube", [0, 92, -34.079], [336, 11.7, 0.04], "earth"],
+      ["Floor strip", "cube", [0, 104, -34.079], [336, 11.7, 0.04], "oat"],
+      ["Rug field", "cube", [13, 0, -34.061], [155, 86, 0.05], "oat"],
+      ["Woven seam", "cube", [17, -43, -34.071], [152, 2, 0.035], "shadow"],
+      ["Woven seam", "cube", [17, 43, -34.071], [152, 2, 0.035], "shadow"]
+    ],
+    "Walls and trim": [
+      ["Rear wall", "cube", [157, 0, 62], [3, 310, 192], "wall"],
+      ["Left wall", "cube", [7, -115, 62], [301, 3, 192], "wall"],
+      ["Rear baseboard", "cube", [154, 0, -30], [2, 280, 8], "trim"],
+      ["Left baseboard", "cube", [3, -112, -30], [297, 2, 8], "trim"],
+      ["Panel molding", "cube", [154, 0, -4], [2, 299, 2], "trim"],
+      ["Panel molding", "cube", [154, 0, 13], [2, 299, 2], "trim"],
+      ["Wainscot stile", "cube", [153, -95, -10], [2, 1.1, 44], "trim"],
+      ["Wainscot stile", "cube", [153, -76, -10], [2, 1.1, 44], "trim"],
+      ["Wainscot stile", "cube", [153, -57, -10], [2, 1.1, 44], "trim"],
+      ["Wainscot stile", "cube", [153, -38, -10], [2, 1.1, 44], "trim"],
+      ["Wainscot stile", "cube", [153, -19, -10], [2, 1.1, 44], "trim"],
+      ["Wainscot stile", "cube", [153, 0, -10], [2, 1.1, 44], "trim"],
+      ["Wainscot stile", "cube", [153, 19, -10], [2, 1.1, 44], "trim"],
+      ["Wainscot stile", "cube", [153, 38, -10], [2, 1.1, 44], "trim"],
+      ["Wainscot stile", "cube", [153, 57, -10], [2, 1.1, 44], "trim"],
+      ["Wainscot stile", "cube", [153, 76, -10], [2, 1.1, 44], "trim"],
+      ["Wainscot stile", "cube", [153, 95, -10], [2, 1.1, 44], "trim"]
+    ],
+    "Window, display and garden details": [
+      ["Display frame", "cube", [151, -30, 28], [2, 25, 31], "secondary"],
+      ["Paper mat", "cube", [149, -30, 28], [1, 22, 28], "light"],
+      ["Print motif", "sphere", [148, -30, 28], [1, 13, 15], "earth"],
+      ["Display frame", "cube", [151, 5, 38], [2, 25, 31], "secondary"],
+      ["Paper mat", "cube", [149, 5, 38], [1, 22, 28], "light"],
+      ["Print motif", "sphere", [148, 5, 38], [1, 13, 15], "accent"],
+      ["Display frame", "cube", [151, 40, 28], [2, 25, 31], "secondary"],
+      ["Paper mat", "cube", [149, 40, 28], [1, 22, 28], "light"],
+      ["Print motif", "sphere", [148, 40, 28], [1, 13, 15], "lichen"]
+    ],
+    "Shelving and cabinets": [
+      ["Cabinet back", "cube", [145, -35, -16.5], [2, 82, 35], "secondary"],
+      ["Shelf board", "cube", [133, -35, -31], [25, 82, 2], "oat"],
+      ["Shelf board", "cube", [133, -35, -15], [25, 82, 2], "oat"],
+      ["Shelf board", "cube", [133, -35, 1], [25, 82, 2], "oat"],
+      ["Shelf upright", "cube", [133, -75, -16.5], [25, 2, 35], "wood"],
+      ["Shelf upright", "cube", [133, 5, -16.5], [25, 2, 35], "wood"],
+      ["Book spine", "cube", [126, -69, -24], [7, 2.2, 12], "earth"],
+      ["Book spine", "cube", [126, -61, -24], [7, 2.2, 12], "accent"],
+      ["block 2", "block_2", [130, -53, -30], [1.15, 1.15, 1.15], "oat", [24, 0, 0]],
+      ["book 3", "book_3", [130, -45, -30], [1.15, 1.15, 1.15], "oat", [36, 0, 0]],
+      ["Book spine", "cube", [126, -37, -24], [7, 2.2, 12], "earth"],
+      ["Book spine", "cube", [126, -29, -24], [7, 2.2, 12], "accent"],
+      ["block 2", "block_2", [130, -21, -30], [1.15, 1.15, 1.15], "oat", [72, 0, 0]],
+      ["book 3", "book_3", [130, -13, -30], [1.15, 1.15, 1.15], "oat", [84, 0, 0]],
+      ["Book spine", "cube", [126, -5, -24], [7, 2.2, 12], "earth"],
+      ["Book spine", "cube", [126, -69, -8], [7, 2.2, 12], "accent"],
+      ["Book spine", "cube", [126, -61, -8], [7, 2.2, 12], "trim"],
+      ["block 2", "block_2", [130, -53, -14], [1.15, 1.15, 1.15], "oat", [24, 0, 0]],
+      ["book 3", "book_3", [130, -45, -14], [1.15, 1.15, 1.15], "oat", [36, 0, 0]],
+      ["Book spine", "cube", [126, -37, -8], [7, 2.2, 12], "accent"],
+      ["Book spine", "cube", [126, -29, -8], [7, 2.2, 12], "trim"],
+      ["block 2", "block_2", [130, -21, -14], [1.15, 1.15, 1.15], "oat", [72, 0, 0]],
+      ["book 3", "book_3", [130, -13, -14], [1.15, 1.15, 1.15], "oat", [84, 0, 0]],
+      ["Book spine", "cube", [126, -5, -8], [7, 2.2, 12], "accent"],
+      ["book 0", "book_0", [130, -60, 2.2], [1.3, 1.3, 1.3], "oat"],
+      ["bowl 2", "bowl_2", [130, -43, 2.2], [1.3, 1.3, 1.3], "oat", [17, 0, 0]],
+      ["animal 3", "animal_3", [130, -26, 2.2], [1.3, 1.3, 1.3], "oat", [34, 0, 0]],
+      ["cup 2", "cup_2", [130, -9, 2.2], [1.3, 1.3, 1.3], "oat", [51, 0, 0]]
+    ],
+    "Seating and household furniture": [
+      ["Crib mattress", "cube", [113, 77, -19], [47, 64, 8], "light"],
+      ["Crib spindle", "cube", [87, 52, -9], [2, 2, 49], "trim"],
+      ["Crib spindle", "cube", [87, 59, -9], [2, 2, 49], "trim"],
+      ["Crib spindle", "cube", [87, 66, -9], [2, 2, 49], "trim"],
+      ["Crib spindle", "cube", [87, 73, -9], [2, 2, 49], "trim"],
+      ["Crib spindle", "cube", [87, 80, -9], [2, 2, 49], "trim"],
+      ["Crib spindle", "cube", [87, 87, -9], [2, 2, 49], "trim"],
+      ["Crib spindle", "cube", [87, 94, -9], [2, 2, 49], "trim"],
+      ["Crib spindle", "cube", [87, 101, -9], [2, 2, 49], "trim"],
+      ["Crib top rail", "cube", [87, 77, 16], [4, 65, 4], "wood"],
+      ["Crib spindle", "cube", [135, 52, -9], [2, 2, 49], "trim"],
+      ["Crib spindle", "cube", [135, 59, -9], [2, 2, 49], "trim"],
+      ["Crib spindle", "cube", [135, 66, -9], [2, 2, 49], "trim"],
+      ["Crib spindle", "cube", [135, 73, -9], [2, 2, 49], "trim"],
+      ["Crib spindle", "cube", [135, 80, -9], [2, 2, 49], "trim"],
+      ["Crib spindle", "cube", [135, 87, -9], [2, 2, 49], "trim"],
+      ["Crib spindle", "cube", [135, 94, -9], [2, 2, 49], "trim"],
+      ["Crib spindle", "cube", [135, 101, -9], [2, 2, 49], "trim"],
+      ["Crib top rail", "cube", [135, 77, 16], [4, 65, 4], "wood"],
+      ["chest 2", "chest_2", [-65, 38, -34], [1.75, 1.75, 1.75], "oat", [-15, 0, 0]]
+    ],
+    "Toy perimeter and household clutter": [
+      ["basket 1", "basket_1", [-75, -75, -34], [1.25, 1.25, 1.25], "oat", [83, 0, 0]],
+      ["vehicle 0", "vehicle_0", [-73, -60, -33.88], [1.37, 1.37, 1.37], "oat", [-16, 0, 0]],
+      ["ring 2", "ring_2", [-73, 61, -33.88], [1.49, 1.49, 1.49], "oat", [30, 0, 0]],
+      ["block 1", "block_1", [-71, 77, -34], [1.25, 1.25, 1.25], "oat", [-45, 0, 0]],
+      ["cup 2", "cup_2", [-58, -75, -34], [1.37, 1.37, 1.37], "oat", [23, 0, 0]],
+      ["animal 1", "animal_1", [-54, -60, -33.88], [1.49, 1.49, 1.49], "oat", [33, 0, 0]],
+      ["book 0", "book_0", [-58, 61, -33.88], [1.25, 1.25, 1.25], "oat", [-32, 0, 0]],
+      ["rattle 3", "rattle_3", [-56, 77, -34], [1.37, 1.37, 1.37], "oat", [47, 0, 0]],
+      ["bin 2", "bin_2", [82, -75, -34], [1.49, 1.49, 1.49], "oat", [-39, 0, 0]],
+      ["book 2", "book_2", [83, -60, -33.88], [1.25, 1.25, 1.25], "oat", [-42, 0, 0]],
+      ["vehicle 3", "vehicle_3", [81, 61, -33.88], [1.37, 1.37, 1.37], "oat", [56, 0, 0]],
+      ["ring 0", "ring_0", [82, 77, -34], [1.49, 1.49, 1.49], "oat", [86, 0, 0]],
+      ["animal 2", "animal_2", [103, -75, -34], [1.25, 1.25, 1.25], "oat", [56, 0, 0]],
+      ["block 3", "block_3", [99, -60, -33.88], [1.37, 1.37, 1.37], "oat", [67, 0, 0]],
+      ["case 0", "case_0", [103, 61, -33.88], [1.49, 1.49, 1.49], "oat", [-42, 0, 0]],
+      ["plate 1", "plate_1", [101, 77, -34], [1.25, 1.25, 1.25], "oat", [44, 0, 0]]
+    ],
+    "Reverse view architecture": [
+      ["Reverse wall", "cube", [-67, 10, 33], [3, 235, 134], "wall"],
+      ["Oak skirting", "cube", [-65, 10, -29], [3, 235, 10], "wood"],
+      ["Panel rail", "cube", [-65, 10, -7], [2, 235, 3], "trim"],
+      ["Wall panel", "cube", [-65, -80, -19], [2, 15, 20], "accent"],
+      ["Wall panel", "cube", [-65, -62, -19], [2, 15, 20], "oat"],
+      ["Wall panel", "cube", [-65, -44, -19], [2, 15, 20], "oat"],
+      ["Wall panel", "cube", [-65, -26, -19], [2, 15, 20], "accent"],
+      ["Wall panel", "cube", [-65, -8, -19], [2, 15, 20], "oat"],
+      ["Wall panel", "cube", [-65, 10, -19], [2, 15, 20], "oat"],
+      ["Wall panel", "cube", [-65, 28, -19], [2, 15, 20], "accent"],
+      ["Wall panel", "cube", [-65, 46, -19], [2, 15, 20], "oat"],
+      ["Wall panel", "cube", [-65, 64, -19], [2, 15, 20], "oat"],
+      ["Wall panel", "cube", [-65, 82, -19], [2, 15, 20], "accent"],
+      ["Wall panel", "cube", [-65, 100, -19], [2, 15, 20], "oat"],
+      ["Picture frame", "cube", [-65, -25, 14], [2, 26, 26], "wood"],
+      ["Art print", "cube", [-63, -25, 14], [1, 21, 20], "secondary"],
+      ["Picture frame", "cube", [-65, 8, 14], [2, 26, 26], "wood"],
+      ["Art print", "cube", [-63, 8, 14], [1, 21, 20], "accent"],
+      ["Picture frame", "cube", [-65, 40, 14], [2, 26, 26], "wood"],
+      ["Art print", "cube", [-63, 40, 14], [1, 21, 20], "lichen"]
+    ]
+  }
+}

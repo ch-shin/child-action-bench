@@ -1,0 +1,9 @@
+{
+  "mode": "replay-only",
+  "home_options": 20,
+  "checkpoints": 1572,
+  "checkpoint_mapping_sha256": "fa592579672ee64a66215622749e72ebab1c99fff885ad22fd77fc8ca25ab836",
+  "scrubber_cells": 8,
+  "showcase_png": true,
+  "h264_http_range": true
+}

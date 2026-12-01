@@ -47,7 +47,7 @@ header{border-bottom:1px solid var(--line);background:#131922}.shell{max-width:1
         <label>Policy seed<select id="policy-seed"></select></label>
         <p class="status" id="availability" aria-live="polite"></p>
         <div class="row"><button class="primary" id="reset">Reset</button><button id="step">Step</button><button id="play">Auto-Play</button></div>
-        <div><h3>Same-tick appearance</h3><div class="row"><button id="swap-room">Room</button><button id="swap-finish">Finish</button></div></div>
+        <div><h3>Same-tick appearance</h3><div class="row"><select id="swap-room" aria-label="Live room"></select><button id="swap-finish">Finish</button></div></div>
         <div id="human" hidden><h3>Human controls</h3><p class="status">W/A/S/D/Q/E move · I/J/K/L rotate · Space toggles grip</p><div id="keys" class="row keypad"></div><label>Grip<input id="grip" type="range" min="0" max="1" step=".05" value="1"></label></div>
       </div>
     </div>
@@ -63,6 +63,15 @@ header{border-bottom:1px solid var(--line);background:#131922}.shell{max-width:1
   <section id="results" role="tabpanel" hidden>
     <div class="section-head"><div><h1>Videos &amp; Benchmark Results</h1><p>ChildPlay Stationary Core v2a</p></div></div>
     <div class="stack">
+      <section class="panel pad stack" id="babyview-showcase">
+        <h2>BabyView Homes</h2>
+        <p>Four homes for each of five play situations, seen from the child and fixed cameras.</p>
+        <p id="home-media-status" class="muted">Showcase media is unavailable.</p>
+        <button class="figure-button" id="home-zoom" aria-label="Enlarge the BabyView Homes grid" hidden>
+          <img class="figure-image" id="home-grid" alt="Old Playroom and twenty BabyView homes across five situations, each in two camera views" loading="lazy">
+        </button>
+        <video id="home-tour" controls preload="none" playsinline hidden aria-label="BabyView Homes expert tour"></video>
+      </section>
       <div class="media-grid">
         <div class="panel pad stack"><h2>Demo gallery</h2><select id="video-select" aria-label="Demo video"></select><video id="video" controls preload="metadata" playsinline></video></div>
         <div class="panel pad"><h2>Report figures</h2><div class="pills" id="figures"></div><button class="figure-button" id="zoom" aria-label="Enlarge figure"><img class="figure-image" id="figure" alt=""></button></div>
@@ -164,7 +173,6 @@ function refresh() {
   $("play").disabled = !playing && (!ready || frameData?.ended || c.controller === "human");
   $("play").textContent = playing ? "Pause" : "Auto-Play";
   $("swap-room").disabled = $("swap-finish").disabled = !ready;
-  $("swap-room").textContent = frameData ? title(frameData.room) + " ↔" : "Room";
   $("swap-finish").textContent = frameData ? title(frameData.finish) + " ↔" : "Finish";
   $("human").hidden = c.controller !== "human";
   for (const key of setting) $(key).disabled = !live || busy;
@@ -227,6 +235,8 @@ async function request(endpoint, data) {
     const result = await json("/api/" + endpoint, data);
     const [head,fixed] = await Promise.all([image(result.head),image(result.fixed)]);
     frameData = result;
+    $("swap-room").replaceChildren(...result.rooms.map(room => new Option(room.title, room.id)));
+    $("swap-room").value = result.room;
     cameraImages = {head,fixed};
     active = true;
     paint();
@@ -265,7 +275,11 @@ $("play").onclick = async () => {
   motion = false;
   refresh();
 };
-$("swap-room").onclick = () => { pause(); request("observe",{room:frameData.room === "plain" ? "playroom" : "plain"}); };
+$("swap-room").onchange = async () => {
+  pause();
+  await request("observe",{room:$("swap-room").value});
+  $("swap-room").value = frameData.room;
+};
 $("swap-finish").onclick = () => { pause(); request("observe",{finish:frameData.finish === "neutral" ? "familiar" : "neutral"}); };
 const moves = {w:[0,1.8],s:[0,-1.8],a:[1,-1.8],d:[1,1.8],q:[2,-1.8],e:[2,1.8],i:[4,12],k:[4,-12],j:[5,-12],l:[5,12]};
 function move(key) {
@@ -443,7 +457,7 @@ async function init() {
   if (!live) $("arena-description").textContent = "Open the scrubber or benchmark results to explore the frozen runs.";
   options("controller", [...Object.keys(meta.modes),"expert","human"], key => meta.modes[key] || title(key));
   $("controller").value = "expert";
-  options("scenario", meta.scenarios, scenarioTitle);
+  options("scenario", meta.arena_scenarios, scenarioTitle);
   options("scrub-scenario", meta.scenarios, scenarioTitle);
   $("scenario").value = $("scrub-scenario").value = "floor/reach";
   options("split", meta.splits);
@@ -478,6 +492,21 @@ async function init() {
       scrubPanels.push({cell:room + "/" + finish, view, img});
     }
   }
+  const grid = "babyview_envs_showcase.png", tour = "babyview_envs_tour.mp4";
+  if (meta.home_media.includes(grid)) {
+    $("home-grid").src = "/media/homes/" + grid;
+    $("home-zoom").hidden = false;
+    $("home-zoom").onclick = () => {
+      $("enlarged").src = $("home-grid").src;
+      $("enlarged").alt = $("home-grid").alt;
+      $("lightbox").showModal();
+    };
+  }
+  if (meta.home_media.includes(tour)) {
+    $("home-tour").src = "/media/homes/" + tour;
+    $("home-tour").hidden = false;
+  }
+  $("home-media-status").hidden = meta.home_media.length > 0;
   const videoNames = Object.fromEntries(meta.videos.map(item => [item.file,item.title]));
   options("video-select", Object.keys(videoNames), name => videoNames[name]);
   const figures = meta.figures.map((file,i) => button("Fig. " + (i + 1), event => chooseFigure(file,event.currentTarget)));
