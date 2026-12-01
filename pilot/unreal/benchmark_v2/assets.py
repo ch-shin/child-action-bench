@@ -199,6 +199,15 @@ def make(cat, i, source):
             (0, 0, 1.6),
             CREAM,
         )
+    elif cat == "wide_bin":
+        width = 20.0 + i
+        container(m, 10 + i, width, 5.6, 0.45, c)
+        for side in (1, -1):
+            y = side * (width / 2 + 1.0)
+            for x in (-2.2, 2.2):
+                m.box((x, (y + side * width / 2) / 2, 5.35), (0.8, 1.6, 0.9), CREAM)
+            m.box((0, y, 5.35), (5.2, 0.85, 0.9), CREAM)
+        info["hand_zones"] = [[0, width / 2 + 1.0, 5.35], [0, -(width / 2 + 1.0), 5.35]]
     elif cat in ("basket", "bin", "chest", "snackbox", "case"):
         x, y, h = (
             (12 + i * 0.5, 10.4 + i * 0.4, 6.2 + i * 0.2)
@@ -348,8 +357,9 @@ def main():
     ROOT.mkdir(exist_ok=True)
     save_skill_fixtures()
     manifest = {}
-    for cat in (*CATEGORIES, "cuboid", "cylinder"):
-        for i in range(1 if cat in ("cuboid", "cylinder") else 4):
+    for cat in (*CATEGORIES, "cuboid", "cylinder", "wide_bin"):
+        count = {"cuboid": 1, "cylinder": 1, "wide_bin": 2}.get(cat, 4)
+        for i in range(count):
             key = f"{cat}_{i}"
             m, lid, info = make(cat, i, args.scans)
             info["bounds"] = m.save(ROOT / (key + ".mesh"))

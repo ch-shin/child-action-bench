@@ -40,10 +40,15 @@ class ChildPlay(ChildReach):
         goal_mode="studio",
         domain_rand_seed=None,
         visual_preset=None,
+        bimanual=None,
     ):
         spec = resolve(
             scenario_id, seed, room, finish, split, asset, geometry, slot, swap_cue
         )
+        if bimanual is not None:
+            if not bimanual and spec.get("bimanual"):
+                raise ValueError("scenario requires bimanual control")
+            spec["bimanual"] = bool(bimanual)
         if not self.render and camera != "none":
             raise ValueError("camera requires rendering")
         if goal_mode not in GOAL_MODES:
@@ -94,6 +99,7 @@ class ChildPlay(ChildReach):
         obs["studio_cue"] = self.cue.copy()
         obs["in_scene_cue"] = self._scene_cue.copy()
         obs["instruction"], obs["instructions_paraphrases"] = self._language
+        self._add_proprio(obs)
         return obs
 
     @property
@@ -129,14 +135,34 @@ class ChildPlay(ChildReach):
         self._set_goals(self._load_goals(self.spec, finish), finish)
         return self._with_goals(obs)
 
-    def step(self, action):
+    def _add_proprio(self, obs):
+        if self.audit.get("bimanual"):
+            obs["left_proprio"] = np.asarray(
+                self.audit["left_palm_cm"]
+                + self.audit["left_tip_cm"]
+                + [self.audit["left_aperture_cm"]],
+                dtype=np.float32,
+            )
+
+    def step(self, action, *, left_action=None):
         if self.ended:
             raise RuntimeError("reset before stepping")
         a = np.asarray(action, dtype=np.float64)
         n = 9 if self.spec["route"] else 7
-        if a.shape != (n,) or not np.isfinite(a).all():
-            raise ValueError(f"expected {n} finite action values")
-        obs = self._exchange("step " + " ".join(f"{v:.8f}" for v in a))
+        if left_action is not None:
+            left = np.asarray(left_action, dtype=np.float64)
+            if a.shape != (4,) or left.shape != (4,):
+                raise ValueError("separate hand actions each require four values")
+            a = np.r_[a, left]
+        if a.shape not in ((4,), (8,), (n,)) or not np.isfinite(a).all():
+            raise ValueError(f"expected 4, 8 or {n} finite action values")
+        if a.size in (4, 8):
+            command = json.dumps(
+                {"action": np.round(a, 8).tolist()}, separators=(",", ":")
+            )
+        else:
+            command = "step " + " ".join(f"{v:.8f}" for v in a)
+        obs = self._exchange(command)
         self.ended |= bool(self.audit.get("wrong_target"))
         return (
             self._with_goals(obs),

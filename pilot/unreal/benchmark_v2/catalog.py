@@ -54,6 +54,12 @@ SITUATIONS = {
     ),
     "stroller": ("chair", ("reach", "lift"), 1416, 25, ["rattle", "ring"]),
 }
+BIMANUAL_SCENARIOS = {
+    "floor/bimanual_lift": "wide_bin",
+    "table/bimanual_lift": "wide_bin",
+    "floor/hold_and_open": "chest",
+    "highchair/hold_and_open": "snackbox",
+}
 CORE = ("floor", "highchair", "table")
 # Explicit targets only, so frozen Core sampling and qualification stay unchanged.
 ADDITIONAL_TARGETS = {
@@ -80,9 +86,13 @@ def scenario_ids():
     for route in ROUTES:
         for skill in ("reach", "lift"):
             yield f"{route}/{skill}"
+    yield from BIMANUAL_SCENARIOS
 
 
 def eligible_categories(sit, skill, split):
+    bimanual_category = BIMANUAL_SCENARIOS.get(f"{sit}/{skill}")
+    if bimanual_category:
+        return [bimanual_category] if set(SPLITS[split]) <= {0, 1} else []
     categories = SITUATIONS[sit][4]
     cats = categories
     if skill == "open":
@@ -125,6 +135,7 @@ def resolve(
     ):
         raise ValueError("invalid visual condition or split")
     route, skill = scenario_id.split("/")
+    bimanual = scenario_id in BIMANUAL_SCENARIOS
     sit = ROUTES.get(route, route)
     pose, _, _, _, categories = SITUATIONS[sit]
     if route == "crawl":
@@ -134,7 +145,7 @@ def resolve(
     if not cats:
         raise ValueError(f"{scenario_id} has no independently sourced holdout family")
     if geometry not in ("catalog", "cuboid", "cylinder") or (
-        geometry != "catalog" and skill in ("open", *NEW_SKILLS)
+        geometry != "catalog" and (bimanual or skill in ("open", *NEW_SKILLS))
     ):
         raise ValueError("simple reference geometry requires a rigid-object skill")
     variant = int(rng.choice(SPLITS[split]))
@@ -242,6 +253,23 @@ def resolve(
         goal = xy - [10, 0]
         start_z = goal_z = 0.45
     d = ASSETS[target]
+    extras = {}
+    if bimanual:
+        xy = np.array([rng.uniform(21.8, 23.1), rng.uniform(-0.65, 0.65)])
+        if chosen == 1:
+            xy[0] += 0.35
+        foil = f"block_{variant}"
+        foil_at = [float(xy[0] - 2.0), float(xy[1] + 15.9), 0.06]
+        goal = xy.copy()
+        if skill == "hold_and_open":
+            lo, hi = d["bounds"]
+            zones = [
+                [lo[0] - 0.5 - d["pivot"][0], 0, 0.45],
+                [-0.3, lo[1] + 0.19, hi[2]],
+            ]
+        else:
+            zones = d["hand_zones"]
+        extras = dict(bimanual=True, hand_zones=zones)
     result = dict(
         scenario=scenario_id,
         situation=sit,
@@ -283,8 +311,11 @@ def resolve(
             "stack": 130,
             "insert": 150,
             "pull_drawer": 100,
+            "bimanual_lift": 85,
+            "hold_and_open": 85,
         }[skill]
         + (150 if route in ROUTES else 0),
+        **extras,
     )
     if route in ROUTES:
         result["distance"] = float(rng.uniform(34, 46))

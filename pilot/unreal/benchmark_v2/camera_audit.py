@@ -1,9 +1,10 @@
 """Measure target and goal pixel coverage at policy resolution with Unreal depth passes."""
 
-import argparse, json
+import argparse
+import json
 from pathlib import Path
 import numpy as np
-from .catalog import scenario_ids
+from .catalog import BIMANUAL_SCENARIOS, scenario_ids
 from .environment import ChildPlay
 from .expert import Expert
 
@@ -16,7 +17,8 @@ def main():
     report = []
     with ChildPlay(extra_flags=("-BenchVisibility",)) as world:
         for scenario in scenario_ids():
-            obs = world.reset(scenario, a.seed, "both", split="dev")
+            split = "train" if scenario in BIMANUAL_SCENARIOS else "dev"
+            obs = world.reset(scenario, a.seed, "both", split=split)
             expert = Expert(world.spec)
             events = {}
             while True:

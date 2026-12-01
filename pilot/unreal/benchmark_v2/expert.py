@@ -84,6 +84,8 @@ class Expert:
     def action(self, a):
         s = self.s
         skill = s["skill"]
+        if skill in ("bimanual_lift", "hold_and_open"):
+            return self.bimanual_action(a)
         palm = np.asarray(a["palm"])
         obj = np.asarray(a["object"])
         goal = np.asarray(a["goal"])
@@ -291,3 +293,45 @@ class Expert:
             speed = 0.68
         delta *= min(1, speed / max(np.linalg.norm(delta), 1e-8))
         return np.r_[delta, roll, turn, yaw, grip, ([0, 0] if s["route"] else [])]
+
+    def bimanual_action(self, a):
+        s = self.s
+        lift = s["skill"] == "bimanual_lift"
+        palms = np.array([a["right_palm_cm"], a["left_palm_cm"]])
+        obj = np.asarray(a["object"])
+        zones = np.asarray(s["hand_zones"])
+        if self.initial is None:
+            self.initial = obj.copy()
+        right_origin = obj if lift else np.asarray(a["lid_position_cm"])
+        targets = zones + [right_origin, obj]
+        grip = np.ones(2)
+        if self.phase == 0:
+            targets[:, 2] += 3.0
+            if np.max(np.linalg.norm(targets - palms, axis=1)) < 0.55:
+                self.phase = 1
+        elif self.phase == 1:
+            if np.max(np.linalg.norm(targets - palms, axis=1)) < 0.50:
+                self.phase = 2
+        else:
+            grip[:] = [0.0 if lift else 0.32, 0.0]
+            if self.phase == 2 and a["left_grip"] and a["right_grip"]:
+                self.phase = 3
+                self.pick = palms.copy()
+                self.lift_target = 0.0
+            if self.phase == 3:
+                targets = self.pick.copy()
+                if lift:
+                    self.lift_target = min(10.5, self.lift_target + 0.75)
+                    targets[:, 2] += self.lift_target
+                else:
+                    self.lift_target = min(82.0, self.lift_target + 3.0)
+                    pivot = self.initial + s["pivot"]
+                    rotation = Rotation.from_rotvec(
+                        [0, self.lift_target, 0], degrees=True
+                    )
+                    targets[0] = pivot + rotation.apply(self.pick[0] - pivot)
+        delta = targets - palms
+        delta *= np.minimum(1, 1.4 / np.maximum(np.linalg.norm(delta, axis=1), 1e-8))[
+            :, None
+        ]
+        return np.r_[delta[0], grip[0], delta[1], grip[1]]

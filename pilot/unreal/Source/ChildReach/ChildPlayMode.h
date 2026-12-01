@@ -22,6 +22,21 @@ class AChildPlayMode : public AChildReachMode
     bool SendPlay();
     void Control();
     void Measure();
+    bool ReadStep(const TSharedPtr<FJsonObject> &Command);
+    void MoveHand(FVector &Position, const FVector &Delta, const FQuat &Rotation, bool Left) const;
+    void SetBimanual(bool Enabled);
+    bool IsBimanualSkill() const;
+    void ControlBimanual();
+    void MeasureBimanual();
+    FString BimanualTelemetry() const;
+    UPrimitiveComponent *BimanualBody(int32 Side) const;
+    FVector BimanualPad(int32 Side, int32 Digit) const;
+    FVector BimanualPalm(int32 Side) const;
+    FVector LeftHand, HandZone[2], GripOffset[2];
+    FQuat LeftWristRotation = FQuat::Identity;
+    double LeftAperture = 5., LiftClearance = 0., BaseDrift = 0., BinTilt = 0.;
+    double GripAperture[2] = {};
+    bool Bimanual = false, DualGrip[2] = {}, HandContact[2] = {};
     void UpdateView();
     bool LoadPlaySkin();
     bool LoadStride();
@@ -101,7 +116,7 @@ class AChildPlayMode : public AChildReachMode
     int32 PrimaryStageEnd = 0, AlternateStageEnd = 0;
     FString PrimaryRoom, OtherRoom;
     UPhysicsConstraintComponent *Joint(UPrimitiveComponent *Base, UPrimitiveComponent *Moving, FVector At,
-                                       bool Hinge, bool Slider = false);
+                                       bool Hinge, bool Slider = false, bool FreeRotation = false);
     UFUNCTION()
     void PlayHit(UPrimitiveComponent *Body, AActor *Other, UPrimitiveComponent *Part, FVector Impulse,
                  const FHitResult &Hit);
@@ -116,6 +131,8 @@ class AChildPlayMode : public AChildReachMode
     UPROPERTY() TObjectPtr<UPrimitiveComponent> GraspBody;
     UPROPERTY() TObjectPtr<UPhysicsConstraintComponent> Grip;
     UPROPERTY() TObjectPtr<UPrimitiveComponent> Palm;
+    UPROPERTY() TObjectPtr<UPrimitiveComponent> LeftPalmAnchor;
+    UPROPERTY() TObjectPtr<UPhysicsConstraintComponent> PressGrip;
     UPROPERTY() TObjectPtr<UMaterialInterface> ColorsMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> PaintMaterial;
     FTransform Base, HeldRelative;
