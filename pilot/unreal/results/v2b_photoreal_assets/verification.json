@@ -1,0 +1,2010 @@
+{
+  "passed": true,
+  "slurm_job_id": "18778306",
+  "gpu": "NVIDIA H200",
+  "renderer": "Vulkan",
+  "core_v2a_regression": {
+    "seeds": [
+      64500,
+      64501,
+      64502,
+      64503,
+      64504,
+      64505,
+      64506,
+      64507,
+      64508,
+      64509
+    ],
+    "frozen_binary_sha256": "9e6a158f3738c2028219f4c7103bb33b70e748e2bc553bee5381e15de968afde",
+    "rebuilt_binary_sha256": "e52ed67d116e7301008780482a5b12b447c5b28f4733534fbb0194a69910f59c",
+    "passed": 80,
+    "total": 80,
+    "episodes": [
+      {
+        "scenario": "floor/reach",
+        "seed": 64500,
+        "target": "ring_1",
+        "decisions": 10,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/reach",
+        "seed": 64501,
+        "target": "vehicle_1",
+        "decisions": 10,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/reach",
+        "seed": 64502,
+        "target": "ring_1",
+        "decisions": 9,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/reach",
+        "seed": 64503,
+        "target": "rattle_0",
+        "decisions": 42,
+        "pass_": true,
+        "frozen_success": false,
+        "rebuilt_success": false
+      },
+      {
+        "scenario": "floor/reach",
+        "seed": 64504,
+        "target": "block_0",
+        "decisions": 10,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/reach",
+        "seed": 64505,
+        "target": "rattle_1",
+        "decisions": 42,
+        "pass_": true,
+        "frozen_success": false,
+        "rebuilt_success": false
+      },
+      {
+        "scenario": "floor/reach",
+        "seed": 64506,
+        "target": "block_0",
+        "decisions": 10,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/reach",
+        "seed": 64507,
+        "target": "vehicle_0",
+        "decisions": 7,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/reach",
+        "seed": 64508,
+        "target": "ring_1",
+        "decisions": 9,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/reach",
+        "seed": 64509,
+        "target": "block_0",
+        "decisions": 8,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/lift",
+        "seed": 64500,
+        "target": "ring_1",
+        "decisions": 23,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/lift",
+        "seed": 64501,
+        "target": "vehicle_1",
+        "decisions": 23,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/lift",
+        "seed": 64502,
+        "target": "ring_1",
+        "decisions": 22,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/lift",
+        "seed": 64503,
+        "target": "rattle_0",
+        "decisions": 65,
+        "pass_": true,
+        "frozen_success": false,
+        "rebuilt_success": false
+      },
+      {
+        "scenario": "floor/lift",
+        "seed": 64504,
+        "target": "block_0",
+        "decisions": 24,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/lift",
+        "seed": 64505,
+        "target": "rattle_1",
+        "decisions": 26,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/lift",
+        "seed": 64506,
+        "target": "block_0",
+        "decisions": 23,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/lift",
+        "seed": 64507,
+        "target": "vehicle_0",
+        "decisions": 21,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/lift",
+        "seed": 64508,
+        "target": "ring_1",
+        "decisions": 22,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/lift",
+        "seed": 64509,
+        "target": "block_0",
+        "decisions": 22,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/push",
+        "seed": 64500,
+        "target": "ring_1",
+        "decisions": 41,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/push",
+        "seed": 64501,
+        "target": "vehicle_1",
+        "decisions": 44,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/push",
+        "seed": 64502,
+        "target": "ring_1",
+        "decisions": 41,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/push",
+        "seed": 64503,
+        "target": "rattle_0",
+        "decisions": 49,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/push",
+        "seed": 64504,
+        "target": "block_0",
+        "decisions": 42,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/push",
+        "seed": 64505,
+        "target": "rattle_1",
+        "decisions": 54,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/push",
+        "seed": 64506,
+        "target": "block_0",
+        "decisions": 42,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/push",
+        "seed": 64507,
+        "target": "vehicle_0",
+        "decisions": 42,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/push",
+        "seed": 64508,
+        "target": "ring_1",
+        "decisions": 41,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/push",
+        "seed": 64509,
+        "target": "block_0",
+        "decisions": 42,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/open",
+        "seed": 64500,
+        "target": "snackbox_1",
+        "decisions": 29,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/open",
+        "seed": 64501,
+        "target": "chest_1",
+        "decisions": 29,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/open",
+        "seed": 64502,
+        "target": "snackbox_1",
+        "decisions": 26,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/open",
+        "seed": 64503,
+        "target": "snackbox_0",
+        "decisions": 26,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/open",
+        "seed": 64504,
+        "target": "chest_0",
+        "decisions": 29,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/open",
+        "seed": 64505,
+        "target": "snackbox_1",
+        "decisions": 28,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/open",
+        "seed": 64506,
+        "target": "chest_0",
+        "decisions": 28,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/open",
+        "seed": 64507,
+        "target": "chest_0",
+        "decisions": 26,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/open",
+        "seed": 64508,
+        "target": "snackbox_1",
+        "decisions": 26,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "floor/open",
+        "seed": 64509,
+        "target": "chest_0",
+        "decisions": 26,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/reach",
+        "seed": 64500,
+        "target": "plate_1",
+        "decisions": 11,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/reach",
+        "seed": 64501,
+        "target": "spoon_1",
+        "decisions": 11,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/reach",
+        "seed": 64502,
+        "target": "plate_1",
+        "decisions": 11,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/reach",
+        "seed": 64503,
+        "target": "bowl_0",
+        "decisions": 10,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/reach",
+        "seed": 64504,
+        "target": "cup_0",
+        "decisions": 11,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/reach",
+        "seed": 64505,
+        "target": "bowl_1",
+        "decisions": 10,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/reach",
+        "seed": 64506,
+        "target": "cup_0",
+        "decisions": 10,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/reach",
+        "seed": 64507,
+        "target": "spoon_0",
+        "decisions": 9,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/reach",
+        "seed": 64508,
+        "target": "plate_1",
+        "decisions": 11,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/reach",
+        "seed": 64509,
+        "target": "cup_0",
+        "decisions": 10,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/lift",
+        "seed": 64500,
+        "target": "spoon_1",
+        "decisions": 26,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/lift",
+        "seed": 64501,
+        "target": "cup_1",
+        "decisions": 24,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/lift",
+        "seed": 64502,
+        "target": "spoon_1",
+        "decisions": 27,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/lift",
+        "seed": 64503,
+        "target": "spoon_0",
+        "decisions": 27,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/lift",
+        "seed": 64504,
+        "target": "cup_0",
+        "decisions": 23,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/lift",
+        "seed": 64505,
+        "target": "spoon_1",
+        "decisions": 25,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/lift",
+        "seed": 64506,
+        "target": "cup_0",
+        "decisions": 22,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/lift",
+        "seed": 64507,
+        "target": "cup_0",
+        "decisions": 23,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/lift",
+        "seed": 64508,
+        "target": "spoon_1",
+        "decisions": 26,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/lift",
+        "seed": 64509,
+        "target": "cup_0",
+        "decisions": 23,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/push",
+        "seed": 64500,
+        "target": "plate_1",
+        "decisions": 47,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/push",
+        "seed": 64501,
+        "target": "spoon_1",
+        "decisions": 41,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/push",
+        "seed": 64502,
+        "target": "plate_1",
+        "decisions": 85,
+        "pass_": true,
+        "frozen_success": false,
+        "rebuilt_success": false
+      },
+      {
+        "scenario": "highchair/push",
+        "seed": 64503,
+        "target": "bowl_0",
+        "decisions": 85,
+        "pass_": true,
+        "frozen_success": false,
+        "rebuilt_success": false
+      },
+      {
+        "scenario": "highchair/push",
+        "seed": 64504,
+        "target": "cup_0",
+        "decisions": 42,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/push",
+        "seed": 64505,
+        "target": "bowl_1",
+        "decisions": 47,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/push",
+        "seed": 64506,
+        "target": "cup_0",
+        "decisions": 42,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/push",
+        "seed": 64507,
+        "target": "spoon_0",
+        "decisions": 42,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/push",
+        "seed": 64508,
+        "target": "plate_1",
+        "decisions": 85,
+        "pass_": true,
+        "frozen_success": false,
+        "rebuilt_success": false
+      },
+      {
+        "scenario": "highchair/push",
+        "seed": 64509,
+        "target": "cup_0",
+        "decisions": 44,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/open",
+        "seed": 64500,
+        "target": "snackbox_1",
+        "decisions": 29,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/open",
+        "seed": 64501,
+        "target": "snackbox_1",
+        "decisions": 28,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/open",
+        "seed": 64502,
+        "target": "snackbox_1",
+        "decisions": 28,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/open",
+        "seed": 64503,
+        "target": "snackbox_0",
+        "decisions": 29,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/open",
+        "seed": 64504,
+        "target": "snackbox_0",
+        "decisions": 28,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/open",
+        "seed": 64505,
+        "target": "snackbox_1",
+        "decisions": 29,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/open",
+        "seed": 64506,
+        "target": "snackbox_0",
+        "decisions": 28,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/open",
+        "seed": 64507,
+        "target": "snackbox_0",
+        "decisions": 28,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/open",
+        "seed": 64508,
+        "target": "snackbox_1",
+        "decisions": 28,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      },
+      {
+        "scenario": "highchair/open",
+        "seed": 64509,
+        "target": "snackbox_0",
+        "decisions": 28,
+        "pass_": true,
+        "frozen_success": true,
+        "rebuilt_success": true
+      }
+    ]
+  },
+  "materials": {
+    "tile": {
+      "loaded": true,
+      "changed_pixels_fraction": 0.8493019386574074,
+      "tint_changed_pixels_fraction": 0.9970160590277778
+    },
+    "carpet": {
+      "loaded": true,
+      "changed_pixels_fraction": 0.9912109375,
+      "tint_changed_pixels_fraction": 0.9913556134259259
+    },
+    "foam_mat": {
+      "loaded": true,
+      "changed_pixels_fraction": 0.9865813078703703,
+      "tint_changed_pixels_fraction": 0.9898003472222222
+    },
+    "plaster": {
+      "loaded": true,
+      "changed_pixels_fraction": 0.9866536458333334,
+      "tint_changed_pixels_fraction": 0.9978569878472222
+    },
+    "cabinet_wood": {
+      "loaded": true,
+      "changed_pixels_fraction": 0.9885615596064815,
+      "tint_changed_pixels_fraction": 0.9947102864583334
+    },
+    "grass": {
+      "loaded": true,
+      "changed_pixels_fraction": 0.9911566840277778,
+      "tint_changed_pixels_fraction": 0.9872594762731481
+    }
+  },
+  "assets": {
+    "sippy_0": {
+      "floor": {
+        "settled": true,
+        "bottom_cm": -1.945914439487105e-05,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.010365,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 28,
+                "max_height_cm": 0.047118,
+                "progress_cm": -0.21964
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 33,
+                "max_height_cm": 10.010902,
+                "progress_cm": -0.27696
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 48,
+                "max_height_cm": 0.000405,
+                "progress_cm": 7.33792
+              }
+            ]
+          }
+        }
+      },
+      "highchair": {
+        "settled": true,
+        "bottom_cm": -3.658788042737641e-05,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.011054,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 28,
+                "max_height_cm": 0.047125,
+                "progress_cm": -0.21966
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 33,
+                "max_height_cm": 10.021699,
+                "progress_cm": 0.26727
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 48,
+                "max_height_cm": 0.000672,
+                "progress_cm": 7.33275
+              }
+            ]
+          }
+        }
+      }
+    },
+    "sippy_1": {
+      "floor": {
+        "settled": true,
+        "bottom_cm": -2.3029132314930265e-05,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.021122,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 28,
+                "max_height_cm": 0.044933,
+                "progress_cm": -0.2117
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 33,
+                "max_height_cm": 9.994657,
+                "progress_cm": -0.05023
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 48,
+                "max_height_cm": 0.016967,
+                "progress_cm": 7.33497
+              }
+            ]
+          }
+        }
+      },
+      "highchair": {
+        "settled": true,
+        "bottom_cm": -2.1819832405471553e-05,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.018269,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 28,
+                "max_height_cm": 0.033027,
+                "progress_cm": -0.22841
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 33,
+                "max_height_cm": 10.001912,
+                "progress_cm": 0.03025
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 48,
+                "max_height_cm": 0.020905,
+                "progress_cm": 7.33763
+              }
+            ]
+          }
+        }
+      }
+    },
+    "sippy_2": {
+      "floor": {
+        "settled": true,
+        "bottom_cm": -1.4379467481833293e-05,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.006425,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 28,
+                "max_height_cm": 0.013511,
+                "progress_cm": 0.2869
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 36,
+                "max_height_cm": 10.004499,
+                "progress_cm": 0.46631
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 48,
+                "max_height_cm": 0.000391,
+                "progress_cm": 7.31607
+              }
+            ]
+          }
+        }
+      },
+      "highchair": {
+        "settled": true,
+        "bottom_cm": -2.5098987924945094e-05,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.007988,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 28,
+                "max_height_cm": 0.039992,
+                "progress_cm": 0.25165
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 36,
+                "max_height_cm": 10.035671,
+                "progress_cm": 0.46044
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 48,
+                "max_height_cm": 0.000397,
+                "progress_cm": 7.31503
+              }
+            ]
+          }
+        }
+      }
+    },
+    "sippy_3": {
+      "floor": {
+        "settled": true,
+        "bottom_cm": -1.2334397380905465e-05,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.012093,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 28,
+                "max_height_cm": 0.044118,
+                "progress_cm": 0.00062
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 33,
+                "max_height_cm": 10.002171,
+                "progress_cm": -0.01164
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 48,
+                "max_height_cm": 0.055265,
+                "progress_cm": 7.27978
+              }
+            ]
+          }
+        }
+      },
+      "highchair": {
+        "settled": true,
+        "bottom_cm": -2.3186692877388566e-05,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.019284,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 28,
+                "max_height_cm": 0.022175,
+                "progress_cm": 0.00866
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 33,
+                "max_height_cm": 10.019724,
+                "progress_cm": -0.02855
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 48,
+                "max_height_cm": 0.04966,
+                "progress_cm": 7.31104
+              }
+            ]
+          }
+        }
+      }
+    },
+    "train_0": {
+      "floor": {
+        "settled": true,
+        "bottom_cm": 6.097405333065444e-06,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.011855,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 28,
+                "max_height_cm": 0.000302,
+                "progress_cm": -0.02605
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 45,
+                "max_height_cm": 9.999274,
+                "progress_cm": 5e-05
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 45,
+                "max_height_cm": 0.000455,
+                "progress_cm": 7.28124
+              }
+            ]
+          }
+        }
+      },
+      "highchair": {
+        "settled": true,
+        "bottom_cm": 6.117302085851867e-06,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.011855,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 28,
+                "max_height_cm": 0.000302,
+                "progress_cm": -0.02605
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 45,
+                "max_height_cm": 9.999274,
+                "progress_cm": 5e-05
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 45,
+                "max_height_cm": 0.000454,
+                "progress_cm": 7.28142
+              }
+            ]
+          }
+        }
+      }
+    },
+    "train_1": {
+      "floor": {
+        "settled": true,
+        "bottom_cm": -4.828952563022725e-06,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.03838,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 28,
+                "max_height_cm": 0.0013,
+                "progress_cm": -0.03711
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 45,
+                "max_height_cm": 9.999541,
+                "progress_cm": -3e-05
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 45,
+                "max_height_cm": 0.0013,
+                "progress_cm": 7.27111
+              }
+            ]
+          }
+        }
+      },
+      "highchair": {
+        "settled": true,
+        "bottom_cm": -4.8519908999779e-06,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.038381,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 28,
+                "max_height_cm": 0.0013,
+                "progress_cm": -0.00655
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 45,
+                "max_height_cm": 9.999541,
+                "progress_cm": -4e-05
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 45,
+                "max_height_cm": 0.001345,
+                "progress_cm": 7.27112
+              }
+            ]
+          }
+        }
+      }
+    },
+    "train_2": {
+      "floor": {
+        "settled": true,
+        "bottom_cm": -6.117828285487543e-06,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.011914,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 28,
+                "max_height_cm": 0.000409,
+                "progress_cm": 0.02802
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 48,
+                "max_height_cm": 9.99935,
+                "progress_cm": -2e-05
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 48,
+                "max_height_cm": 0.000409,
+                "progress_cm": 6.58911
+              }
+            ]
+          }
+        }
+      },
+      "highchair": {
+        "settled": true,
+        "bottom_cm": -6.096011670872416e-06,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.011913,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 28,
+                "max_height_cm": 0.000409,
+                "progress_cm": -0.00232
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 48,
+                "max_height_cm": 9.99935,
+                "progress_cm": -2e-05
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 48,
+                "max_height_cm": 0.000409,
+                "progress_cm": 6.5891
+              }
+            ]
+          }
+        }
+      }
+    },
+    "train_3": {
+      "floor": {
+        "settled": true,
+        "bottom_cm": -1.1556215454453997e-05,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.050013,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 28,
+                "max_height_cm": 0.00153,
+                "progress_cm": 0.01325
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 45,
+                "max_height_cm": 9.999635,
+                "progress_cm": 2e-05
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 45,
+                "max_height_cm": 0.00153,
+                "progress_cm": 7.27554
+              }
+            ]
+          }
+        }
+      },
+      "highchair": {
+        "settled": true,
+        "bottom_cm": -1.1553073866603022e-05,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.050012,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 28,
+                "max_height_cm": 0.00153,
+                "progress_cm": 0.02011
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 45,
+                "max_height_cm": 9.999636,
+                "progress_cm": 4e-05
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 45,
+                "max_height_cm": 0.00153,
+                "progress_cm": 7.27549
+              }
+            ]
+          }
+        }
+      }
+    },
+    "plush_0": {
+      "floor": {
+        "settled": true,
+        "bottom_cm": -6.403779088954686e-05,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.0725,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": -1,
+                "max_height_cm": 0.001094,
+                "progress_cm": 0.0
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 39,
+                "max_height_cm": 9.999871,
+                "progress_cm": -0.00028
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 48,
+                "max_height_cm": 0.017476,
+                "progress_cm": 7.02087
+              }
+            ]
+          }
+        }
+      },
+      "highchair": {
+        "settled": true,
+        "bottom_cm": -9.190485965088766e-06,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.038408,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": -1,
+                "max_height_cm": 0.001012,
+                "progress_cm": 0.0
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 39,
+                "max_height_cm": 10.000015,
+                "progress_cm": 0.0
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 48,
+                "max_height_cm": 0.052706,
+                "progress_cm": 7.16849
+              }
+            ]
+          }
+        }
+      }
+    },
+    "plush_1": {
+      "floor": {
+        "settled": true,
+        "bottom_cm": -7.518120688388948e-06,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.03873,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": -1,
+                "max_height_cm": 0.001024,
+                "progress_cm": 0.0
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 42,
+                "max_height_cm": 10.000008,
+                "progress_cm": -2e-05
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 51,
+                "max_height_cm": 0.056833,
+                "progress_cm": 6.97094
+              }
+            ]
+          }
+        }
+      },
+      "highchair": {
+        "settled": true,
+        "bottom_cm": -7.536752070157714e-06,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.038731,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": -1,
+                "max_height_cm": 0.001024,
+                "progress_cm": 0.0
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 42,
+                "max_height_cm": 10.000002,
+                "progress_cm": 3e-05
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 51,
+                "max_height_cm": 0.042808,
+                "progress_cm": 7.25097
+              }
+            ]
+          }
+        }
+      }
+    },
+    "plush_2": {
+      "floor": {
+        "settled": true,
+        "bottom_cm": -8.624762233443726e-06,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.0387,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": -1,
+                "max_height_cm": 0.001019,
+                "progress_cm": 0.0
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 39,
+                "max_height_cm": 9.999993,
+                "progress_cm": 0.0
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 45,
+                "max_height_cm": 0.02446,
+                "progress_cm": 7.16089
+              }
+            ]
+          }
+        }
+      },
+      "highchair": {
+        "settled": true,
+        "bottom_cm": -6.54093675529553e-05,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.073393,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": -1,
+                "max_height_cm": 0.001019,
+                "progress_cm": 0.0
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 39,
+                "max_height_cm": 10.000018,
+                "progress_cm": -0.00068
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 45,
+                "max_height_cm": 0.05065,
+                "progress_cm": 7.14484
+              }
+            ]
+          }
+        }
+      }
+    },
+    "plush_3": {
+      "floor": {
+        "settled": true,
+        "bottom_cm": -0.0001108131282755965,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.04763,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": -1,
+                "max_height_cm": 0.000914,
+                "progress_cm": 0.0
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 42,
+                "max_height_cm": 9.99991,
+                "progress_cm": -3e-05
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 45,
+                "max_height_cm": 0.025783,
+                "progress_cm": 7.16661
+              }
+            ]
+          }
+        }
+      },
+      "highchair": {
+        "settled": true,
+        "bottom_cm": -7.348349200026871e-06,
+        "post_warmup_drift_cm": 0.0,
+        "tilt_deg": 0.038896,
+        "actions": {
+          "reach": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": -1,
+                "max_height_cm": 0.001128,
+                "progress_cm": 0.0
+              }
+            ]
+          },
+          "lift": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 42,
+                "max_height_cm": 10.00006,
+                "progress_cm": 2e-05
+              }
+            ]
+          },
+          "push": {
+            "passed": true,
+            "attempts": [
+              {
+                "seed": 64500,
+                "slot": 0,
+                "success": true,
+                "wrong_target": false,
+                "contact_tick": 45,
+                "max_height_cm": 0.055546,
+                "progress_cm": 7.11081
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "log_errors": {
+    "core-regression.log": [],
+    "frozen.log": [],
+    "new-assets-nullrhi.log": [],
+    "vulkan.log": []
+  }
+}

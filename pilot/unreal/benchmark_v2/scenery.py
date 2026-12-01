@@ -1,7 +1,7 @@
 """Centimetre-scale furniture, support surfaces and visual-only surroundings."""
 
 
-def furnish(spec):
+def furnish(spec, *, photoreal=False):
     s = spec["situation"]
     layout = spec["layout"]
     dressed = spec["room"] != "plain"
@@ -33,28 +33,47 @@ def furnish(spec):
             "cylinder", (x, y, (top + bottom) / 2), (r * 2, r * 2, top - bottom), birch
         )
 
+    flooring = "cube" if patio else "wood"
+    if photoreal:
+        flooring = "grass" if patio else "tile" if s == "highchair" else flooring
     part(
-        "wood" if not patio else "cube",
+        flooring,
         (0, 0, floor - 2.18),
         (550, 550, 4),
-        (0.36, 0.43, 0.19),
+        cream if flooring == "tile" else (0.36, 0.43, 0.19),
         True,
     )
     if not patio:
-        box(160, 0, floor + 94, 3, 390, 190, cream)
-        box(0, -110, floor + 94, 330, 3, 190, (0.50, 0.62, 0.62))
+        wall = "plaster" if photoreal else "cube"
+        part(wall, (160, 0, floor + 94), (3, 390, 190), cream)
+        part(wall, (0, -110, floor + 94), (330, 3, 190), (0.50, 0.62, 0.62))
         box(159, 0, floor + 4, 2, 390, 8, birch)
         box(0, -108, floor + 4, 330, 2, 8, birch)
     if s in ("floor", "patio"):
+        mat = "linen" if dressed else "cube"
+        if photoreal:
+            mat = (
+                "tile"
+                if patio
+                else "foam_mat"
+                if spec["room"] == "playroom"
+                else "carpet"
+            )
         part(
-            "linen" if dressed else "cube",
+            mat,
             (32, 0, -0.45),
             (150, 133, 0.90),
             (0.68, 0.62, 0.52),
             True,
         )
     elif s in ("table", "shelf"):
-        box(37.25, 0, -1.2, 41.5, 68, 2.4, birch, True)
+        part(
+            "cabinet_wood" if photoreal else "cube",
+            (37.25, 0, -1.2),
+            (41.5, 68, 2.4),
+            birch,
+            True,
+        )
         for x in [16, 55]:
             for y in [-30, 30]:
                 leg(x, y, -2.4, floor, 1.8)

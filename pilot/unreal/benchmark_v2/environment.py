@@ -32,6 +32,7 @@ class ChildPlay(ChildReach):
         slot=None,
         swap_cue=False,
         match_rooms=False,
+        photoreal=False,
     ):
         spec = resolve(
             scenario_id, seed, room, finish, split, asset, geometry, slot, swap_cue
@@ -39,12 +40,14 @@ class ChildPlay(ChildReach):
         if not self.render and camera != "none":
             raise ValueError("camera requires rendering")
         spec["views"] = VIEWS[camera]
-        spec["pieces"] = furnish(spec)
+        spec["pieces"] = furnish(spec, photoreal=photoreal)
         if match_rooms:
             if room not in ("plain", "playroom"):
                 raise ValueError("matched capture uses the plain and playroom settings")
             spec["other_room"] = "plain" if room == "playroom" else "playroom"
-            spec["other_pieces"] = furnish(dict(spec, room=spec["other_room"]))
+            spec["other_pieces"] = furnish(
+                dict(spec, room=spec["other_room"]), photoreal=photoreal
+            )
         self.spec = spec
         with Image.open(
             PROJECT / "Content/PlayV2/cues" / f"{spec['asset']}_{finish}.png"

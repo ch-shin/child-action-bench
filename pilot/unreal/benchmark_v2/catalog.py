@@ -30,6 +30,12 @@ SITUATIONS = {
     "stroller": ("chair", ("reach", "lift"), 1416, 25, ["rattle", "ring"]),
 }
 CORE = ("floor", "highchair", "table")
+# Explicit targets only, so frozen Core sampling and qualification stay unchanged.
+ADDITIONAL_TARGETS = {
+    "floor": ("sippy", "train", "plush"),
+    "highchair": ("sippy", "train", "plush"),
+    "patio": ("sippy", "train", "plush"),
+}
 ROUTES = {"crawl": "floor", "walk": "shelf"}
 SPLITS = {
     "train": (0, 1),
@@ -107,9 +113,15 @@ def resolve(
     variant = int(rng.choice(SPLITS[split]))
     target = f"{rng.choice(cats)}_{variant}"
     if asset:
+        extra = (
+            asset.rsplit("_", 1)[0] in ADDITIONAL_TARGETS.get(sit, ())
+            and route == sit
+            and skill in ("reach", "lift", "push")
+            and split in ("train", "dev", "instance_test", "novel_start", "layout_test")
+        )
         if (
             asset not in ASSETS
-            or ASSETS[asset]["category"] not in cats
+            or (ASSETS[asset]["category"] not in cats and not extra)
             or int(asset.rsplit("_", 1)[1]) not in SPLITS[split]
         ):
             raise ValueError("asset incompatible with skill, situation or split")

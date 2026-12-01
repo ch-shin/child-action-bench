@@ -1618,5 +1618,245 @@
     "lineage": "procedural:cylinder",
     "role": "geometry_reference",
     "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "sippy_0": {
+    "bounds": [
+      [
+        -1.2792,
+        -2.01,
+        0.0
+      ],
+      [
+        1.2792,
+        2.01,
+        3.18
+      ]
+    ],
+    "category": "sippy",
+    "split": "train",
+    "source": "procedural:sippy",
+    "lineage": "procedural:sippy",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "sippy_1": {
+    "bounds": [
+      [
+        -1.2272,
+        -1.96,
+        0.0
+      ],
+      [
+        1.2272,
+        1.96,
+        3.33
+      ]
+    ],
+    "category": "sippy",
+    "split": "train",
+    "source": "procedural:sippy",
+    "lineage": "procedural:sippy",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "sippy_2": {
+    "bounds": [
+      [
+        -1.3832,
+        -2.11,
+        0.0
+      ],
+      [
+        1.3832,
+        2.11,
+        3.03
+      ]
+    ],
+    "category": "sippy",
+    "split": "dev",
+    "source": "procedural:sippy",
+    "lineage": "procedural:sippy",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "sippy_3": {
+    "bounds": [
+      [
+        -1.248,
+        -1.98,
+        0.0
+      ],
+      [
+        1.248,
+        1.98,
+        3.48
+      ]
+    ],
+    "category": "sippy",
+    "split": "instance_test",
+    "source": "procedural:sippy",
+    "lineage": "procedural:sippy",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "train_0": {
+    "bounds": [
+      [
+        -2.075,
+        -1.19,
+        0.0
+      ],
+      [
+        2.075,
+        1.19,
+        3.0
+      ]
+    ],
+    "category": "train",
+    "split": "train",
+    "source": "procedural:train",
+    "lineage": "procedural:train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "train_1": {
+    "bounds": [
+      [
+        -2.2,
+        -1.19,
+        0.0
+      ],
+      [
+        2.2,
+        1.19,
+        3.12
+      ]
+    ],
+    "category": "train",
+    "split": "train",
+    "source": "procedural:train",
+    "lineage": "procedural:train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "train_2": {
+    "bounds": [
+      [
+        -1.95,
+        -1.19,
+        0.0
+      ],
+      [
+        1.95,
+        1.19,
+        3.24
+      ]
+    ],
+    "category": "train",
+    "split": "dev",
+    "source": "procedural:train",
+    "lineage": "procedural:train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "train_3": {
+    "bounds": [
+      [
+        -2.025,
+        -1.19,
+        0.0
+      ],
+      [
+        2.025,
+        1.19,
+        3.36
+      ]
+    ],
+    "category": "train",
+    "split": "instance_test",
+    "source": "procedural:train",
+    "lineage": "procedural:train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "plush_0": {
+    "bounds": [
+      [
+        -1.475,
+        -1.68,
+        0.0
+      ],
+      [
+        1.4,
+        1.68,
+        3.9037
+      ]
+    ],
+    "category": "plush",
+    "split": "train",
+    "source": "procedural:plush",
+    "lineage": "procedural:plush",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "plush_1": {
+    "bounds": [
+      [
+        -1.475,
+        -1.68,
+        0.0
+      ],
+      [
+        1.6,
+        1.68,
+        4.4119
+      ]
+    ],
+    "category": "plush",
+    "split": "train",
+    "source": "procedural:plush",
+    "lineage": "procedural:plush",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "plush_2": {
+    "bounds": [
+      [
+        -1.475,
+        -1.68,
+        0.0
+      ],
+      [
+        1.4,
+        1.68,
+        3.9884
+      ]
+    ],
+    "category": "plush",
+    "split": "dev",
+    "source": "procedural:plush",
+    "lineage": "procedural:plush",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "plush_3": {
+    "bounds": [
+      [
+        -1.475,
+        -1.68,
+        0.0
+      ],
+      [
+        1.6,
+        1.68,
+        4.5351
+      ]
+    ],
+    "category": "plush",
+    "split": "instance_test",
+    "source": "procedural:plush",
+    "lineage": "procedural:plush",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
   }
 }
