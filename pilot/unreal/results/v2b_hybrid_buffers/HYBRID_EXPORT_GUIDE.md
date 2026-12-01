@@ -4,7 +4,7 @@ The exporter pairs ChildPlay decision frames with metric depth, object and seman
 
 ## Export a frozen demo
 
-Run from the repository root with Python, NumPy, SciPy, Numba, Pillow, and access to the frozen Unreal editor. Set `UE_ROOT` if the editor is outside the repository's default engine location. For NumPy builds that use a threaded BLAS, set `MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1` to avoid oversubscribing cores on these small matrices.
+Run from the repository root with Python, NumPy, SciPy, Numba, Pillow, and access to the Unreal editor. Set `UE_ROOT` if the editor is outside the repository's default engine location. For NumPy builds that use a threaded BLAS, set `MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1` to avoid oversubscribing cores on these small matrices.
 
 ```bash
 python -m pilot.unreal.benchmark_v2.hybrid_export demo \
@@ -12,7 +12,7 @@ python -m pilot.unreal.benchmark_v2.hybrid_export demo \
   --room plain --finish familiar
 ```
 
-This command checks the binary against the freeze manifest and checks the saved action digest. It uses a NullRHI replay to recover the audit fields omitted by the frozen demo format. It compares replayed ticks, proprioception, and privileged state to the demo and checks terminal success. Output is on the 168×224 frame grid. The frozen dataset stores paired RGB only for decisions preceding the terminal state, so the demo export uses those same decisions.
+This command checks the shared rig and engine configuration against the freeze manifest and verifies the saved action digest. It uses a NullRHI replay to recover the audit fields omitted by the frozen demo format. It compares replayed ticks, proprioception, and privileged state to the demo and checks terminal success. Output is on the 168×224 frame grid. The frozen dataset stores paired RGB only for decisions preceding the terminal state, so the demo export uses those same decisions.
 
 ## Export a recorded live episode
 

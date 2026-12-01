@@ -3,10 +3,9 @@
 From the repository root on Della, run the app in a Python environment with NumPy.
 
 ```bash
-cd /scratch/gpfs/BRENDEN/changho/child-action-bench-wt/v2b-review-app
 python -m pilot.unreal.benchmark_v2.review_app \
   --review-dir /scratch/gpfs/BRENDEN/changho/.childplay-review-v2/ \
-  --babyview-root /scratch/gpfs/BRENDEN/BabyViewImages/BV \
+  --babyview-root "$BABYVIEW_ROOT" \
   --port 8766
 ```
 

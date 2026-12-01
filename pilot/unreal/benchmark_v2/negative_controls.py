@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .catalog import ASSETS, CORE, SITUATIONS, SKILLS
+from .catalog import ASSETS, CLASSIC_SKILLS, CORE, SITUATIONS
 from .environment import ChildPlay
 from .expert import Expert
 
@@ -112,9 +112,10 @@ def main():
             f"{sit}/{skill}"
             for sit, (_, skills, *_) in SITUATIONS.items()
             for skill in skills
+            if skill in CLASSIC_SKILLS
         ]
         if a.stationary
-        else [f"{sit}/{skill}" for sit in CORE for skill in SKILLS]
+        else [f"{sit}/{skill}" for sit in CORE for skill in CLASSIC_SKILLS]
     )
     with ChildPlay(render=False) as world:
         rows = run_controls(world, scenarios, a.count)

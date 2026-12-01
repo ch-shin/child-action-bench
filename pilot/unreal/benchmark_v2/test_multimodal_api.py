@@ -12,6 +12,7 @@ import pytest
 
 from pilot.unreal.benchmark_v2.catalog import (
     ASSETS,
+    CLASSIC_SKILLS,
     PROJECT,
     ROUTES,
     SPLITS,
@@ -20,8 +21,16 @@ from pilot.unreal.benchmark_v2.catalog import (
     scenario_ids,
 )
 from pilot.unreal.benchmark_v2.environment import ChildPlay
-from pilot.unreal.benchmark_v2.goals import GOAL_MODES, describe, in_scene_goal, instructions
-from pilot.unreal.benchmark_v2.gym_wrapper import ChildPlayGymEnv, export_episode_metadata
+from pilot.unreal.benchmark_v2.goals import (
+    GOAL_MODES,
+    describe,
+    in_scene_goal,
+    instructions,
+)
+from pilot.unreal.benchmark_v2.gym_wrapper import (
+    ChildPlayGymEnv,
+    export_episode_metadata,
+)
 from pilot.unreal.benchmark_v2.qualify import run, same_trajectory
 from pilot.unreal.benchmark_v2.scenery import furnish
 from pilot.unreal.benchmark_v2.verify_multimodal import reference_spec
@@ -58,11 +67,24 @@ def test_language_and_reference_provenance(scenario, split):
         assert all(
             describe(asset, finish) in line for line in (instruction, *alternatives)
         )
-        assert ("farther" if spec["slot"] else "nearer") in instruction
+        if skill in CLASSIC_SKILLS:
+            assert ("farther" if spec["slot"] else "nearer") in instruction
         crop, provenance = in_scene_goal(spec)
         assert crop.shape == (112, 112, 3) and crop.dtype == np.uint8
         assert np.ptp(crop) > 0
         assert provenance["cell"] == f"{situation}/{asset}/{finish}"
+        if provenance["source_split"] == "studio_fallback":
+            assert skill in ("pull_drawer", "bimanual_lift") or skill in (
+                "stack",
+                "insert",
+            )
+            with Image.open(
+                PROJECT / "Content/PlayV2/cues" / f"{asset}_{finish}.png"
+            ) as image:
+                np.testing.assert_array_equal(
+                    crop, image.convert("RGB").resize((112, 112))
+                )
+            continue
         assert provenance["source_split"] == "cue_reference"
         assert (
             provenance["source_seed"] is None
@@ -134,7 +156,8 @@ def native_options(tmp_path_factory):
 
 
 @pytest.mark.parametrize(
-    ("scenario", "dimensions"), [("floor/reach", 7), ("crawl/reach", 9)]
+    ("scenario", "dimensions"),
+    [("floor/reach", 7), ("crawl/reach", 9), ("floor/bimanual_lift", 8)],
 )
 def test_gymnasium_nullrhi(native_options, scenario, dimensions):
     gym = pytest.importorskip("gymnasium")
@@ -143,7 +166,7 @@ def test_gymnasium_nullrhi(native_options, scenario, dimensions):
         assert isinstance(env, gym.Env) and env.action_space.shape == (dimensions,)
         for mode in GOAL_MODES:
             obs, info = env.reset(
-                seed=17, options={"goal_mode": mode, "swap_cue": True}
+                seed=17, options={"goal_mode": mode, "swap_cue": dimensions != 8}
             )
             assert env.observation_space.contains(obs)
             assert info["episode_metadata"] == export_episode_metadata(env.world)
@@ -151,7 +174,7 @@ def test_gymnasium_nullrhi(native_options, scenario, dimensions):
             assert info["episode_metadata"]["goal_mode"] == mode
             assert env.world.goal
             a = np.zeros(dimensions, dtype=np.float32)
-            a[6] = 1
+            a[[3, 7] if dimensions == 8 else [6]] = 1
             obs, reward, terminated, truncated, info = env.step(a)
             assert env.observation_space.contains(obs)
             assert type(reward) is float and type(terminated) is type(truncated) is bool

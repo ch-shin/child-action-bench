@@ -6,7 +6,7 @@ from string import printable
 
 import numpy as np
 
-from .catalog import ROUTES
+from .catalog import BIMANUAL_SCENARIOS, ROUTES
 
 
 def export_episode_metadata(world):
@@ -15,6 +15,15 @@ def export_episode_metadata(world):
     seed, clutter, camera = world.visual_config or (None, "none", "standard")
     finish = world.goal_finish
     instruction, paraphrases = world._language
+    action_fields = ["dx_cm", "dy_cm", "dz_cm", "rx_deg", "ry_deg", "rz_deg", "grip"]
+    if spec["scenario"] in BIMANUAL_SCENARIOS:
+        action_fields = [
+            f"{side}_{field}"
+            for side in ("right", "left")
+            for field in ("dx_cm", "dy_cm", "dz_cm", "grip")
+        ]
+    elif spec["route"]:
+        action_fields.extend(("forward", "turn"))
     return {
         "schema_version": 1,
         "episode_id": (
@@ -39,16 +48,7 @@ def export_episode_metadata(world):
         "cue_provenance": deepcopy(world.cue_provenance),
         "domain_randomization": {"seed": seed, "clutter": clutter, "camera": camera},
         "horizon": spec["horizon"],
-        "action_fields": [
-            "dx_cm",
-            "dy_cm",
-            "dz_cm",
-            "rx_deg",
-            "ry_deg",
-            "rz_deg",
-            "grip",
-        ]
-        + (["forward", "turn"] if spec["route"] else []),
+        "action_fields": action_fields,
     }
 
 
@@ -95,7 +95,10 @@ class ChildPlayGymEnv(gym.Env if gym is not None else object):
         self.reset_options = dict(reset_options or {})
         low = [-1.8] * 3 + [-12] * 3 + [0]
         high = [1.8] * 3 + [12] * 3 + [1]
-        if scenario_id.split("/")[0] in ROUTES:
+        if scenario_id in BIMANUAL_SCENARIOS:
+            low = ([-1.8] * 3 + [0]) * 2
+            high = ([1.8] * 3 + [1]) * 2
+        elif scenario_id.split("/")[0] in ROUTES:
             low.extend([-1, -1])
             high.extend([1, 1])
         self.action_space = gym.spaces.Box(
@@ -107,6 +110,8 @@ class ChildPlayGymEnv(gym.Env if gym is not None else object):
             "instruction": text,
             "instructions_paraphrases": gym.spaces.Tuple((text,) * 3),
         }
+        if scenario_id in BIMANUAL_SCENARIOS or self.reset_options.get("bimanual"):
+            spaces["left_proprio"] = gym.spaces.Box(-np.inf, np.inf, (7,), np.float32)
         for key in ("goal_rgb", "studio_cue", "in_scene_cue"):
             spaces[key] = gym.spaces.Box(0, 255, (112, 112, 3), np.uint8)
         for view in ("head", "fixed"):

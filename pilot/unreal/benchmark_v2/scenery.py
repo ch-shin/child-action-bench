@@ -1,7 +1,7 @@
 """Centimetre-scale furniture, support surfaces and visual-only surroundings."""
 
 
-def furnish(spec, *, photoreal=False):
+def furnish(spec, *, photoreal=False, contrast=True):
     s = spec["situation"]
     layout = spec["layout"]
     dressed = spec["room"] != "plain"
@@ -43,7 +43,7 @@ def furnish(spec, *, photoreal=False):
         box(159, 0, floor + 4, 2, 390, 8, birch)
         box(0, -108, floor + 4, 330, 2, 8, birch)
     if s in ("floor", "patio"):
-        contrast_mat = s == "patio" or spec["skill"] == "place"
+        contrast_mat = contrast and (s == "patio" or spec.get("skill") == "place")
         mat = "linen" if dressed and not contrast_mat else "cube"
         if photoreal:
             mat = (
@@ -61,7 +61,7 @@ def furnish(spec, *, photoreal=False):
             True,
         )
     elif s in ("table", "shelf"):
-        support = birch if spec["route"] else slate
+        support = slate if contrast and not spec.get("route") else birch
         part(
             "cabinet_wood" if photoreal else "cube",
             (37.25, 0, -1.2),
@@ -80,8 +80,11 @@ def furnish(spec, *, photoreal=False):
         back = teal if s == "stroller" else cream
         box(1, 0, -9.4, 26, 27, 3, back)
         box(-11, 0, 2.5, 3, 28, 26, back)
-        tray = {"book_nook": slate, "highchair": (0.105, 0.075, 0.065)}.get(s, cream)
-        if s == "highchair" and spec["skill"] == "place":
+        tray = {
+            "book_nook": slate if contrast else birch,
+            "highchair": (0.105, 0.075, 0.065),
+        }.get(s, cream)
+        if contrast and s == "highchair" and spec.get("skill") == "place":
             tray = slate
         box(30, 0, -1, 27, 45, 2, tray, True)
         for side in (-1, 1):

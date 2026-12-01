@@ -10,6 +10,7 @@ from PIL import Image
 from scipy.spatial.transform import Rotation
 
 from ..benchmark.environment import VIEWS
+from .babyview_envs import LIGHT_PRESETS, compile_scene, load_program
 from .catalog import ASSETS, PROJECT, resolve
 from .environment import ChildPlay
 from .scenery import furnish
@@ -26,7 +27,7 @@ def cue(asset, finish):
         return np.asarray(im.convert("RGB")).copy()
 
 
-def scene(scenario, seed, room="everyday", finish="familiar"):
+def scene(scenario, seed, room="everyday", finish="familiar", light_preset=None):
     if scenario not in SCENARIOS:
         raise ValueError(f"unknown scenario {scenario}")
     situation, task = scenario.split("/")
@@ -36,7 +37,13 @@ def scene(scenario, seed, room="everyday", finish="familiar"):
         "lift": ("block_0", "cuboid_0"),
     }[first]
     second_is_native = first == "push"
-    spec = resolve(f"{situation}/lift", seed, room, finish)
+    home = load_program(room) if room.startswith("bv_") else None
+    spec = resolve(f"{situation}/lift", seed, "plain" if home else room, finish)
+    if home:
+        preset = light_preset or home.get("light_preset")
+        if preset and preset not in LIGHT_PRESETS:
+            raise ValueError("Unknown light preset")
+        spec.update(room=room, light_preset=preset)
     rng = np.random.default_rng(seed)
     x, y = rng.uniform(-0.35, 0.35, 2)
     a_at = [22.5 + x, 1.8 + y, 0.06]
@@ -58,7 +65,7 @@ def scene(scenario, seed, room="everyday", finish="familiar"):
         goal=goal,
         horizon=HORIZON,
     )
-    spec["pieces"] = furnish(spec)
+    spec["pieces"] = compile_scene(home, spec) if home else furnish(spec)
     if first == "push":
         for axis, sign in product(range(2), (-1, 1)):
             at = list(goal)
@@ -239,12 +246,23 @@ class MultiStep(ChildPlay):
     Read `metrics` for scoring and `audit` for the raw native state.
     """
 
-    def reset(self, scenario, seed, camera=None, *, room="everyday", finish="familiar"):
+    def reset(
+        self,
+        scenario,
+        seed,
+        camera=None,
+        *,
+        room="everyday",
+        finish="familiar",
+        light_preset=None,
+    ):
         if camera is None:
             camera = "both" if self.render else "none"
         if camera not in VIEWS or (not self.render and camera != "none"):
             raise ValueError("requested camera is unavailable")
-        self.spec, skills, self.assets = scene(scenario, seed, room, finish)
+        self.spec, skills, self.assets = scene(
+            scenario, seed, room, finish, light_preset
+        )
         self.spec["views"] = VIEWS[camera]
         obs = self._exchange(
             json.dumps(self.spec, separators=(",", ":"), allow_nan=False)
@@ -278,7 +296,15 @@ class MultiStep(ChildPlay):
 
     def observe(self, room, finish, camera="both"):
         ended = self.ended
-        obs = super().observe(room, finish, camera)
+        if room != self.spec["room"] or finish not in ("neutral", "familiar"):
+            raise ValueError("choose the active room and a supported finish")
+        if not self.render and camera != "none":
+            raise ValueError("rendering is disabled")
+        before = self.audit["tick"]
+        obs = self._exchange(f"view {room} {finish} {VIEWS[camera]}")
+        if self.audit["tick"] != before:
+            raise RuntimeError("physics advanced during restyling")
+        self.ended |= bool(self.audit["wrong_target"])
         self.ended |= ended
         self.spec["finish"] = finish
         return self._observation(obs)

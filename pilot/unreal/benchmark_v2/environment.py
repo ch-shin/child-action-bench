@@ -55,7 +55,9 @@ class ChildPlay(ChildReach):
             raise ValueError(f"goal_mode must be one of {GOAL_MODES}")
         config = parameters(domain_rand_seed, visual_preset)
         spec["views"] = VIEWS[camera]
-        spec["pieces"] = randomize_pieces(spec, furnish(spec, photoreal=photoreal), config)
+        spec["pieces"] = randomize_pieces(
+            spec, furnish(spec, photoreal=photoreal), config
+        )
         jitter_camera(spec, config)
         if spec["skill"] == "pull_drawer":
             spec["fixture"] = drawer_frame(spec)
@@ -87,7 +89,7 @@ class ChildPlay(ChildReach):
             PROJECT / "Content/PlayV2/cues" / f"{spec['asset']}_{finish}.png"
         ) as im:
             studio = np.asarray(im.convert("RGB")).copy()
-        scene, provenance = in_scene_goal(spec, finish)
+        scene, provenance = in_scene_goal(spec, finish, studio=studio)
         return studio, scene, provenance, instructions(spec, finish)
 
     def _set_goals(self, goals, finish):

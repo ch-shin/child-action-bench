@@ -21,6 +21,8 @@ def main(keys=None):
     out.mkdir(exist_ok=True)
     for key in ASSETS if keys is None else keys:
         info = ASSETS[key]
+        if info.get("role") == "fixture":
+            continue
         front = np.array([0.60, 0.68, 0.55])
         v2b = info["category"] in ("sippy", "train", "plush")
         if v2b:

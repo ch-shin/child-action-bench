@@ -7,7 +7,7 @@ from functools import lru_cache
 from hashlib import file_digest, sha256
 from pathlib import Path
 
-from .catalog import PROJECT, SITUATIONS, resolve
+from .catalog import CLASSIC_SKILLS, PROJECT, SITUATIONS, resolve
 from .environment import ChildPlay
 from .negative_controls import control_plan, run_controls
 from .qualify import run, same_trajectory
@@ -27,7 +27,10 @@ from .qualify_core_v2a import (
 
 OUT = PROJECT / "results/core_v2b_stationary_28"
 SCENARIOS = tuple(
-    f"{sit}/{skill}" for sit, (_, skills, *_) in SITUATIONS.items() for skill in skills
+    f"{sit}/{skill}"
+    for sit, (_, skills, *_) in SITUATIONS.items()
+    for skill in skills
+    if skill in CLASSIC_SKILLS
 )
 NEW = tuple(scenario for scenario in SCENARIOS if scenario not in V2A)
 CASES = tuple((split, scenario) for split in ASSET_SPLITS for scenario in SCENARIOS)

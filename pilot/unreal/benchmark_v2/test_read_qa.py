@@ -1,6 +1,7 @@
 """Integration checks against the frozen ChildPlay-Read source and release."""
 
 from collections import Counter, defaultdict
+from hashlib import sha256
 from itertools import combinations
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -173,10 +174,37 @@ class ReadQATest(unittest.TestCase):
             output = Path(tmp)
             # build checks the frozen archive hashes, both RGB streams and every referenced tick.
             build(DEMOS, output)
-            for path in output.iterdir():
-                self.assertEqual(
-                    path.read_bytes(), (OUTPUT / path.name).read_bytes(), path.name
-                )
+            rebuilt_stats = read(output / "dataset_stats.json")
+            published_stats = read(OUTPUT / "dataset_stats.json")
+            for split in ("dev", "test"):
+                filename = f"childplay_read_v2b_{split}.jsonl"
+                rebuilt, published = output / filename, OUTPUT / filename
+                for path, stats in (
+                    (rebuilt, rebuilt_stats),
+                    (published, published_stats),
+                ):
+                    self.assertEqual(
+                        sha256(path.read_bytes()).hexdigest(),
+                        stats["splits"][split].pop("sha256"),
+                    )
+                for actual, expected in zip(
+                    load_jsonl(rebuilt), load_jsonl(published), strict=True
+                ):
+                    # BLAS implementations can round the final projection bits differently.
+                    for field in ("fixed_x_px", "head_delta_px"):
+                        if field in expected["evidence"]:
+                            np.testing.assert_allclose(
+                                actual["evidence"].pop(field),
+                                expected["evidence"].pop(field),
+                                rtol=0,
+                                atol=1e-12,
+                            )
+                    self.assertEqual(actual, expected)
+            self.assertEqual(rebuilt_stats, published_stats)
+            image_name = "read_qa_showcase.png"
+            self.assertEqual(
+                (output / image_name).read_bytes(), (OUTPUT / image_name).read_bytes()
+            )
             row = next(row for row in self.datasets["test"] if row["family"] == "Q4")
             export_images(DEMOS, output / "inputs", [row])
             (prompt,) = load_jsonl(output / "inputs/questions.jsonl")

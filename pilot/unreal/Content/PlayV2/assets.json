@@ -2064,5 +2064,45 @@
     "lineage": "procedural:wide_bin",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "stack_base": {
+    "bounds": [
+      [
+        -2.7,
+        -2.7,
+        0
+      ],
+      [
+        2.7,
+        2.7,
+        2.6
+      ]
+    ],
+    "category": "stack_base",
+    "split": "shared",
+    "source": "procedural:stack_base",
+    "lineage": "procedural:stack_base",
+    "role": "fixture",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "ring_peg": {
+    "bounds": [
+      [
+        -3.1,
+        -3.1,
+        0
+      ],
+      [
+        3.1,
+        3.1,
+        5.9
+      ]
+    ],
+    "category": "ring_peg",
+    "split": "shared",
+    "source": "procedural:ring_peg",
+    "lineage": "procedural:ring_peg",
+    "role": "fixture",
+    "license": "Project-authored geometry; public redistribution license unspecified"
   }
 }

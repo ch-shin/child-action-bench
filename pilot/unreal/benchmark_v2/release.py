@@ -1,6 +1,9 @@
 """Verify and index the complete v2 engineering release without evaluating learned policies."""
 
-import argparse, hashlib, html, json
+import argparse
+import hashlib
+import html
+import json
 from pathlib import Path
 from .audit_catalog import summarize
 from .capture import gallery

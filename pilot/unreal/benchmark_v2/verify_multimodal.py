@@ -53,7 +53,7 @@ def reference_spec(situation, asset):
         pitch_jitter=0,
         views=1,
     )
-    spec["pieces"] = furnish(spec)
+    spec["pieces"] = furnish(spec, contrast=False)
     return spec
 
 

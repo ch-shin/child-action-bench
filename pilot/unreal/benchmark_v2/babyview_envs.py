@@ -7,11 +7,10 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
 
 from ..benchmark.environment import VIEWS
-from .catalog import ASSETS, PROJECT, resolve
-from .scenery import CLUTTER, HOME_SURFACES, furnish, home_groups
+from .catalog import ASSETS, resolve
+from .scenery import CLUTTER, HOME_SURFACES, drawer_frame, furnish, home_groups
 
 PROGRAMS = Path(__file__).with_name("scene_programs")
 SURFACES = {"tile", "carpet", "foam_mat", "plaster", "cabinet_wood", "grass"}
@@ -171,6 +170,7 @@ def reset_babyview_env(
     primary_room=None,
     clutter_density=None,
     light_preset=None,
+    goal_mode="studio",
 ):
     """Reset using a home and optionally one native, same-tick alternate stage."""
     if camera not in VIEWS or (not world.render and camera != "none"):
@@ -203,21 +203,21 @@ def reset_babyview_env(
             )
             if preset:
                 spec[field] = preset
+    if spec["skill"] == "pull_drawer":
+        spec["fixture"] = drawer_frame(spec)
     command = json.dumps(spec, separators=(",", ":"), allow_nan=False)
     if len(command) > 64000:
         raise ValueError("Scene program exceeds the native command limit")
-    with Image.open(
-        PROJECT / "Content/PlayV2/cues" / f"{spec['asset']}_{finish}.png"
-    ) as im:
-        world.cue = np.asarray(im.convert("RGB")).copy()
     world.spec = spec
+    world.goal_mode = goal_mode
+    world.visual_config = None
+    world._set_goals(world._load_goals(spec, finish), finish)
     obs = world._exchange(command)
     if camera != "none" and not world._warm_rgb:
         obs = world.observe(spec["room"], finish, camera)
         world._warm_rgb = True
     world.ended |= bool(world.audit["wrong_target"])
-    obs["goal_rgb"] = world.cue.copy()
-    return obs
+    return world._with_goals(obs)
 
 
 BLENDER_IMPORTS = """\

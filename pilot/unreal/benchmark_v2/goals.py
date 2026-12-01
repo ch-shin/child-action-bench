@@ -5,6 +5,7 @@ from functools import lru_cache
 from hashlib import sha256
 
 import numpy as np
+from PIL import Image
 
 from .catalog import ASSETS, PROJECT
 
@@ -31,8 +32,8 @@ CATEGORY = {
 def describe(asset, finish):
     info = ASSETS[asset]
     category = CATEGORY.get(info["category"], info["category"])
-    appearance = "matte gray" if finish == "neutral" else info["appearance"]
-    return f"{appearance} {category}"
+    appearance = "matte gray" if finish == "neutral" else info.get("appearance", "")
+    return f"{appearance} {category}".strip()
 
 
 def instructions(spec, finish=None):
@@ -74,6 +75,36 @@ def instructions(spec, finish=None):
             f"Flip open the lid of {target} {where}",
             f"Raise the lid of {target} {where}",
         ),
+        "stack": (
+            f"Stack {target} on the base",
+            f"Set {target} on top of the base",
+            f"Lift {target} and place it on the base",
+            f"Build a stack with {target} on the base",
+        ),
+        "insert": (
+            f"Insert the peg through {target}",
+            f"Put {target} over the peg",
+            f"Thread {target} onto the peg",
+            f"Lower {target} around the peg",
+        ),
+        "pull_drawer": (
+            f"Pull {target} open",
+            f"Slide {target} out by its handle",
+            f"Grasp the handle and pull {target} forward",
+            f"Open {target} by pulling the handle",
+        ),
+        "bimanual_lift": (
+            f"Lift {target} with both hands",
+            f"Pick up {target} using two hands",
+            f"Hold both sides of {target} and raise it",
+            f"Raise {target} level with both hands",
+        ),
+        "hold_and_open": (
+            f"Hold {target} with one hand and open its lid with the other",
+            f"Steady {target} while lifting its lid with your other hand",
+            f"Keep {target} still with one hand and flip its lid open",
+            f"Use one hand to hold {target} and the other to raise the lid",
+        ),
     }[spec["skill"]]
     route = {"crawl": "Crawl over and ", "walk": "Walk over and "}.get(spec["route"])
     if route:
@@ -96,10 +127,20 @@ def _bank():
     return index["crops"], crops
 
 
-def in_scene_goal(spec, finish=None):
+def in_scene_goal(spec, finish=None, *, studio=None):
     finish = spec["finish"] if finish is None else finish
     key = f"{spec['situation']}/{spec['asset']}/{finish}"
     references, crops = _bank()
+    if key not in references:
+        if studio is None:
+            with Image.open(
+                PROJECT / "Content/PlayV2/cues" / f"{spec['asset']}_{finish}.png"
+            ) as im:
+                studio = np.asarray(im.convert("RGB"))
+        return np.asarray(Image.fromarray(studio).resize((112, 112))).copy(), {
+            "cell": key,
+            "source_split": "studio_fallback",
+        }
     provenance, crop = references[key], crops[key]
     if (
         provenance["cell"] != key

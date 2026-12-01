@@ -315,11 +315,22 @@ def make(cat, i, source):
 def save_skill_fixtures():
     stack = Model()
     stack.box((0, 0, 1.3), (5.4, 5.4, 2.6), WOOD)
-    stack.save(ROOT / "stack_base.mesh")
     peg = Model()
     peg.tube((0, 0, 0), (0, 0, 1.15), 3.1, WOOD)
     peg.tube((0, 0, 1.12), (0, 0, 5.9), 0.72, CREAM)
-    peg.save(ROOT / "ring_peg.mesh")
+    manifest = {}
+    for key, model in (("stack_base", stack), ("ring_peg", peg)):
+        source = f"procedural:{key}"
+        manifest[key] = dict(
+            bounds=model.save(ROOT / f"{key}.mesh"),
+            category=key,
+            split="shared",
+            source=source,
+            lineage=source,
+            role="fixture",
+            license="Project-authored geometry; public redistribution license unspecified",
+        )
+    return manifest
 
 
 def save_drawer_cues(model, key):
@@ -355,8 +366,14 @@ def main():
     parser.add_argument("scans", type=Path)
     args = parser.parse_args()
     ROOT.mkdir(exist_ok=True)
-    save_skill_fixtures()
-    manifest = {}
+    output = ROOT / "assets.json"
+    existing = json.loads(output.read_text()) if output.exists() else {}
+    manifest = {
+        key: info
+        for key, info in existing.items()
+        if info["category"] in ("sippy", "train", "plush")
+    }
+    manifest.update(save_skill_fixtures())
     for cat in (*CATEGORIES, "cuboid", "cylinder", "wide_bin"):
         count = {"cuboid": 1, "cylinder": 1, "wide_bin": 2}.get(cat, 4)
         for i in range(count):
@@ -383,7 +400,7 @@ def main():
                     "Project-authored geometry; public redistribution license unspecified"
                 )
             manifest[key] = info
-    (ROOT / "assets.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    output.write_text(json.dumps(manifest, indent=2) + "\n")
 
 
 if __name__ == "__main__":

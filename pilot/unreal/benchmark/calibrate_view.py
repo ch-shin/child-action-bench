@@ -119,10 +119,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--real", action="store_true")
+    parser.add_argument("--real-root", type=Path)
     parser.add_argument("--renders", type=Path)
     args = parser.parse_args()
     if args.real:
-        base = Path("/scratch/gpfs/BRENDEN")
+        if args.real_root is None:
+            parser.error("--real requires --real-root")
+        base = args.real_root
         groups = select_frames(
             base / "BabyViewAnnotations/HydrogenTouchSocial", base / "BabyViewImages/BV"
         )

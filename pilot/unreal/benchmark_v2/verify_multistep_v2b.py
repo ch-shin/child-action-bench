@@ -115,8 +115,10 @@ class Script:
         return self.second_action(audit)
 
 
-def run_episode(world, scenario, seed, mode="expert", replay=None, capture=None):
-    obs = world.reset(scenario, seed)
+def run_episode(
+    world, scenario, seed, mode="expert", replay=None, capture=None, **reset
+):
+    obs = world.reset(scenario, seed, **reset)
     if capture:
         capture(obs, world.sequence)
     script = Script(world, mode)
