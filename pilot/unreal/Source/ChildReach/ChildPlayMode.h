@@ -79,7 +79,7 @@ class AChildPlayMode : public AChildReachMode
     int32 PrimaryStageEnd = 0, AlternateStageEnd = 0;
     FString PrimaryRoom, OtherRoom;
     UPhysicsConstraintComponent *Joint(UPrimitiveComponent *Base, UPrimitiveComponent *Moving, FVector At,
-                                       bool Hinge);
+                                       bool Hinge, bool Slider = false);
     UFUNCTION()
     void PlayHit(UPrimitiveComponent *Body, AActor *Other, UPrimitiveComponent *Part, FVector Impulse,
                  const FHitResult &Hit);
@@ -106,6 +106,7 @@ class AChildPlayMode : public AChildReachMode
     FVector BodyOffset;
     FString Skill, Situation, Route, Pose, Asset;
     int32 Limit = 0, NearTicks = 0, Hold = 0, Hits = 0, FirstContact = -1;
+    bool CarriedOverGoal = false, SupportedByFixture = false;
     bool WrongTarget = false, HeldEver = false, Lifted = false, Arrived = false, Touched = false,
          WasIndex = false;
 };

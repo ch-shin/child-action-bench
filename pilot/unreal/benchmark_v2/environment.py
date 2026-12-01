@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 from ..benchmark.environment import ChildReach, VIEWS
 from .catalog import PROJECT, resolve
-from .scenery import furnish
+from .scenery import drawer_frame, furnish
 
 
 class ChildPlay(ChildReach):
@@ -40,6 +40,8 @@ class ChildPlay(ChildReach):
             raise ValueError("camera requires rendering")
         spec["views"] = VIEWS[camera]
         spec["pieces"] = furnish(spec)
+        if spec["skill"] == "pull_drawer":
+            spec["fixture"] = drawer_frame(spec)
         if match_rooms:
             if room not in ("plain", "playroom"):
                 raise ValueError("matched capture uses the plain and playroom settings")

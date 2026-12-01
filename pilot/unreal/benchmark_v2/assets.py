@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import trimesh as tm
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy.spatial import ConvexHull
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -45,6 +45,7 @@ CATEGORIES = (
     "chest",
     "snackbox",
     "case",
+    "drawer",
 )
 RESERVED = {"animal", "bin", "case"}
 COLORS = [(210, 93, 54), (64, 151, 148), (216, 169, 66), (104, 132, 178)]
@@ -182,6 +183,14 @@ def make(cat, i, source):
                 (folder / "model.obj").read_bytes()
             ).hexdigest(),
         )
+    elif cat == "drawer":
+        m.box((0, 0, 0.28), (8.8, 8.5, 0.56), c)
+        for side in (-1, 1):
+            m.box((0, side * 4.02, 1.9), (8.8, 0.46, 3.8), c)
+        m.box((4.17, 0, 1.9), (0.46, 7.58, 3.8), c)
+        m.box((-4.55, 0, 2.2), (0.65, 8.85, 4.4), c)
+        m.box((-5.49, 0, 2.6), (1.24, 1.0, 0.85), WOOD)
+        m.box((-6.25, 0, 2.6), (0.65, 2.75, 1.35), CREAM)
     elif cat == "cuboid":
         m.box((0, 0, 1.5), (3.3, 3, 3), CREAM)
     elif cat == "cylinder":
@@ -294,17 +303,58 @@ def make(cat, i, source):
     return m, lid, info
 
 
+def save_skill_fixtures():
+    stack = Model()
+    stack.box((0, 0, 1.3), (5.4, 5.4, 2.6), WOOD)
+    stack.save(ROOT / "stack_base.mesh")
+    peg = Model()
+    peg.tube((0, 0, 0), (0, 0, 1.15), 3.1, WOOD)
+    peg.tube((0, 0, 1.12), (0, 0, 5.9), 0.72, CREAM)
+    peg.save(ROOT / "ring_peg.mesh")
+
+
+def save_drawer_cues(model, key):
+    """Project the moving drawer mesh into a matched pair of catalog cues."""
+    with Image.open(ROOT / "cues/block_0_familiar.png") as reference:
+        size = reference.size
+    scale = min(size) * 0.065
+    right, up, eye = np.array(
+        [[0.48, 0.88, 0], [0.46, -0.25, 0.85], [-0.75, 0.41, 0.53]]
+    )
+    for finish in ("familiar", "neutral"):
+        image = Image.new("RGB", size, (242, 239, 231))
+        draw = ImageDraw.Draw(image)
+        triangles = []
+        for mesh, colors in model.parts:
+            for face, normal in zip(mesh.faces, mesh.face_normals):
+                if normal @ eye <= 0:
+                    continue
+                pos = mesh.vertices[face] - [0, 0, 1.5]
+                xy = scale * (pos @ np.stack([right, -up], axis=1)) + np.array(size) / 2
+                color = colors[face[0]] if finish == "familiar" else [132, 143, 152]
+                shade = 0.70 + 0.27 * max(0, normal @ [-0.48, -0.35, 0.8])
+                triangles.append(
+                    ((pos @ eye).mean(), xy, tuple(int(c * shade) for c in color))
+                )
+        for _, xy, color in sorted(triangles, key=lambda row: row[0]):
+            draw.polygon(list(map(tuple, xy)), fill=color)
+        image.save(ROOT / f"cues/{key}_{finish}.png")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scans", type=Path)
     args = parser.parse_args()
     ROOT.mkdir(exist_ok=True)
+    save_skill_fixtures()
     manifest = {}
     for cat in (*CATEGORIES, "cuboid", "cylinder"):
         for i in range(1 if cat in ("cuboid", "cylinder") else 4):
             key = f"{cat}_{i}"
             m, lid, info = make(cat, i, args.scans)
             info["bounds"] = m.save(ROOT / (key + ".mesh"))
+            if cat == "drawer":
+                save_drawer_cues(m, key)
             if lid:
                 info["lid_bounds"] = lid.save(ROOT / (key + "_lid.mesh"))
             info.update(

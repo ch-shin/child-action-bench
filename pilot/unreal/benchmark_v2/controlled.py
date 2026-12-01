@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from .capture import pair
-from .catalog import CORE, SKILLS
+from .catalog import CORE, CLASSIC_SKILLS
 from .environment import ChildPlay
 from .demonstrations import paired_episode, CONDITIONS
 
@@ -19,7 +19,7 @@ def main():
     report = []
     with ChildPlay() as world:
         for situ in CORE:
-            for skill in SKILLS:
+            for skill in CLASSIC_SKILLS:
                 name = f"{situ}/{skill}"
                 states, cmds, images = paired_episode(world, name, args.seed, "dev")
                 sheet = Image.new("RGB", (768 * 2, 316 * 2), "#f5f3ed")
