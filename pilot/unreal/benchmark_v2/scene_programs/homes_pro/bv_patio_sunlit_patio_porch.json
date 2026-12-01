@@ -1,0 +1,83 @@
+{
+  "schema": "scene_program_v1",
+  "id": "bv_patio_sunlit_patio_porch",
+  "title": "Sunlit Patio Porch",
+  "situation": "patio",
+  "order": 4,
+  "palette_style": "sunlit_patio_porch",
+  "coordinates": "Unreal centimetres, x forward, y right, z up",
+  "light_preset": "golden_afternoon",
+  "clutter_density": "lived_in",
+  "palette": {
+    "wall": [
+      0.58,
+      0.49,
+      0.35
+    ],
+    "wood": [
+      0.39,
+      0.23,
+      0.13
+    ],
+    "accent": [
+      0.42,
+      0.15,
+      0.06
+    ],
+    "secondary": [
+      0.19,
+      0.23,
+      0.19
+    ],
+    "trim": [
+      0.45,
+      0.38,
+      0.27
+    ],
+    "floor": [
+      0.22,
+      0.31,
+      0.12
+    ],
+    "oat": [
+      0.58,
+      0.51,
+      0.4
+    ],
+    "glass": [
+      0.43,
+      0.62,
+      0.79
+    ],
+    "lichen": [
+      0.17,
+      0.28,
+      0.11
+    ],
+    "leaf": [
+      0.048,
+      0.15,
+      0.043
+    ],
+    "earth": [
+      0.37,
+      0.12,
+      0.061
+    ],
+    "ink": [
+      0.021,
+      0.027,
+      0.033
+    ],
+    "gold": [
+      0.64,
+      0.42,
+      0.095
+    ],
+    "support": [
+      0.013,
+      0.017,
+      0.021
+    ]
+  }
+}

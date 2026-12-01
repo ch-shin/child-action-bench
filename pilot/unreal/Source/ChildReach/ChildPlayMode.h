@@ -6,6 +6,7 @@
 class UPhysicsConstraintComponent;
 class UPoseableMeshComponent;
 class UControlRig;
+class URectLightComponent;
 
 UCLASS()
 class AChildPlayMode : public AChildReachMode
@@ -74,6 +75,17 @@ class AChildPlayMode : public AChildReachMode
     UProceduralMeshComponent *Prop(const FString &Key, FVector Position, bool Dynamic, bool Collision,
                                    bool Neutral);
     bool Decorate(const TArray<TSharedPtr<FJsonValue>> &Pieces, bool Physical = true);
+    void ApplyLightPreset(const FString &Preset);
+    struct FStageLight
+    {
+        TWeakObjectPtr<URectLightComponent> Light;
+        FTransform Transform;
+        FLinearColor Color;
+        float Intensity, Width, Height;
+    };
+    TArray<FStageLight> StageLights;
+    FString PrimaryLight, AlternateLight, ActiveLight;
+    bool AuditMasks = false;
     void SelectStyle(bool Alternate, bool Neutral);
     UPROPERTY() TObjectPtr<UMaterialInterface> NeutralMaterial;
     int32 PrimaryStageEnd = 0, AlternateStageEnd = 0;

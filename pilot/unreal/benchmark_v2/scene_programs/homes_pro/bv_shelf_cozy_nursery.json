@@ -1,0 +1,83 @@
+{
+  "schema": "scene_program_v1",
+  "id": "bv_shelf_cozy_nursery",
+  "title": "Cozy Nursery",
+  "situation": "shelf",
+  "order": 5,
+  "palette_style": "cozy_nursery",
+  "coordinates": "Unreal centimetres, x forward, y right, z up",
+  "light_preset": "overcast_diffused",
+  "clutter_density": "cluttered",
+  "palette": {
+    "wall": [
+      0.45,
+      0.48,
+      0.44
+    ],
+    "wood": [
+      0.38,
+      0.27,
+      0.18
+    ],
+    "accent": [
+      0.46,
+      0.24,
+      0.23
+    ],
+    "secondary": [
+      0.25,
+      0.28,
+      0.39
+    ],
+    "trim": [
+      0.38,
+      0.34,
+      0.35
+    ],
+    "floor": [
+      0.31,
+      0.26,
+      0.34
+    ],
+    "oat": [
+      0.58,
+      0.51,
+      0.4
+    ],
+    "glass": [
+      0.43,
+      0.62,
+      0.79
+    ],
+    "lichen": [
+      0.17,
+      0.28,
+      0.11
+    ],
+    "leaf": [
+      0.048,
+      0.15,
+      0.043
+    ],
+    "earth": [
+      0.37,
+      0.12,
+      0.061
+    ],
+    "ink": [
+      0.021,
+      0.027,
+      0.033
+    ],
+    "gold": [
+      0.64,
+      0.42,
+      0.095
+    ],
+    "support": [
+      0.013,
+      0.017,
+      0.021
+    ]
+  }
+}

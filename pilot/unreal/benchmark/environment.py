@@ -23,6 +23,7 @@ class ChildReach:
     """The policy receives only images and hand state. Evaluators may inspect audit."""
 
     game_mode = "ChildReachMode"
+    observation_header_limit = 4096
 
     def __init__(
         self, *, render=True, engine=None, log=None, timeout=180, extra_flags=()
@@ -83,7 +84,7 @@ class ChildReach:
     def _exchange(self, command):
         try:
             self.sock.sendall((command + "\n").encode("ascii"))
-            line = self.reader.readline(4096)
+            line = self.reader.readline(self.observation_header_limit)
             if not line.endswith(b"\n"):
                 raise ConnectionError("Unreal closed the observation stream")
             status = json.loads(line)

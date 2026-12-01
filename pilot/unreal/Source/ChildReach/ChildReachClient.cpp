@@ -1,3 +1,4 @@
+#include "Misc/Base64.h"
 #include "ChildReachMode.h"
 #include "Components/BoxComponent.h"
 #include "Components/SceneCaptureComponent2D.h"
@@ -315,7 +316,7 @@ bool AChildReachMode::SendBytes(const void* Data, int32 Size)
     return true;
 }
 
-bool AChildReachMode::MeasureVisibility(USceneCaptureComponent2D* View, FString& Result, const TArray<TArray<UPrimitiveComponent*>>* Groups)
+bool AChildReachMode::MeasureVisibility(USceneCaptureComponent2D* View, FString& Result, const TArray<TArray<UPrimitiveComponent*>>* Groups, FString* Masks)
 {
     DepthView->SetWorldTransform(View->GetComponentTransform());
     DepthView->ClearShowOnlyComponents();
@@ -332,6 +333,7 @@ bool AChildReachMode::MeasureVisibility(USceneCaptureComponent2D* View, FString&
     if (!Read(Scene)) return false;
     DepthView->PrimitiveRenderMode=ESceneCapturePrimitiveRenderMode::PRM_UseShowOnlyList;
     Result=TEXT("[");
+    if (Masks) *Masks=TEXT("[");
     for (int32 Kind=0; Kind<(Groups ? Groups->Num() : (PushTask ? 2 : 1)); ++Kind)
     {
         DepthView->ClearShowOnlyComponents();
@@ -344,17 +346,30 @@ bool AChildReachMode::MeasureVisibility(USceneCaptureComponent2D* View, FString&
         else for (const auto& Edge : GoalEdges) DepthView->ShowOnlyComponent(Edge);
         if (!Read(Silhouette)) return false;
         int32 Projected=0,Visible=0;
+        TArray<uint8> Packed;
+        constexpr int32 MaskBytes=224*168/8;
+        if (Masks) Packed.SetNumZeroed(2*MaskBytes);
         for (int32 I=0; I<Scene.Num(); ++I)
         {
             const float Z=Silhouette[I].R.GetFloat();
             if (Z<=.1f || Z>=180.f || !FMath::IsFinite(Z)) continue;
             ++Projected;
-            if (FMath::Abs(Z-Scene[I].R.GetFloat())<=.12f) ++Visible;
+            const bool Seen=FMath::Abs(Z-Scene[I].R.GetFloat())<=.12f;
+            if (Seen) ++Visible;
+            if (Masks)
+            {
+                const uint8 Bit=1u<<(I%8);
+                Packed[I/8] |= Bit;
+                if (Seen) Packed[MaskBytes+I/8] |= Bit;
+            }
         }
         if (Kind) Result+=TEXT(",");
         Result+=FString::Printf(TEXT("[%d,%d]"),Projected,Visible);
+        if (Masks)
+            *Masks+=FString::Printf(TEXT("%s\"%s\""), Kind ? TEXT(",") : TEXT(""), *FBase64::Encode(Packed));
     }
     Result+=TEXT("]");
+    if (Masks) *Masks+=TEXT("]");
     return true;
 }
 

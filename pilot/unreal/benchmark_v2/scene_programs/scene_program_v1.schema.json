@@ -5,14 +5,17 @@
   "description": "Named visual-only pieces in Unreal centimetres. Benchmark support geometry comes from the active situation.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "id", "title", "situation", "order", "palette_style", "coordinates", "palette", "groups"],
+  "required": ["schema", "id", "title", "situation", "order", "palette_style", "coordinates", "palette"],
+  "anyOf": [{"required": ["groups"]}, {"required": ["clutter_density"]}],
   "properties": {
     "schema": {"const": "scene_program_v1"},
     "id": {"type": "string", "pattern": "^bv_[a-z0-9_]+$"},
     "title": {"type": "string", "minLength": 1},
-    "situation": {"enum": ["floor", "highchair", "book_nook", "patio", "table"]},
-    "order": {"type": "integer", "minimum": 1, "maximum": 4},
+    "situation": {"enum": ["floor", "highchair", "book_nook", "patio", "table", "shelf", "stroller"]},
+    "order": {"type": "integer", "minimum": 1, "maximum": 5},
     "palette_style": {"type": "string"},
+    "clutter_density": {"enum": ["tidy", "lived_in", "cluttered"]},
+    "light_preset": {"enum": ["morning_window", "midday_bright", "warm_lamp_evening", "overcast_diffused", "golden_afternoon"]},
     "coordinates": {"const": "Unreal centimetres, x forward, y right, z up"},
     "support_swatch": {"type": "string", "description": "Optional paint swatch for the existing mat collider."},
     "palette": {
@@ -47,7 +50,7 @@
         {"type": "string", "minLength": 1},
         {
           "type": "string",
-          "pattern": "^(cube|wood|linen|sofa|chair|sphere|cylinder|[a-z][a-z_]*_[0-9]+)$"
+          "pattern": "^(cube|wood|linen|sofa|chair|sphere|cylinder|tile|carpet|foam_mat|plaster|cabinet_wood|grass|[a-z][a-z_]*_[0-9]+)$"
         },
         {"$ref": "#/$defs/vector"},
         {"$ref": "#/$defs/size"},

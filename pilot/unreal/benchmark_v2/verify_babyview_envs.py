@@ -263,12 +263,12 @@ def showcase(gallery):
     return {"width": page.width, "height": page.height, "panels": 50}
 
 
-def tour_card(title, scenario, obs, tick, morph):
+def tour_card(title, scenario, obs, tick, morph, heading="BabyView Homes"):
     card = Image.new("RGB", (1920, 1080), PAPER)
     draw = ImageDraw.Draw(card)
     draw.text(
         (46, 31),
-        "BabyView Homes   /   "
+        heading + "   /   "
         + scenario.replace("_", " ").replace("/", " · ").title(),
         font=font(33),
         fill=MUTED,
@@ -288,8 +288,8 @@ def tour_card(title, scenario, obs, tick, morph):
     return np.asarray(card)
 
 
-def tour(clips, morphs):
-    path = OUTPUT / "babyview_envs_tour.mp4"
+def tour(clips, morphs, *, path=None, heading="BabyView Homes", repeats=4):
+    path = path or OUTPUT / "babyview_envs_tour.mp4"
     writer = imageio_ffmpeg.write_frames(
         str(path),
         (1920, 1080),
@@ -313,8 +313,8 @@ def tour(clips, morphs):
     try:
         for scenario, title, frames, morph in (*morphs, *clips):
             for index, (tick, obs) in enumerate(sorted(frames.items())):
-                frame = tour_card(title, scenario, obs, tick, morph)
-                repeat = 29 if morph else 10 if index == 0 else 4
+                frame = tour_card(title, scenario, obs, tick, morph, heading)
+                repeat = 29 if morph else 10 if index == 0 else repeats
                 for _ in range(repeat):
                     writer.send(frame)
                 frame_count += repeat
@@ -353,7 +353,7 @@ def tour(clips, morphs):
 
 def main():
     priors = json.loads((OUTPUT / "babyview_visual_priors.json").read_text())
-    options = home_options()
+    options = home_options(legacy=True)
     runtime = Path(os.environ["BABYVIEW_AUDIT_RUNTIME"])
     device = subprocess.check_output(
         ["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],

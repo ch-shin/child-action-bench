@@ -12,7 +12,6 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageCms
 
-ROOT = Path("/scratch/gpfs/BRENDEN/BabyViewImages")
 OUTPUT = Path(__file__).resolve().parents[1] / "results/babyview_envs_v2b"
 LUMA = np.array([0.2126, 0.7152, 0.0722])
 REGIONS = {"lower": slice(40, 64), "upper": slice(0, 24)}
@@ -112,7 +111,7 @@ def palette(rgb, seed, count=14):
     )
 
 
-def extract(root=ROOT, seed=12012, *, snapshot_limit=None):
+def extract(root, seed=12012, *, snapshot_limit=None):
     groups = list(sample_paths(root, seed, snapshot_limit))
     with ThreadPoolExecutor(max_workers=12) as workers:
         records = list(workers.map(read_frame, (p for group in groups for p in group)))
@@ -154,6 +153,7 @@ def extract(root=ROOT, seed=12012, *, snapshot_limit=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--root", type=Path, default=os.environ.get("BABYVIEW_ROOT"))
     parser.add_argument(
         "--quick",
         action="store_true",
@@ -164,9 +164,11 @@ def main():
         parser.error(
             "--quick requires --output to preserve the released full-scan priors"
         )
+    if args.root is None:
+        parser.error("set BABYVIEW_ROOT or pass --root")
     output = args.output or OUTPUT / "babyview_visual_priors.json"
     try:
-        result = extract(snapshot_limit=4096 if args.quick else None)
+        result = extract(args.root, snapshot_limit=4096 if args.quick else None)
     except OSError:
         raise SystemExit("Unable to read the BabyView collections") from None
     output.parent.mkdir(parents=True, exist_ok=True)

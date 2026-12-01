@@ -14,6 +14,8 @@ class ChildPlay(ChildReach):
     def __init__(self, **kwargs):
         self._warm_rgb = False
         flags = kwargs.pop("extra_flags", ())
+        if "-PlayAuditMasks" in flags:
+            self.observation_header_limit = 96_000
         super().__init__(
             extra_flags=("-BenchEV=-0.7", "-BenchGain=0.57", *flags), **kwargs
         )

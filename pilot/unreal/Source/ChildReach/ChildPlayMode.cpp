@@ -3,6 +3,8 @@
 #include "Components/SphereComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/SceneCaptureComponent2D.h"
+#include "Components/RectLightComponent.h"
+#include "Engine/RectLight.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #if WITH_EDITOR
@@ -66,6 +68,17 @@ void AChildPlayMode::StartPlay()
             It->SetActorEnableCollision(false);
         }
     }
+    AuditMasks = FParse::Param(FCommandLine::Get(), TEXT("PlayAuditMasks"));
+    for (TActorIterator<ARectLight> It(GetWorld()); It; ++It)
+    {
+        auto *Light = CastChecked<URectLightComponent>(It->GetLightComponent());
+        StageLights.Add({Light, Light->GetComponentTransform(), Light->GetLightColor(),
+                         Light->Intensity, Light->SourceWidth, Light->SourceHeight});
+    }
+    StageLights.Sort([](const FStageLight &A, const FStageLight &B)
+    {
+        return A.Transform.GetLocation().X > B.Transform.GetLocation().X;
+    });
     TArray<UStaticMeshComponent *> Props;
     Fixture->GetComponents(Props);
     for (auto *P : Props)
@@ -301,9 +314,70 @@ UPhysicsConstraintComponent *AChildPlayMode::Joint(UPrimitiveComponent *Parent, 
     return J;
 }
 
+namespace
+{
+struct FHomeLight
+{
+    FString Name;
+    FVector KeyPosition;
+    FColor KeyColor;
+    float KeyGain, FillGain, KeySize;
+};
+const FHomeLight HomeLights[] = {
+    {TEXT("morning_window"), {94, -92, 110}, {255, 239, 221}, 1.13f, .93f, 96},
+    {TEXT("midday_bright"), {60, -65, 158}, {255, 249, 239}, 1.26f, 1.12f, 104},
+    {TEXT("warm_lamp_evening"), {36, -75, 93}, {255, 211, 170}, .94f, .83f, 114},
+    {TEXT("overcast_diffused"), {62, -69, 139}, {239, 246, 255}, .97f, 1.16f, 166},
+    {TEXT("golden_afternoon"), {100, -80, 83}, {255, 221, 185}, 1.10f, .90f, 91},
+};
+const FHomeLight *FindHomeLight(const FString &Name)
+{
+    for (const auto &Profile : HomeLights)
+        if (Profile.Name == Name)
+            return &Profile;
+    return nullptr;
+}
+}
+
+void AChildPlayMode::ApplyLightPreset(const FString &Preset)
+{
+    if (Preset == ActiveLight)
+        return;
+    ActiveLight = Preset;
+    const auto *Profile = FindHomeLight(Preset);
+    for (int32 I = 0; I < StageLights.Num(); ++I)
+    {
+        const auto &Saved = StageLights[I];
+        auto *Light = Saved.Light.Get();
+        if (!Light)
+            continue;
+        const bool Key = Profile && I == 0;
+        if (Key)
+        {
+            const auto &Position = Profile->KeyPosition;
+            Light->SetWorldLocationAndRotation(Position, (FVector(25, 0, 0) - Position).Rotation());
+        }
+        else
+            Light->SetWorldTransform(Saved.Transform);
+        Light->SetIntensity(Saved.Intensity * (Profile ? (Key ? Profile->KeyGain : Profile->FillGain) : 1.f));
+        Light->SetSourceWidth(Key ? Profile->KeySize : Saved.Width);
+        Light->SetSourceHeight(Key ? Profile->KeySize : Saved.Height);
+        Light->SetLightColor(Key ? FLinearColor(Profile->KeyColor) : Saved.Color);
+    }
+}
+
 bool AChildPlayMode::ResetPlay(const TSharedPtr<FJsonObject> &S)
 {
+    auto ReadPreset = [&S](const TCHAR *Field, FString &Preset)
+    {
+        Preset.Empty();
+        return !S->HasField(Field) || (S->TryGetStringField(Field, Preset) && FindHomeLight(Preset));
+    };
+    if (!ReadPreset(TEXT("light_preset"), PrimaryLight) ||
+        !ReadPreset(TEXT("other_light_preset"), AlternateLight))
+        return false;
     ClearScene();
+    ApplyLightPreset(PrimaryLight);
     Situation = S->GetStringField(TEXT("situation"));
     Pose = S->GetStringField(TEXT("pose"));
     Skill = S->GetStringField(TEXT("skill"));
@@ -735,11 +809,18 @@ bool AChildPlayMode::SendPlay()
                 FString Counts;
                 auto *View = Mask == 1 ? Camera.Get() : FixedCamera.Get();
                 DepthView->FOVAngle = View->FOVAngle;
-                if (!MeasureVisibility(View, Counts, &Groups))
+                FString Masks;
+                if (!MeasureVisibility(View, Counts, &Groups, AuditMasks ? &Masks : nullptr))
                     return false;
                 H.LeftChopInline(2);
                 H += FString::Printf(TEXT(",\"%s_pixels\":%s}\n"), Mask == 1 ? TEXT("head") : TEXT("fixed"),
                                      *Counts);
+                if (AuditMasks)
+                {
+                    H.LeftChopInline(2);
+                    H += FString::Printf(TEXT(",\"%s_masks\":%s}\n"),
+                                         Mask == 1 ? TEXT("head") : TEXT("fixed"), *Masks);
+                }
             }
     }
     FTCHARToUTF8 Bytes(*H);
@@ -748,6 +829,7 @@ bool AChildPlayMode::SendPlay()
 
 void AChildPlayMode::SelectStyle(bool Alternate, bool Neutral)
 {
+    ApplyLightPreset(Alternate ? AlternateLight : PrimaryLight);
     for (int I = 0; I < AlternateStageEnd; ++I)
         Scene[I]->SetActorHiddenInGame((I < PrimaryStageEnd) == Alternate);
     UMaterialInterface *Material = Neutral ? NeutralMaterial.Get() : ColorsMaterial.Get();

@@ -11,17 +11,28 @@ from PIL import Image
 
 from ..benchmark.environment import VIEWS
 from .catalog import ASSETS, PROJECT, resolve
-from .scenery import furnish
+from .scenery import CLUTTER, HOME_SURFACES, furnish, home_groups
 
 PROGRAMS = Path(__file__).with_name("scene_programs")
-PRIMITIVES = {"cube", "wood", "linen", "sphere", "cylinder", "sofa", "chair"}
+SURFACES = {"tile", "carpet", "foam_mat", "plaster", "cabinet_wood", "grass"}
+PRIMITIVES = {"cube", "wood", "linen", "sphere", "cylinder", "sofa", "chair"} | SURFACES
+LIGHT_PRESETS = (
+    "morning_window",
+    "midday_bright",
+    "warm_lamp_evening",
+    "overcast_diffused",
+    "golden_afternoon",
+)
+PRO_PROGRAMS = PROGRAMS / "homes_pro"
 
 
 @lru_cache
 def load_program(env_id):
     if not env_id.startswith("bv_") or not env_id.replace("_", "").isalnum():
         raise ValueError("Invalid BabyView home ID")
-    path = PROGRAMS / f"{env_id}.json"
+    path = PRO_PROGRAMS / f"{env_id}.json"
+    if not path.is_file():
+        path = PROGRAMS / f"{env_id}.json"
     if not path.is_file():
         raise ValueError(f"Unknown BabyView home {env_id}")
     program = json.loads(path.read_text())
@@ -31,9 +42,10 @@ def load_program(env_id):
 
 
 @lru_cache
-def home_options():
+def home_options(*, legacy=False):
+    directory = PROGRAMS if legacy else PRO_PROGRAMS
     options = {}
-    for path in sorted(PROGRAMS.glob("bv_*.json")):
+    for path in sorted(directory.glob("bv_*.json")):
         program = load_program(path.stem)
         options.setdefault(program["situation"], []).append(
             {"id": path.stem, "title": program["title"], "order": program["order"]}
@@ -44,9 +56,17 @@ def home_options():
     }
 
 
-def visual_pieces(program):
+def visual_pieces(program, clutter_density=None):
     palette = program["palette"]
-    for group, parts in program["groups"].items():
+    groups = program.get("groups", {})
+    if program.get("clutter_density") is not None:
+        density = (
+            program["clutter_density"] if clutter_density is None else clutter_density
+        )
+        if density not in CLUTTER:
+            raise ValueError("Unknown clutter density")
+        groups = {**home_groups(program, density), **groups}
+    for group, parts in groups.items():
         for name, shape, xyz, size, swatch, *orientation in parts:
             if shape not in PRIMITIVES and shape not in ASSETS:
                 raise ValueError(f"Unknown mesh {shape} in {group}/{name}")
@@ -91,7 +111,7 @@ def visual_pieces(program):
             yield group, name, [shape, *xyz, *size, *color, 0, *angles]
 
 
-def compile_scene(program, spec):
+def compile_scene(program, spec, clutter_density=None):
     """Keep the frozen support and its order, and substitute the backdrop."""
     if spec["situation"] != program["situation"]:
         raise ValueError("Home does not match the active situation")
@@ -109,7 +129,29 @@ def compile_scene(program, spec):
         if len(color) != 3 or not all(0 <= channel <= 1 for channel in color):
             raise ValueError("Invalid support swatch")
         retained[1][7:10] = color
-    return retained + [piece for _, _, piece in visual_pieces(program)]
+    if program.get("clutter_density") is not None:
+        floor, mat = HOME_SURFACES[program["palette_style"]]
+        retained[0][0] = floor
+        retained[0][7:10] = program["palette"]["floor"]
+        situation = spec["situation"]
+        if situation == "shelf":
+            # The legacy shelf surround crosses the fixed camera ray. Keep the
+            # work shelf and legs, and use the room's bookcase for upper shelves.
+            retained = retained[:-3]
+        for piece in retained[1:]:
+            if not piece[10]:
+                continue
+            piece[0] = (
+                mat
+                if situation in {"floor", "patio"}
+                else (
+                    "cabinet_wood"
+                    if situation in {"table", "shelf", "book_nook"}
+                    else "cube"
+                )
+            )
+            piece[7:10] = program["palette"]["support"]
+    return retained + [piece for _, _, piece in visual_pieces(program, clutter_density)]
 
 
 def reset_babyview_env(
@@ -127,6 +169,8 @@ def reset_babyview_env(
     slot=None,
     swap_cue=False,
     primary_room=None,
+    clutter_density=None,
+    light_preset=None,
 ):
     """Reset using a home and optionally one native, same-tick alternate stage."""
     if camera not in VIEWS or (not world.render and camera != "none"):
@@ -143,11 +187,22 @@ def reset_babyview_env(
     def pieces(room):
         if room in ("plain", "playroom"):
             return furnish(dict(spec, room=room))
-        return compile_scene(load_program(room), spec)
+        return compile_scene(load_program(room), spec, clutter_density)
 
     spec.update(room=stages[0], pieces=pieces(stages[0]), views=VIEWS[camera])
     if stages[1]:
         spec.update(other_room=stages[1], other_pieces=pieces(stages[1]))
+    if light_preset is not None and light_preset not in LIGHT_PRESETS:
+        raise ValueError("Unknown light preset")
+    for room, field in zip(stages, ("light_preset", "other_light_preset")):
+        if room and room.startswith("bv_"):
+            preset = (
+                light_preset
+                if room == env_id and light_preset
+                else load_program(room).get("light_preset")
+            )
+            if preset:
+                spec[field] = preset
     command = json.dumps(spec, separators=(",", ":"), allow_nan=False)
     if len(command) > 64000:
         raise ValueError("Scene program exceeds the native command limit")
@@ -165,7 +220,7 @@ def reset_babyview_env(
     return obs
 
 
-BLENDER_TEMPLATE = r"""
+BLENDER_IMPORTS = """\
 import math
 from pathlib import Path
 import struct
@@ -173,6 +228,10 @@ import struct
 import bpy
 from mathutils import Matrix
 
+"""
+
+
+BLENDER_TEMPLATE = r"""
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.object.delete(use_global=False)
 assets = next(
@@ -192,7 +251,7 @@ def material(name, rgb):
     shader = nodes.get("Principled BSDF")
     shader.inputs["Base Color"].default_value = (*rgb, 1)
     shader.inputs["Roughness"].default_value = 0.82
-    if name.startswith(("wood", "linen")) and len(nodes) == 2:
+    if name.split()[0] in ("wood", "linen", "tile", "carpet", "foam_mat", "plaster", "cabinet_wood", "grass") and len(nodes) == 2:
         texture = nodes.new("ShaderNodeTexNoise")
         texture.inputs["Scale"].default_value = 45 if name.startswith("linen") else 7
         bump = nodes.new("ShaderNodeBump")
@@ -261,7 +320,7 @@ for group, name, piece in PIECES:
     shape, x, y, z, sx, sy, sz, r, g, b, collide, yaw, pitch, roll = piece
     dimensions = (sx / 100, sy / 100, sz / 100)
     mat = material(f"{shape} {r:.3f} {g:.3f} {b:.3f}", (r, g, b))
-    if shape in ("cube", "wood", "linen"):
+    if shape in ("cube", "wood", "linen", "tile", "carpet", "foam_mat", "plaster", "cabinet_wood", "grass"):
         obj = box((0, 0, 0), dimensions)
     elif shape in ("sofa", "chair"):
         obj = upholstered(shape, sx / 100, mat)
@@ -308,7 +367,8 @@ def export_blender_py(program, out_path):
         ("Benchmark support", f"Support {i + 1}", piece)
         for i, piece in enumerate(retained)
     ] + visual
-    source = f'"""Blender preview for {program["title"]}."""\n\nPIECES = [\n'
+    source = f'"""Blender preview for {program["title"]}."""\n\n'
+    source += BLENDER_IMPORTS + "PIECES = [\n"
     source += "".join(f"    {piece!r},\n" for piece in pieces)
     source += "]\n" + BLENDER_TEMPLATE
     out_path = Path(out_path)
@@ -324,7 +384,7 @@ def main():
     for homes in home_options().values():
         for home in homes:
             export_blender_py(
-                load_program(home["id"]), PROGRAMS / "blender" / f"{home['id']}.py"
+                load_program(home["id"]), PRO_PROGRAMS / "blender" / f"{home['id']}.py"
             )
 
 
