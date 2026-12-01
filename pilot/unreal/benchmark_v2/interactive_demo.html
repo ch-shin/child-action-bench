@@ -9,12 +9,15 @@
 *{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink)}button,select,input{font:inherit;color:inherit}button,select,input[type=number]{border:1px solid var(--line);border-radius:8px;background:var(--raised);padding:.55rem .8rem}button{cursor:pointer}button:hover:not(:disabled){border-color:var(--accent)}button:disabled{cursor:default;opacity:.45}button[aria-pressed=true],button[aria-selected=true]{color:var(--accent);border-color:var(--accent);background:#1a332f}button.primary{background:var(--accent);color:#102720;border-color:var(--accent);font-weight:700}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}input[type=range]{accent-color:var(--accent);min-width:0}
 header{border-bottom:1px solid var(--line);background:#131922}.shell{max-width:1540px;margin:auto;padding:0 clamp(1rem,3vw,3rem)}.brand{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:1.3rem;padding-bottom:1.1rem}.brand strong{font-size:1.35rem;letter-spacing:-.045em}.brand strong span{color:var(--accent)}.mono,.badge,output,figcaption{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.badge{display:inline-block;border:1px solid #365356;border-radius:99px;padding:.3rem .65rem;font-size:.77rem;background:#172e30;color:var(--accent)}.badge.replay{border-color:#3d4d6b;background:#1b2942;color:var(--blue)}nav,.row,.pills{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}nav button{border-radius:8px 8px 0 0;border-bottom:0;padding:.65rem .9rem}main{padding-top:1.4rem!important;padding-bottom:3rem!important}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(1.55rem,3vw,2.4rem);letter-spacing:-.045em}h2{font-size:1.15rem;letter-spacing:-.02em}h3{font-size:.98rem}p,.muted,figcaption,label{color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.1rem}.pills button{font-size:.83rem;border-radius:99px}.presets{margin-bottom:1rem}.arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,330px);gap:1rem;align-items:start}.panel{border:1px solid var(--line);border-radius:13px;background:var(--panel);overflow:hidden}.pad{padding:1rem}.stack{display:grid;gap:1rem}.camera-grid,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.camera{position:relative;aspect-ratio:4/3;background:#0c1017;overflow:hidden}.camera canvas,.camera img,.cell img{display:block;width:100%;height:100%;object-fit:contain}.camera canvas{position:absolute;inset:0}.camera figcaption{position:absolute;z-index:1;left:.6rem;top:.65rem}.camera figcaption,.cell figcaption{background:#10141be8;padding:.25rem .5rem;border-radius:5px;color:var(--ink);font-size:.73rem}.telemetry{margin-top:.8rem;display:grid;grid-template-columns:minmax(110px,155px) 1fr;gap:1rem}.cue{height:116px;max-width:100%;object-fit:contain;display:block;margin:.5rem 0;background:#0c1017;border-radius:6px}.meter{display:grid;grid-template-columns:2.3rem 1fr 3.1rem;gap:.4rem;align-items:center;font-size:.75rem}.track{height:6px;border-radius:10px;background:#303a49;position:relative}.track::before{content:"";position:absolute;left:50%;width:1px;height:100%;background:#94a0ad}.track i{position:absolute;height:100%;background:var(--accent);border-radius:10px}.controls label{display:grid;gap:.24rem;font-size:.8rem}.controls select,.controls input{width:100%}.controls .row button{flex:1}.controls .pills button{flex:1;padding:.32rem .4rem}.keypad button{min-width:2.25rem;padding:.35rem}.status{font-size:.83rem}.error{color:#ffabac}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}.cell img{aspect-ratio:4/3;background:#0c1017}.cell figcaption{border-radius:0}.timeline input{flex:1}.timeline output{min-width:12rem;text-align:right}.media-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem}video,.figure-image{display:block;width:100%;background:#0c1017}.figure-image{aspect-ratio:16/10;object-fit:contain}.figure-button{display:block;width:100%;padding:0;margin-top:.8rem;overflow:hidden}.table-wrap{overflow:auto;max-height:480px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;white-space:nowrap;border-bottom:1px solid var(--line);padding:.54rem .7rem}th{position:sticky;top:0;background:var(--raised);color:var(--muted)}dialog{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--ink);width:95vw;max-width:1700px}dialog::backdrop{background:#000c}dialog img{display:block;width:100%;max-height:86vh;object-fit:contain}dialog button{float:right}[hidden]{display:none!important}
 @media(max-width:1050px){.arena{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.media-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:1fr}.brand{align-items:flex-start}.badge{font-size:.68rem}.telemetry{grid-template-columns:100px 1fr}.camera-grid{gap:.4rem}.camera figcaption{left:.25rem;top:.25rem;font-size:.62rem}}
+
+#showcase{padding:1.6rem 0 2rem}.suite-hero{font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.1;margin:0}.suite-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.suite-card{display:grid;align-content:start;gap:.75rem}.suite-card h2,.suite-card p{margin:0}.suite-card select{max-width:100%}.suite-card label{display:grid;gap:.2rem}.suite-preview{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#0c1017;border-radius:6px}.suite-qa-frame{width:100%;aspect-ratio:4/3;background-size:200% 500%;border-radius:6px}.suite-card video{border-radius:6px}.suite-clip{max-height:270px}.suite-links a{color:var(--blue)}@media(max-width:760px){.suite-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
   <div class="shell brand"><strong>ChildPlay <span>Studio</span></strong><span class="badge replay" id="connection">Connecting</span></div>
   <nav class="shell" aria-label="Studio views" role="tablist">
+    <button role="tab" aria-selected="false" aria-controls="showcase">v2b Showcase</button>
     <button role="tab" aria-selected="false" aria-controls="arena">Live Simulator &amp; Policy Arena</button>
     <button role="tab" aria-selected="false" aria-controls="scrubber">Same-Tick 8-Cell Scrubber</button>
     <button role="tab" aria-selected="false" aria-controls="results">Videos &amp; Benchmark Results</button>
@@ -22,6 +25,60 @@ header{border-bottom:1px solid var(--line);background:#131922}.shell{max-width:1
 </header>
 <main class="shell">
   <p id="startup" class="error" role="alert"></p>
+  <section id="showcase" role="tabpanel" hidden>
+    <div class="section-head"><div>
+      <h1 class="suite-hero">ChildPlay v2b Showcase &amp; Suite Browser</h1>
+      <p id="suite-counts" class="muted"></p>
+    </div></div>
+    <div class="suite-grid">
+      <article class="panel pad suite-card">
+        <h2>ChildPlay-Write</h2>
+        <div class="row"><label>Category<select id="suite-group"></select></label>
+        <label>Scenario<select id="suite-scenario"></select></label></div>
+        <video id="suite-video" class="suite-clip" controls playsinline preload="metadata"></video>
+        <img id="suite-image" class="suite-preview suite-clip" alt="Scenario group key moments" hidden>
+        <p id="suite-write-caption" class="muted"></p>
+        <button id="suite-live-write" hidden>Reset selected scenario in Unreal</button>
+      </article>
+      <article class="panel pad suite-card">
+        <h2>BabyView Homes Pro</h2>
+        <label>Home<select id="suite-home"></select></label>
+        <div class="row"><label>Lighting<select id="suite-light"></select></label>
+        <label>Clutter<select id="suite-clutter"></select></label></div>
+        <div class="camera-grid">
+          <img id="suite-home-head" class="suite-preview" alt="Home child camera">
+          <img id="suite-home-fixed" class="suite-preview" alt="Home fixed camera">
+        </div>
+        <p id="suite-home-caption" class="muted"></p>
+        <div class="row suite-links"><a href="/media/v2b/homes.webm">Homes Pro tour</a>
+        <button id="suite-live-home" hidden>Reset selected home in Unreal</button></div>
+      </article>
+      <article class="panel pad suite-card">
+        <h2>Hybrid Geometry Buffers</h2>
+        <div class="row"><label>Buffer<select id="suite-channel"></select></label>
+        <label>View<select id="suite-view"><option value="head">Head</option><option value="fixed">Fixed</option></select></label></div>
+        <img id="suite-buffer" class="suite-preview" alt="Aligned synthetic geometry buffer">
+        <label>Frame<input id="suite-frame" type="range" min="0" max="11" value="0"></label>
+        <div class="suite-links"><a href="/api/v2b/graph">Sample 3D scene graph JSON</a></div>
+      </article>
+      <article class="panel pad suite-card">
+        <h2>ChildPlay-Read</h2>
+        <label>Development example<select id="suite-qa"></select></label>
+        <div id="suite-qa-images" class="camera-grid"></div>
+        <p id="suite-question"></p>
+        <div class="row" id="suite-answers"></div>
+        <output id="suite-feedback" aria-live="polite"></output>
+      </article>
+    </div>
+    <article class="panel pad suite-card" id="suite-live" hidden>
+      <h2>Live v2b rollout</h2>
+      <div class="camera-grid"><img id="suite-live-head" class="suite-preview" alt="Live child camera">
+      <img id="suite-live-fixed" class="suite-preview" alt="Live fixed camera"></div>
+      <button id="suite-live-step">Step scripted expert</button>
+      <output id="suite-live-status" aria-live="polite"></output>
+    </article>
+    <p id="suite-error" class="error" role="alert"></p>
+  </section>
   <section id="arena" role="tabpanel" hidden>
     <div class="section-head"><div><h1>Policy Arena</h1><p id="arena-description">Unreal 5.8.3 · Chaos rollouts</p></div>
       <label>Attention <select id="overlay"><option value="off">Off</option><option value="raw">Raw ViT Similarity</option><option value="learned">Learned Similarity</option></select></label></div>
@@ -121,8 +178,8 @@ function tab(id) {
     $(name).hidden = !selected;
   }
   if (id !== "arena") pause();
-  if (id === "scrubber" && !$("scrub-info").textContent) updateScrub();
-  if (id === "results" && !$("video").getAttribute("src")) chooseVideo();
+  if (id === "scrubber" && meta.scenarios.length && !$("scrub-info").textContent) updateScrub();
+  if (id === "results" && meta.videos.length && !$("video").getAttribute("src")) chooseVideo();
 }
 for (const element of tabs) element.onclick = () => tab(element.getAttribute("aria-controls"));
 const dof = ["X","Y","Z","Roll","Pitch","Yaw","Grip"];
@@ -334,7 +391,8 @@ async function updateScrub() {
 const scrubPanels = [];
 $("frame").oninput = updateScrub;
 $("scrub-scenario").onchange = () => {
-  $("frame").max = meta.demos[$("scrub-scenario").value] - 1;
+  $("frame").max = (meta.demos[$("scrub-scenario").value] || 1) - 1;
+  if (!meta.scenarios.length) $("scrub-info").textContent = "Install the frozen v2a demo archives to use the scrubber.";
   $("frame").value = 0;
   updateScrub();
 };
@@ -449,6 +507,112 @@ function showTable() {
 $("study").onchange = filterStudy;
 $("group").onchange = filterGroup;
 $("model-filter").onchange = $("context-filter").onchange = showTable;
+async function initSuite() {
+  const suite = await json("/api/v2b/meta");
+  const count = Object.values(suite.groups).flat().length;
+  $("suite-counts").textContent = `${count} scenarios · ${suite.homes.length} PBR homes · ${suite.lights.length} lighting presets`;
+  const error = message => { $("suite-error").textContent = message; };
+  const handle = fn => async () => {
+    error("");
+    try { await fn(); } catch (exc) { error(exc.message); }
+  };
+  options("suite-group", Object.keys(suite.groups), x => x);
+  function showScenario() {
+    const group = $("suite-group").value, file = suite.group_media[group];
+    const isVideo = file.endsWith(".webm");
+    $("suite-video").pause();
+    $("suite-video").hidden = !isVideo;
+    $("suite-image").hidden = isVideo;
+    const media = $(isVideo ? "suite-video" : "suite-image");
+    const url = "/media/v2b/" + file;
+    if (media.getAttribute("src") !== url) media.src = url;
+    $("suite-write-caption").textContent = scenarioTitle($("suite-scenario").value) +
+      " · Prerendered group showcase";
+  }
+  $("suite-scenario").onchange = showScenario;
+  $("suite-group").onchange = () => {
+    options("suite-scenario", suite.groups[$("suite-group").value], scenarioTitle);
+    showScenario();
+  };
+  $("suite-group").onchange();
+  const homes = new Map(suite.homes.map(home => [home.id, home]));
+  const pick = () => homes.get($("suite-home").value);
+  options("suite-home", [...homes.keys()], id => title(homes.get(id).situation) + " · " + homes.get(id).title);
+  options("suite-light", suite.lights);
+  options("suite-clutter", suite.clutter);
+  let homeRevision = 0;
+  const previewHome = handle(async () => {
+    const home = pick(), revision = ++homeRevision;
+    const light = $("suite-light").value, clutter = $("suite-clutter").value;
+    const archived = suite.homes.find(item => item.situation === home.situation && item.light === light);
+    const label = "Archived capture · " + title(archived.light) + " · " + title(archived.clutter);
+    $("suite-home-caption").textContent = label +
+      (archived.id === home.id ? "" : " · " + archived.title + " lighting example") +
+      (archived.id === home.id && archived.clutter === clutter ? "" : " · Exact combination applies to live resets.");
+    const results = await Promise.all(["head","fixed"].map(async view =>
+      [view, await json("/api/v2b/home?" + new URLSearchParams({id:archived.id, view}))]));
+    if (revision === homeRevision) for (const [view, data] of results) $("suite-home-" + view).src = data.image;
+  });
+  $("suite-home").onchange = () => {
+    $("suite-light").value = pick().light;
+    $("suite-clutter").value = pick().clutter;
+    return previewHome();
+  };
+  $("suite-light").onchange = $("suite-clutter").onchange = previewHome;
+  const channels = {rgb:"RGB", depth_cm:"Metric Depth", instance:"Instance Segmentation", normals_camera:"Surface Normals"};
+  options("suite-channel", suite.channels, name => channels[name]);
+  let bufferRevision = 0;
+  const buffer = handle(async () => {
+    const revision = ++bufferRevision;
+    const channel = $("suite-channel").value, view = $("suite-view").value, frame = $("suite-frame").value;
+    const result = await json("/api/v2b/buffer?" + new URLSearchParams({channel,view,frame}));
+    if (revision === bufferRevision) $("suite-buffer").src = result.image;
+  });
+  $("suite-channel").onchange = $("suite-view").onchange = $("suite-frame").oninput = buffer;
+  const questions = new Map(suite.qa.map(row => [row.id,row]));
+  options("suite-qa", [...questions.keys()], id => questions.get(id).family + " · " + title(questions.get(id).camera));
+  $("suite-qa").onchange = () => {
+    const row = questions.get($("suite-qa").value);
+    $("suite-question").textContent = row.question;
+    $("suite-feedback").textContent = "";
+    $("suite-qa-images").replaceChildren(...Array.from({length:row.frames}, (_, index) => {
+      const frame = document.createElement("div");
+      frame.className = "suite-qa-frame";
+      frame.setAttribute("role", "img");
+      frame.setAttribute("aria-label", title(row.camera) + " camera frame " + (index + 1));
+      frame.style.backgroundImage = 'url("/media/v2b/qa-previews.png")';
+      frame.style.backgroundPosition = (index * 100) + "% " + (row.preview * 25) + "%";
+      return frame;
+    }));
+    $("suite-answers").replaceChildren(...row.options.map(answer => button(answer, handle(async () => {
+      const result = await json("/api/v2b/answer", {id:row.id, answer});
+      if ($("suite-qa").value === row.id) $("suite-feedback").textContent = result.correct ? "Correct · 1/1" : "Try again · 0/1";
+    }))));
+  };
+  $("suite-qa").onchange();
+  if (live) {
+    for (const id of ["suite-live-write", "suite-live-home"]) $(id).hidden = false;
+    let busySuite = false;
+    const action = (endpoint, payload) => handle(async () => {
+      if (busySuite) return;
+      busySuite = true;
+      try {
+        const result = await json("/api/v2b/" + endpoint, payload());
+        $("suite-live").hidden = false;
+        $("suite-live-step").disabled = result.ended;
+        $("suite-live-status").textContent = [`Tick ${result.tick}`, result.instruction,
+          result.success ? "Success" : result.ended ? "Ended" : "Running"].filter(Boolean).join(" · ");
+        for (const view of ["head", "fixed"]) $("suite-live-" + view).src = result.images[view];
+      } finally { busySuite = false; }
+    });
+    $("suite-live-write").onclick = action("reset", () => ({pillar:"write", id:$("suite-scenario").value}));
+    $("suite-live-home").onclick = action("reset", () => ({pillar:"homes",
+      id:[pick().id,$("suite-light").value,$("suite-clutter").value].join("/")}));
+    $("suite-live-step").onclick = action("step", () => ({}));
+  }
+  await Promise.all([$("suite-home").onchange(), buffer()]);
+}
+
 async function init() {
   meta = await json("/api/meta");
   live = meta.mode === "live";
@@ -462,7 +626,8 @@ async function init() {
   $("scenario").value = $("scrub-scenario").value = "floor/reach";
   options("split", meta.splits);
   options("policy-seed", unique(meta.checkpoints.map(row => String(row[7]))).sort(), key => key);
-  $("frame").max = meta.demos[$("scrub-scenario").value] - 1;
+  $("frame").max = (meta.demos[$("scrub-scenario").value] || 1) - 1;
+  if (!meta.scenarios.length) $("scrub-info").textContent = "Install the frozen v2a demo archives to use the scrubber.";
   for (const value of meta.budgets) $("budget").append(button(value, () => { budget = value; changed(); }));
   for (const item of meta.presets) {
     const pill = button(item.title, () => {
@@ -509,13 +674,18 @@ async function init() {
   $("home-media-status").hidden = meta.home_media.length > 0;
   const videoNames = Object.fromEntries(meta.videos.map(item => [item.file,item.title]));
   options("video-select", Object.keys(videoNames), name => videoNames[name]);
+  if (!meta.videos.length) {
+    $("video-select").disabled = true;
+    if (meta.video_preview) $("video").poster = "/media/videos/demo_videos_preview.png";
+  }
   const figures = meta.figures.map((file,i) => button("Fig. " + (i + 1), event => chooseFigure(file,event.currentTarget)));
   $("figures").append(...figures);
   if (figures[0]) chooseFigure(meta.figures[0],figures[0]);
   collectMetrics();
   filterStudy();
   refresh();
-  tab(live ? "arena" : "scrubber");
+  tab(live ? "arena" : "showcase");
+  await initSuite();
 }
 init().catch(error => { $("startup").textContent = error.message; });
 </script>

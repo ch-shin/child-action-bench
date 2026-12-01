@@ -23,6 +23,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
     __package__ = "pilot.unreal.benchmark_v2"
 
+from . import studio_v2b
 from .babyview_envs import home_options
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -147,6 +148,8 @@ def checkpoints():
 
 @lru_cache(maxsize=1)
 def examples():
+    if not (DEMOS / "manifest.json").is_file():
+        return {}
     samples = {}
     for scenario, group in read(DEMOS / "manifest.json")["scenarios"].items():
         entries = sorted(
@@ -609,6 +612,7 @@ class StudioServer(ThreadingHTTPServer):
         self.lock = Lock()
         matrix = checkpoints()
         self.arena = Arena(matrix, device) if live else None
+        self.suite = studio_v2b.LiveSuite() if live else None
         videos = read(MEDIA["videos"] / "video_manifest.json")["videos"]
         self.meta = {
             "mode": "live" if live else "replay-only",
@@ -636,9 +640,11 @@ class StudioServer(ThreadingHTTPServer):
             "checkpoints": list(matrix),
             "presets": presets(),
             "metrics": read(MEDIA["figures"] / "unified_metrics.json"),
+            "video_preview": (MEDIA["videos"] / "demo_videos_preview.png").is_file(),
             "videos": [
                 {k: video[k] for k in ("file", "title", "duration_seconds")}
                 for video in videos
+                if (MEDIA["videos"] / video["file"]).is_file()
             ],
             "figures": sorted(p.name for p in MEDIA["figures"].glob("fig*.png")),
         }
@@ -672,6 +678,28 @@ class Handler(BaseHTTPRequestHandler):
                 )
             elif url.path == "/api/meta":
                 self.reply(self.server.metadata)
+            elif url.path == "/api/v2b/meta":
+                self.json(studio_v2b.metadata())
+            elif url.path in ("/api/v2b/home", "/api/v2b/buffer", "/api/v2b/graph"):
+                query = parse_qs(url.query)
+                view = query.get("view", ["head"])[0]
+                if url.path.endswith("/home"):
+                    self.json(
+                        {"image": jpeg(studio_v2b.home_frame(query["id"][0], view))}
+                    )
+                elif url.path.endswith("/buffer"):
+                    frame = int(query.get("frame", ["0"])[0])
+                    self.json(
+                        {
+                            "image": jpeg(
+                                studio_v2b.hybrid_frame(
+                                    query["channel"][0], view, frame
+                                )
+                            )
+                        }
+                    )
+                else:
+                    self.json(studio_v2b.evaluation.hybrid_reference()["scene_graph"])
             elif url.path == "/api/scrub":
                 query = parse_qs(url.query)
                 self.json(
@@ -692,21 +720,30 @@ class Handler(BaseHTTPRequestHandler):
             self.json({"error": str(exc)}, 500)
 
     def media(self, url):
-        match = re.fullmatch(r"/media/(videos|figures|homes)/([\w.-]+)", url)
+        match = re.fullmatch(r"/media/(videos|figures|homes|v2b)/([\w.-]+)", url)
         if not match:
             return self.json({"error": "Unknown media"}, 404)
         kind, name = match.groups()
         allowed = (
-            self.server.meta["figures"]
+            studio_v2b.MEDIA
+            if kind == "v2b"
+            else self.server.meta["figures"]
             if kind == "figures"
             else HOME_MEDIA
             if kind == "homes"
-            else [video["file"] for video in self.server.meta["videos"]]
+            else [
+                "demo_videos_preview.png",
+                *(video["file"] for video in self.server.meta["videos"]),
+            ]
         )
-        path = MEDIA[kind] / name
-        if name not in allowed or not path.is_file():
+        if name not in allowed:
             return self.json({"error": "Unknown media"}, 404)
-        mime = "video/mp4" if path.suffix == ".mp4" else "image/png"
+        path = studio_v2b.MEDIA[name] if kind == "v2b" else MEDIA[kind] / name
+        if not path.is_file():
+            return self.json({"error": "Unknown media"}, 404)
+        mime = {".mp4": "video/mp4", ".webm": "video/webm"}.get(
+            path.suffix, "image/png"
+        )
         with path.open("rb") as stream:
             size = os.fstat(stream.fileno()).st_size
             start, end, status = 0, size - 1, 200
@@ -740,10 +777,19 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         endpoint = urlsplit(self.path).path
-        if endpoint not in ("/api/reset", "/api/observe", "/api/step"):
+        if endpoint not in (
+            "/api/reset",
+            "/api/observe",
+            "/api/step",
+            "/api/v2b/answer",
+            "/api/v2b/reset",
+            "/api/v2b/step",
+        ):
             return self.json({"error": "Unknown route"}, 404)
-        arena = self.server.arena
-        if arena is None:
+        arena = (
+            self.server.suite if endpoint.startswith("/api/v2b/") else self.server.arena
+        )
+        if arena is None and endpoint != "/api/v2b/answer":
             return self.json({"error": "This endpoint requires --live"}, 409)
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -752,6 +798,12 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(length))
             if not isinstance(data, dict):
                 raise TypeError("Expected a JSON object")
+            if endpoint == "/api/v2b/answer":
+                valid = {row["id"]: row for row in studio_v2b.examples().values()}
+                row = valid[data["id"]]
+                if data.get("answer") not in row["options"]:
+                    raise ValueError("Select one of the offered answers")
+                return self.json({"correct": data["answer"] == row["answer"]})
             with self.server.lock:
                 try:
                     result = getattr(arena, endpoint.rsplit("/", 1)[1])(data)
@@ -920,6 +972,7 @@ def main():
             if server.arena is not None:
                 with server.lock:
                     server.arena.close()
+                    server.suite.close()
 
 
 if __name__ == "__main__":

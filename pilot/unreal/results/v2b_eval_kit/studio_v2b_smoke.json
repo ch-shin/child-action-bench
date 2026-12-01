@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "mode": "replay-only",
+  "gpu_used": false,
+  "browser": "Chromium 140.0.7339.16",
+  "scenarios": 48,
+  "homes": 35,
+  "lighting_presets": 5,
+  "hybrid_channels": 4,
+  "qa_examples": 5,
+  "qa_answers_checked": 12,
+  "core_scrubber_cells": 8,
+  "core_attention_choices": 3,
+  "live_reset_replay_only_status": 409,
+  "media_range_status": 206,
+  "video_playback": true,
+  "browser_errors": [],
+  "screenshot_sha256": "3e45e4306cb6dd3de68115b86a5003061f246eecd4c9faee0ef8216411dc8b88"
+}

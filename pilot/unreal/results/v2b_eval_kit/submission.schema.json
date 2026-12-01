@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChildPlay leaderboard submission v1",
+  "$comment": "Use validate_submission() for release fingerprint, binary identity, unique case IDs and exact seed coverage.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "benchmark", "agent", "provenance", "results"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "benchmark": {"enum": ["core-v2a-paper1", "childplay-v2b"]},
+    "agent": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._+-]{0,79}$"},
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol", "case_sha256", "evaluator_seed", "implementation", "binary_sha256"],
+      "properties": {
+        "protocol": {"enum": ["offline-reference-v1", "engine-v1", "engine-nullrhi-v1"]},
+        "case_sha256": {"$ref": "#/$defs/sha256"},
+        "implementation": {"$ref": "#/$defs/sha256"},
+        "evaluator_seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+        "binary_sha256": {}
+      },
+      "if": {"properties": {"protocol": {"const": "offline-reference-v1"}}},
+      "then": {"properties": {"binary_sha256": {"type": "null"}}},
+      "else": {
+        "properties": {
+          "binary_sha256": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pillar", "id", "seed", "score"],
+        "properties": {
+          "pillar": {"enum": ["write", "read", "homes", "hybrid"]},
+          "id": {"type": "string", "minLength": 1},
+          "seed": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+          "score": {"type": "number", "minimum": 0, "maximum": 1}
+        },
+        "if": {"properties": {"pillar": {"const": "hybrid"}}},
+        "else": {"properties": {"score": {"enum": [0, 1]}}}
+      }
+    }
+  },
+  "if": {"properties": {"benchmark": {"const": "core-v2a-paper1"}}},
+  "then": {
+    "properties": {
+      "results": {"minItems": 24, "maxItems": 24, "items": {"properties": {"pillar": {"const": "write"}}}}
+    }
+  },
+  "else": {"properties": {"results": {"minItems": 2273, "maxItems": 2273}}},
+  "$defs": {"sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+}

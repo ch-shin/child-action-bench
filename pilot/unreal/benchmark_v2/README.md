@@ -1,5 +1,7 @@
 # ChildPlay v2
 
+For the v2b Studio, leaderboard submissions, and four-pillar evaluation, see the [ChildPlay v2b evaluation kit](../results/v2b_eval_kit/README.md).
+
 Open the [scenario gallery](../results/benchmark_v2/index.html) or [one-image overview](../results/benchmark_v2/overview.jpg) on CPU. Each card has a target cue, a synchronized head/fixed camera video, a start/contact/terminal image and the complete episode log. The clips use a simulator-state expert. The [original proposal](../../../original_plan.pdf) motivates the five skills. The Unreal implementation uses the same child hand controller across visual conditions. This changes the embodiment from the original Panda-arm proposal. The avatar and head-camera mount are viewpoint proxies. [Current research plan](../../../child_view_to_action_research_plan.pdf)
 
 ## Run the interactive simulator
