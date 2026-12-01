@@ -1,0 +1,114 @@
+"""Language goals and verified RGB crops from dedicated reference resets."""
+
+import json
+from functools import lru_cache
+from hashlib import sha256
+
+import numpy as np
+
+from .catalog import ASSETS, PROJECT
+
+GOAL_MODES = ("studio", "in_scene", "language", "all")
+BANK = PROJECT / "results/v2b_multimodal_api"
+SURFACES = {
+    "floor": "floor mat",
+    "highchair": "highchair tray",
+    "table": "tabletop",
+    "shelf": "low shelf",
+    "book_nook": "reading tray",
+    "patio": "patio mat",
+    "stroller": "stroller tray",
+}
+CATEGORY = {
+    "cuboid": "rectangular block",
+    "cylinder": "cylinder",
+    "snackbox": "snack box",
+    "vehicle": "toy vehicle",
+    "animal": "animal toy",
+}
+
+
+def describe(asset, finish):
+    info = ASSETS[asset]
+    category = CATEGORY.get(info["category"], info["category"])
+    appearance = "matte gray" if finish == "neutral" else info["appearance"]
+    return f"{appearance} {category}"
+
+
+def instructions(spec, finish=None):
+    """Return the canonical instruction and three deterministic phrasings."""
+    finish = spec["finish"] if finish is None else finish
+    surface = SURFACES[spec["situation"]]
+    side = ("nearer", "farther")[spec["slot"]]
+    target = f"the {describe(spec['asset'], finish)}"
+    where = f"in the {side} spot on the {surface}"
+    receiver = describe(spec["receiver"], finish) if spec["skill"] == "place" else ""
+    commands = {
+        "reach": (
+            f"Touch {target} {where}",
+            f"Reach out and touch {target} {where}",
+            f"Put your finger on {target} {where}",
+            f"Make contact with {target} {where}",
+        ),
+        "lift": (
+            f"Lift {target} from the {side} spot on the {surface}",
+            f"Pick up {target} {where}",
+            f"Raise {target} off the {surface} from the {side} spot",
+            f"Take {target} {where} and hold it up",
+        ),
+        "push": (
+            f"Push {target} {where} into the outlined square",
+            f"Slide {target} from the {side} spot into the square on the {surface}",
+            f"Move {target} {where} by pushing it inside the square",
+            f"Give {target} {where} a push until it is inside the marked square",
+        ),
+        "place": (
+            f"Put {target} {where} into the {receiver}",
+            f"Pick up {target} {where} and set it inside the {receiver}",
+            f"Place {target} from the {side} spot on the {surface} in the {receiver}",
+            f"Lift {target} {where} and set it down inside the {receiver}",
+        ),
+        "open": (
+            f"Open the lid of {target} {where}",
+            f"Lift the lid on {target} {where}",
+            f"Flip open the lid of {target} {where}",
+            f"Raise the lid of {target} {where}",
+        ),
+    }[spec["skill"]]
+    route = {"crawl": "Crawl over and ", "walk": "Walk over and "}.get(spec["route"])
+    if route:
+        commands = tuple(route + line[0].lower() + line[1:] for line in commands)
+    return commands[0] + ".", tuple(line + "." for line in commands[1:])
+
+
+@lru_cache(maxsize=1)
+def _bank():
+    index = json.loads((BANK / "reference_cues.json").read_text())
+    archive = BANK / "reference_cues.npz"
+    if index["protocol"] != "childplay-reference-v1":
+        raise ValueError("Unknown in-scene cue bank protocol")
+    if sha256(archive.read_bytes()).hexdigest() != index["archive_sha256"]:
+        raise ValueError("Invalid in-scene cue archive checksum")
+    with np.load(archive, allow_pickle=False) as saved:
+        crops = dict(saved)
+    if crops.keys() != index["crops"].keys():
+        raise ValueError("In-scene cue archive and index keys differ")
+    return index["crops"], crops
+
+
+def in_scene_goal(spec, finish=None):
+    finish = spec["finish"] if finish is None else finish
+    key = f"{spec['situation']}/{spec['asset']}/{finish}"
+    references, crops = _bank()
+    provenance, crop = references[key], crops[key]
+    if (
+        provenance["cell"] != key
+        or provenance["source_split"] != "cue_reference"
+        or provenance["source_seed"] is not None
+        or provenance["frame"] != 0
+        or crop.shape != (112, 112, 3)
+        or crop.dtype != np.uint8
+        or sha256(crop.tobytes()).hexdigest() != provenance["rgb_sha256"]
+    ):
+        raise ValueError(f"Invalid in-scene cue reference for {key}")
+    return crop.copy(), {**provenance, "box_xyxy": list(provenance["box_xyxy"])}
