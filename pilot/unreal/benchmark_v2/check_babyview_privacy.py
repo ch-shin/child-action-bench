@@ -42,10 +42,14 @@ def scan(root, paths):
                 if session.is_dir(follow_symlinks=False):
                     if SESSION_ID.fullmatch(session.name):
                         subject_ids.update((session.name[:5], session.name))
-                    with os.scandir(session.path) as frames:
-                        for entry in frames:
-                            if entry.name in candidates:
-                                matches.add(entry.name)
+                    # Releases contain few candidate names, while a session can
+                    # contain millions of entries. Probe only candidate names.
+                    for candidate in candidates - matches:
+                        try:
+                            os.lstat(os.path.join(session.path, candidate))
+                        except FileNotFoundError:
+                            continue
+                        matches.add(candidate)
     return {
         "files_scanned": files,
         "raw_path_matches": path_hits,
