@@ -35,7 +35,17 @@ def digest(path):
         return file_digest(stream, "sha256").hexdigest()
 
 
-def capture(core, runtime):
+def capture(core, runtime, *, hd=False):
+    from .verify_babyview_homes_pro import compare, rollout
+
+    generation_names = GENERATIONS[:3] + ("Homes Pro HD",) if hd else GENERATIONS
+    candidate = home_options(hd=True) if hd else None
+    references, replay_rows, gallery = {}, [], {}
+    if hd:
+        previous = json.loads(
+            (PROJECT / "results/babyview_homes_pro_v2b/audit_report.json").read_text()
+        )
+        replay_seeds = {row["scenario"]: row["seed"] for row in previous["homes"]}
     legacy, pro = home_options(legacy=True), home_options()
     if sum(map(len, legacy.values())) != 20 or sum(map(len, pro.values())) != 35:
         raise RuntimeError("Unexpected home catalog")
@@ -50,16 +60,96 @@ def capture(core, runtime):
             continue
         project = core if frozen else PROJECT / "ChildReach.uproject"
         with patch("pilot.unreal.benchmark.environment.PROJECT", project):
-            world = ChildPlay(log=log)
+            flags = ("-BenchVisibility", "-PlayAuditMasks") if hd and not frozen else ()
+            world = ChildPlay(log=log, extra_flags=flags)
         with world:
             for scenario, asset in SCENARIOS.items():
                 situation = scenario.split("/")[0]
+                if hd:
+                    if frozen:
+                        states, commands, _, _ = rollout(
+                            world,
+                            scenario,
+                            replay_seeds[scenario],
+                            asset,
+                            "plain",
+                            capture_start=False,
+                        )
+                        if not states[-1]["success"]:
+                            raise RuntimeError(
+                                f"Frozen reference failed for {scenario}"
+                            )
+                        references[scenario] = states, commands
+                    else:
+                        states, commands = references[scenario]
+                        rebuilt, _, _, baseline = rollout(
+                            world,
+                            scenario,
+                            replay_seeds[scenario],
+                            asset,
+                            "plain",
+                            actions=commands,
+                            silhouettes=True,
+                        )
+                        if rebuilt != states:
+                            raise RuntimeError(
+                                f"Plain replay differs from Core for {scenario}"
+                            )
+                        for home in candidate[situation]:
+                            replay, _, _, observations = rollout(
+                                world,
+                                scenario,
+                                replay_seeds[scenario],
+                                asset,
+                                home["id"],
+                                actions=commands,
+                                silhouettes=True,
+                            )
+                            replay_rows.append(
+                                {
+                                    "scene": home["id"],
+                                    "scenario": scenario,
+                                    "seed": replay_seeds[scenario],
+                                    "states": len(replay),
+                                    "exact": replay == states,
+                                    "views": compare(
+                                        baseline,
+                                        observations,
+                                        min_luma=30,
+                                        allow_inherited_occlusion=True,
+                                    ),
+                                    "target_pixels_by_event": {
+                                        event: {
+                                            view: {
+                                                "plain": baseline[event][view]["masks"][
+                                                    "target"
+                                                ],
+                                                "hd": data["masks"]["target"],
+                                            }
+                                            for view, data in views.items()
+                                        }
+                                        for event, views in observations.items()
+                                        if event in baseline
+                                    },
+                                }
+                            )
+                        print(f"Finished HD replay checks for {situation}", flush=True)
                 for index in range(RESETS):
                     seed = 64000 + index
                     options = dict(asset=asset, split="dev")
                     if frozen:
                         room = ("plain", "everyday")[index % 2]
-                        rgb = world.reset(scenario, seed, room=room, **options)["head"]
+                        both = hd and index == 0
+                        images = world.reset(
+                            scenario,
+                            seed,
+                            "both" if both else "head",
+                            room=room,
+                            **options,
+                        )
+                        rgb = images["head"]
+                        if both:
+                            gallery[0, situation] = images
                         key = (generation, situation)
                         frames.setdefault(key, []).append(rgb)
                         designs.setdefault(key, []).append(room)
@@ -67,22 +157,28 @@ def capture(core, runtime):
                     for mode, catalog, clutter in (
                         (GENERATIONS[1], legacy, None),
                         (GENERATIONS[2], pro, None),
-                        (GENERATIONS[3], pro, "cluttered"),
+                        (generation_names[3], candidate, None)
+                        if hd
+                        else (GENERATIONS[3], pro, "cluttered"),
                     ):
                         homes = catalog.get(situation)
                         if not homes:
                             continue
                         room = homes[index % len(homes)]["id"]
-                        rgb = reset_babyview_env(
+                        both = hd and index == 0 and mode != GENERATIONS[1]
+                        images = reset_babyview_env(
                             world,
                             scenario,
                             seed,
                             room,
+                            "both" if both else "head",
                             clutter_density=clutter,
                             **options,
-                        )["head"]
+                        )
+                        if both:
+                            gallery[generation_names.index(mode), situation] = images
                         key = (mode, situation)
-                        frames.setdefault(key, []).append(rgb)
+                        frames.setdefault(key, []).append(images["head"])
                         designs.setdefault(key, []).append(room)
         gpu, adapter = vulkan_log_device(log, "ailab")
         if str(adapter) != os.environ["CHILD_VULKAN_ADAPTER"]:
@@ -93,7 +189,7 @@ def capture(core, runtime):
             image.shape != (288, 384, 3) or image.std() < 5 for image in images
         ):
             raise RuntimeError("Incomplete or blank simulator capture")
-        np.save(runtime / f"{GENERATIONS.index(key[0])}_{key[1]}.npy", images)
+        np.save(runtime / f"{generation_names.index(key[0])}_{key[1]}.npy", images)
     metadata = {
         "gpu": gpu,
         "renderer": "Vulkan",
@@ -106,7 +202,7 @@ def capture(core, runtime):
         "resolution": [384, 288],
         "reset_seeds": list(range(64000, 64000 + RESETS)),
         "design": {
-            f"{GENERATIONS.index(mode)}_{situation}": [
+            f"{generation_names.index(mode)}_{situation}": [
                 {
                     "room": room,
                     "lighting": load_program(room).get("light_preset"),
@@ -121,6 +217,15 @@ def capture(core, runtime):
             for (mode, situation), rooms in designs.items()
         },
     }
+    if hd:
+        if len(replay_rows) != 35 or len(gallery) != 21:
+            raise RuntimeError("Incomplete HD scene qualification")
+        metadata["qualification"] = replay_rows
+        for (index, situation), views in gallery.items():
+            for view in ("head", "fixed"):
+                Image.fromarray(views[view]).save(
+                    runtime / f"{index}_{situation}_{view}.png"
+                )
     (runtime / "capture.json").write_text(json.dumps(metadata, allow_nan=False))
 
 
@@ -463,6 +568,7 @@ def perceptual(cohorts, real, sim, situations):
         yy, xy = kernel(values, values, bandwidth), kernel(real, values, bandwidth)
         matrices[name] = yy, xy
         results[name] = {"fdd": frechet(real, values), "mmd_squared": mmd(xx, yy, xy)}
+    generations = tuple(sim)
     draws = defaultdict(list)
     for a, b in paired_bootstrap(cohorts, situations):
         boot_xx = xx[np.ix_(a, a)]
@@ -480,9 +586,9 @@ def perceptual(cohorts, real, sim, situations):
         results[name].update(
             fdd_ci=intervals[0].tolist(), mmd_squared_ci=intervals[1].tolist()
         )
-        previous = GENERATIONS.index(name) - 1
+        previous = generations.index(name) - 1
         if previous >= 0:
-            baseline = GENERATIONS[previous]
+            baseline = generations[previous]
             delta = samples - np.asarray(draws[baseline])
             results[name]["change_from_previous_ci"] = np.quantile(
                 delta, [0.025, 0.975], axis=0
@@ -490,11 +596,13 @@ def perceptual(cohorts, real, sim, situations):
     return bandwidth, results
 
 
-def situation_results(photo, real_features, sim_features, real, keys, bandwidths):
+def situation_results(
+    photo, real_features, sim_features, real, keys, bandwidths, generations=GENERATIONS
+):
     data = {}
     for situation in SITUATIONS:
         rows = data[situation] = {}
-        for generation in GENERATIONS:
+        for generation in generations:
             key = (generation, situation)
             if key not in keys:
                 rows[generation] = None
@@ -533,7 +641,7 @@ def heat_scales(real):
     return scales
 
 
-def measure(runtime):
+def measure(runtime, *, generations=GENERATIONS, release=None):
     from ..benchmark.policy import Features, REVISIONS
 
     capture_metadata = json.loads((runtime / "capture.json").read_text())
@@ -547,9 +655,9 @@ def measure(runtime):
         raise SystemExit("Aggregate BabyView reference computation failed") from None
     print("Aggregate BabyView reference computed", flush=True)
     photos, features = {}, {}
-    for generation in GENERATIONS:
+    for generation in generations:
         for situation in SITUATIONS:
-            path = runtime / f"{GENERATIONS.index(generation)}_{situation}.npy"
+            path = runtime / f"{generations.index(generation)}_{situation}.npy"
             if not path.is_file():
                 continue
             rgb = np.load(path, allow_pickle=False)
@@ -558,7 +666,7 @@ def measure(runtime):
             photos[key] = [photometry(image) for image in frames]
             features[key] = embed(models, frames)
     del models
-    shared = tuple(s for s in SITUATIONS if (GENERATIONS[1], s) in photos)
+    shared = tuple(s for s in SITUATIONS if (generations[1], s) in photos)
     expected = {"floor", "highchair", "book_nook", "patio", "table"}
     if (
         set(shared) != expected
@@ -568,7 +676,7 @@ def measure(runtime):
         raise ValueError("Incomplete simulator capture")
     summaries = {
         generation: summarize([r for s in shared for r in photos[generation, s]])
-        for generation in GENERATIONS
+        for generation in generations
     }
     result = {
         "capture": capture_metadata,
@@ -597,7 +705,7 @@ def measure(runtime):
     for name, x in real_features.items():
         sim = {
             g: np.concatenate([features[g, situation][name] for situation in shared])
-            for g in GENERATIONS
+            for g in generations
         }
         bandwidth, rows = perceptual(cohorts, x, sim, shared)
         bandwidths[name] = bandwidth
@@ -610,9 +718,9 @@ def measure(runtime):
         }
         print(f"Computed {name} distances and intervals", flush=True)
     result["per_situation"] = situation_results(
-        photos, real_features, features, real, photos, bandwidths
+        photos, real_features, features, real, photos, bandwidths, generations
     )
-    write_release(result, runtime)
+    (release or write_release)(result, runtime)
 
 
 def write_release(result, runtime):

@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from ..benchmark.environment import VIEWS
+from .babyview_homes_v3 import task_surface_inlays, upgrade
 from .catalog import ASSETS, resolve
 from .scenery import CLUTTER, HOME_SURFACES, drawer_frame, furnish, home_groups
 
@@ -29,6 +30,11 @@ PRO_PROGRAMS = PROGRAMS / "homes_pro"
 def load_program(env_id):
     if not env_id.startswith("bv_") or not env_id.replace("_", "").isalnum():
         raise ValueError("Invalid BabyView home ID")
+    if env_id.startswith("bv_hd_"):
+        source_id = env_id.replace("bv_hd_", "bv_", 1)
+        if not (PRO_PROGRAMS / f"{source_id}.json").is_file():
+            raise ValueError(f"Unknown HD home {env_id}")
+        return upgrade(load_program(source_id))
     path = PRO_PROGRAMS / f"{env_id}.json"
     if not path.is_file():
         path = PROGRAMS / f"{env_id}.json"
@@ -41,7 +47,21 @@ def load_program(env_id):
 
 
 @lru_cache
-def home_options(*, legacy=False):
+def home_options(*, legacy=False, hd=False):
+    if hd:
+        if legacy:
+            raise ValueError("HD requires the Homes Pro catalog")
+        return {
+            situation: [
+                {
+                    **home,
+                    "id": home["id"].replace("bv_", "bv_hd_", 1),
+                    "title": f"{home['title']} HD",
+                }
+                for home in homes
+            ]
+            for situation, homes in home_options().items()
+        }
     directory = PROGRAMS if legacy else PRO_PROGRAMS
     options = {}
     for path in sorted(directory.glob("bv_*.json")):
@@ -150,7 +170,10 @@ def compile_scene(program, spec, clutter_density=None):
                 )
             )
             piece[7:10] = program["palette"]["support"]
-    return retained + [piece for _, _, piece in visual_pieces(program, clutter_density)]
+    details = [piece for _, _, piece in visual_pieces(program, clutter_density)]
+    if program["id"].startswith("bv_hd_"):
+        details.extend(task_surface_inlays(program, retained))
+    return retained + details
 
 
 def reset_babyview_env(
@@ -362,6 +385,13 @@ def export_blender_py(program, out_path):
     spec = {"situation": program["situation"], "layout": 0, "room": "plain"}
     visual = list(visual_pieces(program))
     compiled = compile_scene(program, spec)
+    if program["id"].startswith("bv_hd_"):
+        visual.extend(
+            ("Head-view surface inlays", f"Inlay {index}", piece)
+            for index, piece in enumerate(
+                task_surface_inlays(program, compiled), start=1
+            )
+        )
     retained = compiled[: len(compiled) - len(visual)]
     pieces = [
         ("Benchmark support", f"Support {i + 1}", piece)

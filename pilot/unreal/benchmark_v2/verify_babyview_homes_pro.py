@@ -154,14 +154,22 @@ def rollout(
     return states, sent, frames, audit
 
 
-def compare(baseline, candidate):
+def compare(baseline, candidate, *, min_luma=MIN_LUMA, allow_inherited_occlusion=False):
     results = {}
     for view in VIEWS:
         start = candidate["start"][view]
         missing_events = sorted(baseline.keys() - candidate.keys())
         visibility = not missing_events and all(
-            row[view]["nonblank"] and row[view]["masks"]["target"][1] > 0
-            for row in candidate.values()
+            row[view]["nonblank"]
+            and (
+                row[view]["masks"]["target"][1] > 0
+                or (
+                    allow_inherited_occlusion
+                    and event in baseline
+                    and baseline[event][view]["masks"]["target"][1] == 0
+                )
+            )
+            for event, row in candidate.items()
         )
         losses = []
         for event in sorted(baseline.keys() & candidate.keys()):
@@ -184,7 +192,7 @@ def compare(baseline, candidate):
             "pass": bool(
                 visibility
                 and not losses
-                and luma >= MIN_LUMA
+                and luma >= min_luma
                 and projected > 0
                 and visible == projected
             ),
