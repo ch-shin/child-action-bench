@@ -242,7 +242,7 @@ def resolve(
         goal = xy - [10, 0]
         start_z = goal_z = 0.45
     d = ASSETS[target]
-    return dict(
+    result = dict(
         scenario=scenario_id,
         situation=sit,
         pose=pose,
@@ -286,6 +286,10 @@ def resolve(
         }[skill]
         + (150 if route in ROUTES else 0),
     )
+    if route in ROUTES:
+        result["distance"] = float(rng.uniform(34, 46))
+        result["lateral_start"] = float(rng.uniform(-9, -5))
+    return result
 
 
 def core_conditions():

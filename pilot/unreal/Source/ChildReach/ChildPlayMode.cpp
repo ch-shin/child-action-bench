@@ -396,7 +396,7 @@ bool AChildPlayMode::ResetPlay(const TSharedPtr<FJsonObject> &S)
     const bool Neutral = S->GetStringField(TEXT("finish")) == "neutral";
     if (Pose != "floor" && Pose != "stand" && Pose != "chair" && Pose != "crawl")
         return false;
-    UseCrawlRig = Route == "crawl" && Skill == "reach" && FParse::Param(FCommandLine::Get(), TEXT("PlayCrawlRig"));
+    UseCrawlRig = Route == "crawl" && !FParse::Param(FCommandLine::Get(), TEXT("LegacyCrawlPose"));
     const FString File = TEXT("PlayV2/") + Pose + TEXT(".bin");
     if (!LoadChild(false, *File) || ((!GeometryControl || UseCrawlRig) && (!LoadPlaySkin() || (!UseCrawlRig && !LoadStride()))))
     {
@@ -503,8 +503,13 @@ bool AChildPlayMode::ResetPlay(const TSharedPtr<FJsonObject> &S)
     Heading = 0;
     Stride = 0;
     StrideBlend = 0;
+    for (auto &Contact : WalkContacts)
+        Contact = FWalkContact();
     if (!Route.IsEmpty())
+    {
         BodyOffset.X -= S->GetNumberField(TEXT("distance"));
+        S->TryGetNumberField(TEXT("lateral_start"), BodyOffset.Y);
+    }
     Hand = Vec(S->GetArrayField(TEXT("hand")));
     RestingHand = Hand;
     SeatedLean = FVector::ZeroVector;
@@ -516,6 +521,7 @@ bool AChildPlayMode::ResetPlay(const TSharedPtr<FJsonObject> &S)
     Jitter = S->GetNumberField(TEXT("yaw_jitter"));
     MountPitch = (Route.IsEmpty() ? -82. : -26.) + S->GetNumberField(TEXT("pitch_jitter"));
     Base = FTransform(FRotator(Pitch, Heading, 0), BodyOffset);
+    WorkspaceGaze = (Start + (SurfaceMin + SurfaceMax) * .5 - Base.TransformPosition(CameraMount)).Rotation();
     if (!ResetCrawlRig())
         return false;
     for (int I = 0; I < 5; ++I)
@@ -570,6 +576,14 @@ void AChildPlayMode::Control()
     Stride += BaseSpeed / 30.;
     StrideBlend = FMath::FInterpConstantTo(StrideBlend, FMath::Min(FMath::Abs(BaseSpeed) / 8., 1.), 1./30., 5.);
     Base = FTransform(FRotator(Pitch, Heading, 0), BodyOffset);
+    if (Route == "walk")
+        AdvanceWalkSupport();
+    if (!Route.IsEmpty())
+    {
+        const FVector Focus = Object->GetComponentTransform().TransformPosition((SurfaceMin + SurfaceMax) * .5);
+        const FRotator Desired = (Focus - Base.TransformPosition(CameraMount)).Rotation();
+        WorkspaceGaze = FMath::RInterpTo(WorkspaceGaze, Desired, 1.f / 30.f, 14.f);
+    }
     if (UseCrawlRig)
         AdvanceCrawlSupport();
     if (Pose == "floor")
@@ -777,22 +791,46 @@ void AChildPlayMode::UpdateView()
     Skin->SetWorldTransform(Base);
     if (!UseCrawlRig)
         PoseLimbs();
-    const FTransform HeadWorld = HeadMotion * Base;
+    FTransform HeadWorld = HeadMotion * Base;
+    FVector Eye = HeadWorld.TransformPosition(CameraMount);
+    if (Route.IsEmpty())
+    {
+        const FQuat HeadDelta = HeadWorld.GetRotation() * Base.GetRotation().Inverse();
+        Camera->SetWorldLocationAndRotation(Eye, HeadDelta * FRotator(MountPitch, Heading + Jitter, 0).Quaternion());
+        const bool FloorCloseup = Pose == "floor" && (Skill == "place" || Situation == "patio");
+        Camera->FOVAngle = FloorCloseup ? 74.f : 90.f;
+    }
+    else
+    {
+        FRotator Aim = WorkspaceGaze;
+        Aim.Yaw += Jitter * .35;
+        const FQuat Facing = FRotator(0, Heading, 0).Quaternion();
+        const FVector Sight = Facing.UnrotateVector(Aim.Vector());
+        const double NeckYaw = FMath::RadiansToDegrees(FMath::Atan2(Sight.Y, FMath::Max(.3, Sight.X)));
+        const FRotator NeckTilt(FMath::Clamp(Aim.Pitch - Pitch, -45., 28.),
+                               FMath::Clamp(NeckYaw, -50., 50.), 0.);
+        const FVector Neck = HeadWorld.TransformPosition(CameraMount - FVector(5., 0., 7.));
+        const FQuat Turn = Facing * NeckTilt.Quaternion() * Facing.Inverse();
+        HeadWorld.SetLocation(Neck + Turn.RotateVector(HeadWorld.GetLocation() - Neck));
+        HeadWorld.SetRotation(Turn * HeadWorld.GetRotation());
+        const FVector Focus = Object->GetComponentTransform().TransformPosition((SurfaceMin + SurfaceMax) * .5);
+        const FVector Mount = Base.TransformPosition(CameraMount);
+        const FVector Look = Mount + Aim.Vector() * FVector::Dist(Mount, Focus);
+        Eye = HeadWorld.TransformPosition(CameraMount);
+        // Keep the camera's right axis aligned with the shoulders as the toy passes under the eye.
+        const FQuat View = FRotationMatrix::MakeFromXY(Look - Eye, Facing.GetRightVector()).ToQuat();
+        Camera->SetWorldLocationAndRotation(Eye, View);
+        Camera->FOVAngle = 50.f;
+    }
     if (AvatarHead)
         AvatarHead->SetWorldTransform(HeadWorld);
-    const FVector Eye = HeadWorld.TransformPosition(CameraMount);
-    double AimPitch = MountPitch;
-    if (!Route.IsEmpty())
-        AimPitch = FMath::Lerp(-82., MountPitch, FMath::Clamp(-BodyOffset.X / 45., 0., 1.));
-    const FQuat HeadDelta = HeadWorld.GetRotation() * Base.GetRotation().Inverse();
-    Camera->SetWorldLocationAndRotation(Eye, HeadDelta * FRotator(AimPitch, Heading + Jitter, 0).Quaternion());
-    const bool FloorCloseup = Route.IsEmpty() && Pose == "floor" && (Skill == "place" || Situation == "patio");
-    Camera->FOVAngle = FloorCloseup ? 74.f : 90.f;
     FixedCamera->FOVAngle = Camera->FOVAngle;
     if (BodyReview)
     {
+        FixedCamera->FOVAngle = 90.f;
         const FVector Centre = BodyOffset + FVector(8., 0., Pose == "stand" ? 4. : 17.);
-        const FVector Offset = FRotator(0, Heading, 0).RotateVector(FVector(56., 62., 27.));
+        const FVector ReviewOffset = Route == "walk" ? FVector(18., -58., 30.) : FVector(56., 62., 27.);
+        const FVector Offset = FRotator(0, Heading, 0).RotateVector(ReviewOffset);
         FixedCamera->SetWorldLocationAndRotation(Centre + Offset, (-Offset).Rotation());
     }
     else if (Skill == "stack" || Skill == "insert" || Skill == "pull_drawer")
@@ -826,8 +864,11 @@ void AChildPlayMode::UpdateView()
     }
     else
     {
-        const FVector Look(-18., 3., 5.);
-        const FVector Location = Look + FVector(82., 115., 75.);
+        const FVector Look = Start + FVector(-7., 0., Route == "walk" ? -6. : 2.);
+        // The crawl support arm can hide a lifted target from the side.
+        const FVector Offset = Route == "crawl" ? FVector(34., -18., 35.) : FVector(10., -39., 35.);
+        const FVector Location = Start + Offset;
+        FixedCamera->FOVAngle = 55.f;
         FixedCamera->SetWorldLocationAndRotation(Location, (Look - Location).Rotation());
     }
 }
