@@ -191,7 +191,7 @@ void AChildPlayMode::PoseLimbs()
             Bones[19 + I] = BoneTransform(SpinePivot, SpinePivot, Rotation);
         }
         HeadMotion = Bones[19].AsFTransform();
-        if (HasSeatedSupport)
+        if (HasSeatedSupport && !Bimanual)
         {
             const auto& A = SeatedSupportArm;
             const FVector S = HeadMotion.TransformPosition(A[0]);
@@ -205,6 +205,47 @@ void AChildPlayMode::PoseLimbs()
             Bones[24] = BoneTransform(A[0], S, FQuat::FindBetweenVectors(A[1]-A[0], ElbowL-S));
             Bones[25] = BoneTransform(A[1], ElbowL, FQuat::FindBetweenVectors(A[2]-A[1], A[2]-ElbowL));
         }
+    }
+    if (Bimanual)
+    {
+        // Left-arm binds from rest_left_arm in seated_floor_pose.py, in Unreal centimetres.
+        // The chair and standing meshes bake different left elbow and wrist positions.
+        struct FLeftBind
+        {
+            FVector Elbow, Wrist, PinchOffset;
+            FQuat UndoWristPose;
+        };
+        static const FLeftBind FloorBind = {
+            {15.773478, -20.032240, 28.299302}, {10.300002, -12.000008, 20.050001},
+            {7.551467, 2.038680, -1.781660}, {-.05232804, .00091333, .01742859, .99847728}};
+        static const FLeftBind ChairBind = {
+            {9.443487, -15.330319, 18.634674}, {20.199996, -13.299997, 12.099996},
+            {6.945002, 3.235447, -2.377823}, {-.03236037, -.03722639, -.06845643, .99643403}};
+        static const FLeftBind StandBind = {
+            {8.244603, -14.126870, 18.525735}, {11.499998, -14.199996, 6.199995},
+            {4.704657, 2.606489, -5.952112}, {-.26195550, -.38425493, .13506086, .87492049}};
+        static const FLeftBind CrawlBind = {
+            {15.407926, -14.554611, 16.635850}, {26.699999, -13.099995, 10.899994},
+            {7.736441, 1.833263, 1.068553}, {.00347948, .19933738, .01710206, .97977543}};
+        const FLeftBind &Arm = Seated ? FloorBind : Pose == "chair" ? ChairBind : Pose == "stand" ? StandBind : CrawlBind;
+        const FVector Bind[] = {FVector(Shoulder.X, -Shoulder.Y, Shoulder.Z), Arm.Elbow, Arm.Wrist};
+        const FVector S = HeadMotion.TransformPosition(Bind[0]);
+        const FQuat Frame = (LeftWristRotation * FRotator(0., 0., 18.).Quaternion() *
+                             Arm.UndoWristPose).GetNormalized();
+        const FVector PinchL = (BimanualPad(1, 0) + BimanualPad(1, 1)) * .5;
+        const FVector ToWristL = Base.InverseTransformPosition(PinchL) - Frame.RotateVector(Arm.PinchOffset) - S;
+        const FVector AxisL = ToWristL.GetSafeNormal(UE_SMALL_NUMBER, FVector::DownVector);
+        const double UpperLen = FVector::Dist(Bind[1], Bind[0]);
+        const double LowerLen = FVector::Dist(Bind[2], Bind[1]);
+        const double Span = FMath::Clamp(ToWristL.Size(), FMath::Abs(UpperLen - LowerLen) + .001,
+                                         UpperLen + LowerLen - .001);
+        const double AlongL = (UpperLen * UpperLen - LowerLen * LowerLen + Span * Span) / (2. * Span);
+        const FVector EL = S + AxisL * AlongL + InPlane(FVector(-.55, -.50, -1.), AxisL) *
+                           FMath::Sqrt(FMath::Max(0., UpperLen * UpperLen - AlongL * AlongL));
+        const FVector WL = S + AxisL * Span;
+        Bones[24] = BoneTransform(Bind[0], S, FQuat::FindBetweenVectors(Bind[1] - Bind[0], EL - S));
+        Bones[25] = BoneTransform(Bind[1], EL, FQuat::FindBetweenVectors(Bind[2] - Bind[1], WL - EL));
+        Bones[26] = BoneTransform(Bind[2], WL, Frame);
     }
     Bones[1] = BoneTransform(Shoulder, MovingShoulder, Upper);
     Bones[2] = BoneTransform(Elbow, E, Lower);
@@ -237,7 +278,7 @@ void AChildPlayMode::PoseLimbs()
                 V += StrideBlend * FVector(FMath::Lerp(A.Position[I], B.Position[I], Fraction));
                 N += StrideBlend * FVector(FMath::Lerp(A.Normal[I], B.Normal[I], Fraction));
             }
-            if (Seated || Mesh.Weights[I].X < .99999f)
+            if (Seated || Bimanual || Mesh.Weights[I].X < .99999f)
             {
                 const auto &Influence = ArmWeights[S][I];
                 FDualQuat Blend(Zero, Zero);

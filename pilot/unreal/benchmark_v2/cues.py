@@ -15,7 +15,7 @@ def geometry(path):
     return vertices, faces
 
 
-def main():
+def main(keys=ASSETS):
     base = PROJECT / "Content/PlayV2"
     out = base / "cues"
     out.mkdir(exist_ok=True)
@@ -24,7 +24,8 @@ def main():
     right = np.cross([0, 0, 1], front)
     right /= np.linalg.norm(right)
     up = np.cross(front, right)
-    for key, info in ASSETS.items():
+    for key in keys:
+        info = ASSETS[key]
         verts, faces = geometry(base / (key + ".mesh"))
         if "pivot" in info:
             lid, tri = geometry(base / (key + "_lid.mesh"))

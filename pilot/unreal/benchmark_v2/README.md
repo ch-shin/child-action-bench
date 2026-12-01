@@ -70,7 +70,7 @@ To recapture all three synchronized replays on a graphics-capable node, run `pyt
 | Patio | Floor-seated, outdoor play mat | Reach, lift, push, place |
 | Stroller | Seated, stroller tray | Reach, lift |
 
-These are 28 stationary skill–situation pairs. Two routes, crawling to the floor workspace and walking to the shelf, each end in a reach or lift, giving 32 selectable scenarios. The approach starts 60–120 cm away. The agent controls forward motion and heading before completing the manipulation. Its base uses bounded kinematic movement with a procedural stride. Locomotion biomechanics and freely navigable full rooms are outside the validated scope.
+The table covers the 28 single-hand stationary skill–situation pairs. Two routes, crawling to the floor workspace and walking to the shelf, each end in a reach or lift. The four bimanual scenarios below bring the v2 catalog to 36 scenarios. The approach starts 60–120 cm away. The agent controls forward motion and heading before completing the manipulation. Its base uses bounded kinematic movement with a procedural stride. Locomotion biomechanics and freely navigable full rooms are outside the validated scope.
 
 The controlled core crosses three situations, five skills, two rooms, two object finishes and two cameras. This gives **120 cells**. Each of the eight visual cells for one situation and skill can use the same native trajectory. The larger everyday catalog has situation-specific surroundings. Layout IDs vary furniture and visible distractors. The patio, chair, shelf and book-nook settings require human assessment for resemblance to the corresponding real contexts. [Same-tick captures](../results/benchmark_v2/controlled/floor_lift.jpg) · [Core comparison records](../results/benchmark_v2/controlled/matched_replays.json)
 
@@ -136,3 +136,21 @@ for pose in floor chair stand crawl; do
   ../egogen/.venv/bin/python pilot/unreal/prepare_child.py ../egogen/assets/development_floor pilot/unreal/Content/PlayV2 --posture "$pose"
 done
 ```
+
+
+## Native bimanual scenarios
+
+Use `floor/bimanual_lift` or `table/bimanual_lift` to grasp both handles of a wide bin. Success requires 8 cm of clearance and 11 consecutive 30 Hz physics ticks with both grasps, the bin within 10° of level, and no foil contact. Use `floor/hold_and_open` or `highchair/hold_and_open` to stabilize the base with the left hand while opening the right-hand lid grip. The lid must reach 60° and stay open for nine consecutive physics ticks with both hands engaged and less than 3 cm of base drift. The two variants for each scenario are in the train split.
+
+```python
+obs = world.reset("table/bimanual_lift", seed=64500, camera="none")
+obs, reward, terminated, truncated = world.step(
+    [0.8, 0, 0, 1, 0.8, 0, 0, 1]  # right dx, dy, dz, grip, then left dx, dy, dz, grip
+)
+```
+
+Translations are in centimetres in the avatar's frame. Grip commands range from 0 (closed) to 1 (open). Pass two four-value vectors as `step(right, left_action=left)` for the same control. Use `reset(..., bimanual=True)` to expose both hands on existing scenarios or supply an eight-value action to enable the left hand during an episode. A compact right-only command leaves the left hand open. The legacy seven- and nine-value commands retain wrist rotation and route control. Bimanual observations add `left_proprio`. Read each hand's world palm and index tip, grip state, contact, aperture, and task measurements from `world.audit`.
+
+The Slurm launchers `bimanual_build.sbatch`, `bimanual_verify.sbatch`, and `bimanual_vulkan.sbatch` build, qualify, and capture from the worktree root. Create `pilot/unreal/results/v2b_bimanual/logs` before submitting. For the Core v2a regression, retain the frozen `ChildReach.uproject`, `Binaries/Linux`, `Content`, and `Config` under `pilot/unreal/results/v2b_bimanual/runtime/frozen` before building. The verifier checks the frozen module SHA-256 before replay.
+
+See the [qualification summary](../results/v2b_bimanual/summary.md) for verified counts and capture links.

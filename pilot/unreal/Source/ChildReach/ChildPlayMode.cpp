@@ -108,6 +108,10 @@ void AChildPlayMode::ClearScene()
         Grip->BreakConstraint();
         Grip = nullptr;
     }
+    if (PressGrip)
+        PressGrip->BreakConstraint();
+    PressGrip = nullptr;
+    LeftPalmAnchor = nullptr;
     FoilLid = nullptr;
     Holding = false;
     GraspBody = nullptr;
@@ -270,7 +274,7 @@ bool AChildPlayMode::Decorate(const TArray<TSharedPtr<FJsonValue>> &Pieces, bool
 }
 
 UPhysicsConstraintComponent *AChildPlayMode::Joint(UPrimitiveComponent *Parent, UPrimitiveComponent *Child,
-                                                   FVector At, bool Hinge)
+                                                   FVector At, bool Hinge, bool FreeRotation)
 {
     auto *A = GetWorld()->SpawnActor<AActor>();
     Scene.Add(A);
@@ -279,9 +283,9 @@ UPhysicsConstraintComponent *AChildPlayMode::Joint(UPrimitiveComponent *Parent, 
     J->SetLinearXLimit(LCM_Locked, 0);
     J->SetLinearYLimit(LCM_Locked, 0);
     J->SetLinearZLimit(LCM_Locked, 0);
-    J->SetAngularSwing1Limit(ACM_Locked, 0);
-    J->SetAngularSwing2Limit(ACM_Locked, 0);
-    J->SetAngularTwistLimit(Hinge ? ACM_Limited : ACM_Locked, Hinge ? 112. : 0.);
+    J->SetAngularSwing1Limit(FreeRotation ? ACM_Free : ACM_Locked, 0);
+    J->SetAngularSwing2Limit(FreeRotation ? ACM_Free : ACM_Locked, 0);
+    J->SetAngularTwistLimit(Hinge ? ACM_Limited : FreeRotation ? ACM_Free : ACM_Locked, Hinge ? 112. : 0.);
     J->SetDisableCollision(!Hinge);
     if (!Hinge)
         J->SetLinearBreakable(true, 2500);
@@ -295,6 +299,17 @@ bool AChildPlayMode::ResetPlay(const TSharedPtr<FJsonObject> &S)
     Situation = S->GetStringField(TEXT("situation"));
     Pose = S->GetStringField(TEXT("pose"));
     Skill = S->GetStringField(TEXT("skill"));
+    bool EnableBimanual = false;
+    S->TryGetBoolField(TEXT("bimanual"), EnableBimanual);
+    Bimanual = false;
+    if (IsBimanualSkill())
+    {
+        const TArray<TSharedPtr<FJsonValue>> *Zones;
+        if (!EnableBimanual || !S->TryGetArrayField(TEXT("hand_zones"), Zones) || Zones->Num() != 2)
+            return false;
+        for (int32 Side = 0; Side < 2; ++Side)
+            HandZone[Side] = Vec((*Zones)[Side]->AsArray());
+    }
     Asset = S->GetStringField(TEXT("asset"));
     Route = S->GetStringField(TEXT("route"));
     Limit = S->GetIntegerField(TEXT("horizon"));
@@ -340,11 +355,25 @@ bool AChildPlayMode::ResetPlay(const TSharedPtr<FJsonObject> &S)
     Object = Prop(Asset, Start, Skill != "open", true, Neutral);
     if (!Object)
         return false;
-    if (Skill == "open")
+    if (Skill == "bimanual_lift")
+        Object->SetAngularDamping(3.f);
+    if (Skill == "open" || Skill == "hold_and_open")
     {
         Lid = Prop(Asset + "_lid", Start + Pivot, true, true, Neutral);
         if (!Lid)
             return false;
+        if (Skill == "hold_and_open")
+        {
+            Object->SetMassOverrideInKg(NAME_None, .18f);
+            Lid->SetMassOverrideInKg(NAME_None, .025f);
+            auto *Actor = GetWorld()->SpawnActor<AActor>();
+            Scene.Add(Actor);
+            auto *Anchor = Root<UBoxComponent>(Actor);
+            Anchor->SetBoxExtent(FVector(.2));
+            Anchor->SetCollisionResponseToAllChannels(ECR_Ignore);
+            Anchor->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+            LeftPalmAnchor = Anchor;
+        }
         Joint(Object, Lid, Start + Pivot, true);
         GraspBody = Lid;
     }
@@ -395,6 +424,7 @@ bool AChildPlayMode::ResetPlay(const TSharedPtr<FJsonObject> &S)
     HeadMotion = FTransform::Identity;
     Aperture = 5.;
     WristRotation = FQuat::Identity;
+    SetBimanual(EnableBimanual);
     BaseSpeed = 0;
     TurnSpeed = 0;
     Jitter = S->GetNumberField(TEXT("yaw_jitter"));
@@ -473,6 +503,10 @@ void AChildPlayMode::Control()
         F->SetWorldLocation(F->GetComponentLocation() +
                             (Wanted - F->GetComponentLocation()).GetClampedToMaxSize(1.15));
     }
+    if (Bimanual)
+        ControlBimanual();
+    if (IsBimanualSkill())
+        return;
     if (Skill == "push" && !Warmup && FVector::DistSquared(Fingers[1]->GetComponentLocation(),Object->GetComponentLocation())<64.)
         Object->WakeAllRigidBodies();
     if (Holding && (Aperture > LastDistance + .65 || (Grip && Grip->IsBroken())))
@@ -552,6 +586,10 @@ void AChildPlayMode::PlayHit(UPrimitiveComponent *HitBody, AActor *, UPrimitiveC
 {
     if (Warmup || !ClientEpisode || Impulse.Size() < .005)
         return;
+    if (IsBimanualSkill() && (HitBody == Foil || HitBody == FoilLid) && P == Object)
+        WrongTarget = true;
+    if (IsBimanualSkill())
+        return;
     for (int I = 0; I < 5; ++I)
         if (P == Fingers[I])
         {
@@ -572,6 +610,11 @@ void AChildPlayMode::PlayHit(UPrimitiveComponent *HitBody, AActor *, UPrimitiveC
 
 void AChildPlayMode::Measure()
 {
+    if (IsBimanualSkill())
+    {
+        MeasureBimanual();
+        return;
+    }
     const FVector Pos = Object->GetComponentLocation();
     const FVector Delta = Pos - LastBody;
     LastBody = Pos;
@@ -644,10 +687,19 @@ void AChildPlayMode::UpdateView()
     double AimPitch = MountPitch;
     if (!Route.IsEmpty())
         AimPitch = FMath::Lerp(-82., MountPitch, FMath::Clamp(-BodyOffset.X / 45., 0., 1.));
+    if (IsBimanualSkill())
+        AimPitch = (Start + FVector(0, 0, 3.) - Eye).Rotation().Pitch + (MountPitch + 82.);
     const FQuat HeadDelta = HeadWorld.GetRotation() * Base.GetRotation().Inverse();
     Camera->SetWorldLocationAndRotation(Eye, HeadDelta * FRotator(AimPitch, Heading + Jitter, 0).Quaternion());
     FixedCamera->FOVAngle = Camera->FOVAngle;
-    if (BodyReview)
+    if (IsBimanualSkill())
+    {
+        const FVector Look(16., 0., 9.);
+        const FVector Location(55., -34., Pose == "floor" ? 43. : 45.);
+        FixedCamera->FOVAngle = 62.f;
+        FixedCamera->SetWorldLocationAndRotation(Location, (Look - Location).Rotation());
+    }
+    else if (BodyReview)
     {
         const FVector Centre = BodyOffset + FVector(8., 0., Pose == "stand" ? 4. : 17.);
         const FVector Offset = FRotator(0, Heading, 0).RotateVector(FVector(56., 62., 27.));
@@ -695,6 +747,11 @@ bool AChildPlayMode::SendPlay()
                          *JsonVec(Object->GetComponentQuat().Euler()), *JsonVec(Foil->GetComponentLocation()),
                          *JsonVec(Foil->GetComponentQuat().Euler()),
                          *JsonVec(Lid ? Lid->GetComponentQuat().Euler() : FVector::ZeroVector), Heading);
+    if (Bimanual)
+    {
+        H.LeftChopInline(2);
+        H += BimanualTelemetry() + TEXT("}\n");
+    }
     if (UseCrawlRig)
     {
         H.LeftChopInline(2);
@@ -781,10 +838,26 @@ bool AChildPlayMode::ReadAction()
     {
         TSharedPtr<FJsonObject> S;
         auto R = TJsonReaderFactory<>::Create(Line);
-        return FJsonSerializer::Deserialize(R, S) && S.IsValid() && ResetPlay(S);
+        if (!FJsonSerializer::Deserialize(R, S) || !S.IsValid())
+            return false;
+        return S->HasField(TEXT("action")) ? ReadStep(S) : ResetPlay(S);
     }
     TArray<FString> Tokens;
     Line.ParseIntoArrayWS(Tokens);
+    if (Tokens.Num() == 5 && Tokens[0] == "step")
+    {
+        auto Command = MakeShared<FJsonObject>();
+        TArray<TSharedPtr<FJsonValue>> Action;
+        for (int32 I = 1; I < Tokens.Num(); ++I)
+        {
+            double Value;
+            if (!LexTryParseString(Value, *Tokens[I]) || !FMath::IsFinite(Value))
+                return false;
+            Action.Add(MakeShared<FJsonValueNumber>(Value));
+        }
+        Command->SetArrayField(TEXT("action"), Action);
+        return ReadStep(Command);
+    }
     const int Expected = Route.IsEmpty() ? 7 : 9;
     if (Tokens.Num() != Expected + 1 || Tokens[0] != "step" || Success || WrongTarget || Decision >= Limit)
         return false;
@@ -848,4 +921,249 @@ void AChildPlayMode::Tick(float Dt)
         shutdown(ClientFd, SHUT_RDWR);
         FPlatformMisc::RequestExit(false);
     }
+}
+
+bool AChildPlayMode::IsBimanualSkill() const
+{
+    return Skill == "bimanual_lift" || Skill == "hold_and_open";
+}
+
+void AChildPlayMode::SetBimanual(bool Enabled)
+{
+    Bimanual = Enabled;
+    LeftHand = FVector(Hand.X, -Hand.Y, Hand.Z);
+    LeftAperture = 5.;
+    for (int32 Side = 0; Side < 2; ++Side)
+    {
+        DualGrip[Side] = HandContact[Side] = false;
+        GripOffset[Side] = FVector::ZeroVector;
+        if (!IsBimanualSkill())
+            HandZone[Side] = FVector::ZeroVector;
+    }
+    LiftClearance = BaseDrift = BinTilt = 0.;
+    if (Enabled && Pose == "floor")
+        WristRotation = FQuat(FVector::RightVector, FMath::DegreesToRadians(22.));
+    LeftWristRotation = WristRotation;
+    for (auto &Finger : Fingers)
+        Finger->SetCollisionEnabled(IsBimanualSkill() ? ECollisionEnabled::NoCollision
+                                                     : ECollisionEnabled::QueryAndPhysics);
+}
+
+void AChildPlayMode::MoveHand(FVector &Position, const FVector &Delta, const FQuat &Rotation, bool Left) const
+{
+    const FVector Mirror(1., Left ? -1. : 1., 1.);
+    const FVector Offset = Rotation.RotateVector(((RestTips[0] + RestTips[1]) * .5 - Wrist) * Mirror);
+    const FVector S = Shoulder * Mirror;
+    const double Upper = FVector::Dist(Shoulder, Elbow), Lower = FVector::Dist(Elbow, Wrist);
+    const FVector ToWrist = Position + Delta.GetClampedToMaxSize(1.8) - Offset - S;
+    Position = S + ToWrist.GetClampedToSize(FMath::Abs(Upper - Lower) + .001, Upper + Lower - .001) + Offset;
+}
+
+bool AChildPlayMode::ReadStep(const TSharedPtr<FJsonObject> &Command)
+{
+    if (!ClientEpisode || Success || WrongTarget || Decision >= Limit)
+        return false;
+    const TArray<TSharedPtr<FJsonValue>> *Values;
+    if (!Command->TryGetArrayField(TEXT("action"), Values) || (Values->Num() != 4 && Values->Num() != 8))
+        return false;
+    const TArray<TSharedPtr<FJsonValue>> *Left = nullptr;
+    if (Command->HasField(TEXT("left_action")) &&
+        (!Command->TryGetArrayField(TEXT("left_action"), Left) || Left->Num() != 4 || Values->Num() != 4))
+        return false;
+    double A[8] = {0, 0, 0, 1, 0, 0, 0, 1};
+    auto ReadValues = [&](const TArray<TSharedPtr<FJsonValue>> &Source, int32 Offset)
+    {
+        for (int32 I = 0; I < Source.Num(); ++I)
+            if (!Source[I]->TryGetNumber(A[Offset + I]) || !FMath::IsFinite(A[Offset + I]))
+                return false;
+        return true;
+    };
+    if (!ReadValues(*Values, 0) || (Left && !ReadValues(*Left, 4)))
+        return false;
+    const bool HasLeft = Left || Values->Num() == 8;
+    if (HasLeft && !Bimanual)
+        SetBimanual(true);
+    MoveHand(Hand, FVector(A[0], A[1], A[2]), WristRotation, false);
+    Aperture = FMath::Lerp(1.05, 6., FMath::Clamp(A[3], 0., 1.));
+    if (Bimanual)
+    {
+        MoveHand(LeftHand, FVector(A[4], A[5], A[6]), LeftWristRotation, true);
+        LeftAperture = FMath::Lerp(1.05, 6., FMath::Clamp(A[7], 0., 1.));
+    }
+    if (UseCrawlRig && (FVector(A[0], A[1], A[2]).SizeSquared() > 0. || A[3] < .8))
+        HandRequested = true;
+    ++Decision;
+    Remaining = 3;
+    Control();
+    return true;
+}
+
+UPrimitiveComponent *AChildPlayMode::BimanualBody(int32 Side) const
+{
+    return Side == 0 ? GraspBody.Get() : Object.Get();
+}
+
+FVector AChildPlayMode::BimanualPalm(int32 Side) const
+{
+    return Base.TransformPosition(Side == 0 ? Hand : LeftHand);
+}
+
+FVector AChildPlayMode::BimanualPad(int32 Side, int32 Digit) const
+{
+    const double Sign = Side == 0 ? 1. : -1.;
+    double Gap = Side == 0 ? Aperture : LeftAperture;
+    if (DualGrip[Side])
+        Gap = FMath::Max(Gap, GripAperture[Side]);
+    const FQuat Rotation = Side == 0 ? WristRotation : LeftWristRotation;
+    const FVector Offset = Digit < 2 ? FVector(0, Sign * (Digit == 0 ? -.5 : .5) * Gap, 0)
+        : FVector(-2.7 - .45 * (Digit - 2), Sign * (2.3 + .75 * (Digit - 2)), 2.8 + .2 * (Digit - 2));
+    return BimanualPalm(Side) + Base.TransformVectorNoScale(Rotation.RotateVector(Offset));
+}
+
+namespace
+{
+bool NearCollision(UPrimitiveComponent *Body, FVector Position, double Tolerance)
+{
+    FVector Closest;
+    const double Distance = Body->GetClosestPointOnCollision(Position, Closest);
+    return Distance >= 0. && Distance <= Tolerance;
+}
+}
+
+void AChildPlayMode::ControlBimanual()
+{
+    if (Warmup)
+        return;
+
+    const bool Bin = Skill == "bimanual_lift";
+    const bool Open = Skill == "hold_and_open";
+    if (Open)
+        LeftPalmAnchor->SetWorldLocation(BimanualPalm(1));
+    for (int32 Side = 0; Side < 2; ++Side)
+    {
+        auto *Body = BimanualBody(Side);
+        const FVector PalmAt = BimanualPalm(Side);
+        const FVector Thumb = BimanualPad(Side, 0), Index = BimanualPad(Side, 1);
+        const double Gap = Side == 0 ? Aperture : LeftAperture;
+        const bool Press = Open && Side == 1;
+        HandContact[Side] = NearCollision(Body, Index, .65) || NearCollision(Body, Thumb, .65) ||
+                            (Press && NearCollision(Body, PalmAt, .65));
+        const auto BodyFrame = Body->GetComponentTransform();
+        const FVector Zone = BodyFrame.TransformPosition(HandZone[Side]);
+        const bool AtZone = !IsBimanualSkill() || FVector::DistSquared(Zone, PalmAt) < .85 * .85;
+        const bool Pinch = NearCollision(Body, Thumb, .62) && NearCollision(Body, Index, .62);
+        const FVector Anchor = BodyFrame.TransformPosition(GripOffset[Side]);
+        if (DualGrip[Side])
+        {
+            // A press is unilateral and must stay in contact with the surface.
+            const double Reach = Press ? 1.2 : 3.5;
+            auto *Constraint = (Side == 0 ? Grip : PressGrip).Get();
+            DualGrip[Side] = Gap < GripAperture[Side] + .7 && FVector::DistSquared(PalmAt, Anchor) < Reach * Reach &&
+                             (!Press || (HandContact[Side] && PalmAt.Z - Anchor.Z < .35)) &&
+                             (!Constraint || !Constraint->IsBroken());
+            if (Open && !DualGrip[Side] && Constraint)
+            {
+                Constraint->BreakConstraint();
+                Constraint->GetOwner()->Destroy();
+                (Side == 0 ? Grip : PressGrip) = nullptr;
+            }
+        }
+        else if ((Side == 1 || IsBimanualSkill()) && Body->IsSimulatingPhysics() &&
+                 AtZone && Gap < 3.6 && (Press ? HandContact[Side] : Pinch))
+        {
+            GripOffset[Side] = BodyFrame.InverseTransformPosition(PalmAt);
+            GripAperture[Side] = Gap;
+            DualGrip[Side] = true;
+            if (Open)
+            {
+                auto *Constraint = Joint(Side == 0 ? Palm.Get() : LeftPalmAnchor.Get(), Body, PalmAt, false, !Press);
+                (Side == 0 ? Grip : PressGrip) = Constraint;
+            }
+        }
+        HandContact[Side] |= DualGrip[Side];
+
+        for (int32 Digit = 0; Digit < 2; ++Digit)
+        {
+            const FVector At = BimanualPad(Side, Digit);
+            if ((IsBimanualSkill() || FirstContact < 0) &&
+                (NearCollision(Foil, At, .55) || (FoilLid && NearCollision(FoilLid, At, .55))))
+                WrongTarget = true;
+        }
+    }
+
+    for (int32 Side = 0; Side < 2; ++Side)
+    {
+        if (!DualGrip[Side] || Open)
+            continue;
+        auto *Body = BimanualBody(Side);
+        const FVector Anchor = Body->GetComponentTransform().TransformPosition(GripOffset[Side]);
+        const FVector Error = BimanualPalm(Side) - Anchor;
+        const FVector Velocity = Body->GetPhysicsLinearVelocityAtPoint(Anchor);
+        const double Mass = Body->GetMass();
+        FVector Accel;
+        if (Bin)
+        {
+            // Two independent force-limited handles. Either by itself supplies less than the bin's weight.
+            Accel = Error * 110. - Velocity * 7. + FVector(0, 0, 490.);
+            Accel.Z = FMath::Clamp(Accel.Z, -750., 750.);
+        }
+        else
+            Accel = Error * 320. - Velocity * 18.;
+        Body->AddForceAtLocation(Accel.GetClampedToMaxSize(2200.) * Mass, Anchor);
+    }
+
+    if (IsBimanualSkill())
+    {
+        Holding = DualGrip[0];
+        HeldEver |= Holding;
+        if (HandContact[0] || HandContact[1])
+        {
+            Touched = true;
+            if (FirstContact < 0)
+                FirstContact = Step;
+        }
+    }
+}
+
+void AChildPlayMode::MeasureBimanual()
+{
+    bool Pass;
+    int32 RequiredTicks;
+    if (Skill == "bimanual_lift")
+    {
+        const FTransform Frame = Object->GetComponentTransform();
+        LiftClearance = TNumericLimits<double>::Max();
+        for (const FVector &Vertex : ShapeVertices)
+            LiftClearance = FMath::Min(LiftClearance, Frame.TransformPosition(Vertex).Z);
+        BinTilt = FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(Frame.GetRotation().GetUpVector().Z, -1., 1.)));
+        Progress = LiftClearance;
+        Pass = DualGrip[0] && DualGrip[1] && LiftClearance >= 8. && BinTilt <= 10. &&
+               Object->GetPhysicsLinearVelocity().Size() < 8.;
+        Lifted |= Pass;
+        RequiredTicks = 11;
+    }
+    else
+    {
+        const FQuat Relative = Object->GetComponentQuat().Inverse() * Lid->GetComponentQuat();
+        const FVector Front = Relative.RotateVector(FVector(-1, 0, 0));
+        Progress = FMath::RadiansToDegrees(FMath::Atan2(Front.Z, -Front.X));
+        BaseDrift = FMath::Max(BaseDrift, FVector::Dist(InitialBody, Object->GetComponentLocation()));
+        Pass = DualGrip[0] && DualGrip[1] && HandContact[1] && BaseDrift < 3. && Progress >= 60.;
+        RequiredTicks = 9;
+    }
+    Hold = Pass && !WrongTarget ? Hold + 1 : 0;
+    Success = Hold >= RequiredTicks;
+}
+
+FString AChildPlayMode::BimanualTelemetry() const
+{
+    return FString::Printf(
+        TEXT(",\"bimanual\":true,\"right_palm_cm\":%s,\"right_tip_cm\":%s,\"right_grip\":%d,"
+             "\"right_contact\":%d,\"right_aperture_cm\":%.5f,\"left_palm_cm\":%s,\"left_tip_cm\":%s,"
+             "\"left_grip\":%d,\"left_contact\":%d,\"left_aperture_cm\":%.5f,"
+             "\"lift_clearance_cm\":%.5f,\"bin_tilt_deg\":%.5f,\"base_drift_cm\":%.5f,\"lid_position_cm\":%s"),
+        *JsonVec(BimanualPalm(0)), *JsonVec(BimanualPad(0, 1)), IsBimanualSkill() ? DualGrip[0] : Holding,
+        HandContact[0], Aperture, *JsonVec(BimanualPalm(1)), *JsonVec(BimanualPad(1, 1)),
+        DualGrip[1], HandContact[1], LeftAperture, LiftClearance, BinTilt, BaseDrift,
+        *JsonVec(Lid ? Lid->GetComponentLocation() : FVector::ZeroVector));
 }
