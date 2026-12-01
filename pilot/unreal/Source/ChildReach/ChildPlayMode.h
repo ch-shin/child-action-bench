@@ -84,6 +84,7 @@ class AChildPlayMode : public AChildReachMode
     void PlayHit(UPrimitiveComponent *Body, AActor *Other, UPrimitiveComponent *Part, FVector Impulse,
                  const FHitResult &Hit);
     UPROPERTY() TArray<TObjectPtr<AActor>> Scene;
+    UPROPERTY() TArray<TObjectPtr<UPrimitiveComponent>> AuditSupports;
     UPROPERTY() TObjectPtr<UProceduralMeshComponent> Object;
     UPROPERTY() TObjectPtr<UProceduralMeshComponent> Lid;
     UPROPERTY() TObjectPtr<UProceduralMeshComponent> Receptacle;

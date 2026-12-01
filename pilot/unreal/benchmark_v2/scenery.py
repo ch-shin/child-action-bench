@@ -21,6 +21,7 @@ def furnish(spec):
     cream = (0.80, 0.75, 0.62)
     teal = (0.085, 0.32, 0.32)
     ink = (0.07, 0.09, 0.11)
+    slate = (0.035, 0.047, 0.055)
 
     def part(shape, xyz, size, color, collide=False, yaw=0, pitch=0, roll=0):
         parts.append([shape, *xyz, *size, *color, int(collide), yaw, pitch, roll])
@@ -46,15 +47,17 @@ def furnish(spec):
         box(159, 0, floor + 4, 2, 390, 8, birch)
         box(0, -108, floor + 4, 330, 2, 8, birch)
     if s in ("floor", "patio"):
+        contrast_mat = s == "patio" or spec["skill"] == "place"
         part(
-            "linen" if dressed else "cube",
+            "linen" if dressed and not contrast_mat else "cube",
             (32, 0, -0.45),
             (150, 133, 0.90),
-            (0.68, 0.62, 0.52),
+            slate if contrast_mat else (0.68, 0.62, 0.52),
             True,
         )
     elif s in ("table", "shelf"):
-        box(37.25, 0, -1.2, 41.5, 68, 2.4, birch, True)
+        support = birch if spec["route"] else slate
+        box(37.25, 0, -1.2, 41.5, 68, 2.4, support, True)
         for x in [16, 55]:
             for y in [-30, 30]:
                 leg(x, y, -2.4, floor, 1.8)
@@ -66,7 +69,9 @@ def furnish(spec):
         back = teal if s == "stroller" else cream
         box(1, 0, -9.4, 26, 27, 3, back)
         box(-11, 0, 2.5, 3, 28, 26, back)
-        tray = {"book_nook": birch, "highchair": (0.105, 0.075, 0.065)}.get(s, cream)
+        tray = {"book_nook": slate, "highchair": (0.105, 0.075, 0.065)}.get(s, cream)
+        if s == "highchair" and spec["skill"] == "place":
+            tray = slate
         box(30, 0, -1, 27, 45, 2, tray, True)
         for side in (-1, 1):
             box(14.5, side * 16.75, -1, 4, 11.5, 2, tray, True)
