@@ -157,6 +157,31 @@ bool AChildPlayMode::LoadStride()
     return !R.IsError() && R.Tell() == R.TotalSize();
 }
 
+void AChildPlayMode::AdvanceWalkSupport()
+{
+    for (int Side = 0; Side < 2; ++Side)
+    {
+        const double Cycle = Stride / WalkCycle + .5 * Side;
+        const double Phase = Cycle - FMath::FloorToDouble(Cycle);
+        const double T = 2. * Phase - 1.;
+        const bool Planted = Phase < .5;
+        // Match the ankle path in seated_floor_pose.py's baked stand stride.
+        const double Offset = Planted ? 1. - 4. * Phase : -1. - 2. * T + 12. * T * T - 8. * T * T * T;
+        const FVector Ankle(6.7 + 4.3 * Offset * StrideBlend, Side == 0 ? 9.5 : -9.5, -25.4);
+        const FVector WorldAnkle = Base.TransformPosition(Ankle);
+        auto &Contact = WalkContacts[Side];
+        if (Planted && !Contact.Planted)
+            Contact.Anchor = WorldAnkle;
+        else if (!Planted && Contact.Planted)
+            Contact.ReleaseOffset = Contact.Anchor - WorldAnkle;
+        const FVector WorldCorrection = Planted ? Contact.Anchor - WorldAnkle :
+            Contact.ReleaseOffset * (1. - FMath::SmoothStep(0., 1., T));
+        Contact.Correction = Base.InverseTransformVectorNoScale(WorldCorrection);
+        Contact.Correction.Z = 0.;
+        Contact.Planted = Planted;
+    }
+}
+
 void AChildPlayMode::PoseLimbs()
 {
     const FVector Pinch = (RestTips[0] + RestTips[1]) * .5;
@@ -171,7 +196,20 @@ void AChildPlayMode::PoseLimbs()
     const bool Seated = Pose == "floor";
     const FVector SpinePivot(1.5, 0., 10.);
     const FQuat Trunk = Seated ? FRotator(-SeatedLean.X, -SeatedLean.Z, SeatedLean.Y).Quaternion() : FQuat::Identity;
-    const FVector MovingShoulder = SpinePivot + Trunk.RotateVector(Shoulder - SpinePivot);
+    const bool Walking = Route == "walk";
+    const double WalkPhase = 2. * UE_PI * Stride / WalkCycle;
+    const FQuat WalkLean = FRotator(-2.8 * StrideBlend, 0.,
+        2.2 * StrideBlend * FMath::Sin(WalkPhase)).Quaternion();
+    const FVector WalkShift(0., .65 * StrideBlend * FMath::Sin(WalkPhase),
+        .45 * StrideBlend * FMath::Square(FMath::Cos(WalkPhase)));
+    const auto WalkTorso = [&](const FVector &V)
+    {
+        return SpinePivot + WalkShift + WalkLean.RotateVector(V - SpinePivot);
+    };
+    const FVector MovingShoulder = Walking ? WalkTorso(Shoulder) :
+        SpinePivot + Trunk.RotateVector(Shoulder - SpinePivot);
+    if (Walking)
+        HeadMotion = FTransform(WalkLean, WalkTorso(FVector::ZeroVector));
     const FVector ToWrist = Contact - PalmFrame.RotateVector(Pinch - Wrist) - MovingShoulder;
     const FVector Axis = ToWrist.GetSafeNormal(UE_SMALL_NUMBER, FVector::DownVector);
     const double Extension = FMath::Clamp(ToWrist.Size(), FMath::Abs(L1 - L2) + .001, L1 + L2 - .001);
@@ -218,12 +256,14 @@ void AChildPlayMode::PoseLimbs()
     const bool Moving = !StrideFrames.IsEmpty() && StrideBlend > 0;
     if (Moving)
     {
-        double Cycle = Stride / (Route == "crawl" ? 12.4 : 17.2);
+        double Cycle = Stride / (Route == "crawl" ? 12.4 : WalkCycle);
         double Phase = (Cycle - FMath::FloorToDouble(Cycle)) * StrideFrames.Num();
         Frame = FMath::FloorToInt(Phase) % StrideFrames.Num();
         Next = (Frame + 1) % StrideFrames.Num();
         Fraction = float(FMath::Frac(Phase));
     }
+    const int Before = Moving ? (Frame + StrideFrames.Num() - 1) % StrideFrames.Num() : 0;
+    const int After = Moving ? (Next + 1) % StrideFrames.Num() : 0;
     const FQuat Zero(0, 0, 0, 0);
     for (int S = 0; S < Sections.Num(); ++S)
     {
@@ -234,7 +274,16 @@ void AChildPlayMode::PoseLimbs()
             if (Moving)
             {
                 const auto &A = StrideFrames[Frame][S], &B = StrideFrames[Next][S];
-                V += StrideBlend * FVector(FMath::Lerp(A.Position[I], B.Position[I], Fraction));
+                if (Walking)
+                {
+                    const auto &P = StrideFrames[Before][S], &Q = StrideFrames[After][S];
+                    const FVector3f Travel = FMath::CubicInterp(A.Position[I], .5f * (B.Position[I] - P.Position[I]),
+                        B.Position[I], .5f * (Q.Position[I] - A.Position[I]), Fraction);
+                    V += StrideBlend * FVector(Travel);
+                    V.Z = FMath::Max(V.Z, -28.98);
+                }
+                else
+                    V += StrideBlend * FVector(FMath::Lerp(A.Position[I], B.Position[I], Fraction));
                 N += StrideBlend * FVector(FMath::Lerp(A.Normal[I], B.Normal[I], Fraction));
             }
             if (Seated || Mesh.Weights[I].X < .99999f)
@@ -255,6 +304,18 @@ void AChildPlayMode::PoseLimbs()
                 const FTransform Skinning = Blend.Normalized().AsFTransform();
                 V = Skinning.TransformPosition(V);
                 N = Skinning.TransformVectorNoScale(N);
+            }
+            else if (Walking)
+            {
+                const double Weight = FMath::SmoothStep(-8., 20., Mesh.Rest[I].Z);
+                V = FMath::Lerp(V, WalkTorso(V), Weight);
+                N = FMath::Lerp(N, WalkLean.RotateVector(N), Weight);
+            }
+            if (Walking)
+            {
+                const FVector &Rest = Mesh.Rest[I];
+                const double FootWeight = 1. - FMath::SmoothStep(-25.4, -9., Rest.Z);
+                V += FootWeight * WalkContacts[Rest.Y >= 0. ? 0 : 1].Correction;
             }
             Mesh.Posed[I] = V;
             Mesh.PosedNormals[I] = N.GetSafeNormal();

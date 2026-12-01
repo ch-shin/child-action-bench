@@ -1,7 +1,59 @@
 """State-informed replay controller; every movement goes through the policy API."""
 
+from functools import lru_cache
+from struct import unpack_from
+
 import numpy as np
+from scipy.spatial import ConvexHull
 from scipy.spatial.transform import Rotation
+
+from .catalog import ASSETS, PROJECT
+
+
+@lru_cache(maxsize=None)
+def collision_hulls(asset):
+    blob = (PROJECT / "Content/PlayV2" / f"{asset}.mesh").read_bytes()
+    _, vertices, indices, pieces = unpack_from("<4sIII", blob)
+    offset = 16 + 36 * vertices + 4 * indices
+    hulls = []
+    for _ in range(pieces):
+        (size,) = unpack_from("<I", blob, offset)
+        points = np.frombuffer(blob, "<f4", size * 3, offset + 4).reshape(-1, 3)
+        hulls.append((points, ConvexHull(points).equations))
+        offset += 4 + 12 * size
+    return hulls
+
+
+def opposed_grasp(hulls, orientation, facing):
+    # Intersect parallel lines with each convex piece in the hand's frame.
+    # The middle of a supported cross section places both pads on real faces.
+    frame = facing.T @ orientation
+    ranked = []
+    for points, planes in hulls:
+        points = points @ frame.T
+        normals = planes[:, :3] @ frame.T
+        low, high = points.min(axis=0), points.max(axis=0)
+        x, z = np.meshgrid(
+            np.linspace(low[0], high[0], 13)[1:-1],
+            np.linspace(low[2], high[2], 13)[1:-1],
+        )
+        x, z = x.ravel(), z.ravel()
+        distance = (
+            normals[:, 0, None] * x + normals[:, 2, None] * z + planes[:, 3, None]
+        )
+        axis = normals[:, 1]
+        top, bottom = axis > 1e-6, axis < -1e-6
+        up = (-distance[top] / axis[top, None]).min(axis=0)
+        down = (-distance[bottom] / axis[bottom, None]).max(axis=0)
+        width = up - down
+        valid = (width >= 1.0) & (width <= 4.5)
+        valid &= (distance[~(top | bottom)] <= 1e-6).all(axis=0)
+        if np.any(valid):
+            y = (up + down) / 2
+            score = abs(width - 2.7) + 0.22 * abs(x) + 0.10 * abs(y) - 0.2 * z
+            i = np.argmin(np.where(valid, score, np.inf))
+            ranked.append((score[i], frame.T @ np.array([x[i], y[i], z[i]])))
+    return min(ranked, key=lambda entry: entry[0])[1] if ranked else None
 
 
 class Expert:
@@ -9,6 +61,7 @@ class Expert:
         self.s = spec
         self.phase = 0
         self.initial = None
+        self.grasp_point = None
 
     def action(self, a):
         s = self.s
@@ -27,6 +80,9 @@ class Expert:
                 [np.sin(pitch), 0, np.cos(pitch)],
             ]
         )
+        if s["route"]:
+            facing = Rotation.from_euler("z", a["base_yaw"], degrees=True).as_matrix()
+            rot = facing @ rot
         hand = np.asarray(a["hand_state"])[3:6]
         cmd = rot @ hand + base
         grip = 1.0
@@ -35,23 +91,39 @@ class Expert:
         yaw = 0.0
         target = palm.copy()
         if s["route"] and base[0] < -0.5:
-            return np.r_[
-                np.zeros(6),
-                1,
-                np.clip(-base[0] / (1.8 if s["route"] == "crawl" else 3.2), 0, 1),
-                0,
-            ]
+            # Close the lateral offset early, then face the workspace squarely.
+            remaining = -base[0]
+            aim = np.degrees(np.arctan2(-base[1], max(remaining - 9, 6)))
+            aim *= np.clip(remaining / 9, 0, 1)
+            turn_base = np.clip((aim - a["base_yaw"]) / 6.5, -1, 1)
+            speed = 1.8 if s["route"] == "crawl" else 3.2
+            return np.r_[np.zeros(6), 1, np.clip(remaining / speed, 0, 1), turn_base]
         axis = (goal - obj)[:2]
         if self.initial is None:
             self.initial = obj.copy()
             self.axis = axis / max(1e-6, np.linalg.norm(axis))
             self.release = goal.copy()
+        scanned_approach = (
+            s["route"]
+            and "texture_sha256" in ASSETS[s["asset"]]
+            and s["asset"].startswith(("animal_", "rattle_"))
+        )
+        if scanned_approach:
+            hulls = collision_hulls(s["asset"])
+            orientation = Rotation.from_euler(
+                "xyz", np.asarray(a["object_rotation"]) * [-1, -1, 1], degrees=True
+            ).as_matrix()
         if skill == "reach":
             offset = np.array([0, 3, 0])
             p = obj.copy()
             p[2] += bounds[1, 2] - 0.12
             if s["asset"].startswith(("ring_", "bowl_", "plate_", "cup_")):
                 p[0] += 0.78 * bounds[1, 0]
+            if scanned_approach:
+                vertices = np.concatenate([hull for hull, _ in hulls]) @ orientation.T
+                p = obj + vertices[np.argmax(vertices[:, 2])] - [0, 0, 0.12]
+            if s["route"]:
+                offset = rot @ offset
             target = p - offset
             if self.phase == 0:
                 target[2] += 4
@@ -103,6 +175,11 @@ class Expert:
                 pinch[0] += 0.75 * bounds[1, 0]
             if s["asset"].startswith("spoon_"):
                 pinch[0] += 1.5
+            if scanned_approach:
+                if self.grasp_point is None:
+                    self.grasp_point = opposed_grasp(hulls, orientation, facing)
+                if self.grasp_point is not None:
+                    pinch = obj + orientation @ self.grasp_point
             if skill == "open":
                 pinch = obj + np.array([bounds[0, 0] - 0.48, 0, bounds[1, 2] + 0.55])
             if self.phase == 0:

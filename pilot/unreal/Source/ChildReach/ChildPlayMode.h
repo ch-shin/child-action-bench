@@ -25,6 +25,7 @@ class AChildPlayMode : public AChildReachMode
     bool LoadPlaySkin();
     bool LoadStride();
     void PoseLimbs();
+    void AdvanceWalkSupport();
     void SolveDigits(const FQuat& PalmFrame, const FVector& W, const FVector* Pads,
                      double CurlWeight, FTransform* Transforms) const;
     bool ResetCrawlRig();
@@ -69,6 +70,15 @@ class AChildPlayMode : public AChildReachMode
     FVector Knuckles[5][3];
     TArray<TArray<FStrideSection>> StrideFrames;
     double StrideBlend = 0;
+    static constexpr double WalkCycle = 17.2;
+    struct FWalkContact
+    {
+        FVector Anchor = FVector::ZeroVector;
+        FVector ReleaseOffset = FVector::ZeroVector;
+        FVector Correction = FVector::ZeroVector;
+        bool Planted = false;
+    };
+    FWalkContact WalkContacts[2];
     void ClearScene();
     FVector LocalFinger(int32 Digit) const;
     UProceduralMeshComponent *Prop(const FString &Key, FVector Position, bool Dynamic, bool Collision,
@@ -104,6 +114,7 @@ class AChildPlayMode : public AChildReachMode
     double InteriorTop = 0, Aperture = 5, BaseSpeed = 0, TurnSpeed = 0, Progress = 0, LastDistance = 0;
     double Pitch = 0, Jitter = 0, MountPitch = 0, Heading = 0, Ground = 0, Stride = 0;
     FVector BodyOffset;
+    FRotator WorkspaceGaze;
     FString Skill, Situation, Route, Pose, Asset;
     int32 Limit = 0, NearTicks = 0, Hold = 0, Hits = 0, FirstContact = -1;
     bool WrongTarget = false, HeldEver = false, Lifted = false, Arrived = false, Touched = false,
