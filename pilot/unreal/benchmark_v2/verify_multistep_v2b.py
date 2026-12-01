@@ -16,7 +16,7 @@ from .multistep import MultiStep, SCENARIOS, body
 
 IDLE = np.array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0])
 CONTROLS = ("idle", "stage1_only", "stage2_only_wrong_order")
-SHOWCASE = ("floor/open_then_lift", "highchair/push_then_lift", "floor/lift_then_reach")
+SHOWCASE = ("floor/lift_then_push", "highchair/push_then_lift", "floor/lift_then_reach")
 
 
 def move(audit, target, roll=0, pitch=0, yaw=0, grip=1):
@@ -57,8 +57,6 @@ class Script:
         return move(audit, tip_goal - (tip - palm))
 
     def first_action(self, audit):
-        if self.first == "open":
-            return self.expert("open", self.world.assets[0], audit)
         if self.first == "push":
             if not self.ready:
                 if audit["contact_tick"] < 0:
@@ -80,14 +78,11 @@ class Script:
         return self.expert("lift", self.world.assets[0], audit)
 
     def second_action(self, audit):
-        if self.first == "lift":
+        if self.world.sequence.second == "reach":
             return self.reach(audit)
-        if self.first == "open":
-            # Attempt the same approach on B using the frozen hand controls.
-            # Native grip remains bound to the lid.
-            pos, _ = body(audit, True)
+        if self.world.sequence.second == "push":
             return self.expert(
-                "lift", self.world.assets[1], dict(audit, object=pos, grip=False)
+                "push", self.world.assets[1], dict(audit, object=audit["foil_position"])
             )
         palm = np.asarray(audit["palm"])
         angles = np.asarray(audit["hand_state"][6:9]) * [-1, -1, 1]
@@ -109,14 +104,14 @@ class Script:
         if self.mode == "idle":
             return IDLE
         if self.mode == "stage2_only_wrong_order":
+            if self.world.sequence.second == "push" and audit["contact_tick"] < 0:
+                # Establish native contact with A without lifting it.
+                return self.expert("lift", self.world.assets[0], audit)
             return self.second_action(audit)
         if self.world.sequence.stage == 0:
             return self.first_action(audit)
         if self.mode == "stage1_only":
-            action = IDLE.copy()
-            if self.first == "open":
-                action[6] = 0
-            return action
+            return IDLE
         return self.second_action(audit)
 
 
@@ -195,6 +190,10 @@ def video_frame(obs, sequence):
         if sequence.complete
         else f"Stage {sequence.stage + 1}   {obs['stage_instruction']}"
     )
+    if draw.textlength(badge) > 302:
+        while draw.textlength(badge + "...") > 302:
+            badge = badge[:-1]
+        badge = badge.rstrip() + "..."
     draw.text((73, 10), badge, fill="#bcebd6")
     return image
 
@@ -242,7 +241,7 @@ def showcase(directory, render_flags):
             moments = (
                 ("Start", 0),
                 ("Stage 1 Done", rendered["stage1_step"]),
-                ("Stage 2 Grasp/Reach", rendered["stage2_contact_step"]),
+                ("Stage 2 Contact", rendered["stage2_contact_step"]),
                 ("Full Success", rendered["full_step"]),
             )
             for column, (label, index) in enumerate(moments):

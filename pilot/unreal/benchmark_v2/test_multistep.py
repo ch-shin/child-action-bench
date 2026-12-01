@@ -91,16 +91,41 @@ def test_early_lift_disqualifies_a_later_correct_sequence():
     assert not sequence.complete
 
 
-def test_open_requires_two_samples_and_latches_lid_closure():
-    sequence = Sequence(("open", "lift"), ("snackbox_0", "block_0"), audit())
-    sequence.update(audit(1, progress=59.9))
-    sequence.update(audit(2, progress=60))
-    assert sequence.stage == 0
-    sequence.update(audit(3, progress=61))
-    assert sequence.stage1_step == 3
-    sequence.update(audit(4, progress=44.9))
+def placed_sequence():
+    sequence = Sequence(("lift", "push"), ("block_0", "cuboid_0"), audit())
+    for step in range(1, 4):
+        sequence.update(audit(step, object=[25, 0, 8.1], grip=1))
+    for step in range(4, 7):
+        sequence.update(audit(step))
+    assert sequence.stage1_step == 6
+    return sequence
+
+
+def test_lift_then_push_requires_directed_displacement_and_steady_hold():
+    sequence = placed_sequence()
+    sequence.update(audit(7, foil_position=[25, 19, 0]))
+    sequence.update(audit(8, foil_position=[25, 19, 0]))
+    assert not sequence.complete
+    sequence.update(audit(9, foil_position=[31.1, 12, 0]))
+    sequence.update(audit(10, foil_position=[31.1, 12, 0]))
+    assert not sequence.complete
+    sequence.update(audit(11, foil_position=[31.1, 12, 0]))
+    assert sequence.full_step == 11
+
+
+def test_lift_then_push_latches_drift():
+    sequence = placed_sequence()
+    sequence.update(audit(7, object=[29, 0, 0], foil_position=[31.1, 12, 0]))
+    for step in (8, 9):
+        sequence.update(audit(step, foil_position=[31.1, 12, 0]))
     assert sequence.preservation_failed
     assert not sequence.complete
+
+
+def test_lift_then_push_latches_early_push():
+    sequence = Sequence(("lift", "push"), ("block_0", "cuboid_0"), audit())
+    sequence.update(audit(1, foil_position=[31.1, 12, 0]))
+    assert sequence.order_violation
 
 
 def test_lift_then_reach_requires_placement_before_contact():
@@ -134,10 +159,11 @@ def test_wrapper_uses_one_reset_and_carries_audit_across_stages():
     states = iter(
         [
             audit(),
-            audit(1, progress=63),
-            audit(2, progress=63),
-            audit(3, progress=55),
-            audit(4, progress=55, timeout=1),
+            *(audit(step, object=[25, 0, 8.1], grip=1) for step in range(1, 4)),
+            audit(4),
+            audit(5),
+            audit(6),
+            audit(7, timeout=1),
         ]
     )
 
@@ -148,19 +174,19 @@ def test_wrapper_uses_one_reset_and_carries_audit_across_stages():
         return {"proprio": np.zeros(12)}
 
     world._exchange = exchange
-    obs = world.reset("floor/open_then_lift", 7)
+    obs = world.reset("floor/lift_then_push", 7)
     assert obs["stage"] == 0
     assert "First" in obs["instruction"]
-    world.step(np.zeros(7))
+    for _ in range(5):
+        world.step(np.zeros(7))
     obs, _, terminated, truncated = world.step(np.zeros(7))
     assert obs["stage"] == 1
-    assert "Lift" in obs["stage_instruction"]
+    assert "Push" in obs["stage_instruction"]
     assert not terminated and not truncated
-    world.step(np.zeros(7))
     _, reward, terminated, truncated = world.step(np.zeros(7))
     assert reward == 0 and not terminated and truncated
     assert json.loads(commands[0])["horizon"] == HORIZON
-    assert len(commands) == 5
+    assert len(commands) == 8
     assert all(command.startswith("step ") for command in commands[1:])
     with pytest.raises(RuntimeError, match="reset before stepping"):
         world.step(np.zeros(7))

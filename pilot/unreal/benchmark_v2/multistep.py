@@ -14,7 +14,7 @@ from .catalog import ASSETS, PROJECT, resolve
 from .environment import ChildPlay
 from .scenery import furnish
 
-TASKS = ("open_then_lift", "push_then_lift", "lift_then_reach")
+TASKS = ("lift_then_push", "push_then_lift", "lift_then_reach")
 SCENARIOS = tuple(f"{room}/{task}" for room in ("floor", "highchair") for task in TASKS)
 HORIZON = 200
 GOAL_HALF = 4.8
@@ -31,25 +31,23 @@ def scene(scenario, seed, room="everyday", finish="familiar"):
         raise ValueError(f"unknown scenario {scenario}")
     situation, task = scenario.split("/")
     first, second = task.split("_then_")
-    box = "snackbox_0"
     object_a, object_b = {
-        "open": (box, "block_0"),
         "push": ("cuboid_0", "block_0"),
         "lift": ("block_0", "cuboid_0"),
     }[first]
     second_is_native = first == "push"
-    spec = resolve(
-        f"{situation}/{'open' if first == 'open' else 'lift'}", seed, room, finish
-    )
+    spec = resolve(f"{situation}/lift", seed, room, finish)
     rng = np.random.default_rng(seed)
     x, y = rng.uniform(-0.35, 0.35, 2)
     a_at = [22.5 + x, 1.8 + y, 0.06]
     b_at = [24.0 + x, 11.5 + y, 0.06]
     goal = [a_at[0] + 7.8, a_at[1], 0.02]
+    if second == "push":
+        goal = [b_at[0] + 8.5, b_at[1], 0.02]
     primary, foil = (object_b, object_a) if second_is_native else (object_a, object_b)
     spec.update(
         scenario=scenario,
-        skill="open" if first == "open" else "composition",
+        skill="composition",
         asset=primary,
         bounds=ASSETS[primary]["bounds"],
         pivot=ASSETS[primary].get("pivot", [0, 0, 0]),
@@ -128,6 +126,11 @@ class Sequence:
         self.stage2_contact_step = None
         first_is_foil = self.first == "push"
         self.rest_a = bounds(assets[0], *body(audit, first_is_foil))[0][2]
+        self.start_b, _ = body(audit, not first_is_foil)
+        self.placed_a = None
+        if self.second == "push":
+            direction = np.asarray(audit["goal"])[:2] - self.start_b[:2]
+            self.push_axis = direction / np.linalg.norm(direction)
         self.rest_b = bounds(assets[1], *body(audit, not first_is_foil))[0][2]
 
     @property
@@ -150,27 +153,28 @@ class Sequence:
         low_b, _ = bounds(self.assets[1], pos_b, angles_b)
         tip = np.asarray(audit["tip"])
         near_b = contact_distance(self.assets[1], pos_b, angles_b, tip)
-        if self.first == "open" and self.stage == 0:
-            # This scene's only foil is B. Before native target contact, Chaos
-            # stops on contact with B, so no later lift sample can be collected.
-            self.order_violation |= bool(audit["wrong_target"])
         if self.second == "lift":
             stage2_active = low_b[2] >= self.rest_b + 8
-            stage2_pass = stage2_active and (
-                bool(audit["grip"]) if first_is_foil else near_b <= 2.5
+            stage2_pass = stage2_active and bool(audit["grip"])
+            stage2_contact = bool(audit["grip"])
+        elif self.second == "push":
+            old_b, _ = body(self.previous, True)
+            displacement = (pos_b - self.start_b)[:2] @ self.push_axis
+            stage2_active = abs(displacement) >= 6 or bool(audit["wrong_target"])
+            stage2_pass = (
+                displacement >= 6
+                and abs(low_b[2] - self.rest_b) <= 0.35
+                and np.linalg.norm(pos_b - old_b) <= 0.1
+                and not audit["grip"]
             )
-            stage2_contact = stage2_pass or (first_is_foil and bool(audit["grip"]))
+            stage2_contact = near_b <= 2.5 and np.linalg.norm(pos_b - old_b) > 0.1
         else:
             stage2_active = near_b <= 2.5
             stage2_pass = stage2_active and not audit["grip"]
             stage2_contact = stage2_pass
 
         release = not audit["grip"] and abs(low_a[2] - self.rest_a) <= 0.35
-        if self.first == "open":
-            maintained = audit["progress"] >= 45
-            eligible = audit["progress"] >= 60
-            hold = 2
-        elif first_is_foil:
+        if first_is_foil:
             goal = np.asarray(audit["goal"])[:2]
             maintained = bool(
                 np.all(low_a[:2] >= goal - GOAL_HALF)
@@ -198,13 +202,16 @@ class Sequence:
                     self.lift_confirmed = True
                 else:
                     self.stage1_step = audit["step"]
+                    self.placed_a = pos_a
         else:
+            if self.second == "push":
+                maintained &= np.linalg.norm(pos_a - self.placed_a) < 4
             self.preservation_failed |= not maintained
             if stage2_contact and self.stage2_contact_step is None:
                 self.stage2_contact_step = audit["step"]
             self.dwell = self.dwell + 1 if stage2_pass else 0
             if (
-                self.dwell >= 3
+                self.dwell >= (2 if self.second == "push" else 3)
                 and not self.order_violation
                 and not self.preservation_failed
                 and not audit["wrong_target"]
@@ -248,15 +255,14 @@ class MultiStep(ChildPlay):
         self.sequence = Sequence(skills, self.assets, self.audit)
         self.instructions = (
             {
-                "open": "Open the hinged toy box",
                 "push": "Push the rectangular block into the marked goal",
                 "lift": "Lift the block and set it back down",
             }[skills[0]],
             {
-                "open": "Lift the companion block while keeping the toy box open",
-                "push": "Lift the companion block while keeping the rectangular block in the goal",
-                "lift": "Reach to the rectangular block",
-            }[skills[0]],
+                "push": "Push the rectangular block forward",
+                "lift": "Lift the block. Keep the other block in goal",
+                "reach": "Reach to the rectangular block",
+            }[skills[1]],
         )
         return self._observation(obs)
 
