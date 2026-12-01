@@ -1,5 +1,6 @@
 {
   "book_0": {
+    "appearance": "white",
     "bounds": [
       [
         -2.325,
@@ -20,6 +21,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "book_1": {
+    "appearance": "pink",
     "bounds": [
       [
         -2.625,
@@ -40,6 +42,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "book_2": {
+    "appearance": "white",
     "bounds": [
       [
         -2.125,
@@ -60,6 +63,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "book_3": {
+    "appearance": "pink",
     "bounds": [
       [
         -2.475,
@@ -80,6 +84,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "block_0": {
+    "appearance": "white",
     "bounds": [
       [
         -1.52,
@@ -100,6 +105,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "block_1": {
+    "appearance": "white",
     "bounds": [
       [
         -1.92,
@@ -120,6 +126,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "block_2": {
+    "appearance": "white",
     "bounds": [
       [
         -1.67,
@@ -140,6 +147,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "block_3": {
+    "appearance": "white",
     "bounds": [
       [
         -1.62,
@@ -160,6 +168,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "vehicle_0": {
+    "appearance": "tan",
     "source": "BABY_CAR",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
@@ -184,6 +193,7 @@
     "role": "catalog"
   },
   "vehicle_1": {
+    "appearance": "green",
     "source": "BUNNY_RACER",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
@@ -208,6 +218,7 @@
     "role": "catalog"
   },
   "vehicle_2": {
+    "appearance": "brown",
     "source": "FIRE_TRUCK",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
@@ -232,6 +243,7 @@
     "role": "catalog"
   },
   "vehicle_3": {
+    "appearance": "orange",
     "source": "SORTING_BUS",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
@@ -256,6 +268,7 @@
     "role": "catalog"
   },
   "animal_0": {
+    "appearance": "brown",
     "source": "Schleich_African_Black_Rhino",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
@@ -280,6 +293,7 @@
     "role": "catalog"
   },
   "animal_1": {
+    "appearance": "brown",
     "source": "Schleich_Bald_Eagle",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
@@ -304,6 +318,7 @@
     "role": "catalog"
   },
   "animal_2": {
+    "appearance": "pink",
     "source": "Schleich_Hereford_Bull",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
@@ -328,6 +343,7 @@
     "role": "catalog"
   },
   "animal_3": {
+    "appearance": "tan",
     "source": "Schleich_Lion_Action_Figure",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
@@ -352,6 +368,7 @@
     "role": "catalog"
   },
   "rattle_0": {
+    "appearance": "tan",
     "source": "BIRD_RATTLE",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
@@ -376,6 +393,7 @@
     "role": "catalog"
   },
   "rattle_1": {
+    "appearance": "tan",
     "source": "BUNNY_RATTLE",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
@@ -400,6 +418,7 @@
     "role": "catalog"
   },
   "rattle_2": {
+    "appearance": "yellow",
     "bounds": [
       [
         -2.95,
@@ -420,6 +439,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "rattle_3": {
+    "appearance": "gray",
     "bounds": [
       [
         -2.95,
@@ -440,6 +460,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "ring_0": {
+    "appearance": "orange",
     "bounds": [
       [
         -2.0894,
@@ -460,6 +481,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "ring_1": {
+    "appearance": "teal",
     "bounds": [
       [
         -2.1581,
@@ -480,6 +502,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "ring_2": {
+    "appearance": "yellow",
     "bounds": [
       [
         -2.2932,
@@ -500,6 +523,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "ring_3": {
+    "appearance": "gray",
     "bounds": [
       [
         -2.3263,
@@ -520,6 +544,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "cup_0": {
+    "appearance": "gray",
     "source": "Cole_Hardware_Mug_Classic_Blue",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
@@ -544,6 +569,7 @@
     "role": "catalog"
   },
   "cup_1": {
+    "appearance": "tan",
     "source": "ACE_Coffee_Mug_Kristen_16_oz_cup",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
@@ -568,6 +594,7 @@
     "role": "catalog"
   },
   "cup_2": {
+    "appearance": "white",
     "source": "Room_Essentials_Mug_White_Yellow",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
@@ -592,6 +619,7 @@
     "role": "catalog"
   },
   "cup_3": {
+    "appearance": "white",
     "source": "Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
@@ -616,6 +644,7 @@
     "role": "catalog"
   },
   "bowl_0": {
+    "appearance": "orange",
     "bounds": [
       [
         -4.3,
@@ -636,6 +665,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "bowl_1": {
+    "appearance": "teal",
     "bounds": [
       [
         -4.46,
@@ -656,6 +686,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "bowl_2": {
+    "appearance": "yellow",
     "bounds": [
       [
         -4.62,
@@ -676,6 +707,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "bowl_3": {
+    "appearance": "gray",
     "bounds": [
       [
         -4.78,
@@ -696,6 +728,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "plate_0": {
+    "appearance": "orange",
     "bounds": [
       [
         -4.9,
@@ -716,6 +749,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "plate_1": {
+    "appearance": "teal",
     "bounds": [
       [
         -5.06,
@@ -736,6 +770,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "plate_2": {
+    "appearance": "yellow",
     "bounds": [
       [
         -5.22,
@@ -756,6 +791,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "plate_3": {
+    "appearance": "gray",
     "bounds": [
       [
         -5.38,
@@ -776,6 +812,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "spoon_0": {
+    "appearance": "pink",
     "bounds": [
       [
         -3.05,
@@ -796,6 +833,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "spoon_1": {
+    "appearance": "white",
     "bounds": [
       [
         -3.05,
@@ -816,6 +854,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "spoon_2": {
+    "appearance": "yellow",
     "bounds": [
       [
         -3.05,
@@ -836,6 +875,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "spoon_3": {
+    "appearance": "white",
     "bounds": [
       [
         -3.05,
@@ -856,6 +896,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "basket_0": {
+    "appearance": "white",
     "interior": [
       5.62,
       4.82,
@@ -882,6 +923,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "basket_1": {
+    "appearance": "white",
     "interior": [
       5.87,
       5.0200000000000005,
@@ -908,6 +950,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "basket_2": {
+    "appearance": "white",
     "interior": [
       6.12,
       5.220000000000001,
@@ -934,6 +977,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "basket_3": {
+    "appearance": "white",
     "interior": [
       6.37,
       5.420000000000001,
@@ -960,6 +1004,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "bin_0": {
+    "appearance": "orange",
     "interior": [
       5.62,
       4.82,
@@ -986,6 +1031,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "bin_1": {
+    "appearance": "teal",
     "interior": [
       5.87,
       5.0200000000000005,
@@ -1012,6 +1058,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "bin_2": {
+    "appearance": "yellow",
     "interior": [
       6.12,
       5.220000000000001,
@@ -1038,6 +1085,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "bin_3": {
+    "appearance": "gray",
     "interior": [
       6.37,
       5.420000000000001,
@@ -1064,6 +1112,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "chest_0": {
+    "appearance": "orange",
     "interior": [
       2.87,
       2.12,
@@ -1107,6 +1156,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "chest_1": {
+    "appearance": "teal",
     "interior": [
       3.12,
       2.345,
@@ -1150,6 +1200,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "chest_2": {
+    "appearance": "yellow",
     "interior": [
       3.37,
       2.5700000000000003,
@@ -1193,6 +1244,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "chest_3": {
+    "appearance": "gray",
     "interior": [
       3.62,
       2.795,
@@ -1236,6 +1288,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "snackbox_0": {
+    "appearance": "orange",
     "interior": [
       2.2525000000000004,
       2.12,
@@ -1279,6 +1332,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "snackbox_1": {
+    "appearance": "teal",
     "interior": [
       2.455,
       2.345,
@@ -1322,6 +1376,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "snackbox_2": {
+    "appearance": "yellow",
     "interior": [
       2.6575,
       2.5700000000000003,
@@ -1365,6 +1420,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "snackbox_3": {
+    "appearance": "gray",
     "interior": [
       2.8600000000000003,
       2.795,
@@ -1408,6 +1464,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "case_0": {
+    "appearance": "orange",
     "interior": [
       3.2600000000000007,
       1.8200000000000003,
@@ -1451,6 +1508,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "case_1": {
+    "appearance": "teal",
     "interior": [
       3.5400000000000005,
       2.0180000000000002,
@@ -1494,6 +1552,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "case_2": {
+    "appearance": "yellow",
     "interior": [
       3.8200000000000003,
       2.216,
@@ -1537,6 +1596,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "case_3": {
+    "appearance": "gray",
     "interior": [
       4.1000000000000005,
       2.414,
@@ -1580,6 +1640,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "cuboid_0": {
+    "appearance": "white",
     "bounds": [
       [
         -1.65,
@@ -1600,6 +1661,7 @@
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "cylinder_0": {
+    "appearance": "white",
     "bounds": [
       [
         -1.55,

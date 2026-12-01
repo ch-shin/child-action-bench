@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "branch": "v2b/multimodal-api",
+  "policy_training": false,
+  "unit_and_regression": {
+    "passed": 231,
+    "scenarios": 32,
+    "catalog_splits_checked": 7,
+    "scenario_split_cases": 224,
+    "unsupported_family_holdouts_checked": 7,
+    "gymnasium_version": "1.4.0",
+    "gym_action_dimensions_under_nullrhi": [
+      7,
+      9
+    ],
+    "nullrhi_replay": {
+      "scenarios": [
+        "floor/reach",
+        "highchair/lift",
+        "floor/push",
+        "table/place",
+        "floor/open",
+        "crawl/reach",
+        "walk/lift"
+      ],
+      "seeds_by_clutter": {
+        "none": 100,
+        "low": 101,
+        "medium": 102,
+        "high": 103
+      },
+      "same_trajectory": true,
+      "exact_audit": true,
+      "total_replays": 28
+    }
+  },
+  "vulkan": {
+    "scenario": "floor/push",
+    "decisions": 41,
+    "showcase_tick": 12,
+    "conditions": {
+      "none": {
+        "same_trajectory": true,
+        "exact_audit": true,
+        "seed": 100
+      },
+      "low": {
+        "same_trajectory": true,
+        "exact_audit": true,
+        "seed": 101
+      },
+      "medium": {
+        "same_trajectory": true,
+        "exact_audit": true,
+        "seed": 102
+      },
+      "high": {
+        "same_trajectory": true,
+        "exact_audit": true,
+        "seed": 103
+      }
+    },
+    "cue_provenance": {
+      "cell": "floor/ring_0/familiar",
+      "source_split": "cue_reference",
+      "source_seed": null,
+      "source_room": "plain",
+      "source_view": "head",
+      "source_protocol": "childplay-reference-v1",
+      "frame": 0,
+      "box_xyxy": [
+        153,
+        184,
+        183,
+        214
+      ],
+      "source_spec_sha256": "acbe0ba0c6e9a000c151c3dc7d452c74a945f6fdd87130e5b93f3f274b9beba8",
+      "frame_sha256": "86731f35ddf5a6b22e56648cf818d2a43c5b7ad0e0947118b81eadf06deea303",
+      "rgb_sha256": "53bc953bd2f56ce72eb1e5c339b3489400d1ed26f8179ad1ee7e7af43ca56273"
+    },
+    "job_id": "18775744",
+    "node": "della-i24g1",
+    "renderer": "Vulkan",
+    "gpu": "NVIDIA H200",
+    "reference_crops": 396,
+    "partition": "ailab",
+    "qos": "gpu-short",
+    "time_limit": "00:15:00",
+    "excluded_nodes": "della-i19g[1-3],della-i20g[1-3],della-i21g1,della-i22g2",
+    "job_state": "COMPLETED",
+    "job_exit_code": "0:0",
+    "elapsed": "00:01:01",
+    "figure_note": "At the shown head-camera framing, some background prop instances are outside the captured image."
+  },
+  "lint": {
+    "changed_python_files": "passed",
+    "repository_wide": "Nine existing E401 findings and one existing broken-symlink E902 finding."
+  },
+  "sha256": {
+    "pilot/unreal/Source/ChildReach/ChildPlayMode.cpp": "a345b19398177ba6ac2d180758743b3c0c85b939ebb25bb51ea270453ac16d32",
+    "pilot/unreal/Binaries/Linux/libUnrealEditor-ChildReach.so": "9e6a158f3738c2028219f4c7103bb33b70e748e2bc553bee5381e15de968afde",
+    "pilot/unreal/results/v2b_multimodal_api/multimodal_goal_and_dr_showcase.png": "1341d8645feb509977340b7c7078b087f83846eadaeb9ce92e5c93353f6368de",
+    "pilot/unreal/results/v2b_multimodal_api/reference_cues.npz": "308754c43b3bc319056d805bdd54f6c2922ea6929af2dbd9035a3075172260ce",
+    "pilot/unreal/results/v2b_multimodal_api/reference_cues.json": "035096e0025abf25137a97552329f90a47c86075163e7d51c3eb741b23fb00e9"
+  },
+  "runtime_isolation": {
+    "engine_mount": "read-only for Vulkan and NullRHI",
+    "run_note": "Unreal initialized its default user-level Zen cache during verification. The committed Slurm script redirects the cache and mounts paths outside the worktree read-only."
+  }
+}

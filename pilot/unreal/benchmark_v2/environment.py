@@ -5,7 +5,9 @@ import numpy as np
 from PIL import Image
 from ..benchmark.environment import ChildReach, VIEWS
 from .catalog import PROJECT, resolve
+from .goals import GOAL_MODES, in_scene_goal, instructions
 from .scenery import furnish
+from .visual_randomization import jitter_camera, parameters, randomize_pieces
 
 
 class ChildPlay(ChildReach):
@@ -32,24 +34,34 @@ class ChildPlay(ChildReach):
         slot=None,
         swap_cue=False,
         match_rooms=False,
+        goal_mode="studio",
+        domain_rand_seed=None,
+        visual_preset=None,
     ):
         spec = resolve(
             scenario_id, seed, room, finish, split, asset, geometry, slot, swap_cue
         )
         if not self.render and camera != "none":
             raise ValueError("camera requires rendering")
+        if goal_mode not in GOAL_MODES:
+            raise ValueError(f"goal_mode must be one of {GOAL_MODES}")
+        config = parameters(domain_rand_seed, visual_preset)
         spec["views"] = VIEWS[camera]
-        spec["pieces"] = furnish(spec)
+        spec["pieces"] = randomize_pieces(spec, furnish(spec), config)
+        jitter_camera(spec, config)
         if match_rooms:
             if room not in ("plain", "playroom"):
                 raise ValueError("matched capture uses the plain and playroom settings")
             spec["other_room"] = "plain" if room == "playroom" else "playroom"
-            spec["other_pieces"] = furnish(dict(spec, room=spec["other_room"]))
+            alternate = dict(spec, room=spec["other_room"])
+            spec["other_pieces"] = randomize_pieces(
+                alternate, furnish(alternate), config
+            )
+        goals = self._load_goals(spec, finish)
         self.spec = spec
-        with Image.open(
-            PROJECT / "Content/PlayV2/cues" / f"{spec['asset']}_{finish}.png"
-        ) as im:
-            self.cue = np.asarray(im.convert("RGB")).copy()
+        self.goal_mode = goal_mode
+        self.visual_config = config
+        self._set_goals(goals, finish)
         command = json.dumps(spec, separators=(",", ":"), allow_nan=False)
         obs = self._exchange(command)
         if camera != "none" and not self._warm_rgb:
@@ -57,8 +69,44 @@ class ChildPlay(ChildReach):
             obs = self.observe(room, finish, camera)
             self._warm_rgb = True
             return obs
+        return self._with_goals(obs)
+
+    @staticmethod
+    def _load_goals(spec, finish):
+        with Image.open(
+            PROJECT / "Content/PlayV2/cues" / f"{spec['asset']}_{finish}.png"
+        ) as im:
+            studio = np.asarray(im.convert("RGB")).copy()
+        scene, provenance = in_scene_goal(spec, finish)
+        return studio, scene, provenance, instructions(spec, finish)
+
+    def _set_goals(self, goals, finish):
+        self.cue, self._scene_cue, self.cue_provenance, self._language = goals
+        self.goal_finish = finish
+
+    def _with_goals(self, obs):
         obs["goal_rgb"] = self.cue.copy()
+        obs["studio_cue"] = self.cue.copy()
+        obs["in_scene_cue"] = self._scene_cue.copy()
+        obs["instruction"], obs["instructions_paraphrases"] = self._language
         return obs
+
+    @property
+    def goal(self):
+        """Selected goal payload. The observations always carry all modalities."""
+        choices = {
+            "studio": ("studio_cue",),
+            "in_scene": ("in_scene_cue",),
+            "language": ("instruction", "instructions_paraphrases"),
+            "all": (
+                "studio_cue",
+                "in_scene_cue",
+                "instruction",
+                "instructions_paraphrases",
+            ),
+        }
+        payload = self._with_goals({})
+        return {key: payload[key] for key in choices[self.goal_mode]}
 
     def observe(self, room, finish, camera="both"):
         if room not in (
@@ -73,12 +121,8 @@ class ChildPlay(ChildReach):
         if self.audit["tick"] != before:
             raise RuntimeError("physics advanced during restyling")
         self.ended |= bool(self.audit["wrong_target"])
-        with Image.open(
-            PROJECT / "Content/PlayV2/cues" / f"{self.spec['asset']}_{finish}.png"
-        ) as im:
-            self.cue = np.asarray(im.convert("RGB")).copy()
-        obs["goal_rgb"] = self.cue.copy()
-        return obs
+        self._set_goals(self._load_goals(self.spec, finish), finish)
+        return self._with_goals(obs)
 
     def step(self, action):
         if self.ended:
@@ -89,9 +133,8 @@ class ChildPlay(ChildReach):
             raise ValueError(f"expected {n} finite action values")
         obs = self._exchange("step " + " ".join(f"{v:.8f}" for v in a))
         self.ended |= bool(self.audit.get("wrong_target"))
-        obs["goal_rgb"] = self.cue.copy()
         return (
-            obs,
+            self._with_goals(obs),
             float(self.audit["success"]),
             bool(self.audit["success"] or self.audit.get("wrong_target")),
             bool(self.audit["timeout"]),
