@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChildPlay · Ecological validity review</title>
+<style>
+:root { color-scheme: dark; font: 16px system-ui,sans-serif; --bg:#10171a; --panel:#182226; --line:#334348; --ink:#eef6f3; --muted:#a8bcb9; --accent:#76e2bc; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); }
+header,main { max-width:1320px; margin:auto; padding:20px clamp(14px,3vw,42px); }
+header { display:flex; justify-content:space-between; gap:16px; align-items:center; flex-wrap:wrap; }
+h1,h2,h3,p,figure { margin:0; }
+h1 { font-size:clamp(1.25rem,3vw,1.8rem); }
+h2 { font-size:1.1rem; }
+h3 { font-size:1rem; }
+small,.muted,figcaption { color:var(--muted); }
+button,input,select,a.action { font:inherit; border:1px solid var(--line); background:var(--bg); color:inherit; border-radius:7px; padding:7px 10px; }
+button,a.action,select { cursor:pointer; }
+button:hover,a.action:hover,button[aria-pressed=true] { border-color:var(--accent); color:var(--accent); }
+button:disabled { opacity:.45; cursor:default; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+a.action { display:inline-block; text-decoration:none; }
+nav,.row,.progress,.choices { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.between { justify-content:space-between; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:15px; }
+.progress { margin-bottom:14px; gap:18px; }
+.progress label { flex:1 1 180px; }
+progress { width:100%; height:8px; display:block; margin-top:5px; accent-color:var(--accent); }
+.layout { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr); gap:14px; margin-top:12px; align-items:start; }
+.stack { display:grid; gap:12px; }
+.media { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+img,video { width:100%; display:block; aspect-ratio:16/9; object-fit:contain; background:#0d1416; border-radius:8px; }
+figcaption { font-size:.82rem; margin-top:4px; }
+fieldset { margin:0; border:1px solid var(--line); border-radius:8px; padding:7px 9px 9px; min-width:0; }
+legend { font-size:.9rem; }
+fieldset[data-active=true] { border-color:var(--accent); }
+fieldset input { width:100%; }
+.choices button { padding:4px 8px; font-size:.88rem; }
+kbd { color:var(--accent); font-size:.8em; }
+#status { min-height:1.4em; }
+#status[data-error=true] { color:#ffb19d; }
+#note { width:100%; }
+.table-wrap { overflow:auto; }
+table { border-collapse:collapse; width:100%; font-size:.88rem; }
+th,td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); }
+th { color:var(--muted); }
+[hidden] { display:none !important; }
+@media(max-width:850px) { .layout { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div><small>ChildPlay · Core v2a</small><h1>Ecological validity review</h1></div>
+  <form id="login" class="row">
+    <label for="profile">Reviewer</label>
+    <select id="profile"><option value="1">Reviewer 1</option><option value="2">Reviewer 2</option><option value="custom">Custom ID</option></select>
+    <input id="custom" aria-label="Custom reviewer ID" placeholder="Reviewer ID" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,39}" maxlength="40" hidden>
+    <button>Open</button>
+  </form>
+</header>
+<main>
+  <div class="row between">
+    <nav aria-label="Views">
+      <button id="coding-tab" aria-pressed="true">Coding</button>
+      <button id="dashboard-tab" aria-pressed="false">Agreement &amp; gate</button>
+    </nav>
+    <small id="mode"></small>
+  </div>
+  <p id="status" role="status" class="muted"></p>
+  <button id="retry" hidden>Retry saving</button>
+  <section id="coding" hidden>
+    <div class="progress panel">
+      <label><span id="floor-count"></span><progress id="floor-progress" max="40"></progress></label>
+      <label><span id="highchair-count"></span><progress id="highchair-progress" max="40"></progress></label>
+    </div>
+    <div class="row between">
+      <div class="row">
+        <label for="situation">Situation</label>
+        <select id="situation"></select>
+        <strong id="position" tabindex="-1"></strong>
+      </div>
+      <div class="row"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+    </div>
+    <div id="workspace" class="layout">
+      <div class="stack">
+        <section class="panel stack">
+          <h2>BabyView candidate</h2>
+          <img id="candidate" alt="BabyView candidate middle frame" hidden>
+          <p id="frame-status" class="muted"></p>
+        </section>
+        <section class="panel stack">
+          <div><h2>ChildPlay reference</h2><small id="metadata"></small></div>
+          <div class="media" id="paired">
+            <figure><img id="head" alt="ChildPlay head camera"><figcaption>Head</figcaption></figure>
+            <figure><img id="fixed" alt="ChildPlay fixed camera"><figcaption>Fixed</figcaption></figure>
+          </div>
+          <figure id="replay" hidden>
+            <video id="clip" controls preload="metadata" playsinline></video>
+            <figcaption id="clip-metadata"></figcaption>
+          </figure>
+          <p id="reference-status" class="muted" hidden>ChildPlay media unavailable for this situation.</p>
+        </section>
+      </div>
+      <section class="panel stack">
+        <h2>Code the BabyView candidate</h2>
+        <p class="muted"><small><kbd>1–5</kbd> Select question · <kbd>Y</kbd> Yes · <kbd>X</kbd> No · <kbd>U</kbd> Unclear · <kbd>N/P</kbd> Navigate · <kbd>Space</kbd> Play/pause</small></p>
+        <div id="rubric" class="stack"></div>
+        <label for="note">Defect note <small>optional</small></label>
+        <input id="note" maxlength="1000" autocomplete="off">
+      </section>
+    </div>
+  </section>
+  <section id="dashboard" class="panel stack" hidden>
+    <div class="row between">
+      <h2>Reviewer 1 and Reviewer 2</h2>
+      <a id="export" class="action" href="/api/export">Export Official Summary JSON</a>
+    </div>
+    <p id="gate"></p>
+    <small>Gate status tracks completion of 40 paired codes in each core situation. Agreement and acceptance use candidates with all five fields coded by both reviewers.</small>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Situation</th><th>Paired</th><th>Wearer acting</th><th>Posture</th><th>Reachable object</th><th>Visibility</th><th>Accept</th><th>Both accept, child-balanced</th></tr></thead>
+      <tbody id="summary"></tbody>
+    </table></div>
+    <small>Rubric cells show percent agreement / Cohen’s κ. A dash denotes an unavailable statistic.</small>
+  </section>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const rubric = [
+  ['wearer_acting', 'Is the camera wearer acting?'],
+  ['support_posture', 'What is the wearer’s support posture?'],
+  ['reachable_object', 'Is the target object within reach?'],
+  ['camera_visibility', 'Does the camera show enough to code the action?'],
+  ['accept', 'Does this candidate support the proposed situation?']
+];
+const postures = {f:'floor', h:'highchair', s:'standing', u:'unclear'};
+const situations = ['floor','highchair','book_nook','patio','shelf','stroller','table'];
+const label = value => value.replaceAll('_',' ');
+let reviewer, data, items = [], index = 0, active = 0;
+let pending = [], saving = false, failures = false, loading = false;
+let dashboardGeneration = 0;
+const current = () => items[index];
+const isComplete = item => rubric.every(([field]) => item.ratings[field].trim());
+function status(message, error = false) {
+  $('status').textContent = message;
+  $('status').dataset.error = error;
+}
+async function request(url, options) {
+  const response = await fetch(url, options);
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error);
+  return result;
+}
+function remember() {
+  const item = current();
+  if (item) localStorage.setItem('childplay-review-position-' + reviewer, JSON.stringify([$('situation').value, item.id]));
+}
+function filter(situation, id) {
+  $('situation').value = situation;
+  items = data.items.filter(item => item.situation === situation);
+  const saved = items.findIndex(item => item.id === id);
+  const incomplete = items.findIndex(item => !isComplete(item));
+  index = saved >= 0 ? saved : Math.max(0, incomplete);
+  active = 0;
+  render();
+}
+function progress() {
+  for (const sit of situations.slice(0, 2)) {
+    const count = data.items.filter(item => item.situation === sit && isComplete(item)).length;
+    $(sit + '-count').textContent = count + ' / 40 ' + sit;
+    $(sit + '-progress').value = count;
+  }
+}
+function setMedia(id, url) {
+  const node = $(id);
+  if (url && node.getAttribute('src') !== url) node.src = url;
+  if (!url && node.hasAttribute('src')) {
+    node.removeAttribute('src');
+    if (node instanceof HTMLVideoElement) node.load();
+  }
+  node.hidden = !url;
+}
+const questionNodes = rubric.map(([field, question], number) => {
+  const group = document.createElement('fieldset');
+  const legend = document.createElement('legend');
+  legend.textContent = (number + 1) + ' · ' + question;
+  group.append(legend);
+  const choices = document.createElement('div');
+  choices.className = 'choices';
+  const posture = field === 'support_posture';
+  for (const answer of posture ? Object.values(postures) : ['yes','no','unclear']) {
+    const button = document.createElement('button');
+    button.textContent = answer;
+    button.dataset.answer = answer;
+    button.onclick = () => answerQuestion(number, answer);
+    choices.append(button);
+  }
+  group.append(choices);
+  if (posture) {
+    const input = document.createElement('input');
+    input.placeholder = 'Other agreed posture';
+    input.setAttribute('aria-label', 'Support posture');
+    input.maxLength = 1000;
+    input.addEventListener('change', () => save(field, input.value.trim()));
+    const hint = document.createElement('small');
+    hint.textContent = 'F floor · H highchair · S standing · U unclear';
+    group.append(input, hint);
+  }
+  $('rubric').append(group);
+  return group;
+});
+function highlight() {
+  questionNodes.forEach((group, i) => {
+    group.dataset.active = i === active;
+    for (const button of group.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', current().ratings[rubric[i][0]] === button.dataset.answer);
+    }
+  });
+}
+function render() {
+  progress();
+  const item = current();
+  $('workspace').hidden = !item;
+  $('position').textContent = item ? (index + 1) + ' / ' + items.length : '0 / 0';
+  $('prev').disabled = index <= 0;
+  $('next').disabled = index >= items.length - 1;
+  if (!item) return;
+  remember();
+  $('note').value = item.notes;
+  questionNodes[1].querySelector('input').value = item.ratings.support_posture;
+  setMedia('candidate', item.frame);
+  $('frame-status').textContent = item.frame ? '' : data.demo ? 'Synthetic demo candidate' :
+    data.babyview_enabled ? 'Candidate frame unavailable' : 'Launch with --babyview-root to view the private candidate frame.';
+  const ref = item.reference;
+  $('metadata').textContent = [label(item.situation), ref.skill, ref.object, ref.head && ref.fixed ? 'Head + Fixed cameras' : ''].filter(Boolean).join(' · ');
+  $('paired').hidden = !(ref.head && ref.fixed);
+  setMedia('head', ref.head);
+  setMedia('fixed', ref.fixed);
+  $('replay').hidden = !ref.clip;
+  $('clip-metadata').textContent = ['Replay', ref.clip_skill, ref.clip_object].filter(Boolean).join(' · ');
+  setMedia('clip', ref.clip);
+  if (ref.preview) $('clip').poster = ref.preview;
+  else $('clip').removeAttribute('poster');
+  $('reference-status').hidden = Boolean(ref.clip || (ref.head && ref.fixed));
+  highlight();
+}
+async function drain() {
+  if (saving) return;
+  saving = true;
+  failures = false;
+  $('retry').hidden = true;
+  status('Saving…');
+  try {
+    while (pending.length) {
+      await request('/api/rate', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(pending[0])
+      });
+      pending.shift();
+    }
+    status('Saved');
+  } catch (error) {
+    failures = true;
+    $('retry').hidden = false;
+    status('Unsaved changes. ' + error.message, true);
+  } finally {
+    saving = false;
+    if (!$('dashboard').hidden && !failures) refreshDashboard();
+  }
+}
+function save(field, value) {
+  const item = current();
+  if (!item || loading) return;
+  if (field === 'notes') item.notes = value;
+  else item.ratings[field] = value;
+  pending.push({reviewer, item:item.id, changes:{[field]:value}});
+  if (!failures) drain();
+  progress();
+}
+function answerQuestion(number, value) {
+  save(rubric[number][0], value);
+  if (number === 1) questionNodes[1].querySelector('input').value = value;
+  active = (number + 1) % rubric.length;
+  highlight();
+}
+function move(delta) {
+  if (loading || !current()) return;
+  index = Math.max(0, Math.min(items.length - 1, index + delta));
+  active = 0;
+  render();
+}
+async function openReviewer(id) {
+  if (pending.length || loading) {
+    status('Wait for pending ratings to save before switching reviewers.', true);
+    return;
+  }
+  loading = true;
+  try {
+    const incoming = await request('/api/items?reviewer=' + encodeURIComponent(id));
+    reviewer = id;
+    data = incoming;
+    localStorage.setItem('childplay-reviewer', id);
+    $('mode').textContent = (data.demo ? 'Demo · ' : 'Private review · ') +
+      (id === '1' || id === '2' ? 'Reviewer ' + id : id);
+    $('export').textContent = data.demo ? 'Export Demo Summary JSON' : 'Export Official Summary JSON';
+    $('situation').replaceChildren(...situations.filter(sit =>
+      data.items.some(item => item.situation === sit)).map(sit => new Option(label(sit),sit)));
+    const saved = JSON.parse(localStorage.getItem('childplay-review-position-' + id) || 'null');
+    const first = situations.find(sit => data.items.some(item => item.situation === sit && !isComplete(item)));
+    const situation = saved && [...$('situation').options].some(option => option.value === saved[0]) ?
+      saved[0] : first || $('situation').options[0]?.value;
+    filter(situation, saved?.[1]);
+    status('');
+    showDashboard(false);
+    $('position').focus({preventScroll:true});
+  } catch (error) {
+    status('Could not open review. ' + error.message, true);
+  } finally {
+    loading = false;
+  }
+}
+const percent = value => value == null ? '—' : (100 * value).toFixed(1) + '%';
+async function refreshDashboard() {
+  const generation = ++dashboardGeneration;
+  try {
+    const result = await request('/api/summary');
+    if (generation !== dashboardGeneration) return;
+    $('gate').textContent = situations.slice(0, 2).map(sit =>
+      label(sit) + ' ' + result.gate[sit].toUpperCase()).join(' · ');
+    const rows = Object.entries(result.summary).map(([sit, row]) => {
+      const tr = document.createElement('tr');
+      const values = rubric.map(([field]) => {
+        const stats = row.fields?.[field];
+        return stats ? percent(stats.agreement) + ' / ' + (stats.kappa?.toFixed(3) ?? '—') : '—';
+      });
+      for (const text of [label(sit), row.double_coded + ' / ' + row.sampled, ...values, percent(row.child_balanced_both_accept)]) {
+        const td = tr.insertCell();
+        td.textContent = text;
+      }
+      return tr;
+    });
+    $('summary').replaceChildren(...rows);
+  } catch (error) {
+    status('Could not load agreement. ' + error.message, true);
+  }
+}
+function showDashboard(show) {
+  $('dashboard').hidden = !show;
+  $('coding').hidden = show || !data;
+  $('dashboard-tab').setAttribute('aria-pressed', show);
+  $('coding-tab').setAttribute('aria-pressed', !show);
+  if (show) {
+    $('clip').pause();
+    refreshDashboard();
+  }
+}
+$('candidate').onerror = () => { $('frame-status').textContent = 'Candidate frame could not be loaded.'; };
+document.querySelectorAll('#rubric input, #note').forEach(input => {
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter') $('position').focus({preventScroll:true});
+  });
+});
+$('note').onchange = () => save('notes', $('note').value);
+$('prev').onclick = () => move(-1);
+$('next').onclick = () => move(1);
+$('retry').onclick = drain;
+$('situation').onchange = () => filter($('situation').value);
+$('coding-tab').onclick = () => showDashboard(false);
+$('dashboard-tab').onclick = () => showDashboard(true);
+setInterval(() => {
+  if (!$('dashboard').hidden) refreshDashboard();
+}, 5000);
+$('profile').onchange = () => {
+  $('custom').hidden = $('profile').value !== 'custom';
+  $('custom').required = !$('custom').hidden;
+  if (!$('custom').hidden) $('custom').focus();
+  else openReviewer($('profile').value);
+};
+$('login').onsubmit = event => {
+  event.preventDefault();
+  openReviewer($('profile').value === 'custom' ? $('custom').value : $('profile').value);
+};
+window.addEventListener('beforeunload', event => {
+  if (pending.length) {
+    event.preventDefault();
+    event.returnValue = '';
+  }
+});
+document.addEventListener('keydown', event => {
+  if (loading || $('coding').hidden || !current() || event.altKey || event.ctrlKey || event.metaKey ||
+      event.target.closest('input,select,textarea,[contenteditable],video')) return;
+  const key = event.key.toLowerCase();
+  if (key === ' ' && event.target.closest('button,a')) return;
+  const answers = active === 1 ? postures : {y:'yes',x:'no',u:'unclear'};
+  if (/^[1-5]$/.test(key)) {
+    active = Number(key) - 1;
+    highlight();
+  } else if (Object.hasOwn(answers,key) && !event.repeat) answerQuestion(active, answers[key]);
+  else if (key === 'n' || key === 'arrowright') move(1);
+  else if (key === 'p' || key === 'arrowleft') move(-1);
+  else if (key === ' ' && !$('clip').hidden) {
+    if ($('clip').paused) $('clip').play().catch(error => status(error.message, true));
+    else $('clip').pause();
+  } else return;
+  event.preventDefault();
+});
+const lastReviewer = localStorage.getItem('childplay-reviewer') || '1';
+$('profile').value = ['1','2'].includes(lastReviewer) ? lastReviewer : 'custom';
+$('custom').hidden = $('profile').value !== 'custom';
+if (!$('custom').hidden) $('custom').value = lastReviewer;
+openReviewer(lastReviewer);
+</script>
+</body>
+</html>

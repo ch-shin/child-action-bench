@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "review_data": "temporary synthetic Parquet, frames, and CSVs",
+  "real_review_directory_used_for_tests": false,
+  "gpu_used": false,
+  "static_checks": [
+    "ruff check review_app.py",
+    "ruff format --check review_app.py",
+    "node --check inline JavaScript"
+  ],
+  "http": [
+    "GET /",
+    "GET /api/items",
+    "POST /api/rate",
+    "GET /api/summary",
+    "GET /api/export",
+    "GET /media"
+  ],
+  "schema": "Generated both forms with review_annotations.py and matched review_results.py CLI export byte-for-byte",
+  "gate": {
+    "floor": "40/40 pass",
+    "highchair": "40/40 pass",
+    "accept_agreement": 0.75,
+    "accept_kappa": 0.5,
+    "child_balanced_both_accept": 0.5
+  },
+  "additional_checks": [
+    "pending and partial gate states",
+    "independent reviewer order",
+    "concurrent field saves",
+    "server restart persistence",
+    "byte ranges",
+    "opt-in media and root containment",
+    "cross-origin and invalid requests rejected",
+    "isolated demo mode"
+  ],
+  "browser": {
+    "engine": "Chromium",
+    "version": "140.0.7339.16",
+    "checks": [
+      "paired images in both core situations",
+      "opt-in candidate frame",
+      "keyboard replay playback",
+      "keyboard rubric autosave",
+      "defect note",
+      "navigation and reload resume",
+      "reviewer and custom switching",
+      "dashboard",
+      "JSON download",
+      "no browser errors"
+    ]
+  }
+}
