@@ -34,13 +34,7 @@ def agreement(pairs):
     )
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("first", type=Path)
-    p.add_argument("second", type=Path)
-    p.add_argument("output", type=Path)
-    args = p.parse_args()
-    a, b = load(args.first), load(args.second)
+def summarize(a, b):
     if a.keys() != b.keys():
         raise ValueError("Review forms cover different source clips")
     output = {}
@@ -75,6 +69,17 @@ def main():
                 np.mean([np.mean(vals) for vals in children.values()])
             )
         output[sit] = row
+    return output
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("first", type=Path)
+    p.add_argument("second", type=Path)
+    p.add_argument("output", type=Path)
+    args = p.parse_args()
+    a, b = load(args.first), load(args.second)
+    output = summarize(a, b)
     args.output.write_text(json.dumps(output, indent=2) + "\n")
 
 
