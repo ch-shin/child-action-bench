@@ -1,0 +1,1188 @@
+{
+  "camera_manifest_sha256": "805bfd6e773996c3c3a8658a68139c5bc7bd32b2aabf3b374e993d4004c53be3",
+  "seed_splits": {
+    "dev": [
+      5,
+      7,
+      10,
+      13,
+      16,
+      19,
+      20,
+      23,
+      29,
+      30,
+      32,
+      38,
+      42,
+      44,
+      59,
+      62,
+      64,
+      65,
+      69,
+      70,
+      72,
+      75,
+      80,
+      98,
+      149,
+      156,
+      207,
+      214,
+      266
+    ],
+    "test": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      11,
+      12,
+      14,
+      15,
+      17,
+      18,
+      21,
+      22,
+      25,
+      26,
+      27,
+      28,
+      31,
+      33,
+      34,
+      35,
+      36,
+      37,
+      39,
+      40,
+      41,
+      43,
+      46,
+      47,
+      48,
+      49,
+      50,
+      52,
+      53,
+      54,
+      56,
+      57,
+      58,
+      60,
+      61,
+      67,
+      68,
+      71,
+      73,
+      74,
+      76,
+      78,
+      81,
+      85,
+      86,
+      87,
+      92,
+      94,
+      95,
+      102,
+      108,
+      113,
+      116,
+      117,
+      130,
+      136,
+      139,
+      142,
+      150,
+      152,
+      155,
+      157,
+      161,
+      165,
+      173,
+      182,
+      185,
+      202,
+      221,
+      222,
+      230,
+      239,
+      254,
+      264,
+      272
+    ],
+    "train": [
+      9,
+      24,
+      45,
+      51,
+      55,
+      63,
+      66,
+      77,
+      79,
+      82,
+      83,
+      84,
+      88,
+      89,
+      90,
+      91,
+      96,
+      97,
+      99,
+      101,
+      103,
+      105,
+      107,
+      111,
+      112,
+      114,
+      118,
+      126,
+      127,
+      129,
+      132,
+      143,
+      151,
+      162,
+      164,
+      167,
+      168,
+      171,
+      172,
+      184,
+      188,
+      189,
+      195,
+      211,
+      227,
+      233,
+      241,
+      242,
+      244,
+      250,
+      261,
+      286
+    ]
+  },
+  "source_episodes": 800,
+  "source_manifest_sha256": "394f72e2762c5adde5c9cdbacc1a95dae64ea844f61fc5d0c6596c43fc158b48",
+  "splits": {
+    "dev": {
+      "baselines": {
+        "majority": {
+          "accuracy": 0.44,
+          "cell_pair_agreement": {
+            "plain/familiar/fixed vs playroom/familiar/fixed": 1.0,
+            "plain/familiar/fixed vs playroom/familiar/head": 1.0,
+            "plain/familiar/fixed vs playroom/neutral/fixed": 1.0,
+            "plain/familiar/fixed vs playroom/neutral/head": 1.0,
+            "plain/familiar/head vs plain/familiar/fixed": 1.0,
+            "plain/familiar/head vs playroom/familiar/fixed": 1.0,
+            "plain/familiar/head vs playroom/familiar/head": 1.0,
+            "plain/familiar/head vs playroom/neutral/fixed": 1.0,
+            "plain/familiar/head vs playroom/neutral/head": 1.0,
+            "plain/neutral/fixed vs plain/familiar/fixed": 1.0,
+            "plain/neutral/fixed vs plain/familiar/head": 1.0,
+            "plain/neutral/fixed vs playroom/familiar/fixed": 1.0,
+            "plain/neutral/fixed vs playroom/familiar/head": 1.0,
+            "plain/neutral/fixed vs playroom/neutral/fixed": 1.0,
+            "plain/neutral/fixed vs playroom/neutral/head": 1.0,
+            "plain/neutral/head vs plain/familiar/fixed": 1.0,
+            "plain/neutral/head vs plain/familiar/head": 1.0,
+            "plain/neutral/head vs plain/neutral/fixed": 1.0,
+            "plain/neutral/head vs playroom/familiar/fixed": 1.0,
+            "plain/neutral/head vs playroom/familiar/head": 1.0,
+            "plain/neutral/head vs playroom/neutral/fixed": 1.0,
+            "plain/neutral/head vs playroom/neutral/head": 1.0,
+            "playroom/familiar/head vs playroom/familiar/fixed": 1.0,
+            "playroom/neutral/fixed vs playroom/familiar/fixed": 1.0,
+            "playroom/neutral/fixed vs playroom/familiar/head": 1.0,
+            "playroom/neutral/head vs playroom/familiar/fixed": 1.0,
+            "playroom/neutral/head vs playroom/familiar/head": 1.0,
+            "playroom/neutral/head vs playroom/neutral/fixed": 1.0
+          },
+          "cells": {
+            "plain/familiar/fixed": {
+              "accuracy": 0.44,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "plain/familiar/head": {
+              "accuracy": 0.44,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "plain/neutral/fixed": {
+              "accuracy": 0.44,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "plain/neutral/head": {
+              "accuracy": 0.44,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "playroom/familiar/fixed": {
+              "accuracy": 0.44,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "playroom/familiar/head": {
+              "accuracy": 0.44,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "playroom/neutral/fixed": {
+              "accuracy": 0.44,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "playroom/neutral/head": {
+              "accuracy": 0.44,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            }
+          },
+          "chance": 0.44,
+          "families": {
+            "Q1": {
+              "accuracy": 0.5,
+              "chance": 0.5,
+              "n": 96,
+              "valid_predictions": 96
+            },
+            "Q2": {
+              "accuracy": 0.5,
+              "chance": 0.5,
+              "n": 112,
+              "valid_predictions": 112
+            },
+            "Q3": {
+              "accuracy": 0.25,
+              "chance": 0.25,
+              "n": 96,
+              "valid_predictions": 96
+            },
+            "Q4": {
+              "accuracy": 0.5,
+              "chance": 0.5,
+              "n": 96,
+              "valid_predictions": 96
+            }
+          },
+          "family_invariance": {
+            "Q1": {
+              "all_eight_agree": 1.0,
+              "all_eight_correct": 0.5,
+              "camera_agreement": 1.0,
+              "finish_agreement": 1.0,
+              "pairs": 12,
+              "pairwise_agreement": 1.0,
+              "room_agreement": 1.0
+            },
+            "Q2": {
+              "all_eight_agree": 1.0,
+              "all_eight_correct": 0.5,
+              "camera_agreement": 1.0,
+              "finish_agreement": 1.0,
+              "pairs": 14,
+              "pairwise_agreement": 1.0,
+              "room_agreement": 1.0
+            },
+            "Q3": {
+              "all_eight_agree": 1.0,
+              "all_eight_correct": 0.25,
+              "camera_agreement": 1.0,
+              "finish_agreement": 1.0,
+              "pairs": 12,
+              "pairwise_agreement": 1.0,
+              "room_agreement": 1.0
+            },
+            "Q4": {
+              "all_eight_agree": 1.0,
+              "all_eight_correct": 0.5,
+              "camera_agreement": 1.0,
+              "finish_agreement": 1.0,
+              "pairs": 12,
+              "pairwise_agreement": 1.0,
+              "room_agreement": 1.0
+            }
+          },
+          "invariance": {
+            "all_eight_agree": 1.0,
+            "all_eight_correct": 0.44,
+            "camera_agreement": 1.0,
+            "finish_agreement": 1.0,
+            "pairs": 50,
+            "pairwise_agreement": 1.0,
+            "room_agreement": 1.0
+          },
+          "n": 400,
+          "valid_predictions": 400
+        },
+        "oracle": {
+          "accuracy": 1.0,
+          "cell_pair_agreement": {
+            "plain/familiar/fixed vs playroom/familiar/fixed": 1.0,
+            "plain/familiar/fixed vs playroom/familiar/head": 1.0,
+            "plain/familiar/fixed vs playroom/neutral/fixed": 1.0,
+            "plain/familiar/fixed vs playroom/neutral/head": 1.0,
+            "plain/familiar/head vs plain/familiar/fixed": 1.0,
+            "plain/familiar/head vs playroom/familiar/fixed": 1.0,
+            "plain/familiar/head vs playroom/familiar/head": 1.0,
+            "plain/familiar/head vs playroom/neutral/fixed": 1.0,
+            "plain/familiar/head vs playroom/neutral/head": 1.0,
+            "plain/neutral/fixed vs plain/familiar/fixed": 1.0,
+            "plain/neutral/fixed vs plain/familiar/head": 1.0,
+            "plain/neutral/fixed vs playroom/familiar/fixed": 1.0,
+            "plain/neutral/fixed vs playroom/familiar/head": 1.0,
+            "plain/neutral/fixed vs playroom/neutral/fixed": 1.0,
+            "plain/neutral/fixed vs playroom/neutral/head": 1.0,
+            "plain/neutral/head vs plain/familiar/fixed": 1.0,
+            "plain/neutral/head vs plain/familiar/head": 1.0,
+            "plain/neutral/head vs plain/neutral/fixed": 1.0,
+            "plain/neutral/head vs playroom/familiar/fixed": 1.0,
+            "plain/neutral/head vs playroom/familiar/head": 1.0,
+            "plain/neutral/head vs playroom/neutral/fixed": 1.0,
+            "plain/neutral/head vs playroom/neutral/head": 1.0,
+            "playroom/familiar/head vs playroom/familiar/fixed": 1.0,
+            "playroom/neutral/fixed vs playroom/familiar/fixed": 1.0,
+            "playroom/neutral/fixed vs playroom/familiar/head": 1.0,
+            "playroom/neutral/head vs playroom/familiar/fixed": 1.0,
+            "playroom/neutral/head vs playroom/familiar/head": 1.0,
+            "playroom/neutral/head vs playroom/neutral/fixed": 1.0
+          },
+          "cells": {
+            "plain/familiar/fixed": {
+              "accuracy": 1.0,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "plain/familiar/head": {
+              "accuracy": 1.0,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "plain/neutral/fixed": {
+              "accuracy": 1.0,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "plain/neutral/head": {
+              "accuracy": 1.0,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "playroom/familiar/fixed": {
+              "accuracy": 1.0,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "playroom/familiar/head": {
+              "accuracy": 1.0,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "playroom/neutral/fixed": {
+              "accuracy": 1.0,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "playroom/neutral/head": {
+              "accuracy": 1.0,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            }
+          },
+          "chance": 0.44,
+          "families": {
+            "Q1": {
+              "accuracy": 1.0,
+              "chance": 0.5,
+              "n": 96,
+              "valid_predictions": 96
+            },
+            "Q2": {
+              "accuracy": 1.0,
+              "chance": 0.5,
+              "n": 112,
+              "valid_predictions": 112
+            },
+            "Q3": {
+              "accuracy": 1.0,
+              "chance": 0.25,
+              "n": 96,
+              "valid_predictions": 96
+            },
+            "Q4": {
+              "accuracy": 1.0,
+              "chance": 0.5,
+              "n": 96,
+              "valid_predictions": 96
+            }
+          },
+          "family_invariance": {
+            "Q1": {
+              "all_eight_agree": 1.0,
+              "all_eight_correct": 1.0,
+              "camera_agreement": 1.0,
+              "finish_agreement": 1.0,
+              "pairs": 12,
+              "pairwise_agreement": 1.0,
+              "room_agreement": 1.0
+            },
+            "Q2": {
+              "all_eight_agree": 1.0,
+              "all_eight_correct": 1.0,
+              "camera_agreement": 1.0,
+              "finish_agreement": 1.0,
+              "pairs": 14,
+              "pairwise_agreement": 1.0,
+              "room_agreement": 1.0
+            },
+            "Q3": {
+              "all_eight_agree": 1.0,
+              "all_eight_correct": 1.0,
+              "camera_agreement": 1.0,
+              "finish_agreement": 1.0,
+              "pairs": 12,
+              "pairwise_agreement": 1.0,
+              "room_agreement": 1.0
+            },
+            "Q4": {
+              "all_eight_agree": 1.0,
+              "all_eight_correct": 1.0,
+              "camera_agreement": 1.0,
+              "finish_agreement": 1.0,
+              "pairs": 12,
+              "pairwise_agreement": 1.0,
+              "room_agreement": 1.0
+            }
+          },
+          "invariance": {
+            "all_eight_agree": 1.0,
+            "all_eight_correct": 1.0,
+            "camera_agreement": 1.0,
+            "finish_agreement": 1.0,
+            "pairs": 50,
+            "pairwise_agreement": 1.0,
+            "room_agreement": 1.0
+          },
+          "n": 400,
+          "valid_predictions": 400
+        },
+        "random": {
+          "accuracy": 0.43,
+          "cell_pair_agreement": {
+            "plain/familiar/fixed vs playroom/familiar/fixed": 0.32,
+            "plain/familiar/fixed vs playroom/familiar/head": 0.38,
+            "plain/familiar/fixed vs playroom/neutral/fixed": 0.46,
+            "plain/familiar/fixed vs playroom/neutral/head": 0.38,
+            "plain/familiar/head vs plain/familiar/fixed": 0.52,
+            "plain/familiar/head vs playroom/familiar/fixed": 0.42,
+            "plain/familiar/head vs playroom/familiar/head": 0.46,
+            "plain/familiar/head vs playroom/neutral/fixed": 0.36,
+            "plain/familiar/head vs playroom/neutral/head": 0.44,
+            "plain/neutral/fixed vs plain/familiar/fixed": 0.5,
+            "plain/neutral/fixed vs plain/familiar/head": 0.36,
+            "plain/neutral/fixed vs playroom/familiar/fixed": 0.46,
+            "plain/neutral/fixed vs playroom/familiar/head": 0.48,
+            "plain/neutral/fixed vs playroom/neutral/fixed": 0.46,
+            "plain/neutral/fixed vs playroom/neutral/head": 0.48,
+            "plain/neutral/head vs plain/familiar/fixed": 0.42,
+            "plain/neutral/head vs plain/familiar/head": 0.5,
+            "plain/neutral/head vs plain/neutral/fixed": 0.36,
+            "plain/neutral/head vs playroom/familiar/fixed": 0.44,
+            "plain/neutral/head vs playroom/familiar/head": 0.4,
+            "plain/neutral/head vs playroom/neutral/fixed": 0.44,
+            "plain/neutral/head vs playroom/neutral/head": 0.48,
+            "playroom/familiar/head vs playroom/familiar/fixed": 0.5,
+            "playroom/neutral/fixed vs playroom/familiar/fixed": 0.52,
+            "playroom/neutral/fixed vs playroom/familiar/head": 0.52,
+            "playroom/neutral/head vs playroom/familiar/fixed": 0.44,
+            "playroom/neutral/head vs playroom/familiar/head": 0.42,
+            "playroom/neutral/head vs playroom/neutral/fixed": 0.48
+          },
+          "cells": {
+            "plain/familiar/fixed": {
+              "accuracy": 0.38,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "plain/familiar/head": {
+              "accuracy": 0.46,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "plain/neutral/fixed": {
+              "accuracy": 0.38,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "plain/neutral/head": {
+              "accuracy": 0.56,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "playroom/familiar/fixed": {
+              "accuracy": 0.4,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "playroom/familiar/head": {
+              "accuracy": 0.48,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "playroom/neutral/fixed": {
+              "accuracy": 0.4,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            },
+            "playroom/neutral/head": {
+              "accuracy": 0.38,
+              "chance": 0.44,
+              "n": 50,
+              "valid_predictions": 50
+            }
+          },
+          "chance": 0.44,
+          "families": {
+            "Q1": {
+              "accuracy": 0.6145833333333334,
+              "chance": 0.5,
+              "n": 96,
+              "valid_predictions": 96
+            },
+            "Q2": {
+              "accuracy": 0.45535714285714285,
+              "chance": 0.5,
+              "n": 112,
+              "valid_predictions": 112
+            },
+            "Q3": {
+              "accuracy": 0.17708333333333334,
+              "chance": 0.25,
+              "n": 96,
+              "valid_predictions": 96
+            },
+            "Q4": {
+              "accuracy": 0.46875,
+              "chance": 0.5,
+              "n": 96,
+              "valid_predictions": 96
+            }
+          },
+          "family_invariance": {
+            "Q1": {
+              "all_eight_agree": 0.0,
+              "all_eight_correct": 0.0,
+              "camera_agreement": 0.5625,
+              "finish_agreement": 0.5625,
+              "pairs": 12,
+              "pairwise_agreement": 0.5327380952380952,
+              "room_agreement": 0.5208333333333334
+            },
+            "Q2": {
+              "all_eight_agree": 0.0,
+              "all_eight_correct": 0.0,
+              "camera_agreement": 0.44642857142857145,
+              "finish_agreement": 0.5178571428571429,
+              "pairs": 14,
+              "pairwise_agreement": 0.4770408163265306,
+              "room_agreement": 0.44642857142857145
+            },
+            "Q3": {
+              "all_eight_agree": 0.0,
+              "all_eight_correct": 0.0,
+              "camera_agreement": 0.2916666666666667,
+              "finish_agreement": 0.2916666666666667,
+              "pairs": 12,
+              "pairwise_agreement": 0.25892857142857145,
+              "room_agreement": 0.22916666666666666
+            },
+            "Q4": {
+              "all_eight_agree": 0.0,
+              "all_eight_correct": 0.0,
+              "camera_agreement": 0.5625,
+              "finish_agreement": 0.5625,
+              "pairs": 12,
+              "pairwise_agreement": 0.49702380952380953,
+              "room_agreement": 0.5208333333333334
+            }
+          },
+          "invariance": {
+            "all_eight_agree": 0.0,
+            "all_eight_correct": 0.0,
+            "camera_agreement": 0.465,
+            "finish_agreement": 0.485,
+            "pairs": 50,
+            "pairwise_agreement": 0.44285714285714284,
+            "room_agreement": 0.43
+          },
+          "n": 400,
+          "valid_predictions": 400
+        }
+      },
+      "episodes": 44,
+      "families": {
+        "Q1": {
+          "left": 48,
+          "right": 48
+        },
+        "Q2": {
+          "first": 56,
+          "second": 56
+        },
+        "Q3": {
+          "down-left": 24,
+          "down-right": 24,
+          "up-left": 24,
+          "up-right": 24
+        },
+        "Q4": {
+          "no": 48,
+          "yes": 48
+        }
+      },
+      "pairs": 50,
+      "questions": 400,
+      "sha256": "149140ed07a79bc7d9e86804b0bae4328e1a8fcd41df91e0f79fdabd0472b325"
+    },
+    "test": {
+      "baselines": {
+        "majority": {
+          "accuracy": 0.44,
+          "cell_pair_agreement": {
+            "plain/familiar/fixed vs playroom/familiar/fixed": 1.0,
+            "plain/familiar/fixed vs playroom/familiar/head": 1.0,
+            "plain/familiar/fixed vs playroom/neutral/fixed": 1.0,
+            "plain/familiar/fixed vs playroom/neutral/head": 1.0,
+            "plain/familiar/head vs plain/familiar/fixed": 1.0,
+            "plain/familiar/head vs playroom/familiar/fixed": 1.0,
+            "plain/familiar/head vs playroom/familiar/head": 1.0,
+            "plain/familiar/head vs playroom/neutral/fixed": 1.0,
+            "plain/familiar/head vs playroom/neutral/head": 1.0,
+            "plain/neutral/fixed vs plain/familiar/fixed": 1.0,
+            "plain/neutral/fixed vs plain/familiar/head": 1.0,
+            "plain/neutral/fixed vs playroom/familiar/fixed": 1.0,
+            "plain/neutral/fixed vs playroom/familiar/head": 1.0,
+            "plain/neutral/fixed vs playroom/neutral/fixed": 1.0,
+            "plain/neutral/fixed vs playroom/neutral/head": 1.0,
+            "plain/neutral/head vs plain/familiar/fixed": 1.0,
+            "plain/neutral/head vs plain/familiar/head": 1.0,
+            "plain/neutral/head vs plain/neutral/fixed": 1.0,
+            "plain/neutral/head vs playroom/familiar/fixed": 1.0,
+            "plain/neutral/head vs playroom/familiar/head": 1.0,
+            "plain/neutral/head vs playroom/neutral/fixed": 1.0,
+            "plain/neutral/head vs playroom/neutral/head": 1.0,
+            "playroom/familiar/head vs playroom/familiar/fixed": 1.0,
+            "playroom/neutral/fixed vs playroom/familiar/fixed": 1.0,
+            "playroom/neutral/fixed vs playroom/familiar/head": 1.0,
+            "playroom/neutral/head vs playroom/familiar/fixed": 1.0,
+            "playroom/neutral/head vs playroom/familiar/head": 1.0,
+            "playroom/neutral/head vs playroom/neutral/fixed": 1.0
+          },
+          "cells": {
+            "plain/familiar/fixed": {
+              "accuracy": 0.44,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "plain/familiar/head": {
+              "accuracy": 0.44,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "plain/neutral/fixed": {
+              "accuracy": 0.44,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "plain/neutral/head": {
+              "accuracy": 0.44,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "playroom/familiar/fixed": {
+              "accuracy": 0.44,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "playroom/familiar/head": {
+              "accuracy": 0.44,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "playroom/neutral/fixed": {
+              "accuracy": 0.44,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "playroom/neutral/head": {
+              "accuracy": 0.44,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            }
+          },
+          "chance": 0.44,
+          "families": {
+            "Q1": {
+              "accuracy": 0.5,
+              "chance": 0.5,
+              "n": 288,
+              "valid_predictions": 288
+            },
+            "Q2": {
+              "accuracy": 0.5,
+              "chance": 0.5,
+              "n": 336,
+              "valid_predictions": 336
+            },
+            "Q3": {
+              "accuracy": 0.25,
+              "chance": 0.25,
+              "n": 288,
+              "valid_predictions": 288
+            },
+            "Q4": {
+              "accuracy": 0.5,
+              "chance": 0.5,
+              "n": 288,
+              "valid_predictions": 288
+            }
+          },
+          "family_invariance": {
+            "Q1": {
+              "all_eight_agree": 1.0,
+              "all_eight_correct": 0.5,
+              "camera_agreement": 1.0,
+              "finish_agreement": 1.0,
+              "pairs": 36,
+              "pairwise_agreement": 1.0,
+              "room_agreement": 1.0
+            },
+            "Q2": {
+              "all_eight_agree": 1.0,
+              "all_eight_correct": 0.5,
+              "camera_agreement": 1.0,
+              "finish_agreement": 1.0,
+              "pairs": 42,
+              "pairwise_agreement": 1.0,
+              "room_agreement": 1.0
+            },
+            "Q3": {
+              "all_eight_agree": 1.0,
+              "all_eight_correct": 0.25,
+              "camera_agreement": 1.0,
+              "finish_agreement": 1.0,
+              "pairs": 36,
+              "pairwise_agreement": 1.0,
+              "room_agreement": 1.0
+            },
+            "Q4": {
+              "all_eight_agree": 1.0,
+              "all_eight_correct": 0.5,
+              "camera_agreement": 1.0,
+              "finish_agreement": 1.0,
+              "pairs": 36,
+              "pairwise_agreement": 1.0,
+              "room_agreement": 1.0
+            }
+          },
+          "invariance": {
+            "all_eight_agree": 1.0,
+            "all_eight_correct": 0.44,
+            "camera_agreement": 1.0,
+            "finish_agreement": 1.0,
+            "pairs": 150,
+            "pairwise_agreement": 1.0,
+            "room_agreement": 1.0
+          },
+          "n": 1200,
+          "valid_predictions": 1200
+        },
+        "oracle": {
+          "accuracy": 1.0,
+          "cell_pair_agreement": {
+            "plain/familiar/fixed vs playroom/familiar/fixed": 1.0,
+            "plain/familiar/fixed vs playroom/familiar/head": 1.0,
+            "plain/familiar/fixed vs playroom/neutral/fixed": 1.0,
+            "plain/familiar/fixed vs playroom/neutral/head": 1.0,
+            "plain/familiar/head vs plain/familiar/fixed": 1.0,
+            "plain/familiar/head vs playroom/familiar/fixed": 1.0,
+            "plain/familiar/head vs playroom/familiar/head": 1.0,
+            "plain/familiar/head vs playroom/neutral/fixed": 1.0,
+            "plain/familiar/head vs playroom/neutral/head": 1.0,
+            "plain/neutral/fixed vs plain/familiar/fixed": 1.0,
+            "plain/neutral/fixed vs plain/familiar/head": 1.0,
+            "plain/neutral/fixed vs playroom/familiar/fixed": 1.0,
+            "plain/neutral/fixed vs playroom/familiar/head": 1.0,
+            "plain/neutral/fixed vs playroom/neutral/fixed": 1.0,
+            "plain/neutral/fixed vs playroom/neutral/head": 1.0,
+            "plain/neutral/head vs plain/familiar/fixed": 1.0,
+            "plain/neutral/head vs plain/familiar/head": 1.0,
+            "plain/neutral/head vs plain/neutral/fixed": 1.0,
+            "plain/neutral/head vs playroom/familiar/fixed": 1.0,
+            "plain/neutral/head vs playroom/familiar/head": 1.0,
+            "plain/neutral/head vs playroom/neutral/fixed": 1.0,
+            "plain/neutral/head vs playroom/neutral/head": 1.0,
+            "playroom/familiar/head vs playroom/familiar/fixed": 1.0,
+            "playroom/neutral/fixed vs playroom/familiar/fixed": 1.0,
+            "playroom/neutral/fixed vs playroom/familiar/head": 1.0,
+            "playroom/neutral/head vs playroom/familiar/fixed": 1.0,
+            "playroom/neutral/head vs playroom/familiar/head": 1.0,
+            "playroom/neutral/head vs playroom/neutral/fixed": 1.0
+          },
+          "cells": {
+            "plain/familiar/fixed": {
+              "accuracy": 1.0,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "plain/familiar/head": {
+              "accuracy": 1.0,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "plain/neutral/fixed": {
+              "accuracy": 1.0,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "plain/neutral/head": {
+              "accuracy": 1.0,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "playroom/familiar/fixed": {
+              "accuracy": 1.0,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "playroom/familiar/head": {
+              "accuracy": 1.0,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "playroom/neutral/fixed": {
+              "accuracy": 1.0,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "playroom/neutral/head": {
+              "accuracy": 1.0,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            }
+          },
+          "chance": 0.44,
+          "families": {
+            "Q1": {
+              "accuracy": 1.0,
+              "chance": 0.5,
+              "n": 288,
+              "valid_predictions": 288
+            },
+            "Q2": {
+              "accuracy": 1.0,
+              "chance": 0.5,
+              "n": 336,
+              "valid_predictions": 336
+            },
+            "Q3": {
+              "accuracy": 1.0,
+              "chance": 0.25,
+              "n": 288,
+              "valid_predictions": 288
+            },
+            "Q4": {
+              "accuracy": 1.0,
+              "chance": 0.5,
+              "n": 288,
+              "valid_predictions": 288
+            }
+          },
+          "family_invariance": {
+            "Q1": {
+              "all_eight_agree": 1.0,
+              "all_eight_correct": 1.0,
+              "camera_agreement": 1.0,
+              "finish_agreement": 1.0,
+              "pairs": 36,
+              "pairwise_agreement": 1.0,
+              "room_agreement": 1.0
+            },
+            "Q2": {
+              "all_eight_agree": 1.0,
+              "all_eight_correct": 1.0,
+              "camera_agreement": 1.0,
+              "finish_agreement": 1.0,
+              "pairs": 42,
+              "pairwise_agreement": 1.0,
+              "room_agreement": 1.0
+            },
+            "Q3": {
+              "all_eight_agree": 1.0,
+              "all_eight_correct": 1.0,
+              "camera_agreement": 1.0,
+              "finish_agreement": 1.0,
+              "pairs": 36,
+              "pairwise_agreement": 1.0,
+              "room_agreement": 1.0
+            },
+            "Q4": {
+              "all_eight_agree": 1.0,
+              "all_eight_correct": 1.0,
+              "camera_agreement": 1.0,
+              "finish_agreement": 1.0,
+              "pairs": 36,
+              "pairwise_agreement": 1.0,
+              "room_agreement": 1.0
+            }
+          },
+          "invariance": {
+            "all_eight_agree": 1.0,
+            "all_eight_correct": 1.0,
+            "camera_agreement": 1.0,
+            "finish_agreement": 1.0,
+            "pairs": 150,
+            "pairwise_agreement": 1.0,
+            "room_agreement": 1.0
+          },
+          "n": 1200,
+          "valid_predictions": 1200
+        },
+        "random": {
+          "accuracy": 0.435,
+          "cell_pair_agreement": {
+            "plain/familiar/fixed vs playroom/familiar/fixed": 0.46,
+            "plain/familiar/fixed vs playroom/familiar/head": 0.3466666666666667,
+            "plain/familiar/fixed vs playroom/neutral/fixed": 0.5066666666666667,
+            "plain/familiar/fixed vs playroom/neutral/head": 0.4533333333333333,
+            "plain/familiar/head vs plain/familiar/fixed": 0.48,
+            "plain/familiar/head vs playroom/familiar/fixed": 0.4,
+            "plain/familiar/head vs playroom/familiar/head": 0.3933333333333333,
+            "plain/familiar/head vs playroom/neutral/fixed": 0.46,
+            "plain/familiar/head vs playroom/neutral/head": 0.54,
+            "plain/neutral/fixed vs plain/familiar/fixed": 0.41333333333333333,
+            "plain/neutral/fixed vs plain/familiar/head": 0.4266666666666667,
+            "plain/neutral/fixed vs playroom/familiar/fixed": 0.44666666666666666,
+            "plain/neutral/fixed vs playroom/familiar/head": 0.4266666666666667,
+            "plain/neutral/fixed vs playroom/neutral/fixed": 0.41333333333333333,
+            "plain/neutral/fixed vs playroom/neutral/head": 0.43333333333333335,
+            "plain/neutral/head vs plain/familiar/fixed": 0.47333333333333333,
+            "plain/neutral/head vs plain/familiar/head": 0.4533333333333333,
+            "plain/neutral/head vs plain/neutral/fixed": 0.38,
+            "plain/neutral/head vs playroom/familiar/fixed": 0.38,
+            "plain/neutral/head vs playroom/familiar/head": 0.4533333333333333,
+            "plain/neutral/head vs playroom/neutral/fixed": 0.46,
+            "plain/neutral/head vs playroom/neutral/head": 0.4533333333333333,
+            "playroom/familiar/head vs playroom/familiar/fixed": 0.44666666666666666,
+            "playroom/neutral/fixed vs playroom/familiar/fixed": 0.4066666666666667,
+            "playroom/neutral/fixed vs playroom/familiar/head": 0.48,
+            "playroom/neutral/head vs playroom/familiar/fixed": 0.43333333333333335,
+            "playroom/neutral/head vs playroom/familiar/head": 0.43333333333333335,
+            "playroom/neutral/head vs playroom/neutral/fixed": 0.36666666666666664
+          },
+          "cells": {
+            "plain/familiar/fixed": {
+              "accuracy": 0.47333333333333333,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "plain/familiar/head": {
+              "accuracy": 0.48,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "plain/neutral/fixed": {
+              "accuracy": 0.37333333333333335,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "plain/neutral/head": {
+              "accuracy": 0.48,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "playroom/familiar/fixed": {
+              "accuracy": 0.3933333333333333,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "playroom/familiar/head": {
+              "accuracy": 0.42,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "playroom/neutral/fixed": {
+              "accuracy": 0.46,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            },
+            "playroom/neutral/head": {
+              "accuracy": 0.4,
+              "chance": 0.44,
+              "n": 150,
+              "valid_predictions": 150
+            }
+          },
+          "chance": 0.44,
+          "families": {
+            "Q1": {
+              "accuracy": 0.4652777777777778,
+              "chance": 0.5,
+              "n": 288,
+              "valid_predictions": 288
+            },
+            "Q2": {
+              "accuracy": 0.46726190476190477,
+              "chance": 0.5,
+              "n": 336,
+              "valid_predictions": 336
+            },
+            "Q3": {
+              "accuracy": 0.2881944444444444,
+              "chance": 0.25,
+              "n": 288,
+              "valid_predictions": 288
+            },
+            "Q4": {
+              "accuracy": 0.5138888888888888,
+              "chance": 0.5,
+              "n": 288,
+              "valid_predictions": 288
+            }
+          },
+          "family_invariance": {
+            "Q1": {
+              "all_eight_agree": 0.0,
+              "all_eight_correct": 0.0,
+              "camera_agreement": 0.4861111111111111,
+              "finish_agreement": 0.4861111111111111,
+              "pairs": 36,
+              "pairwise_agreement": 0.501984126984127,
+              "room_agreement": 0.4861111111111111
+            },
+            "Q2": {
+              "all_eight_agree": 0.0,
+              "all_eight_correct": 0.0,
+              "camera_agreement": 0.4583333333333333,
+              "finish_agreement": 0.4583333333333333,
+              "pairs": 42,
+              "pairwise_agreement": 0.48894557823129253,
+              "room_agreement": 0.4583333333333333
+            },
+            "Q3": {
+              "all_eight_agree": 0.0,
+              "all_eight_correct": 0.0,
+              "camera_agreement": 0.2222222222222222,
+              "finish_agreement": 0.24305555555555555,
+              "pairs": 36,
+              "pairwise_agreement": 0.24603174603174602,
+              "room_agreement": 0.2847222222222222
+            },
+            "Q4": {
+              "all_eight_agree": 0.0,
+              "all_eight_correct": 0.0,
+              "camera_agreement": 0.5,
+              "finish_agreement": 0.5138888888888888,
+              "pairs": 36,
+              "pairwise_agreement": 0.5,
+              "room_agreement": 0.4861111111111111
+            }
+          },
+          "invariance": {
+            "all_eight_agree": 0.0,
+            "all_eight_correct": 0.0,
+            "camera_agreement": 0.41833333333333333,
+            "finish_agreement": 0.4266666666666667,
+            "pairs": 150,
+            "pairwise_agreement": 0.43642857142857144,
+            "room_agreement": 0.43
+          },
+          "n": 1200,
+          "valid_predictions": 1200
+        }
+      },
+      "episodes": 135,
+      "families": {
+        "Q1": {
+          "left": 144,
+          "right": 144
+        },
+        "Q2": {
+          "first": 168,
+          "second": 168
+        },
+        "Q3": {
+          "down-left": 72,
+          "down-right": 72,
+          "up-left": 72,
+          "up-right": 72
+        },
+        "Q4": {
+          "no": 144,
+          "yes": 144
+        }
+      },
+      "pairs": 150,
+      "questions": 1200,
+      "sha256": "cddfacc39c01b1d53121138446793754a255b8332ff104fa0c362883fcb6ac64"
+    }
+  }
+}
