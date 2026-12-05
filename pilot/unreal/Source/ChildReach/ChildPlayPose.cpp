@@ -492,22 +492,30 @@ void AChildPlayMode::PoseLimbs()
         if ((Seated && HasSeatedSupport) || Pose == "chair")
         {
             // Keep resting left hand planted naturally on thigh (floor) or tray (chair) while torso leans.
+            // On chair/place, rest left hand cleanly near the left tray edge so fingers stay clear of the basket.
+            const bool ClearBasket = Pose == "chair" && Skill == "place";
+            const FVector RestWrist = ClearBasket
+                ? FVector(LeftBind[2].X - 1.2, LeftBind[2].Y - 4.0, LeftBind[2].Z)
+                : LeftBind[2];
+            const FQuat RestHandQ = ClearBasket ? FRotator(0., -14., 0.).Quaternion() : FQuat::Identity;
             const FVector S = HeadMotion.TransformPosition(LeftBind[0]);
-            const FVector ToPalm = LeftBind[2] - S;
+            const FVector ToPalm = RestWrist - S;
             const FVector AxisL = ToPalm.GetSafeNormal();
             const double UpperLen = LeftL1Len;
             const double Span = FMath::Clamp(ToPalm.Size(), FMath::Abs(UpperLen - LeftL2) + .01, (UpperLen + LeftL2) * 0.992);
             const double Fore = (UpperLen * UpperLen - LeftL2 * LeftL2 + Span * Span) / (2. * Span);
             const FVector ElbowL = S + Fore * AxisL + InPlane(LeftBind[1] - LeftBind[0], AxisL) *
                 FMath::Sqrt(FMath::Max(0., UpperLen * UpperLen - Fore * Fore));
-            AlignLimb(LeftBind[0], LeftBind[1], LeftBind[2], S, ElbowL, LeftBind[2], FQuat::Identity,
+            AlignLimb(LeftBind[0], LeftBind[1], LeftBind[2], S, ElbowL, RestWrist, RestHandQ,
                       LeftUpperSwing, LeftHumeralTwist, LeftLower, LeftForearmTwist);
             Bones[24] = BoneTransform(LeftBind[0], S, LeftUpperSwing);
             Bones[25] = BoneTransform(LeftBind[1], ElbowL, LeftLower);
+            if (ClearBasket)
+                Bones[26] = BoneTransform(LeftBind[2], RestWrist, RestHandQ);
             LeftShoulderPosed = S;
             LeftElbowPosed = ElbowL;
             LeftU1 = (ElbowL - S).GetSafeNormal();
-            LeftL1 = (LeftBind[2] - ElbowL).GetSafeNormal();
+            LeftL1 = (RestWrist - ElbowL).GetSafeNormal();
             UseLeftArmTwist = true;
         }
         else if (Pose == "stand")
