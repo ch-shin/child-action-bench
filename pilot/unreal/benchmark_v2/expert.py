@@ -78,6 +78,7 @@ class Expert:
         self.initial = None
         self.grasp_point = None
         self.book_roll = 0.0
+        self.lid_turn = 0.0
 
     def action(self, a):
         s = self.s
@@ -235,7 +236,7 @@ class Expert:
             elif skill == "open":
                 grip = 0.0
                 pivot = obj + np.asarray(s["pivot"])
-                angle = np.radians(min(82, max(0, a["progress"]) + 6))
+                angle = np.radians(min(82, max(0, a["progress"]) + 10))
                 lever = self.pick - pivot
                 target = pivot + np.array(
                     [
@@ -244,7 +245,10 @@ class Expert:
                         -np.sin(angle) * lever[0] + np.cos(angle) * lever[2],
                     ]
                 )
-                turn = min(6, max(0, 82 - a["progress"]))
+                # Bounded gentle wrist pitch (+0 -> +32 deg) while the lid pivots freely between fingertips!
+                desired_turn = min(32.0, max(0.0, a["progress"]) * 0.40)
+                turn = float(np.clip(desired_turn - self.lid_turn, -5.0, 5.0))
+                self.lid_turn += turn
             elif skill == "open_book":
                 # Flip front cover smoothly RIGHT-TO-LEFT around the left spine (X-axis hinge!)
                 grip = 0.0

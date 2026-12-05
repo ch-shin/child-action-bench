@@ -736,8 +736,9 @@ void AChildPlayMode::Control()
                 FirstContact = Step;
             if (Lid)
             {
-                Grip = Joint(Palm, GraspBody, GripPoint, false, false, Skill == "open_book");
-                if (Skill == "open_book")
+                const bool FreeLid = Skill == "open" || Skill == "open_book";
+                Grip = Joint(Palm, GraspBody, GripPoint, false, false, FreeLid);
+                if (FreeLid)
                 {
                     GraspBody->SetCollisionResponseToChannel(ECC_GameTraceChannel1, ECR_Ignore);
                     GraspBody->WakeAllRigidBodies();
@@ -904,7 +905,7 @@ void AChildPlayMode::UpdateView()
             const double DistX = FocusPt.X - Eye.X;
             const double DistZ = FocusPt.Z + 2.0 - Eye.Z;
             const double RawPitch = FMath::RadiansToDegrees(FMath::Atan2(DistZ, FMath::Max(1.0, DistX)));
-            const double MinPitch = Pose == "floor" ? -88.5 : -80.0;
+            const double MinPitch = Pose == "stand" ? -80.0 : -88.5;
             AimPitch = FMath::Clamp(RawPitch, MinPitch, -55.0) + (MountPitch + 82.);
         }
         Camera->SetWorldLocationAndRotation(Eye, HeadDelta * FRotator(AimPitch, Heading + Jitter, 0).Quaternion());
@@ -953,19 +954,19 @@ void AChildPlayMode::UpdateView()
     }
     else if (Skill == "stack" || Skill == "insert" || Skill == "pull_drawer")
     {
-        const FVector Look = Skill == "pull_drawer" ? (Goal + Start) * .5 + FVector(0, 0, 3) :
+        const FVector Look = Skill == "pull_drawer" ? (Goal + Start) * .5 + FVector(0, 0, 4) :
                                                        (Goal + Start) * .5 + FVector(0, 0, 4);
-        const FVector Offset = Skill == "pull_drawer" ? FVector(-22, -29, 26) : FVector(25, -27, 28);
+        const FVector Offset = Skill == "pull_drawer" ? FVector(28, -32, 30) : FVector(25, -27, 28);
         FixedCamera->FOVAngle = 64.f;
         FixedCamera->SetWorldLocationAndRotation(Look + Offset, (-Offset).Rotation());
     }
     else if (Route.IsEmpty() && (Skill == "place" || Skill == "pour" || (Situation != "floor" && Situation != "highchair")))
     {
-        // Look toward the near slot from the opposite side of the receiver.
-        // The elevated-support view also clears the avatar's head and shelf lip.
-        const FVector Look(24., 2., 5.);
-        const FVector Location = Pose == "floor" ? FVector(42., -11., 53.) : FVector(44., 24., 53.);
-        FixedCamera->FOVAngle = Pose == "floor" ? 48.f : 44.f;
+        // Look toward the workspace from front-left on floor (framing head + arms + compact basket)
+        // and elevated front-right on table/highchair/book_nook.
+        const FVector Look = Pose == "floor" ? FVector(20., 0., 9.) : FVector(24., 2., 5.);
+        const FVector Location = Pose == "floor" ? FVector(52., -28., 46.) : FVector(44., 24., 53.);
+        FixedCamera->FOVAngle = Pose == "floor" ? 58.f : 44.f;
         FixedCamera->SetWorldLocationAndRotation(Location, (Look - Location).Rotation());
     }
     else if (Route.IsEmpty())

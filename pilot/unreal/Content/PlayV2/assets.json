@@ -39,6 +39,168 @@
     "role": "fixture",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
+  "place_basket_0": {
+    "bounds": [
+      [
+        -5.84,
+        -5.05,
+        0.0
+      ],
+      [
+        5.84,
+        5.05,
+        6.05
+      ]
+    ],
+    "interior": [
+      5.34,
+      4.4399999999999995,
+      0.36,
+      5.8
+    ],
+    "category": "place_basket",
+    "appearance": "coral",
+    "split": "shared",
+    "source": "procedural:place_basket",
+    "lineage": "procedural:place_basket",
+    "role": "fixture",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "place_basket_1": {
+    "bounds": [
+      [
+        -5.965,
+        -5.175,
+        0.0
+      ],
+      [
+        5.965,
+        5.175,
+        6.21
+      ]
+    ],
+    "interior": [
+      5.465,
+      4.5649999999999995,
+      0.36,
+      5.96
+    ],
+    "category": "place_basket",
+    "appearance": "teal",
+    "split": "shared",
+    "source": "procedural:place_basket",
+    "lineage": "procedural:place_basket",
+    "role": "fixture",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "place_basket_2": {
+    "bounds": [
+      [
+        -6.09,
+        -5.3,
+        0.0
+      ],
+      [
+        6.09,
+        5.3,
+        6.37
+      ]
+    ],
+    "interior": [
+      5.59,
+      4.6899999999999995,
+      0.36,
+      6.12
+    ],
+    "category": "place_basket",
+    "appearance": "yellow",
+    "split": "shared",
+    "source": "procedural:place_basket",
+    "lineage": "procedural:place_basket",
+    "role": "fixture",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "place_basket_3": {
+    "bounds": [
+      [
+        -6.215,
+        -5.425,
+        0.0
+      ],
+      [
+        6.215,
+        5.425,
+        6.53
+      ]
+    ],
+    "interior": [
+      5.715,
+      4.8149999999999995,
+      0.36,
+      6.279999999999999
+    ],
+    "category": "place_basket",
+    "appearance": "blue",
+    "split": "shared",
+    "source": "procedural:place_basket",
+    "lineage": "procedural:place_basket",
+    "role": "fixture",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "place_basket_4": {
+    "bounds": [
+      [
+        -5.84,
+        -5.05,
+        0.0
+      ],
+      [
+        5.84,
+        5.05,
+        6.05
+      ]
+    ],
+    "interior": [
+      5.34,
+      4.4399999999999995,
+      0.36,
+      5.8
+    ],
+    "category": "place_basket",
+    "appearance": "sage",
+    "split": "shared",
+    "source": "procedural:place_basket",
+    "lineage": "procedural:place_basket",
+    "role": "fixture",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "place_basket_5": {
+    "bounds": [
+      [
+        -5.965,
+        -5.175,
+        0.0
+      ],
+      [
+        5.965,
+        5.175,
+        6.21
+      ]
+    ],
+    "interior": [
+      5.465,
+      4.5649999999999995,
+      0.36,
+      5.96
+    ],
+    "category": "place_basket",
+    "appearance": "rose",
+    "split": "shared",
+    "source": "procedural:place_basket",
+    "lineage": "procedural:place_basket",
+    "role": "fixture",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
   "book_0": {
     "source": "procedural:book",
     "lineage": "procedural:book",

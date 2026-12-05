@@ -230,7 +230,7 @@ def resolve(
     if skill == "pour":
         receiver = f"bowl_{variant}"
     else:
-        receiver = ("bin" if split == "category_test" else "basket") + f"_{variant}"
+        receiver = ("bin" if split == "category_test" else "place_basket") + f"_{variant}"
     layout = (
         int(rng.choice([0, 1]))
         if split
@@ -312,8 +312,9 @@ def resolve(
             max(safe, key=lambda p: np.linalg.norm(p - other)),
         )
     if skill == "place":
-        # Keep the 15.8 cm wide handled basket fully clear of slot 0 (Y >= +1.5) while staying inside the +-20 cm tray.
-        goal = np.array([25.0, -9.8 if receiver.startswith("basket_") else -7.2])
+        # Compact place_basket (11.4x9.6) at [24.8,-6.2] and bin (14.8x10.4) at [25.2,-6.4] stay
+        # cleanly clear of both slot 0 (Y >= +1.5) and the toddler's resting left hand (Y <= -13.3)!
+        goal = np.array([25.2, -6.4] if receiver.startswith("bin_") else [24.8, -6.2])
     if skill == "pour":
         goal = np.array([28.5, -1.2])
     goal_z = 0.02
@@ -342,7 +343,8 @@ def resolve(
             x_lo, x_hi = (25.0, 26.2) if pose == "floor" else (26.5, 27.6)
             xy = np.array([rng.uniform(x_lo, x_hi), rng.uniform(-0.65, 0.65)])
         else:
-            xy = np.array([rng.uniform(21.8, 23.1), rng.uniform(-0.65, 0.65)])
+            # Keep hold_and_open box comfortably forward & fully centered in egocentric head view!
+            xy = np.array([rng.uniform(25.0, 26.2), rng.uniform(-0.65, 0.65)])
         if chosen == 1:
             xy[0] += 0.35
         foil = f"block_{variant}"

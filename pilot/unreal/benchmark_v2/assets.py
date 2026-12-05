@@ -1289,6 +1289,30 @@ def save_skill_fixtures():
             role="fixture",
             license="Project-authored geometry; public redistribution license unspecified",
         )
+    # Compact tabletop/floor place-receiver baskets (11.4 x 9.6 cm) so they stay completely clear
+    # of both slot 0 (Y >= +1.5) and the toddler's resting left hand (Y <= -13.3).
+    for i in range(VARIANTS_PER_CATEGORY):
+        j = i % 4
+        x, y, h, w = 11.4 + j * 0.25, 9.6 + j * 0.25, 5.8 + j * 0.16, 0.36
+        pb = Model()
+        c = COLORS[i]
+        container(pb, x, y, h, w, c)
+        for s in (-1, 1):
+            pb.box((0, s * y / 2, h), (x + 0.28, 0.50, 0.50), WOOD)
+            for k in range(6):
+                pb.box(((k - 2.5) * x / 6, s * (y / 2 + 0.04), h * 0.5), (0.16, 0.10, h), CREAM)
+        key = f"place_basket_{i}"
+        manifest[key] = dict(
+            bounds=pb.save(ROOT / f"{key}.mesh"),
+            interior=[x / 2 - w, y / 2 - w, w, h],
+            category="place_basket",
+            appearance=COLOR_NAMES[i],
+            split="shared",
+            source="procedural:place_basket",
+            lineage="procedural:place_basket",
+            role="fixture",
+            license="Project-authored geometry; public redistribution license unspecified",
+        )
     return manifest
 
 

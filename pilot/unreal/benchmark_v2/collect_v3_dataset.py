@@ -249,7 +249,7 @@ def main():
     p.add_argument("--scenarios", nargs="*", default=None, help="Optional subset of scenario IDs")
     p.add_argument("--shard-index", type=int, default=0)
     p.add_argument("--num-shards", type=int, default=1)
-    p.add_argument("--max-retries", type=int, default=4)
+    p.add_argument("--max-retries", type=int, default=8)
     p.add_argument("--no-render", action="store_true", help="Physics-only dry run (-nullrhi)")
     p.add_argument("--timeout", type=int, default=300)
     args = p.parse_args()
