@@ -1,0 +1,66 @@
+# Research Ledger: ChildPlay v3 Visuomotor Representation Evaluation
+
+*Living provenance tracker for hypotheses, convention locks, `Explore` probes, and `CANONICAL` `Verify`-mode runs on ChildPlay v3 (`v3/unified`, frozen dataset tag `childplay-v3-freeze` @ `884eaa5`).*
+
+---
+
+## 1. Convention Lock (Field Anchors)
+
+- **Anchor Paper(s):**
+  - **Attentive Probing over Frozen Patch Tokens:** *V-JEPA* (Bardes et al., 2024) and *For Pre-Trained Vision Models in Motor Control, Not All Policy Learning Methods are Created Equal* (Hu et al., ICML 2023).
+  - **Action Chunking Policy Head:** *ACT* (Zhao et al., RSS 2023; `chunk_size=4, exec_steps=2`).
+  - **Frozen Visual Backbone Controls & Benchmarking:** *VC-1 / CortexBench* (Majumdar et al., NeurIPS 2023; Parisi et al., 2022).
+- **Dataset & Splits:** ChildPlay v3 (`pilot/unreal/results/v3_dataset`, `childplay-v3-freeze` @ `884eaa5`):
+  - 46 scenarios (6 indoor setups, 13 affordance-constrained skills, bimanual & crawl/walk locomotion), 190 catalog assets across 31 categories, Homes Pro HD (`bv_hd_*`) indoor rooms.
+  - `train`: 4,600 verified demos (`46 × 100`, `100%` audit pass); `dev`: 920 verified demos (`46 × 20`, `100%` audit pass).
+  - Closed-loop unseen eval splits (`protocol.json`): `novel_start` (seed base `100000`), `instance_test` (`110000`, held-out variant 5), `category_test` (`120000`, held-out `shoe`, `remote`, `toothbrush`, `case`).
+- **Primary Metric & Direction:** Closed-loop episode success rate in Unreal Engine 5.8.3 / Chaos (`↑`), evaluated on identical unseen environment resets per split.
+- **Evaluation Harness / Protocol (`fw-v3.0`):**
+  - **Frozen backbones** (`eval()`, `requires_grad=False`) using each backbone's **exact native preprocessing normalization** (CLIP mean/std for `clip`; ImageNet mean/std for DINOv1/v2/v3).
+  - **Spatial token parity:** All ViT backbones output `(14×14 = 196, D=768)` spatial patch tokens (native `14×14` for ViT-B/16; `adaptive_avg_pool2d` `16×16 → 14×14` for ViT-B/14 so every backbone has identical token count and head compute).
+  - **Minimum Viable Attentive Probe (`AttentivePolicy`, `fw-v3.1`):**
+    - Standard ViT `224×224` bilinear resize for `head` (`168×224 → 224×224`) and unpadded square `cue` (`168×168 → 224×224`) with NO black padding borders.
+    - Parameter-free `LayerNorm(768)` + shared Siamese `token_proj = Linear(768 → 128)` + fixed 2D sinusoidal positional embeddings for `view` patches (`K, V`).
+    - 4 query tokens: `[token_proj(LN(mean(cue_patches))), Linear(P→128)(body), 2 learned query tokens]`.
+    - 1-layer `nn.MultiheadAttention(embed_dim=128, num_heads=4, dropout=0.1, batch_first=True)` + residual `LayerNorm`.
+    - 2-layer MLP (`256 → 256 → chunk_size * action_dim`, `LayerNorm + GELU + Dropout(0.1)`), trained with BC MSE loss on normalized action chunks, `AdamW(lr=1e-3, wd=1e-2)`, cosine schedule, `batch_size=96`, `1600` gradient steps (~230k trainable params).
+  - **Matched controls:** `state` (privileged 3D object/goal/foil + privileged bimanual `hand_zones` handle offsets), `random` (frozen random-init ViT-B/16), `blind` (proprioception-only) use the exact same MLP, optimizer, chunking, and eval resets.
+- **Approved Deviations from Convention:**
+  - *Querying the attentive probe with the target `cue` embedding alongside proprioception*: Required because ChildPlay episodes contain two objects (`target` + `foil`) where the target identity is specified by the goal cue image rather than fixed per task.
+  - *Pooling ViT-B/14 (`16×16`) to `14×14`*: Matches token count (`N=196`) and attention compute across ViT-B/16 (`babyview`, `web-dinov3`, `clip`, `random`) and ViT-B/14 (`saycam-dino`, `web-dinov2`).
+
+---
+
+## 2. Current Thesis & Versioned Hypotheses (`fw-v3.0`)
+
+- **Current Working Thesis (`fw-v3.0`):** Under a standard, non-arbitrary frozen-patch Attentive Probe, developmentally realistic child-egocentric visual representations (`babyview`, `saycam-dino`) support closed-loop visuomotor control across diverse toddler skills and affordances competitively with web-scale pretrained models (`web-dinov3`, `web-dinov2`, `clip`), especially in low-demonstration egocentric regimes.
+- **Active Hypotheses:**
+  - **`H1 (v1)` (Sample efficiency & egocentric parity):** At low demo budgets (`10, 25`), `babyview` and `saycam-dino` match or closely approach architecture-matched web backbones (`web-dinov3`, `web-dinov2`, `clip`) on egocentric (`head`) closed-loop manipulation despite orders of magnitude less pretraining data. *Falsified if:* child-egocentric models trail web models by `> 15` pts uniformly at `budget=10, 25` while `state` succeeds.
+  - **`H2 (v1)` (Pretraining & generalization):** Pretrained visual backbones substantially outperform `random` and `blind` controls across classic, affordance-specific (`roll`, `open_book`, `pour`, `pull_drawer`), bimanual, and locomotion tasks, with widest gaps on `instance_test` and `category_test`. *Falsified if:* `random` or `blind` matches pretrained models.
+  - **`H3 (v1)` (Architecture validity / falsification gate):** A minimal 1-layer Cross-Attention Attentive Probe without hand-crafted similarity heuristics achieves strong closed-loop performance (`state ≥ 70%`, `babyview` clearly above `blind`) across single-arm, affordance, and bimanual tasks. *Falsified if:* `state` fails `< 70%` or `babyview ≤ blind + 10 pts` in `Explore` probe `p01`.
+
+### Pivot Log
+| Date | Version Change | Triggering Evidence (Run ID) | Why We Pivoted (1 sentence) |
+| :--- | :--- | :--- | :--- |
+| `2026-12-05` | `fw-v3.0` init | — | Adopted standard V-JEPA / Hu et al. (ICML 2023) 1-layer Cross-Attention Attentive Probe over frozen `14×14` patches, replacing custom v2 `Conv2d(3→16)+GELU` & hand-crafted `cue_similarity` heuristics. |
+| `2026-12-05` | `fw-v3.0` → `fw-v3.1` | `p01` | `p01` exposed three concrete defects: (1) zero-padding `168→224` + beige `cue` bars caused spurious row-0 padding-to-padding similarity; (2) 1.0M-param unregularized head (`d_model=256`, separate `view_proj`/`cue_proj`, `wd=2e-4`) severely overfit (`train_mse=0.0002`, `45–60%` wrong-target rate despite `70–80%` total grasp/pour); (3) bimanual `state` lacked privileged `hand_zones` width (`basket` ±8.5 cm vs `wide_bin` ±11.3 cm). Fixed cleanly via standard `224×224` resize, compact shared-proj `d_model=128, nhead=4, dropout=0.1, wd=1e-2`, and privileged bimanual handle offsets for `state`. |
+
+---
+
+## 3. Run Registry (`Explore` Probes vs. `Verify` Canonical Runs)
+
+| Run ID | Mode | Tests | Fw Ver | Anchor Run | Exact Single Diff vs. Anchor | Status | Headline Result | Artifact / Script Path |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `p01` | Explore | `H3 v1` | `fw-v3.0` | — | 5-min falsification probe (`state`, `babyview`, `blind` × 3 scenarios × budgets `25, 100`) | `SUPERSEDED` | `state`: `floor/lift` `80/70%`, `highchair/pour` `85/95%`, `bimanual_lift` `10/5%` (missing `hand_zones`); `babyview` beats `blind` (`0%` everywhere) by `+15–25 pp` (`25/15%` lift, `20/20%` pour, `0/15%` bimanual) with `70–80%` total grasp/pour but `45–60%` wrong-target + `train_mse=0.0002` overfitting. Shard 2 Unreal cold-start timeout. | `pilot/unreal/results/probes/p01_attentive_falsification/` |
+| `p02` | Explore | `H3 v1` | `fw-v3.1` | `p01` | Unpadded `224×224` ViT resize + compact shared-proj `d_model=128, nhead=4, dropout=0.1, wd=1e-2` + bimanual `state` `hand_zones` + Unreal startup retry | `DONE (PASS)` | **18/18 clean (`0` timeouts).** `state` (`b=100`): **`90.0%` NS / `88.3%` IT** (`bimanual_lift` `100/100%`, `pour` `90/95%`, `lift` `80/70%`). `blind`: **`0.0%` everywhere**. `babyview`: beats `blind` across all 3 tasks (`+15–30 pp`; `lift b=25` `30/25%`, `lift b=100` `25/25%`, `pour b=100` `25/15%` with wrong-target cut `60/45% → 35/15%`). Gate passed. | `pilot/unreal/results/probes/p02_attentive_v31/` |
+| `r01` | Verify | `H1 v1, H2 v1` | `fw-v3.1` | `p02` | Full canonical sweep: 8 matched encoders/controls × 12 representative scenarios × budgets `10, 25, 100` × 2 seeds (`0, 1`) × unseen splits (`novel_start`, `instance_test`, `category_test`, 20 eps/split) = 576 policies | `RUNNING` | — | `pilot/unreal/results/canonical/r01_v3_attentive_8x12/` |
+
+---
+
+## 4. Open Confounders & Reviewer Objections Queue
+
+- [x] **Preprocessing parity:** Confirmed exact native mean/std (`clip` vs ImageNet), register-token drop (`web-dinov3` drops 4 registers), parameter-free `LayerNorm(768)` on frozen tokens, and unpadded `224×224` ViT bilinear resize across all 6 visual backbones.
+- [ ] **Patch-grid parity (`14×14` vs `16×16`):** Check whether pooling ViT-B/14 (`saycam-dino`, `web-dinov2`) `16×16 → 14×14` hurts or helps vs native `16×16` on a 1-scenario ablation.
+- [ ] **Head-sensitivity ablation (Hu et al., ICML 2023):** Offline `dev` MSE already confirmed Attentive Probe cuts held-out MSE by `32–38%` vs CortexBench-style `pooled_mlp` (`0.0095` vs `0.0140` on `floor/lift`; `0.0091` vs `0.0147` on `highchair/pour`). Still verify closed-loop rank agreement on 2 core skills after `r01`.
+- [x] **Cue-reversal / shortcut check (offline):** Verified on `train[80:100]` held-out val for `p02` (`babyview`): swapping `cue` increases `val_mse` by **`+62%`** on `floor/lift` (`0.0089 → 0.0144`) and **`+96%`** on `highchair/pour` (`0.0057 → 0.0112`), proving the Attentive Probe genuinely conditions on `cue`.
+- [ ] **Seed variance:** Expand from 2 seeds (`0, 1`) in `r01` to 3 seeds (`0, 1, 2`) for final `CANONICAL` paper tables.
