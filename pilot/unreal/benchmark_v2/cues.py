@@ -21,12 +21,9 @@ def main(keys=None):
     out.mkdir(exist_ok=True)
     for key in ASSETS if keys is None else keys:
         info = ASSETS[key]
-        if info.get("role") == "fixture":
+        if info.get("role") == "fixture" or info["category"] == "drawer":
             continue
         front = np.array([0.60, 0.68, 0.55])
-        v2b = info["category"] in ("sippy", "train", "plush")
-        if v2b:
-            front[0] *= -1
         front /= np.linalg.norm(front)
         right = np.cross([0, 0, 1], front)
         right /= np.linalg.norm(right)
@@ -39,14 +36,16 @@ def main(keys=None):
             faces = np.vstack([faces, tri + len(verts)])
             verts = np.vstack([verts, lid])
         xyz = verts[:, :3]
-        if v2b:
-            tri = xyz[faces]
-            inward = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
-            faces = faces[inward @ front < 0]
+        # Backface cull for faster and cleaner rendering on high-poly scans.
+        # Note: CPV2 stores clockwise triangles for Unreal, so (v1-v0)x(v2-v0) points inward.
+        tri = xyz[faces]
+        inward = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+        keep = (inward @ front) < 0
+        if np.any(keep):
+            faces = faces[keep]
         proj = np.column_stack([xyz @ right, -xyz @ up])
-        proj = (proj - (proj.min(0) + proj.max(0)) * 0.5) * (
-            200 / np.ptp(proj, axis=0).max()
-        ) + 112
+        span = np.ptp(proj, axis=0).max()
+        proj = (proj - (proj.min(0) + proj.max(0)) * 0.5) * (200 / max(span, 1e-6)) + 112
         order = np.argsort((xyz @ front)[faces].mean(1))
         polys = proj[faces].astype(int)
         shade = 0.62 + 0.38 * np.clip(
@@ -64,7 +63,8 @@ def main(keys=None):
             im = Image.new("RGB", (224, 224), (225, 224, 218))
             draw = ImageDraw.Draw(im)
             for i in order:
-                draw.polygon([tuple(pt) for pt in polys[i]], fill=tuple(rgb[i]))
+                p = polys[i]
+                draw.polygon([(int(p[0, 0]), int(p[0, 1])), (int(p[1, 0]), int(p[1, 1])), (int(p[2, 0]), int(p[2, 1]))], fill=(int(rgb[i, 0]), int(rgb[i, 1]), int(rgb[i, 2])))
             im.resize((112, 112), Image.Resampling.LANCZOS).save(
                 out / f"{key}_{finish}.png"
             )

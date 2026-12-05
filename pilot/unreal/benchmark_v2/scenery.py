@@ -39,9 +39,13 @@ def furnish(spec, *, photoreal=False, contrast=True):
     if not patio:
         wall = "plaster" if photoreal else "cube"
         part(wall, (160, 0, floor + 94), (3, 390, 190), cream)
+        part(wall, (-165, 42.5, floor + 94), (3, 310, 190), cream)
         part(wall, (0, -110, floor + 94), (330, 3, 190), (0.50, 0.62, 0.62))
+        part(wall, (-2.5, 195, floor + 94), (330, 3, 190), (0.50, 0.62, 0.62))
         box(159, 0, floor + 4, 2, 390, 8, birch)
+        box(-163.5, 42.5, floor + 4, 2, 310, 8, birch)
         box(0, -108, floor + 4, 330, 2, 8, birch)
+        box(-2.5, 193.5, floor + 4, 330, 2, 8, birch)
     if s in ("floor", "patio"):
         contrast_mat = contrast and (s == "patio" or spec.get("skill") == "place")
         mat = "linen" if dressed and not contrast_mat else "cube"

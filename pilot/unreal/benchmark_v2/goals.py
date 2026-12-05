@@ -17,15 +17,22 @@ SURFACES = {
     "table": "tabletop",
     "shelf": "low shelf",
     "book_nook": "reading tray",
-    "patio": "patio mat",
     "stroller": "stroller tray",
 }
 CATEGORY = {
     "cuboid": "rectangular block",
     "cylinder": "cylinder",
     "snackbox": "snack box",
+    "snack_cup": "snack cup",
+    "sippy": "sippy cup",
     "vehicle": "toy vehicle",
-    "animal": "animal toy",
+    "train": "toy train",
+    "plush": "plush toy",
+    "doll": "toy figure",
+    "toy_food": "play food",
+    "puzzle_piece": "puzzle piece",
+    "wide_bin": "wide bin",
+    "remote": "remote control",
 }
 
 
@@ -43,7 +50,7 @@ def instructions(spec, finish=None):
     side = ("nearer", "farther")[spec["slot"]]
     target = f"the {describe(spec['asset'], finish)}"
     where = f"in the {side} spot on the {surface}"
-    receiver = describe(spec["receiver"], finish) if spec["skill"] == "place" else ""
+    receiver = describe(spec["receiver"], finish) if spec["skill"] in ("place", "pour") else ""
     commands = {
         "reach": (
             f"Touch {target} {where}",
@@ -63,17 +70,35 @@ def instructions(spec, finish=None):
             f"Move {target} {where} by pushing it inside the square",
             f"Give {target} {where} a push until it is inside the marked square",
         ),
+        "roll": (
+            f"Roll {target} {where} across the marked line",
+            f"Give {target} {where} a push so it rolls past the line",
+            f"Send {target} rolling across the {surface} past the line",
+            f"Roll {target} from the {side} spot over the finish line",
+        ),
         "place": (
             f"Put {target} {where} into the {receiver}",
             f"Pick up {target} {where} and set it inside the {receiver}",
             f"Place {target} from the {side} spot on the {surface} in the {receiver}",
             f"Lift {target} {where} and set it down inside the {receiver}",
         ),
+        "pour": (
+            f"Pick up {target} {where} and pour into the {receiver}",
+            f"Lift {target} over the {receiver} and tilt it to pour",
+            f"Hold {target} above the {receiver} and tip it to pour",
+            f"Take {target} {where}, move it over the {receiver}, and pour",
+        ),
         "open": (
             f"Open the lid of {target} {where}",
             f"Lift the lid on {target} {where}",
             f"Flip open the lid of {target} {where}",
             f"Raise the lid of {target} {where}",
+        ),
+        "open_book": (
+            f"Open the cover of {target} {where}",
+            f"Flip open {target} on the {surface}",
+            f"Lift the front cover of {target} {where}",
+            f"Turn open {target} from the {side} spot on the {surface}",
         ),
         "stack": (
             f"Stack {target} on the base",

@@ -90,31 +90,30 @@ def task_surface_inlays(program, retained):
 
 
 def surface_pieces(program, support):
-    """Lay sub-millimetre, non-colliding inlays on the existing support mesh."""
+    """Lay calm, natural, BabyView-authentic home surfaces (no dizzying tiny checkerboards)."""
     material, _, _ = STYLES[program["palette_style"]]
     _, x, y, z, width, depth, thickness, *_ = support
     x0, x1 = x - width / 2, x + width / 2
     y0, y1 = y - depth / 2, y + depth / 2
     top = z + thickness / 2
-    palette = program["palette"]
     parts = []
 
-    def inlay(left, right, low, high, color, *, detail=False):
+    def inlay(left, right, low, high, rgb, *, mat=None, detail=False):
         left, right = max(x0, left), min(x1, right)
         low, high = max(y0, low), min(y1, high)
         if right <= left or high <= low:
             return
-        height = 0.045 if detail else 0.025
+        height = 0.042 if detail else 0.025
         parts.append(
             [
-                material,
+                mat or material,
                 round((left + right) / 2, 4),
                 round((low + high) / 2, 4),
                 round(top + height - 0.03, 4),
                 round(right - left, 4),
                 round(high - low, 4),
                 0.06,
-                *palette[color],
+                *rgb,
                 0,
                 0,
                 0,
@@ -122,42 +121,45 @@ def surface_pieces(program, support):
             ]
         )
 
-    # A muted runner stays beneath the target, foil and contact region. The
-    # surrounding panels carry the high-contrast field and painted light bands.
-    panels = ((x0, 17, y0, y1), (34, x1, y0, y1), (17, 34, y0, -13), (17, 34, 16, y1))
-    colors = {
-        "carpet": ("cream", "terracotta", "denim", "oak", "navy"),
-        "tile": ("cream", "sage", "terracotta", "cream", "denim"),
-        "cabinet_wood": ("oak", "walnut", "cream", "oak", "terracotta"),
-        "foam_mat": ("cream", "sage", "terracotta", "denim", "navy"),
-    }[material]
-    pitch = 5 if material in {"carpet", "cabinet_wood"} else 8
-    for area, (left, right, low, high) in enumerate(panels):
-        if right <= left or high <= low:
-            continue
-        for i, a in enumerate(range(int(left), int(right) + 1, pitch)):
-            span = 18 if material == "cabinet_wood" else pitch
-            for j, b in enumerate(range(int(low), int(high) + 1, span)):
-                if width > 100 and (a < -12 or a > 72 or abs(b) > 48):
-                    continue
-                index = i if material == "carpet" else i + 2 * j
-                color = colors[(index + area) % len(colors)]
-                if 34 <= a <= 57 and -40 <= b <= -10 and j % 3 != 0:
-                    color = "sunlight"
-                inlay(
-                    max(a, left) + 0.12,
-                    min(a + pitch, right) - 0.12,
-                    max(b, low) + 0.12,
-                    min(b + span, high) - 0.12,
-                    color,
-                )
-                if material in {"carpet", "foam_mat"} and (i + j) % 2 == 0:
-                    inlay(
-                        max(a, left) + 1,
-                        min(a + pitch, right) - 1,
-                        max(b, low) + 1,
-                        min(b + 2.2, high) - 0.3,
-                        "cream" if color == "navy" else "navy",
-                        detail=True,
-                    )
+    is_floor = width > 100
+    if not is_floor:
+        # Clean, calm tabletop / highchair tray / reading tray / shelf surface so toys & hands pop cleanly.
+        if material == "cabinet_wood":
+            # Wide natural oak wood planks along X (11 cm wide, subtle warm variation)
+            tones = ((0.44, 0.27, 0.14), (0.40, 0.24, 0.12), (0.47, 0.29, 0.15))
+            plank = 11.0
+            n = max(1, int(round((y1 - y0) / plank)))
+            step = (y1 - y0) / n
+            for j in range(n):
+                inlay(x0 + 0.4, x1 - 0.4, y0 + j * step + 0.08, y0 + (j + 1) * step - 0.08, tones[j % len(tones)])
+        elif material == "tile":
+            # Clean matte off-white/cream kitchen tray or dinette tabletop with subtle soft rim
+            inlay(x0 + 0.6, x1 - 0.6, y0 + 0.6, y1 - 0.6, (0.68, 0.65, 0.59), mat="linen")
+        else:
+            # Soft warm oatmeal/birch matte tabletop/tray
+            inlay(x0 + 0.6, x1 - 0.6, y0 + 0.6, y1 - 0.6, (0.52, 0.45, 0.36), mat="wood")
+        return parts
+
+    # Calm, BabyView-authentic floor surfaces (soft play rug, large 36cm foam tiles, or wide oak planks)
+    if material == "foam_mat":
+        # Large calm 36 cm interlocking nursery foam mat squares (soft oatmeal & muted sage)
+        tile = 36.0
+        tones = ((0.62, 0.59, 0.52), (0.44, 0.50, 0.45))
+        for i, a in enumerate(range(-36, 108, int(tile))):
+            for j, b in enumerate(range(-72, 72, int(tile))):
+                inlay(a + 0.25, a + tile - 0.25, b + 0.25, b + tile - 0.25, tones[(i + j) % 2])
+    elif material == "cabinet_wood":
+        # Wide 16 cm natural oak hardwood floorboards
+        tones = ((0.46, 0.28, 0.14), (0.41, 0.25, 0.12), (0.50, 0.31, 0.16))
+        plank = 16.0
+        for j, b in enumerate(range(-80, 80, int(plank))):
+            inlay(-40, 110, b + 0.15, b + plank - 0.15, tones[j % len(tones)])
+    else:
+        # Warm living room: clean woven oatmeal/cream play rug with one subtle border frame
+        inlay(-24, 96, -64, 64, (0.56, 0.51, 0.43), mat="carpet")
+        border = (0.36, 0.31, 0.26)
+        inlay(-24, -20, -64, 64, border, mat="carpet", detail=True)
+        inlay(92, 96, -64, 64, border, mat="carpet", detail=True)
+        inlay(-24, 96, -64, -60, border, mat="carpet", detail=True)
+        inlay(-24, 96, 60, 64, border, mat="carpet", detail=True)
     return parts

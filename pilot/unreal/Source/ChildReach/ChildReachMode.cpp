@@ -220,15 +220,31 @@ void AChildReachMode::StartPlay()
     };
     if (ClientFd>=0 && BenchScene!=TEXT("pilot"))
     {
-        Light({65,-95,125},1750,125,{255,243,227});
-        auto* Fill=Light({35,95,120},1350,145,{232,240,255});
-        auto* Bounce=Light({-80,0,140},450,160,{255,247,239});
-        if (BenchScene==TEXT("linen")) { Fill->SetCastShadows(false); Bounce->SetCastShadows(false); }
+        // Keep primary Key Light at highest X so ChildPlayMode's StageLights[0] preset selector always picks it.
+        Light({75,-85,145},1750,155,{255,244,229});
+        auto* Fill=Light({35,95,120},1150,170,{232,240,255});
+        auto* Bounce=Light({-80,0,140},500,190,{255,247,239});
+        auto* FrontLeftMat=Light({65,-95,35},420,220,{248,245,238});
+        auto* BackLeftWall=Light({-65,-85,110},380,200,{248,244,236});
+        if (BenchScene==TEXT("linen"))
+        {
+            Fill->SetCastShadows(false);
+            Bounce->SetCastShadows(false);
+            FrontLeftMat->SetCastShadows(false);
+            BackLeftWall->SetCastShadows(false);
+        }
     }
     else
     {
-        Light({60,-90,100}, 2800, 90, {255,245,231});
-        Light({-70,80,85}, 750, 120, {218,230,255});
+        Light({75,-85,150},2000,160,{255,246,232});
+        auto* FrontLeftBounce=Light({65,-95,30},380,220,{248,245,238});
+        auto* FrontRightBounce=Light({60,95,55},450,220,{245,244,240});
+        auto* BackRightBounce=Light({-75,85,115},550,220,{236,243,255});
+        auto* BackLeftBounce=Light({-75,-85,115},480,200,{248,244,236});
+        FrontLeftBounce->SetCastShadows(false);
+        FrontRightBounce->SetCastShadows(false);
+        BackRightBounce->SetCastShadows(false);
+        BackLeftBounce->SetCastShadows(false);
     }
     auto* Toy = GetWorld()->SpawnActor<AActor>();
     Block = Part<UBoxComponent>(Toy, TEXT("FreeBlock"));

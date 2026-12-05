@@ -39,7 +39,10 @@ class AChildPlayMode : public AChildReachMode
     bool Bimanual = false, DualGrip[2] = {}, HandContact[2] = {};
     void UpdateView();
     bool LoadPlaySkin();
+    bool LoadPoseHead();
     bool LoadStride();
+    FString LoadedSkinFile, LoadedHeadFile;
+    UPROPERTY() TObjectPtr<UMaterialInterface> HeadBodyColorMaterial;
     void PoseLimbs();
     void AdvanceWalkSupport();
     void SolveDigits(const FQuat& PalmFrame, const FVector& W, const FVector* Pads,
@@ -116,7 +119,8 @@ class AChildPlayMode : public AChildReachMode
     int32 PrimaryStageEnd = 0, AlternateStageEnd = 0;
     FString PrimaryRoom, OtherRoom;
     UPhysicsConstraintComponent *Joint(UPrimitiveComponent *Base, UPrimitiveComponent *Moving, FVector At,
-                                       bool Hinge, bool Slider = false, bool FreeRotation = false);
+                                       bool Hinge, bool Slider = false, bool FreeRotation = false,
+                                       bool HingeX = false);
     UFUNCTION()
     void PlayHit(UPrimitiveComponent *Body, AActor *Other, UPrimitiveComponent *Part, FVector Impulse,
                  const FHitResult &Hit);

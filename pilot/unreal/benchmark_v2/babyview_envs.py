@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import time
 from functools import lru_cache
 from pathlib import Path
 
@@ -237,6 +238,8 @@ def reset_babyview_env(
     world._set_goals(world._load_goals(spec, finish), finish)
     obs = world._exchange(command)
     if camera != "none" and not world._warm_rgb:
+        # Wait once per worker for async Vulkan PropColor shader compilation so episode #1 has full materials.
+        time.sleep(1.5)
         obs = world.observe(spec["room"], finish, camera)
         world._warm_rgb = True
     world.ended |= bool(world.audit["wrong_target"])

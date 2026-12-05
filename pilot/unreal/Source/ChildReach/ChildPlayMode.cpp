@@ -94,12 +94,15 @@ void AChildPlayMode::StartPlay()
     Block->SetSimulatePhysics(false);
     PaintMaterial = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Reach/Paint.Paint"));
     ColorsMaterial = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/PlayV2/PropColor.PropColor"));
+    HeadBodyColorMaterial = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Reach/BodyColor.BodyColor"));
     auto *Neutral = UMaterialInstanceDynamic::Create(PaintMaterial, this);
     Neutral->SetVectorParameterValue(TEXT("Paint"), FLinearColor(.32, .36, .40));
     NeutralMaterial = Neutral;
     auto *Shirt = UMaterialInstanceDynamic::Create(PaintMaterial, Skin);
     Shirt->SetVectorParameterValue(TEXT("Paint"), FLinearColor(.16, .34, .33));
     Skin->SetMaterial(1, Shirt);
+    if (AvatarHead)
+        AvatarHead->SetMaterial(1, Shirt);
     auto *HandActor = GetWorld()->SpawnActor<AActor>();
     auto *AnchorMesh = Root<UBoxComponent>(HandActor);
     AnchorMesh->SetBoxExtent(FVector(.2));
@@ -302,11 +305,13 @@ bool AChildPlayMode::Decorate(const TArray<TSharedPtr<FJsonValue>> &Pieces, bool
 }
 
 UPhysicsConstraintComponent *AChildPlayMode::Joint(UPrimitiveComponent *Parent, UPrimitiveComponent *Child,
-                                                   FVector At, bool Hinge, bool Slider, bool FreeRotation)
+                                                   FVector At, bool Hinge, bool Slider, bool FreeRotation,
+                                                   bool HingeX)
 {
     auto *A = GetWorld()->SpawnActor<AActor>();
     Scene.Add(A);
     auto *J = Root<UPhysicsConstraintComponent>(A);
+    const bool AnyHinge = Hinge || HingeX;
     J->SetWorldLocationAndRotation(At, FRotator(0, Hinge ? 90. : 0., 0));
     if (Slider)
         J->ConstraintInstance.ProfileInstance.LinearLimit.bSoftConstraint = false;
@@ -316,9 +321,10 @@ UPhysicsConstraintComponent *AChildPlayMode::Joint(UPrimitiveComponent *Parent, 
     J->SetLinearXLimit(Slider ? LCM_Limited : LCM_Locked, Slider ? 6.5 : 0.);
     J->SetAngularSwing1Limit(FreeRotation ? ACM_Free : ACM_Locked, 0);
     J->SetAngularSwing2Limit(FreeRotation ? ACM_Free : ACM_Locked, 0);
-    J->SetAngularTwistLimit(Hinge ? ACM_Limited : FreeRotation ? ACM_Free : ACM_Locked, Hinge ? 112. : 0.);
-    J->SetDisableCollision(!Hinge && !Slider);
-    if (!Hinge && !Slider)
+    J->SetAngularTwistLimit(AnyHinge ? ACM_Limited : FreeRotation ? ACM_Free : ACM_Locked,
+                            HingeX ? 145. : Hinge ? 112. : 0.);
+    J->SetDisableCollision(!AnyHinge && !Slider);
+    if (!AnyHinge && !Slider)
         J->SetLinearBreakable(true, 2500);
     J->SetConstrainedComponents(Parent, NAME_None, Child, NAME_None);
     return J;
@@ -413,7 +419,7 @@ bool AChildPlayMode::ResetPlay(const TSharedPtr<FJsonObject> &S)
         return false;
     UseCrawlRig = Route == "crawl" && !FParse::Param(FCommandLine::Get(), TEXT("LegacyCrawlPose"));
     const FString File = TEXT("PlayV2/") + Pose + TEXT(".bin");
-    if (!LoadChild(false, *File) || ((!GeometryControl || UseCrawlRig) && (!LoadPlaySkin() || (!UseCrawlRig && !LoadStride()))))
+    if (!LoadChild(false, *File) || !LoadPoseHead() || ((!GeometryControl || UseCrawlRig) && (!LoadPlaySkin() || (!UseCrawlRig && !LoadStride()))))
     {
         UE_LOG(LogTemp, Error, TEXT("Invalid ChildPlay rig %s"), *File);
         return false;
@@ -454,12 +460,14 @@ bool AChildPlayMode::ResetPlay(const TSharedPtr<FJsonObject> &S)
         if (!DrawerFrame)
             return false;
     }
-    Object = Prop(Asset, Start, Skill != "open", true, Neutral);
+    const bool StaticBase = Skill == "open" || Skill == "open_book";
+    const FString BaseMesh = Skill == "open_book" ? (Asset + "_base") : Asset;
+    Object = Prop(BaseMesh, Start, !StaticBase, true, Neutral);
     if (!Object)
         return false;
     if (Skill == "bimanual_lift")
         Object->SetAngularDamping(3.f);
-    if (Skill == "open" || Skill == "hold_and_open")
+    if (Skill == "open" || Skill == "open_book" || Skill == "hold_and_open")
     {
         Lid = Prop(Asset + "_lid", Start + Pivot, true, true, Neutral);
         if (!Lid)
@@ -476,7 +484,8 @@ bool AChildPlayMode::ResetPlay(const TSharedPtr<FJsonObject> &S)
             Anchor->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
             LeftPalmAnchor = Anchor;
         }
-        Joint(Object, Lid, Start + Pivot, true);
+        const bool BookHinge = Skill == "open_book";
+        Joint(Object, Lid, Start + Pivot, !BookHinge, false, false, BookHinge);
         GraspBody = Lid;
     }
     else
@@ -494,7 +503,7 @@ bool AChildPlayMode::ResetPlay(const TSharedPtr<FJsonObject> &S)
         if (!Receptacle)
             return false;
     }
-    if (Skill == "push" || Skill == "pull_drawer")
+    if (Skill == "push" || Skill == "roll" || Skill == "pull_drawer")
         Object->SetCollisionResponseToChannel(ECC_GameTraceChannel1, ECR_Block);
     const FString FoilKey = S->GetStringField(TEXT("foil"));
     const FVector FoilAt = Vec(S->GetArrayField(TEXT("foil_at")));
@@ -512,20 +521,32 @@ bool AChildPlayMode::ResetPlay(const TSharedPtr<FJsonObject> &S)
     ShapeVertices = MoveTemp(TargetVertices);
     if (!Foil)
         return false;
-    if (Skill == "place")
+    if (Skill == "place" || Skill == "pour")
     {
         Receptacle = Prop(S->GetStringField(TEXT("receiver")), Goal, false, true, Neutral);
         if (!Receptacle)
             return false;
     }
     GoalHalf = FMath::Max(4.8, FMath::Max(SurfaceMax.X - SurfaceMin.X, SurfaceMax.Y - SurfaceMin.Y) * .5 + 1.8);
-    for (int I = 0; I < 4; ++I)
+    if (Skill == "roll")
     {
-        GoalEdges[I]->SetVisibility(Skill == "push");
-        const FVector Edges[] = {{-GoalHalf, 0, 0}, {GoalHalf, 0, 0}, {0, -GoalHalf, 0}, {0, GoalHalf, 0}};
-        GoalEdges[I]->SetWorldLocation(Goal + Edges[I]);
-        GoalEdges[I]->SetWorldScale3D(
-            (I < 2 ? FVector(.35, 2 * GoalHalf, .08) : FVector(2 * GoalHalf, .35, .08)) / 100.);
+        const FVector Dir = (Goal - Start).GetSafeNormal2D();
+        const bool AlongX = FMath::Abs(Dir.X) >= FMath::Abs(Dir.Y);
+        for (int I = 0; I < 4; ++I)
+            GoalEdges[I]->SetVisibility(I == 0);
+        GoalEdges[0]->SetWorldLocation(Goal);
+        GoalEdges[0]->SetWorldScale3D((AlongX ? FVector(.45, 14., .08) : FVector(14., .45, .08)) / 100.);
+    }
+    else
+    {
+        for (int I = 0; I < 4; ++I)
+        {
+            GoalEdges[I]->SetVisibility(Skill == "push");
+            const FVector Edges[] = {{-GoalHalf, 0, 0}, {GoalHalf, 0, 0}, {0, -GoalHalf, 0}, {0, GoalHalf, 0}};
+            GoalEdges[I]->SetWorldLocation(Goal + Edges[I]);
+            GoalEdges[I]->SetWorldScale3D(
+                (I < 2 ? FVector(.35, 2 * GoalHalf, .08) : FVector(2 * GoalHalf, .35, .08)) / 100.);
+        }
     }
     BodyOffset = FVector(0, 0, Pose == "chair" ? -9. : Pose == "stand" ? -8. : Pose == "crawl" ? 5. : 0.);
     Pitch = Pose == "crawl" ? -25. : 0.;
@@ -616,14 +637,22 @@ void AChildPlayMode::Control()
     }
     if (UseCrawlRig)
         AdvanceCrawlSupport();
-    if (Pose == "floor")
+    if (Pose == "floor" || ((Pose == "chair" || Pose == "stand") && Route != "walk"))
     {
-        // Transfer the upper body toward a reaching hand over several ticks.
-        // Allow the support at the pelvis to stay still throughout the push.
-        const FVector D = Hand - RestingHand;
-        const FVector Desired(FMath::Clamp(.58 * D.X - .24 * D.Z, -3., 8.),
-                              FMath::Clamp(.48 * D.Y, -5., 5.), FMath::Clamp(.30 * D.X, -2., 4.));
-        SeatedLean = FMath::Lerp(SeatedLean, Desired, 1. - FMath::Exp(-1./(30.*.16)));
+        // Transfer the upper body toward the reaching hand(s) over several ticks.
+        // Allow the support at the pelvis/hips to stay anchored while upper torso leans naturally.
+        const FVector D = Bimanual
+            ? FVector(.5 * (Hand.X + LeftHand.X) - RestingHand.X,
+                      .5 * (Hand.Y + LeftHand.Y),
+                      .5 * (Hand.Z + LeftHand.Z) - RestingHand.Z)
+            : (Hand - RestingHand);
+        const bool IsFloor = Pose == "floor";
+        const double Gain = IsFloor ? 1.0 : 0.55;
+        const FVector Desired(
+            FMath::Clamp((.58 * D.X - .45 * D.Z) * Gain, IsFloor ? -3. : (Bimanual ? -2.5 : 0.), IsFloor ? 12. : 6.5),
+            FMath::Clamp(.48 * D.Y * Gain, IsFloor ? -8.5 : -4.5, IsFloor ? 8.5 : 4.5),
+            Bimanual ? 0. : FMath::Clamp((.30 * D.X - .38 * D.Y) * Gain, IsFloor ? -5. : -5.5, IsFloor ? 10. : 7.0));
+        SeatedLean = FMath::Lerp(SeatedLean, Desired, 1. - FMath::Exp(-1. / (30. * .16)));
     }
     const FVector Centre = UseCrawlRig ? FMath::Lerp((CrawlPad(0) + CrawlPad(1)) * .5, Hand, ReachBlend) : Hand;
     Palm->SetWorldLocationAndRotation(Base.TransformPosition(Centre), Base.GetRotation() * WristRotation);
@@ -638,7 +667,7 @@ void AChildPlayMode::Control()
         ControlBimanual();
     if (IsBimanualSkill())
         return;
-    if (Skill == "push" && !Warmup && FVector::DistSquared(Fingers[1]->GetComponentLocation(),Object->GetComponentLocation())<64.)
+    if ((Skill == "push" || Skill == "roll") && !Warmup && FVector::DistSquared(Fingers[1]->GetComponentLocation(),Object->GetComponentLocation())<64.)
         Object->WakeAllRigidBodies();
     if (Holding && (Aperture > LastDistance + .65 || (Grip && Grip->IsBroken())))
     {
@@ -706,7 +735,14 @@ void AChildPlayMode::Control()
             if (FirstContact < 0)
                 FirstContact = Step;
             if (Lid)
-                Grip = Joint(Palm, GraspBody, GripPoint, false);
+            {
+                Grip = Joint(Palm, GraspBody, GripPoint, false, false, Skill == "open_book");
+                if (Skill == "open_book")
+                {
+                    GraspBody->SetCollisionResponseToChannel(ECC_GameTraceChannel1, ECR_Ignore);
+                    GraspBody->WakeAllRigidBodies();
+                }
+            }
             else
             {
                 HeldRelative =
@@ -794,11 +830,26 @@ void AChildPlayMode::Measure()
         Pass = Progress >= 1 && Released && Stable && Bounds.Min.X >= Goal.X - GoalHalf &&
                Bounds.Max.X <= Goal.X + GoalHalf && Bounds.Min.Y >= Goal.Y - GoalHalf &&
                Bounds.Max.Y <= Goal.Y + GoalHalf;
+    if (Skill == "roll")
+    {
+        const FVector2D RollDir = FVector2D(Goal - Start).GetSafeNormal();
+        const double Travel = FVector2D::DotProduct(FVector2D(Pos - Start), RollDir);
+        Progress = FMath::Max(Progress, Travel);
+        Pass = Touched && Progress >= 7.8 && Released;
+    }
     if (Skill == "place")
         Pass = Lifted && Released && Stable && Bounds.Min.X >= Goal.X - Interior.X &&
                Bounds.Max.X <= Goal.X + Interior.X && Bounds.Min.Y >= Goal.Y - Interior.Y &&
                Bounds.Max.Y <= Goal.Y + Interior.Y && Bounds.Min.Z >= Goal.Z + Interior.Z - .15 &&
                Bounds.Min.Z <= Goal.Z + Interior.Z + .28 && Bounds.Max.Z <= Goal.Z + InteriorTop + .1;
+    if (Skill == "pour")
+    {
+        const double DistXY = FVector::Dist2D(Pos, Goal);
+        const double TiltDeg = FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(Object->GetUpVector().Z, -1., 1.)));
+        const bool OverBowl = Holding && DistXY <= 4.5 && Bounds.Min.Z >= Goal.Z + 2.5;
+        Progress = OverBowl ? TiltDeg : 0.;
+        Pass = Lifted && OverBowl && TiltDeg >= 55.;
+    }
     if (Skill == "stack" || Skill == "insert")
     {
         Progress = FVector::Dist2D(Pos, Goal);
@@ -821,8 +872,14 @@ void AChildPlayMode::Measure()
         Progress = FMath::RadiansToDegrees(FMath::Atan2(Front.Z, -Front.X));
         Pass = (Touched || HeldEver) && Progress >= 60.;
     }
+    if (Skill == "open_book")
+    {
+        FVector Edge = Lid->GetComponentQuat().RotateVector(FVector(0, 1, 0));
+        Progress = FMath::RadiansToDegrees(FMath::Atan2(Edge.Z, Edge.Y));
+        Pass = (Touched || HeldEver) && Progress >= 85.;
+    }
     Hold = Pass && !WrongTarget ? Hold + 1 : 0;
-    Success = Hold >= (Skill == "reach" ? 1 : 15) && (Route.IsEmpty() || Arrived);
+    Success = Hold >= (Skill == "reach" ? 1 : Skill == "roll" ? 5 : 15) && (Route.IsEmpty() || Arrived);
 }
 
 void AChildPlayMode::UpdateView()
@@ -839,9 +896,17 @@ void AChildPlayMode::UpdateView()
     if (Route.IsEmpty())
     {
         const FQuat HeadDelta = HeadWorld.GetRotation() * Base.GetRotation().Inverse();
-        const double AimPitch = IsBimanualSkill()
-            ? (Start + FVector(0, 0, 3.) - Eye).Rotation().Pitch + (MountPitch + 82.)
-            : MountPitch;
+        double AimPitch = MountPitch;
+        if (IsBimanualSkill())
+        {
+            // Keep the full basket & both hands inside the egocentric view even when Start.X < Eye.X (floor)!
+            const FVector FocusPt = Object ? Object->GetComponentLocation() : Start;
+            const double DistX = FocusPt.X - Eye.X;
+            const double DistZ = FocusPt.Z + 2.0 - Eye.Z;
+            const double RawPitch = FMath::RadiansToDegrees(FMath::Atan2(DistZ, FMath::Max(1.0, DistX)));
+            const double MinPitch = Pose == "floor" ? -88.5 : -80.0;
+            AimPitch = FMath::Clamp(RawPitch, MinPitch, -55.0) + (MountPitch + 82.);
+        }
         Camera->SetWorldLocationAndRotation(Eye, HeadDelta * FRotator(AimPitch, Heading + Jitter, 0).Quaternion());
         const bool FloorCloseup = Pose == "floor" && (Skill == "place" || Situation == "patio");
         Camera->FOVAngle = FloorCloseup ? 74.f : 90.f;
@@ -894,7 +959,7 @@ void AChildPlayMode::UpdateView()
         FixedCamera->FOVAngle = 64.f;
         FixedCamera->SetWorldLocationAndRotation(Look + Offset, (-Offset).Rotation());
     }
-    else if (Route.IsEmpty() && (Skill == "place" || (Situation != "floor" && Situation != "highchair")))
+    else if (Route.IsEmpty() && (Skill == "place" || Skill == "pour" || (Situation != "floor" && Situation != "highchair")))
     {
         // Look toward the near slot from the opposite side of the receiver.
         // The elevated-support view also clears the avatar's head and shelf lip.
@@ -972,7 +1037,7 @@ bool AChildPlayMode::SendPlay()
             Groups[0].Add(Lid);
         if (Receptacle)
             Groups.Add({Receptacle.Get()});
-        else if (Skill == "push")
+        else if (Skill == "push" || Skill == "roll")
         {
             auto &Edges = Groups.AddDefaulted_GetRef();
             for (auto &Edge : GoalEdges)
@@ -1104,9 +1169,17 @@ bool AChildPlayMode::ReadAction()
     Aperture = FMath::Lerp(1.05, 6.0, FMath::Clamp(A[6], 0., 1.));
     const FVector Centre = (RestTips[1] + RestTips[0]) * .5;
     const FVector WristOffset = WristRotation.RotateVector(Centre - Wrist);
-    const FVector ToWrist = Hand + D - WristOffset - Shoulder;
+    FVector ReachShoulder = Shoulder;
+    if (Pose == "floor" || ((Pose == "chair" || Pose == "stand") && Route != "walk"))
+    {
+        const FVector SpinePivot(FMath::Max(1.5, Shoulder.X - 9.0), 0.,
+                                 Pose == "floor" ? 10. : Pose == "chair" ? 9. : 8.);
+        const FQuat Trunk = FRotator(-SeatedLean.X, -SeatedLean.Z, SeatedLean.Y).Quaternion();
+        ReachShoulder = SpinePivot + Trunk.RotateVector(Shoulder - SpinePivot);
+    }
+    const FVector ToWrist = Hand + D - WristOffset - ReachShoulder;
     const double L1 = FVector::Dist(Shoulder, Elbow), L2 = FVector::Dist(Elbow, Wrist);
-    Hand = Shoulder + ToWrist.GetClampedToSize(FMath::Abs(L1 - L2) + .001, L1 + L2 - .001) + WristOffset;
+    Hand = ReachShoulder + ToWrist.GetClampedToSize(FMath::Abs(L1 - L2) + .001, L1 + L2 - .001) + WristOffset;
     BaseSpeed = FMath::Clamp(A[7], -1., 1.) * (Route == "crawl" ? 18. : 32.);
     TurnSpeed = FMath::Clamp(A[8], -1., 1.) * 65.;
     ++Decision;
@@ -1170,8 +1243,8 @@ void AChildPlayMode::SetBimanual(bool Enabled)
             HandZone[Side] = FVector::ZeroVector;
     }
     LiftClearance = BaseDrift = BinTilt = 0.;
-    if (Enabled && Pose == "floor")
-        WristRotation = FQuat(FVector::RightVector, FMath::DegreesToRadians(22.));
+    if (Enabled && (Pose == "floor" || Pose == "stand"))
+        WristRotation = FQuat(FVector::RightVector, FMath::DegreesToRadians(Pose == "floor" ? 22. : 14.));
     LeftWristRotation = WristRotation;
     for (auto &Finger : Fingers)
         Finger->SetCollisionEnabled(IsBimanualSkill() ? ECollisionEnabled::NoCollision
@@ -1182,7 +1255,13 @@ void AChildPlayMode::MoveHand(FVector &Position, const FVector &Delta, const FQu
 {
     const FVector Mirror(1., Left ? -1. : 1., 1.);
     const FVector Offset = Rotation.RotateVector(((RestTips[0] + RestTips[1]) * .5 - Wrist) * Mirror);
-    const FVector S = Shoulder * Mirror;
+    FVector S = Shoulder * Mirror;
+    if (Pose == "floor")
+    {
+        const FVector SpinePivot(FMath::Max(1.5, Shoulder.X - 9.0), 0., 10.);
+        const FQuat Trunk = FRotator(-SeatedLean.X, -SeatedLean.Z, SeatedLean.Y).Quaternion();
+        S = SpinePivot + Trunk.RotateVector(S - SpinePivot);
+    }
     const double Upper = FVector::Dist(Shoulder, Elbow), Lower = FVector::Dist(Elbow, Wrist);
     const FVector ToWrist = Position + Delta.GetClampedToMaxSize(1.8) - Offset - S;
     Position = S + ToWrist.GetClampedToSize(FMath::Abs(Upper - Lower) + .001, Upper + Lower - .001) + Offset;
@@ -1366,7 +1445,8 @@ void AChildPlayMode::MeasureBimanual()
             LiftClearance = FMath::Min(LiftClearance, Frame.TransformPosition(Vertex).Z);
         BinTilt = FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(Frame.GetRotation().GetUpVector().Z, -1., 1.)));
         Progress = LiftClearance;
-        Pass = DualGrip[0] && DualGrip[1] && LiftClearance >= 8. && BinTilt <= 10. &&
+        const double NeedClearance = Pose == "floor" ? 8. : 5.5;
+        Pass = DualGrip[0] && DualGrip[1] && LiftClearance >= NeedClearance && BinTilt <= 10. &&
                Object->GetPhysicsLinearVelocity().Size() < 8.;
         Lifted |= Pass;
         RequiredTicks = 11;

@@ -1,380 +1,945 @@
 {
-  "book_0": {
-    "appearance": "white",
+  "stack_base": {
     "bounds": [
       [
-        -2.325,
-        -1.76,
+        -2.7,
+        -2.7,
         0.0
       ],
       [
-        2.325,
-        1.725,
-        1.2175
+        2.7,
+        2.7,
+        2.6
       ]
     ],
-    "category": "book",
-    "split": "train",
+    "category": "stack_base",
+    "split": "shared",
+    "source": "procedural:stack_base",
+    "lineage": "procedural:stack_base",
+    "role": "fixture",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "ring_peg": {
+    "bounds": [
+      [
+        -3.1,
+        -3.1,
+        0.0
+      ],
+      [
+        3.1,
+        3.1,
+        5.9
+      ]
+    ],
+    "category": "ring_peg",
+    "split": "shared",
+    "source": "procedural:ring_peg",
+    "lineage": "procedural:ring_peg",
+    "role": "fixture",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "book_0": {
     "source": "procedural:book",
     "lineage": "procedural:book",
+    "appearance": "coral board",
+    "bounds": [
+      [
+        -3.69,
+        -2.18,
+        0.0
+      ],
+      [
+        3.69,
+        2.14,
+        1.435
+      ]
+    ],
+    "book_base_bounds": [
+      [
+        -4.7,
+        -3.7,
+        0.0
+      ],
+      [
+        4.7,
+        3.7,
+        1.09
+      ]
+    ],
+    "book_lid_bounds": [
+      [
+        -4.7,
+        0.0,
+        -0.005
+      ],
+      [
+        4.7,
+        7.825,
+        0.84
+      ]
+    ],
+    "book_pivot": [
+      0.0,
+      -3.7,
+      1.1
+    ],
+    "category": "book",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "stack",
+      "open_book"
+    ],
+    "split": "train",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "book_1": {
-    "appearance": "pink",
+    "source": "procedural:book",
+    "lineage": "procedural:book",
+    "appearance": "teal board",
     "bounds": [
       [
-        -2.625,
-        -1.76,
+        -3.89,
+        -2.18,
         0.0
       ],
       [
-        2.625,
-        1.99,
-        0.9675
+        3.89,
+        2.415,
+        1.335
       ]
     ],
+    "book_base_bounds": [
+      [
+        -4.7,
+        -3.7,
+        0.0
+      ],
+      [
+        4.7,
+        3.7,
+        1.09
+      ]
+    ],
+    "book_lid_bounds": [
+      [
+        -4.7,
+        0.0,
+        -0.005
+      ],
+      [
+        4.7,
+        7.825,
+        0.84
+      ]
+    ],
+    "book_pivot": [
+      0.0,
+      -3.7,
+      1.1
+    ],
     "category": "book",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "stack",
+      "open_book"
+    ],
     "split": "train",
-    "source": "procedural:book",
-    "lineage": "procedural:book",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "book_2": {
-    "appearance": "white",
+    "source": "procedural:book",
+    "lineage": "procedural:book",
+    "appearance": "yellow board",
     "bounds": [
       [
-        -2.125,
-        -2.11,
+        -3.49,
+        -2.23,
         0.0
       ],
       [
-        2.125,
-        2.075,
-        1.3675
+        3.49,
+        2.19,
+        1.485
       ]
     ],
+    "book_base_bounds": [
+      [
+        -4.7,
+        -3.7,
+        0.0
+      ],
+      [
+        4.7,
+        3.7,
+        1.09
+      ]
+    ],
+    "book_lid_bounds": [
+      [
+        -4.7,
+        0.0,
+        -0.005
+      ],
+      [
+        4.7,
+        7.825,
+        0.84
+      ]
+    ],
+    "book_pivot": [
+      0.0,
+      -3.7,
+      1.1
+    ],
     "category": "book",
-    "split": "dev",
-    "source": "procedural:book",
-    "lineage": "procedural:book",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "stack",
+      "open_book"
+    ],
+    "split": "train",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "book_3": {
-    "appearance": "pink",
+    "source": "procedural:book",
+    "lineage": "procedural:book",
+    "appearance": "blue board",
     "bounds": [
       [
-        -2.475,
-        -2.01,
+        -3.79,
+        -2.23,
         0.0
       ],
       [
-        2.475,
-        2.24,
-        1.6175
+        3.79,
+        2.465,
+        1.585
       ]
     ],
+    "book_base_bounds": [
+      [
+        -4.7,
+        -3.7,
+        0.0
+      ],
+      [
+        4.7,
+        3.7,
+        1.09
+      ]
+    ],
+    "book_lid_bounds": [
+      [
+        -4.7,
+        0.0,
+        -0.005
+      ],
+      [
+        4.7,
+        7.825,
+        0.84
+      ]
+    ],
+    "book_pivot": [
+      0.0,
+      -3.7,
+      1.1
+    ],
     "category": "book",
-    "split": "instance_test",
-    "source": "procedural:book",
-    "lineage": "procedural:book",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "stack",
+      "open_book"
+    ],
+    "split": "train",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
-  "block_0": {
-    "appearance": "white",
+  "book_4": {
+    "source": "procedural:book",
+    "lineage": "procedural:book",
+    "appearance": "sage board",
     "bounds": [
       [
-        -1.52,
+        -3.69,
+        -2.18,
+        0.0
+      ],
+      [
+        3.69,
+        2.14,
+        1.435
+      ]
+    ],
+    "book_base_bounds": [
+      [
+        -4.7,
+        -3.7,
+        0.0
+      ],
+      [
+        4.7,
+        3.7,
+        1.09
+      ]
+    ],
+    "book_lid_bounds": [
+      [
+        -4.7,
+        0.0,
+        -0.005
+      ],
+      [
+        4.7,
+        7.825,
+        0.84
+      ]
+    ],
+    "book_pivot": [
+      0.0,
+      -3.7,
+      1.1
+    ],
+    "category": "book",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "stack",
+      "open_book"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "book_5": {
+    "source": "Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book",
+    "lineage": "gso:Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "d9499e23d4a483b9aa741e0d3aa321ba6baa04be48b1e0c91077685c559aa9cf",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "a9805cc75b057a169b11da77fd75fce67b381466fd945899b721b4cd5dc76d80",
+    "appearance": "white printed",
+    "bounds": [
+      [
+        -2.5,
+        -1.6702,
+        0.0
+      ],
+      [
+        2.5,
+        1.6702,
+        1.4
+      ]
+    ],
+    "book_base_bounds": [
+      [
+        -4.7,
+        -3.7,
+        0.0
+      ],
+      [
+        4.7,
+        3.7,
+        1.09
+      ]
+    ],
+    "book_lid_bounds": [
+      [
+        -4.7,
+        0.0,
+        -0.005
+      ],
+      [
+        4.7,
+        7.825,
+        0.84
+      ]
+    ],
+    "book_pivot": [
+      0.0,
+      -3.7,
+      1.1
+    ],
+    "category": "book",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "stack",
+      "open_book"
+    ],
+    "split": "instance_test",
+    "role": "catalog"
+  },
+  "block_0": {
+    "source": "procedural:block",
+    "lineage": "procedural:block",
+    "appearance": "coral",
+    "bounds": [
+      [
+        -1.525,
         -1.5,
         0.0
       ],
       [
-        1.52,
+        1.525,
         1.5,
         3.0
       ]
     ],
     "category": "block",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "stack"
+    ],
     "split": "train",
-    "source": "procedural:block",
-    "lineage": "procedural:block",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "block_1": {
-    "appearance": "white",
+    "source": "procedural:block",
+    "lineage": "procedural:block",
+    "appearance": "teal",
     "bounds": [
       [
-        -1.92,
+        -1.875,
         -1.4,
         0.0
       ],
       [
-        1.92,
+        1.875,
         1.4,
         3.1
       ]
     ],
     "category": "block",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "stack"
+    ],
     "split": "train",
-    "source": "procedural:block",
-    "lineage": "procedural:block",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "block_2": {
-    "appearance": "white",
+    "source": "procedural:block",
+    "lineage": "procedural:block",
+    "appearance": "yellow",
     "bounds": [
       [
-        -1.67,
+        -1.675,
         -1.65,
         0.0
       ],
       [
-        1.67,
+        1.675,
         1.65,
-        2.4
+        2.5
       ]
     ],
     "category": "block",
-    "split": "dev",
-    "source": "procedural:block",
-    "lineage": "procedural:block",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "stack"
+    ],
+    "split": "train",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "block_3": {
-    "appearance": "white",
+    "source": "procedural:block",
+    "lineage": "procedural:block",
+    "appearance": "blue",
     "bounds": [
       [
-        -1.62,
-        -1.25,
+        -1.625,
+        -1.3,
         0.0
       ],
       [
-        1.62,
-        1.25,
-        3.7
+        1.625,
+        1.3,
+        3.6
       ]
     ],
     "category": "block",
-    "split": "instance_test",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "stack"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "block_4": {
     "source": "procedural:block",
     "lineage": "procedural:block",
+    "appearance": "sage",
+    "bounds": [
+      [
+        -1.575,
+        -1.55,
+        0.0
+      ],
+      [
+        1.575,
+        1.55,
+        3.1
+      ]
+    ],
+    "category": "block",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "stack"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "block_5": {
+    "source": "procedural:block_abc",
+    "lineage": "procedural:block_abc",
+    "appearance": "wooden ABC",
+    "bounds": [
+      [
+        -1.66,
+        -1.66,
+        0.0
+      ],
+      [
+        1.66,
+        1.66,
+        3.2
+      ]
+    ],
+    "category": "block",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "stack"
+    ],
+    "split": "instance_test",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "vehicle_0": {
-    "appearance": "tan",
     "source": "BABY_CAR",
+    "lineage": "gso:BABY_CAR",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
     "texture_sha256": "247ebf1991487466c0edaca734d72acd115324095d1b275e661f3abeeec5255c",
     "license": "Google Scanned Objects, CC BY 4.0",
     "source_sha256": "50dacb8ba02b90aa06b2d6dd127d6b48fadc6fa8a5703d08b03b83522c22a282",
+    "appearance": "pastel wooden",
     "bounds": [
       [
-        -2.9,
-        -2.538,
+        -2.8,
+        -2.4505,
         0.0
       ],
       [
-        2.9,
-        2.538,
-        4.3493
+        2.8,
+        2.4505,
+        4.1993
       ]
     ],
     "category": "vehicle",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "roll"
+    ],
     "split": "train",
-    "lineage": "BABY_CAR",
     "role": "catalog"
   },
   "vehicle_1": {
-    "appearance": "green",
     "source": "BUNNY_RACER",
+    "lineage": "gso:BUNNY_RACER",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
     "texture_sha256": "224069e7cb0a3cdd87938fd95b2660d48a62b1e6d28859b81051c5b5f48ec829",
     "license": "Google Scanned Objects, CC BY 4.0",
     "source_sha256": "1b48345edd953b47c45be0fc68a1c6d1e31d6e25a717473c8f4e49296bbb22b2",
+    "appearance": "wooden bunny",
     "bounds": [
       [
-        -2.3821,
-        -2.2881,
+        -2.3,
+        -2.2092,
         0.0
       ],
       [
-        2.3821,
-        2.2881,
-        5.8
+        2.3,
+        2.2092,
+        5.6
       ]
     ],
     "category": "vehicle",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "roll"
+    ],
     "split": "train",
-    "lineage": "BUNNY_RACER",
     "role": "catalog"
   },
   "vehicle_2": {
-    "appearance": "brown",
     "source": "FIRE_TRUCK",
+    "lineage": "gso:FIRE_TRUCK",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
     "texture_sha256": "509aefa7700a8f3b4612d0208a7820134550444d50bfcfa24021f86d0953502e",
     "license": "Google Scanned Objects, CC BY 4.0",
     "source_sha256": "38c04890230b1fc6ab73d09da83ee037daad5b255653123f60942368715414d0",
+    "appearance": "red",
     "bounds": [
       [
-        -2.9,
-        -1.626,
+        -2.8,
+        -1.5699,
         0.0
       ],
       [
-        2.9,
-        1.626,
-        4.8705
+        2.8,
+        1.5699,
+        4.7026
       ]
     ],
     "category": "vehicle",
-    "split": "dev",
-    "lineage": "FIRE_TRUCK",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "roll"
+    ],
+    "split": "train",
     "role": "catalog"
   },
   "vehicle_3": {
-    "appearance": "orange",
-    "source": "SORTING_BUS",
+    "source": "Vtech_Roll_Learn_Turtle",
+    "lineage": "gso:Vtech_Roll_Learn_Turtle",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
-    "texture_sha256": "a4e9941e37bb4d0e7125770e0d4e0ab11d0e7c23cb7604601c9a964a8176473c",
+    "texture_sha256": "9367382ca35d874408fa0940c028e1f7e0c4dda0937324d3235872051153d533",
     "license": "Google Scanned Objects, CC BY 4.0",
-    "source_sha256": "19788d44d4a05d5a7c9a281af2a08eeba16b8ef9ca65cdb0693793a94e865db1",
+    "source_sha256": "93fb38393069c4df4e3fd9583219ead8ece2525fb3075cf4d85f9ea29da9a002",
+    "appearance": "green turtle",
+    "bounds": [
+      [
+        -2.8,
+        -2.0405,
+        0.0
+      ],
+      [
+        2.8,
+        2.0405,
+        2.8305
+      ]
+    ],
+    "category": "vehicle",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "roll"
+    ],
+    "split": "train",
+    "role": "catalog"
+  },
+  "vehicle_4": {
+    "source": "Fisher_price_Classic_Toys_Buzzy_Bee",
+    "lineage": "gso:Fisher_price_Classic_Toys_Buzzy_Bee",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "978eb070220f0c3d4fba8e656b798cfcc03de5374fbbf82faf6fcbf4b130c7b8",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "d7b1e279ddedfbb2be363a788600846431d1a770dd559d9641eae608320e0692",
+    "appearance": "yellow bee",
+    "bounds": [
+      [
+        -2.8,
+        -1.8329,
+        0.0
+      ],
+      [
+        2.8,
+        1.8329,
+        3.044
+      ]
+    ],
+    "category": "vehicle",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "roll"
+    ],
+    "split": "dev",
+    "role": "catalog"
+  },
+  "vehicle_5": {
+    "source": "My_First_Rolling_Lion",
+    "lineage": "gso:My_First_Rolling_Lion",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "88d6c7bae2756921f37008b7e8583ff279e4bb0e1ec3c44c1db1c5fbdc20961c",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "fd4e7602603c5e654d5139e21bac09763c49f59123bba4b77074068ccb6f98b7",
+    "appearance": "wooden lion",
+    "bounds": [
+      [
+        -2.8,
+        -0.9613,
+        0.0
+      ],
+      [
+        2.8,
+        0.9613,
+        5.3677
+      ]
+    ],
+    "category": "vehicle",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "roll"
+    ],
+    "split": "instance_test",
+    "role": "catalog"
+  },
+  "train_0": {
+    "source": "SORTING_TRAIN",
+    "lineage": "gso:SORTING_TRAIN",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "67f14cd703212563311b649a43c5844e84ed31f960329b8c3ea029aecf03549b",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "517b36909838e272587bbd8a2f758fa4cde6bbe06d6045975ec0f57d0c1ee085",
+    "appearance": "colorful wooden",
     "bounds": [
       [
         -2.9,
-        -2.8783,
+        -1.2275,
         0.0
       ],
       [
         2.9,
-        2.8783,
-        2.7068
+        1.2275,
+        3.3561
       ]
     ],
-    "category": "vehicle",
+    "category": "train",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "roll"
+    ],
+    "split": "train",
+    "role": "catalog"
+  },
+  "train_1": {
+    "source": "Thomas_Friends_Woodan_Railway_Henry",
+    "lineage": "gso:Thomas_Friends_Woodan_Railway_Henry",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "2ae80567cfe25f7455885c51d0e048c9c8f11cb4fef446014bcab20d94ae38a4",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "1f5ec5dba0a4aa783601c1f5d56b40ea56f9d67e99ebdbeedfab9293ad64abce",
+    "appearance": "green",
+    "bounds": [
+      [
+        -2.9,
+        -0.6051,
+        0.0
+      ],
+      [
+        2.9,
+        0.6051,
+        1.6356
+      ]
+    ],
+    "category": "train",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "roll"
+    ],
+    "split": "train",
+    "role": "catalog"
+  },
+  "train_2": {
+    "source": "procedural:train_0",
+    "lineage": "procedural:train_0",
+    "appearance": "yellow wooden",
+    "bounds": [
+      [
+        -2.4,
+        -1.16,
+        0.0
+      ],
+      [
+        2.4,
+        1.16,
+        3.16
+      ]
+    ],
+    "category": "train",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "roll"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "train_3": {
+    "source": "procedural:train_1",
+    "lineage": "procedural:train_1",
+    "appearance": "blue wooden",
+    "bounds": [
+      [
+        -2.25,
+        -1.16,
+        0.0
+      ],
+      [
+        2.25,
+        1.16,
+        3.16
+      ]
+    ],
+    "category": "train",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "roll"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "train_4": {
+    "source": "procedural:train_0",
+    "lineage": "procedural:train_0",
+    "appearance": "sage wooden",
+    "bounds": [
+      [
+        -2.325,
+        -1.16,
+        0.0
+      ],
+      [
+        2.325,
+        1.16,
+        3.16
+      ]
+    ],
+    "category": "train",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "roll"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "train_5": {
+    "source": "CAR_CARRIER_TRAIN",
+    "lineage": "gso:CAR_CARRIER_TRAIN",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "75cb5f5c76359468b32c8cdc3a295464b6c0689e9a4defa2872199624e93219e",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "55804b73dfb07e42c24a2c84ccb01047d137c0eaa6aa651badc2aba1861acbf7",
+    "appearance": "black",
+    "bounds": [
+      [
+        -2.9,
+        -0.4947,
+        0.0
+      ],
+      [
+        2.9,
+        0.4947,
+        1.3283
+      ]
+    ],
+    "category": "train",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "roll"
+    ],
     "split": "instance_test",
-    "lineage": "SORTING_BUS",
-    "role": "catalog"
-  },
-  "animal_0": {
-    "appearance": "brown",
-    "source": "Schleich_African_Black_Rhino",
-    "author": "Google LLC",
-    "source_url": "https://scanned-objects.google-research.com/",
-    "texture_sha256": "23363c443c3cbbe274baf3c87654685a0f74e57bb8ffc60175ff3c3185c3a437",
-    "license": "Google Scanned Objects, CC BY 4.0",
-    "source_sha256": "610344f6eee259dac25618364c003a40dc6f00185e29167ce3c19f134b81bfd4",
-    "bounds": [
-      [
-        -0.6877,
-        -2.3,
-        0.0
-      ],
-      [
-        0.6877,
-        2.3,
-        2.0114
-      ]
-    ],
-    "category": "animal",
-    "split": "category_test",
-    "lineage": "Schleich_African_Black_Rhino",
-    "role": "catalog"
-  },
-  "animal_1": {
-    "appearance": "brown",
-    "source": "Schleich_Bald_Eagle",
-    "author": "Google LLC",
-    "source_url": "https://scanned-objects.google-research.com/",
-    "texture_sha256": "f3f3f4bb4980b4fe414111aea75b55300dfee05072322b3eb10295e9d9021e54",
-    "license": "Google Scanned Objects, CC BY 4.0",
-    "source_sha256": "caf08e7013f35a6a728ce69303f6ebd61f6510cf558f77aa90b11d0ab1b940ac",
-    "bounds": [
-      [
-        -1.9504,
-        -1.8245,
-        0.0
-      ],
-      [
-        1.9504,
-        1.8245,
-        4.6
-      ]
-    ],
-    "category": "animal",
-    "split": "category_test",
-    "lineage": "Schleich_Bald_Eagle",
-    "role": "catalog"
-  },
-  "animal_2": {
-    "appearance": "pink",
-    "source": "Schleich_Hereford_Bull",
-    "author": "Google LLC",
-    "source_url": "https://scanned-objects.google-research.com/",
-    "texture_sha256": "2721a0d4e543642eebb3305ebf7ad6d1e226662889f5adea558aa9142c98d2d5",
-    "license": "Google Scanned Objects, CC BY 4.0",
-    "source_sha256": "ef2effd61d48b953a54f4f2911803d8420b78e38beeb0ab9dc404140b1cb3bd6",
-    "bounds": [
-      [
-        -0.749,
-        -2.3,
-        0.0
-      ],
-      [
-        0.749,
-        2.3,
-        2.7927
-      ]
-    ],
-    "category": "animal",
-    "split": "category_test",
-    "lineage": "Schleich_Hereford_Bull",
-    "role": "catalog"
-  },
-  "animal_3": {
-    "appearance": "tan",
-    "source": "Schleich_Lion_Action_Figure",
-    "author": "Google LLC",
-    "source_url": "https://scanned-objects.google-research.com/",
-    "texture_sha256": "ba7fdd7cfd88bfa7ccb6601a009fab66769e61fc4035db2221f3625f1df7b455",
-    "license": "Google Scanned Objects, CC BY 4.0",
-    "source_sha256": "5a50423bce5531e9c638ad814e775ac8301a0131e65fb4cd5db0bd301c390f23",
-    "bounds": [
-      [
-        -2.3,
-        -0.8334,
-        0.0
-      ],
-      [
-        2.3,
-        0.8334,
-        2.8172
-      ]
-    ],
-    "category": "animal",
-    "split": "category_test",
-    "lineage": "Schleich_Lion_Action_Figure",
     "role": "catalog"
   },
   "rattle_0": {
-    "appearance": "tan",
     "source": "BIRD_RATTLE",
+    "lineage": "gso:BIRD_RATTLE",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
     "texture_sha256": "25c4097095eff6ce27d0aadaaa286afc72f712ffca1c043a5a4f44349177390e",
     "license": "Google Scanned Objects, CC BY 4.0",
     "source_sha256": "2967f1b1c3a42bd0228a55a0e087ac73d181a59f325bce357d8c2a125f117b2d",
+    "appearance": "wooden bird",
     "bounds": [
       [
         -1.2957,
@@ -388,18 +953,23 @@
       ]
     ],
     "category": "rattle",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
     "split": "train",
-    "lineage": "BIRD_RATTLE",
     "role": "catalog"
   },
   "rattle_1": {
-    "appearance": "tan",
     "source": "BUNNY_RATTLE",
+    "lineage": "gso:BUNNY_RATTLE",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
     "texture_sha256": "c5761b80005b4bb5f83045279f87a6484aa9b6bd96d4646050b91527d932182d",
     "license": "Google Scanned Objects, CC BY 4.0",
     "source_sha256": "47f566f394ffa5e10cb89c8a81fa1f8e5ee4d978239e325d196567e849629813",
+    "appearance": "wooden bunny",
     "bounds": [
       [
         -1.4974,
@@ -413,54 +983,130 @@
       ]
     ],
     "category": "rattle",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
     "split": "train",
-    "lineage": "BUNNY_RATTLE",
     "role": "catalog"
   },
   "rattle_2": {
-    "appearance": "yellow",
+    "source": "procedural:rattle",
+    "lineage": "procedural:rattle",
+    "appearance": "yellow dumbbell",
     "bounds": [
       [
-        -2.95,
-        -1.2,
+        -2.8,
+        -1.15,
         0.0
       ],
       [
-        2.95,
-        1.2,
-        2.3
+        2.8,
+        1.15,
+        2.05
       ]
     ],
     "category": "rattle",
-    "split": "dev",
-    "source": "procedural:rattle",
-    "lineage": "procedural:rattle",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "rattle_3": {
-    "appearance": "gray",
+    "source": "procedural:rattle",
+    "lineage": "procedural:rattle",
+    "appearance": "blue dumbbell",
     "bounds": [
       [
-        -2.95,
-        -1.275,
+        -2.8,
+        -1.05,
         0.0
       ],
       [
-        2.95,
-        1.275,
-        2.3
+        2.8,
+        1.05,
+        2.05
       ]
     ],
     "category": "rattle",
-    "split": "instance_test",
-    "source": "procedural:rattle",
-    "lineage": "procedural:rattle",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
+  "rattle_4": {
+    "source": "Kong_Puppy_Teething_Rubber_Small_Pink",
+    "lineage": "gso:Kong_Puppy_Teething_Rubber_Small_Pink",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "8d085f408690bdb01b53b431cbb0dc3f6ef89b9826c7500ef2f415792f28c7e8",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "f126100915debcee098c706fbd34ebc9a4347fe1e4ee45eae7a1c0e8e3e433c7",
+    "appearance": "pink ribbed",
+    "bounds": [
+      [
+        -1.4287,
+        -1.4269,
+        0.0
+      ],
+      [
+        1.4287,
+        1.4269,
+        4.6
+      ]
+    ],
+    "category": "rattle",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "dev",
+    "role": "catalog"
+  },
+  "rattle_5": {
+    "source": "STACKING_BEAR",
+    "lineage": "gso:STACKING_BEAR",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "820cb85404fb8cb47cca0ef531c27d8e30d3544767903ca372600687d0c70f5d",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "3b8497cb16f268e1d20555f2afbc364071662cd85367ebadeee7d23dec2613a7",
+    "appearance": "colorful bear",
+    "bounds": [
+      [
+        -1.4574,
+        -1.3648,
+        0.0
+      ],
+      [
+        1.4574,
+        1.3648,
+        4.8
+      ]
+    ],
+    "category": "rattle",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "instance_test",
+    "role": "catalog"
+  },
   "ring_0": {
-    "appearance": "orange",
+    "source": "procedural:ring",
+    "lineage": "procedural:ring",
+    "appearance": "coral",
     "bounds": [
       [
         -2.0894,
@@ -474,13 +1120,19 @@
       ]
     ],
     "category": "ring",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "insert"
+    ],
     "split": "train",
-    "source": "procedural:ring",
-    "lineage": "procedural:ring",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "ring_1": {
+    "source": "procedural:ring",
+    "lineage": "procedural:ring",
     "appearance": "teal",
     "bounds": [
       [
@@ -495,13 +1147,19 @@
       ]
     ],
     "category": "ring",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "insert"
+    ],
     "split": "train",
-    "source": "procedural:ring",
-    "lineage": "procedural:ring",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "ring_2": {
+    "source": "procedural:ring",
+    "lineage": "procedural:ring",
     "appearance": "yellow",
     "bounds": [
       [
@@ -516,603 +1174,3628 @@
       ]
     ],
     "category": "ring",
-    "split": "dev",
-    "source": "procedural:ring",
-    "lineage": "procedural:ring",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "insert"
+    ],
+    "split": "train",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "ring_3": {
-    "appearance": "gray",
+    "source": "procedural:ring",
+    "lineage": "procedural:ring",
+    "appearance": "blue",
     "bounds": [
       [
-        -2.3263,
-        -2.1521,
+        -2.2963,
+        -2.1262,
         0.0
       ],
       [
-        2.3263,
-        2.1521,
+        2.2963,
+        2.1262,
         1.1
       ]
     ],
     "category": "ring",
-    "split": "instance_test",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "insert"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "ring_4": {
     "source": "procedural:ring",
     "lineage": "procedural:ring",
+    "appearance": "sage",
+    "bounds": [
+      [
+        -2.2113,
+        -2.2113,
+        0.0
+      ],
+      [
+        2.2113,
+        2.2113,
+        1.1
+      ]
+    ],
+    "category": "ring",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "insert"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "ring_5": {
+    "source": "procedural:ring_square",
+    "lineage": "procedural:ring_square",
+    "appearance": "rose",
+    "bounds": [
+      [
+        -1.9803,
+        -1.9803,
+        0.0
+      ],
+      [
+        1.9803,
+        1.9803,
+        0.92
+      ]
+    ],
+    "category": "ring",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "insert"
+    ],
+    "split": "instance_test",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "cup_0": {
-    "appearance": "gray",
     "source": "Cole_Hardware_Mug_Classic_Blue",
+    "lineage": "gso:Cole_Hardware_Mug_Classic_Blue",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
     "texture_sha256": "2e668eb41aa4279b36465bf3e219c3bb15b19b6886900e931c180fd57c797ad1",
     "license": "Google Scanned Objects, CC BY 4.0",
     "source_sha256": "de01da68fd544ed7ded9c3121ec0f6873fc9b36cfc0dbe35b20ce641abae3501",
+    "handle_point": [
+      0.0,
+      1.52,
+      1.183
+    ],
+    "appearance": "blue",
     "bounds": [
       [
+        -1.7446,
         -2.3,
-        -1.743,
         0.0
       ],
       [
+        1.7446,
         2.3,
-        1.743,
-        2.6315
+        2.6297
       ]
     ],
     "category": "cup",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "pour"
+    ],
     "split": "train",
-    "lineage": "Cole_Hardware_Mug_Classic_Blue",
     "role": "catalog"
   },
   "cup_1": {
-    "appearance": "tan",
     "source": "ACE_Coffee_Mug_Kristen_16_oz_cup",
+    "lineage": "gso:ACE_Coffee_Mug_Kristen_16_oz_cup",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
     "texture_sha256": "965ffb2bdd07c36449e4df413da892c4851e4af837628a7a256d8b72f0bc4a4a",
     "license": "Google Scanned Objects, CC BY 4.0",
     "source_sha256": "edf06b108af231c8e48aea1a5e82d1c5c595e0c1964e0ec8480d985980f389cb",
+    "handle_point": [
+      0.0,
+      1.749,
+      2.43
+    ],
+    "appearance": "red patterned",
     "bounds": [
       [
-        -2.1532,
-        -1.5447,
+        -1.8114,
+        -2.5289,
         0.0
       ],
       [
-        2.1532,
-        1.5447,
-        4.6
+        1.8114,
+        2.5289,
+        5.4
       ]
     ],
     "category": "cup",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "pour"
+    ],
     "split": "train",
-    "lineage": "ACE_Coffee_Mug_Kristen_16_oz_cup",
     "role": "catalog"
   },
   "cup_2": {
-    "appearance": "white",
     "source": "Room_Essentials_Mug_White_Yellow",
+    "lineage": "gso:Room_Essentials_Mug_White_Yellow",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
     "texture_sha256": "c814220c6ebf67a8a1f402cbfc9366df7731f3b4089fbaee443ec330f5b666b5",
     "license": "Google Scanned Objects, CC BY 4.0",
     "source_sha256": "04e85728c4139d0a43f888c38b1f1d15077169cba7c972211d2b41f21b39600f",
+    "handle_point": [
+      0.0,
+      1.82,
+      1.775
+    ],
+    "appearance": "white and yellow",
     "bounds": [
       [
-        -2.3,
-        -1.7176,
+        -1.9302,
+        -2.6,
         0.0
       ],
       [
-        2.3,
-        1.7176,
-        3.5228
+        1.9302,
+        2.6,
+        3.9443
       ]
     ],
     "category": "cup",
-    "split": "dev",
-    "lineage": "Room_Essentials_Mug_White_Yellow",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "pour"
+    ],
+    "split": "train",
     "role": "catalog"
   },
   "cup_3": {
-    "appearance": "white",
+    "source": "Ecoforms_Cup_B4_SAN",
+    "lineage": "gso:Ecoforms_Cup_B4_SAN",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "c7234975ec247dc8a02839b717247e6ea3dd532e10d6b16b182988ac4bb7b07e",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "2ba21ea68519676dbc06b42cbf16b7847a41af7560591d9742272de2bbc4ae8b",
+    "appearance": "sand",
+    "bounds": [
+      [
+        -2.2469,
+        -2.25,
+        0.0
+      ],
+      [
+        2.2469,
+        2.25,
+        3.2229
+      ]
+    ],
+    "category": "cup",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "pour"
+    ],
+    "split": "train",
+    "role": "catalog"
+  },
+  "cup_4": {
+    "source": "BIA_Porcelain_Ramekin_With_Glazed_Rim_35_45_oz_cup",
+    "lineage": "gso:BIA_Porcelain_Ramekin_With_Glazed_Rim_35_45_oz_cup",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "7323b1d08b6242dd9127f853e23bb5b2651c8665dcb3c78ed00a632aef567750",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "76e16b2c0ecfb92df0a860a4af2379e5f26f2d1bb027308c4850507dcae723dd",
+    "appearance": "white fluted",
+    "bounds": [
+      [
+        -2.25,
+        -2.2493,
+        0.0
+      ],
+      [
+        2.25,
+        2.2493,
+        2.1988
+      ]
+    ],
+    "category": "cup",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "pour"
+    ],
+    "split": "dev",
+    "role": "catalog"
+  },
+  "cup_5": {
     "source": "Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White",
+    "lineage": "gso:Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White",
     "author": "Google LLC",
     "source_url": "https://scanned-objects.google-research.com/",
     "texture_sha256": "b396863c30e118c7c09a4d1d7d0ff7e49b0cacd423ee5a678069c3a09eb661f6",
     "license": "Google Scanned Objects, CC BY 4.0",
     "source_sha256": "54687d579123bd57cb0b3ea939f5bf2b98188dfa26a045dc65c7898beb5e3540",
+    "handle_point": [
+      0.0,
+      1.645,
+      1.913
+    ],
+    "appearance": "white beaded",
     "bounds": [
       [
-        -2.3,
-        -1.698,
+        -1.7905,
+        -2.425,
         0.0
       ],
       [
-        2.3,
-        1.698,
-        4.033
+        1.7905,
+        2.425,
+        4.2519
       ]
     ],
     "category": "cup",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "pour"
+    ],
     "split": "instance_test",
-    "lineage": "Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White",
     "role": "catalog"
   },
-  "bowl_0": {
-    "appearance": "orange",
+  "sippy_0": {
+    "source": "procedural:sippy_spout",
+    "lineage": "procedural:sippy_spout",
+    "appearance": "coral twin-handle",
     "bounds": [
       [
-        -4.3,
-        -4.3,
+        -1.302,
+        -1.98,
         0.0
       ],
       [
-        4.3,
-        4.3,
-        3.0
+        1.302,
+        1.98,
+        3.43
+      ]
+    ],
+    "category": "sippy",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "pour"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "sippy_1": {
+    "source": "procedural:sippy_spout",
+    "lineage": "procedural:sippy_spout",
+    "appearance": "teal twin-handle",
+    "bounds": [
+      [
+        -1.2705,
+        -1.95,
+        0.0
+      ],
+      [
+        1.2705,
+        1.95,
+        3.55
+      ]
+    ],
+    "category": "sippy",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "pour"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "sippy_2": {
+    "source": "procedural:sippy_straw",
+    "lineage": "procedural:sippy_straw",
+    "appearance": "yellow straw",
+    "bounds": [
+      [
+        -1.2932,
+        -1.2932,
+        0.0
+      ],
+      [
+        1.2932,
+        1.2932,
+        4.251
+      ]
+    ],
+    "category": "sippy",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "pour"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "sippy_3": {
+    "source": "procedural:sippy_spout",
+    "lineage": "procedural:sippy_spout",
+    "appearance": "blue twin-handle",
+    "bounds": [
+      [
+        -1.2075,
+        -1.89,
+        0.0
+      ],
+      [
+        1.2075,
+        1.89,
+        3.79
+      ]
+    ],
+    "category": "sippy",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "pour"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "sippy_4": {
+    "source": "procedural:sippy_straw",
+    "lineage": "procedural:sippy_straw",
+    "appearance": "sage straw",
+    "bounds": [
+      [
+        -1.2932,
+        -1.2932,
+        0.0
+      ],
+      [
+        1.2932,
+        1.2932,
+        4.451
+      ]
+    ],
+    "category": "sippy",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "pour"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "sippy_5": {
+    "source": "procedural:sippy_hourglass",
+    "lineage": "procedural:sippy_hourglass",
+    "appearance": "rose trainer",
+    "bounds": [
+      [
+        -1.26,
+        -1.26,
+        0.0
+      ],
+      [
+        1.26,
+        1.26,
+        4.1317
+      ]
+    ],
+    "category": "sippy",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "pour"
+    ],
+    "split": "instance_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "bottle_0": {
+    "source": "procedural:baby_bottle",
+    "lineage": "procedural:baby_bottle",
+    "appearance": "coral baby",
+    "bounds": [
+      [
+        -1.2508,
+        -1.2508,
+        -0.0
+      ],
+      [
+        1.2508,
+        1.2508,
+        5.19
+      ]
+    ],
+    "category": "bottle",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "pour"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "bottle_1": {
+    "source": "procedural:water_bottle",
+    "lineage": "procedural:water_bottle",
+    "appearance": "teal water",
+    "bounds": [
+      [
+        -1.173,
+        -1.173,
+        0.0
+      ],
+      [
+        1.173,
+        1.173,
+        5.14
+      ]
+    ],
+    "category": "bottle",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "pour"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "bottle_2": {
+    "source": "procedural:baby_bottle",
+    "lineage": "procedural:baby_bottle",
+    "appearance": "yellow baby",
+    "bounds": [
+      [
+        -1.1872,
+        -1.1872,
+        0.0
+      ],
+      [
+        1.1872,
+        1.1872,
+        5.34
+      ]
+    ],
+    "category": "bottle",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "pour"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "bottle_3": {
+    "source": "procedural:water_bottle",
+    "lineage": "procedural:water_bottle",
+    "appearance": "blue water",
+    "bounds": [
+      [
+        -1.173,
+        -1.173,
+        0.0
+      ],
+      [
+        1.173,
+        1.173,
+        5.14
+      ]
+    ],
+    "category": "bottle",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "pour"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "bottle_4": {
+    "source": "procedural:water_bottle",
+    "lineage": "procedural:water_bottle",
+    "appearance": "sage water",
+    "bounds": [
+      [
+        -1.173,
+        -1.173,
+        0.0
+      ],
+      [
+        1.173,
+        1.173,
+        4.99
+      ]
+    ],
+    "category": "bottle",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "pour"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "bottle_5": {
+    "source": "procedural:thermos_bottle",
+    "lineage": "procedural:thermos_bottle",
+    "appearance": "rose thermos",
+    "bounds": [
+      [
+        -1.24,
+        -1.24,
+        0.0
+      ],
+      [
+        1.24,
+        1.24,
+        5.0611
+      ]
+    ],
+    "category": "bottle",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "pour"
+    ],
+    "split": "instance_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "bowl_0": {
+    "source": "Cole_Hardware_Bowl_Scirocco_YellowBlue",
+    "lineage": "gso:Cole_Hardware_Bowl_Scirocco_YellowBlue",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "33ab17c23761ca548a9dce16be4385b1a0a83247e1486a1245c1cb8faaf4e0d0",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "d79dfced85104d9af9706492175ed899ace90c3834e50b93b6909f0c9c070cb4",
+    "hand_zones": [
+      [
+        0.0,
+        3.244,
+        3.381
+      ],
+      [
+        0.0,
+        -3.244,
+        3.381
+      ]
+    ],
+    "appearance": "yellow ceramic",
+    "bounds": [
+      [
+        -3.3583,
+        -3.4,
+        0.0
+      ],
+      [
+        3.3583,
+        3.4,
+        3.5614
       ]
     ],
     "category": "bowl",
+    "affordances": [
+      "reach",
+      "push"
+    ],
     "split": "train",
-    "source": "procedural:bowl",
-    "lineage": "procedural:bowl",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
+    "role": "catalog"
   },
   "bowl_1": {
-    "appearance": "teal",
+    "source": "Bradshaw_International_11642_7_Qt_MP_Plastic_Bowl",
+    "lineage": "gso:Bradshaw_International_11642_7_Qt_MP_Plastic_Bowl",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "11a59577f3819c61623796904b884c2e10083133f56bea16e864bfe5008faf26",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "fa26ed7e9331b42ee6312c65d9fe3413272e0bd75e9230a3d7f4e4d5b0b28f96",
+    "hand_zones": [
+      [
+        0.0,
+        3.237,
+        3.405
+      ],
+      [
+        0.0,
+        -3.237,
+        3.405
+      ]
+    ],
+    "appearance": "red",
     "bounds": [
       [
-        -4.46,
-        -4.46,
+        -3.3705,
+        -3.4,
         0.0
       ],
       [
-        4.46,
-        4.46,
-        3.12
+        3.3705,
+        3.4,
+        3.5852
       ]
     ],
     "category": "bowl",
+    "affordances": [
+      "reach",
+      "push"
+    ],
     "split": "train",
-    "source": "procedural:bowl",
-    "lineage": "procedural:bowl",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
+    "role": "catalog"
   },
   "bowl_2": {
-    "appearance": "yellow",
+    "source": "Cole_Hardware_Deep_Bowl_Good_Earth_1075",
+    "lineage": "gso:Cole_Hardware_Deep_Bowl_Good_Earth_1075",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "b4b62e9559aa9eb00172c24175befa83330ef96ac8d92bbc5d45abed94d54a55",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "2dcc2add721370a2103b9767cfc5e2a961047c5ab2da5b2df676a51e4642ac48",
+    "hand_zones": [
+      [
+        0.0,
+        3.258,
+        2.872
+      ],
+      [
+        0.0,
+        -3.258,
+        2.872
+      ]
+    ],
+    "appearance": "brown terracotta",
     "bounds": [
       [
-        -4.62,
-        -4.62,
+        -3.3931,
+        -3.4,
         0.0
       ],
       [
-        4.62,
-        4.62,
-        3.24
+        3.3931,
+        3.4,
+        3.052
       ]
     ],
     "category": "bowl",
-    "split": "dev",
-    "source": "procedural:bowl",
-    "lineage": "procedural:bowl",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
+    "affordances": [
+      "reach",
+      "push"
+    ],
+    "split": "train",
+    "role": "catalog"
   },
   "bowl_3": {
-    "appearance": "gray",
+    "source": "Ecoforms_Plant_Bowl_Turquoise_7",
+    "lineage": "gso:Ecoforms_Plant_Bowl_Turquoise_7",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "43cf4eb8cc9cf2c1a978493ba6c6bb5aff5ff602554753f2cadebc58e20f248b",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "4b0ecd58ed98a4cc338b0e3c50caa6b5f985cd03adff207311004faf21564819",
+    "hand_zones": [
+      [
+        0.0,
+        3.256,
+        4.302
+      ],
+      [
+        0.0,
+        -3.256,
+        4.302
+      ]
+    ],
+    "appearance": "turquoise",
     "bounds": [
       [
-        -4.78,
-        -4.78,
+        -3.3928,
+        -3.4,
         0.0
       ],
       [
-        4.78,
-        4.78,
-        3.36
+        3.3928,
+        3.4,
+        4.4821
       ]
     ],
     "category": "bowl",
+    "affordances": [
+      "reach",
+      "push"
+    ],
+    "split": "train",
+    "role": "catalog"
+  },
+  "bowl_4": {
+    "source": "Footed_Bowl_Sand",
+    "lineage": "gso:Footed_Bowl_Sand",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "60ae5a2fbdba0c0dac30ee3642fb5eee6c3a21e0c5b2ab784f6790be3da9a5e6",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "1bff6d71cb4bc45a4b5b9d832473b72b370269a2cc1059137ffb15f0ecc858a7",
+    "hand_zones": [
+      [
+        0.0,
+        3.253,
+        4.301
+      ],
+      [
+        0.0,
+        -3.253,
+        4.301
+      ]
+    ],
+    "appearance": "sand",
+    "bounds": [
+      [
+        -3.3871,
+        -3.4,
+        0.0
+      ],
+      [
+        3.3871,
+        3.4,
+        4.4815
+      ]
+    ],
+    "category": "bowl",
+    "affordances": [
+      "reach",
+      "push"
+    ],
+    "split": "dev",
+    "role": "catalog"
+  },
+  "bowl_5": {
+    "source": "polyhaven:wooden_bowl_01",
+    "lineage": "polyhaven:wooden_bowl_01",
+    "author": "Poly Haven",
+    "source_url": "https://polyhaven.com/a/wooden_bowl_01",
+    "texture_sha256": "7c33269d85411cf905d5bb53d95bd148c174b26a3cfb86ee58a26735123098b1",
+    "license": "Poly Haven, CC0 1.0",
+    "source_sha256": "7fe0d6aa4b58e1b9bfc704a8142f4f23f651640c5701b26037fbee3c01613c3b",
+    "hand_zones": [
+      [
+        0.0,
+        3.313,
+        1.695
+      ],
+      [
+        0.0,
+        -3.313,
+        1.695
+      ]
+    ],
+    "appearance": "wooden",
+    "bounds": [
+      [
+        -3.4,
+        -3.3572,
+        0.0
+      ],
+      [
+        3.4,
+        3.3572,
+        1.875
+      ]
+    ],
+    "category": "bowl",
+    "affordances": [
+      "reach",
+      "push"
+    ],
     "split": "instance_test",
-    "source": "procedural:bowl",
-    "lineage": "procedural:bowl",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
+    "role": "catalog"
   },
   "plate_0": {
-    "appearance": "orange",
+    "source": "Ecoforms_Plate_S20Avocado",
+    "lineage": "gso:Ecoforms_Plate_S20Avocado",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "2875a4c92c8f55b5500806df165fbb7b6c9badafba89ca889f54efe4363f3c05",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "d89bee21b3ba20094050fbfa12dbc7a1c3e49eab40f2ba3827f17f6a56e290da",
+    "appearance": "avocado green",
     "bounds": [
       [
-        -4.9,
-        -4.9,
+        -3.6,
+        -3.5914,
         0.0
       ],
       [
-        4.9,
-        4.9,
-        0.85
+        3.6,
+        3.5914,
+        1.0186
       ]
     ],
     "category": "plate",
+    "affordances": [
+      "reach",
+      "push"
+    ],
     "split": "train",
-    "source": "procedural:plate",
-    "lineage": "procedural:plate",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
+    "role": "catalog"
   },
   "plate_1": {
-    "appearance": "teal",
+    "source": "Room_Essentials_Salad_Plate_Turquoise",
+    "lineage": "gso:Room_Essentials_Salad_Plate_Turquoise",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "5562a4d9c34065c44e6c1dc8848cf13677b49327bfb2ec9d07c89ba7799f770a",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "3b6f85abfd33ffbf09d41fda97046272ad92dbd416aedbd4691b326c969423be",
+    "appearance": "turquoise",
     "bounds": [
       [
-        -5.06,
-        -5.06,
+        -3.6,
+        -3.5998,
         0.0
       ],
       [
-        5.06,
-        5.06,
-        0.97
+        3.6,
+        3.5998,
+        0.95
       ]
     ],
     "category": "plate",
+    "affordances": [
+      "reach",
+      "push"
+    ],
     "split": "train",
-    "source": "procedural:plate",
-    "lineage": "procedural:plate",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
+    "role": "catalog"
   },
   "plate_2": {
+    "source": "procedural:plate",
+    "lineage": "procedural:plate",
     "appearance": "yellow",
     "bounds": [
       [
-        -5.22,
-        -5.22,
+        -3.98,
+        -3.98,
         0.0
       ],
       [
-        5.22,
-        5.22,
-        1.09
+        3.98,
+        3.98,
+        1.25
       ]
     ],
     "category": "plate",
-    "split": "dev",
-    "source": "procedural:plate",
-    "lineage": "procedural:plate",
+    "affordances": [
+      "reach",
+      "push"
+    ],
+    "split": "train",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "plate_3": {
-    "appearance": "gray",
+    "source": "procedural:plate",
+    "lineage": "procedural:plate",
+    "appearance": "blue",
     "bounds": [
       [
-        -5.38,
-        -5.38,
+        -3.7,
+        -3.7,
         0.0
       ],
       [
-        5.38,
-        5.38,
-        1.21
+        3.7,
+        3.7,
+        1.33
       ]
     ],
     "category": "plate",
-    "split": "instance_test",
-    "source": "procedural:plate",
-    "lineage": "procedural:plate",
+    "affordances": [
+      "reach",
+      "push"
+    ],
+    "split": "train",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
+  "plate_4": {
+    "source": "procedural:plate",
+    "lineage": "procedural:plate",
+    "appearance": "sage",
+    "bounds": [
+      [
+        -3.84,
+        -3.84,
+        0.0
+      ],
+      [
+        3.84,
+        3.84,
+        1.25
+      ]
+    ],
+    "category": "plate",
+    "affordances": [
+      "reach",
+      "push"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "plate_5": {
+    "source": "Chef_Style_Round_Cake_Pan_9_inch_pan",
+    "lineage": "gso:Chef_Style_Round_Cake_Pan_9_inch_pan",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "6c9ddb2f3448507065a658c3d28524c4b32e8e5f57b955d063302ac88776feb9",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "a744b8acfd41582ef2c75e7a0e643365f1432c5d7c81723892639d80b76dc9ab",
+    "appearance": "gray",
+    "bounds": [
+      [
+        -3.598,
+        -3.6,
+        0.0
+      ],
+      [
+        3.598,
+        3.6,
+        1.2221
+      ]
+    ],
+    "category": "plate",
+    "affordances": [
+      "reach",
+      "push"
+    ],
+    "split": "instance_test",
+    "role": "catalog"
+  },
   "spoon_0": {
-    "appearance": "pink",
+    "source": "procedural:spoon_classic",
+    "lineage": "procedural:spoon_classic",
+    "appearance": "coral",
     "bounds": [
       [
         -3.05,
         -0.8,
-        0.075
+        0.09
       ],
       [
         2.85,
         0.8,
-        0.825
+        0.87
       ]
     ],
     "category": "spoon",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
     "split": "train",
-    "source": "procedural:spoon",
-    "lineage": "procedural:spoon",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "spoon_1": {
-    "appearance": "white",
+    "source": "procedural:spoon_classic",
+    "lineage": "procedural:spoon_classic",
+    "appearance": "teal",
     "bounds": [
       [
         -3.05,
-        -0.85,
-        0.075
+        -0.84,
+        0.09
       ],
       [
         2.85,
-        0.85,
-        0.825
+        0.84,
+        0.87
       ]
     ],
     "category": "spoon",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
     "split": "train",
-    "source": "procedural:spoon",
-    "lineage": "procedural:spoon",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "spoon_2": {
+    "source": "procedural:spoon_classic",
+    "lineage": "procedural:spoon_classic",
     "appearance": "yellow",
     "bounds": [
       [
         -3.05,
-        -0.9,
-        0.075
+        -0.88,
+        0.09
       ],
       [
         2.85,
-        0.9,
-        0.825
+        0.88,
+        0.87
       ]
     ],
     "category": "spoon",
-    "split": "dev",
-    "source": "procedural:spoon",
-    "lineage": "procedural:spoon",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "spoon_3": {
-    "appearance": "white",
+    "source": "procedural:spoon_classic",
+    "lineage": "procedural:spoon_classic",
+    "appearance": "blue",
     "bounds": [
       [
         -3.05,
-        -0.95,
-        0.075
+        -0.92,
+        0.09
       ],
       [
         2.85,
-        0.95,
-        0.825
+        0.92,
+        0.87
       ]
     ],
     "category": "spoon",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "spoon_4": {
+    "source": "procedural:spoon_wood",
+    "lineage": "procedural:spoon_wood",
+    "appearance": "wooden",
+    "bounds": [
+      [
+        -2.55,
+        -0.82,
+        0.05
+      ],
+      [
+        2.625,
+        0.82,
+        0.85
+      ]
+    ],
+    "category": "spoon",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "spoon_5": {
+    "source": "procedural:spoon_ergonomic",
+    "lineage": "procedural:spoon_ergonomic",
+    "appearance": "rose chunky",
+    "bounds": [
+      [
+        -2.525,
+        -0.84,
+        0.0
+      ],
+      [
+        2.5,
+        0.84,
+        0.96
+      ]
+    ],
+    "category": "spoon",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
     "split": "instance_test",
-    "source": "procedural:spoon",
-    "lineage": "procedural:spoon",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "fork_0": {
+    "source": "procedural:fork_classic",
+    "lineage": "procedural:fork_classic",
+    "appearance": "coral",
+    "bounds": [
+      [
+        -2.8,
+        -0.69,
+        0.08
+      ],
+      [
+        2.2,
+        0.69,
+        0.88
+      ]
+    ],
+    "category": "fork",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "fork_1": {
+    "source": "procedural:fork_classic",
+    "lineage": "procedural:fork_classic",
+    "appearance": "teal",
+    "bounds": [
+      [
+        -2.8,
+        -0.69,
+        0.08
+      ],
+      [
+        2.2,
+        0.69,
+        0.88
+      ]
+    ],
+    "category": "fork",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "fork_2": {
+    "source": "procedural:fork_classic",
+    "lineage": "procedural:fork_classic",
+    "appearance": "yellow",
+    "bounds": [
+      [
+        -2.8,
+        -0.69,
+        0.08
+      ],
+      [
+        2.2,
+        0.69,
+        0.88
+      ]
+    ],
+    "category": "fork",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "fork_3": {
+    "source": "procedural:fork_classic",
+    "lineage": "procedural:fork_classic",
+    "appearance": "blue",
+    "bounds": [
+      [
+        -2.8,
+        -0.69,
+        0.08
+      ],
+      [
+        2.2,
+        0.69,
+        0.88
+      ]
+    ],
+    "category": "fork",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "fork_4": {
+    "source": "procedural:fork_wood",
+    "lineage": "procedural:fork_wood",
+    "appearance": "wooden",
+    "bounds": [
+      [
+        -2.625,
+        -0.69,
+        0.04
+      ],
+      [
+        2.2,
+        0.69,
+        0.86
+      ]
+    ],
+    "category": "fork",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "fork_5": {
+    "source": "procedural:fork_ergonomic",
+    "lineage": "procedural:fork_ergonomic",
+    "appearance": "rose chunky",
+    "bounds": [
+      [
+        -2.575,
+        -0.69,
+        0.0
+      ],
+      [
+        2.2,
+        0.69,
+        0.96
+      ]
+    ],
+    "category": "fork",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "instance_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "plush_0": {
+    "source": "Sootheze_Cold_Therapy_Elephant",
+    "lineage": "gso:Sootheze_Cold_Therapy_Elephant",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "98bf81d9c6c9bc403e3aecdb0d6ced9113a2db4e50ae9a0db8543c63a3ede2b0",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "25697d79004ff40cf34352b902dbf20866003a268cc7345197a62722dd2bb4b5",
+    "appearance": "gray elephant",
+    "bounds": [
+      [
+        -2.5,
+        -2.059,
+        0.0
+      ],
+      [
+        2.5,
+        2.059,
+        3.8712
+      ]
+    ],
+    "category": "plush",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog"
+  },
+  "plush_1": {
+    "source": "polyhaven:rubber_duck_toy",
+    "lineage": "polyhaven:rubber_duck_toy",
+    "author": "Poly Haven",
+    "source_url": "https://polyhaven.com/a/rubber_duck_toy",
+    "texture_sha256": "c968d6185c3ec57a430818e6af85c2ba2880c7ee19ccb1a0171730926175cfd6",
+    "license": "Poly Haven, CC0 1.0",
+    "source_sha256": "dcf036297843dad2775841fc41208fae8c776066848d3f6e26efa42eb98d5016",
+    "appearance": "yellow duck",
+    "bounds": [
+      [
+        -2.3,
+        -1.6369,
+        0.0
+      ],
+      [
+        2.3,
+        1.6369,
+        4.378
+      ]
+    ],
+    "category": "plush",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog"
+  },
+  "plush_2": {
+    "source": "procedural:plush_bear",
+    "lineage": "procedural:plush_bear",
+    "appearance": "brown teddy",
+    "bounds": [
+      [
+        -1.37,
+        -1.69,
+        0.0
+      ],
+      [
+        1.49,
+        1.69,
+        3.963
+      ]
+    ],
+    "category": "plush",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "plush_3": {
+    "source": "procedural:plush_bunny",
+    "lineage": "procedural:plush_bunny",
+    "appearance": "tan bunny",
+    "bounds": [
+      [
+        -1.37,
+        -1.69,
+        0.0
+      ],
+      [
+        1.49,
+        1.69,
+        4.509
+      ]
+    ],
+    "category": "plush",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "plush_4": {
+    "source": "Elephant",
+    "lineage": "gso:Elephant",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "9e59b151506047a1ebaaa9d642a107dfa92e70d1cbc6a2bd0a4f5169424cdff0",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "54707068b14e446e3c684ef8372b73c9f81891c347692a05b3b98ba331fa8cfb",
+    "appearance": "dark gray elephant",
+    "bounds": [
+      [
+        -1.6981,
+        -1.862,
+        0.0
+      ],
+      [
+        1.6981,
+        1.862,
+        4.8
+      ]
+    ],
+    "category": "plush",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "dev",
+    "role": "catalog"
+  },
+  "plush_5": {
+    "source": "Dog",
+    "lineage": "gso:Dog",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "069d3eedddfa54a5a800d6463c8250e682c3d772d2d3543b4423c8ed3a20d66e",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "fc5f9249292cd99bdf608c1d32fa966fc59129efeeb5f6bac32b462d8c9ede6c",
+    "appearance": "beige puppy",
+    "bounds": [
+      [
+        -2.5,
+        -2.0058,
+        0.0
+      ],
+      [
+        2.5,
+        2.0058,
+        4.2946
+      ]
+    ],
+    "category": "plush",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "instance_test",
+    "role": "catalog"
+  },
+  "doll_0": {
+    "source": "OWL_SORTER",
+    "lineage": "gso:OWL_SORTER",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "3452becec532c006f5be4fb1ee5c0f8cd49b616d53a279e9175a5b0b04186b74",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "ac8ca3315a4f3a66e0d2ab3cea01a19aa6e15c445c3c2a0933d8ec3bb3b3190e",
+    "appearance": "white owl",
+    "bounds": [
+      [
+        -2.35,
+        -1.2554,
+        0.0
+      ],
+      [
+        2.35,
+        1.2554,
+        4.2309
+      ]
+    ],
+    "category": "doll",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog"
+  },
+  "doll_1": {
+    "source": "procedural:peg_doll",
+    "lineage": "procedural:peg_doll",
+    "appearance": "teal wooden peg",
+    "bounds": [
+      [
+        -1.24,
+        -1.24,
+        0.0
+      ],
+      [
+        1.24,
+        1.24,
+        4.67
+      ]
+    ],
+    "category": "doll",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "doll_2": {
+    "source": "procedural:peg_doll",
+    "lineage": "procedural:peg_doll",
+    "appearance": "yellow wooden peg",
+    "bounds": [
+      [
+        -1.24,
+        -1.24,
+        0.0
+      ],
+      [
+        1.24,
+        1.24,
+        4.67
+      ]
+    ],
+    "category": "doll",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "doll_3": {
+    "source": "procedural:peg_doll",
+    "lineage": "procedural:peg_doll",
+    "appearance": "blue wooden peg",
+    "bounds": [
+      [
+        -1.24,
+        -1.24,
+        0.0
+      ],
+      [
+        1.24,
+        1.24,
+        4.67
+      ]
+    ],
+    "category": "doll",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "doll_4": {
+    "source": "Great_Dinos_Triceratops_Toy",
+    "lineage": "gso:Great_Dinos_Triceratops_Toy",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "231379bda434587e35db456c38a8941dc96ecdc71aa0946aa389b179a98f7727",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "821b8ad324d003fc038461416c63268c3302172f1a58e235e8398565a866c904",
+    "appearance": "green robot",
+    "bounds": [
+      [
+        -2.0617,
+        -1.65,
+        0.0
+      ],
+      [
+        2.0617,
+        1.65,
+        4.295
+      ]
+    ],
+    "category": "doll",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "dev",
+    "role": "catalog"
+  },
+  "doll_5": {
+    "source": "Circo_Fish_Toothbrush_Holder_14995988",
+    "lineage": "gso:Circo_Fish_Toothbrush_Holder_14995988",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "ffba442bcf0cd87edb74fcd8afb4717bba4081d4c4e156e1f7e52db9610ec1e4",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "e7683638173e1a36cff93120650dcf4896ae7f1e4009addf50998228a13e712e",
+    "appearance": "green turtle",
+    "bounds": [
+      [
+        -1.641,
+        -2.4,
+        0.0
+      ],
+      [
+        1.641,
+        2.4,
+        3.1617
+      ]
+    ],
+    "category": "doll",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "instance_test",
+    "role": "catalog"
+  },
+  "ball_0": {
+    "source": "procedural:ball_beach",
+    "lineage": "procedural:ball_beach",
+    "appearance": "colorful beach",
+    "bounds": [
+      [
+        -2.111,
+        -2.111,
+        0.0
+      ],
+      [
+        2.111,
+        2.111,
+        4.24
+      ]
+    ],
+    "category": "ball",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "roll"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "ball_1": {
+    "source": "procedural:ball_soccer",
+    "lineage": "procedural:ball_soccer",
+    "appearance": "black and white soccer",
+    "bounds": [
+      [
+        -2.15,
+        -2.15,
+        0.0
+      ],
+      [
+        2.15,
+        2.15,
+        4.3
+      ]
+    ],
+    "category": "ball",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "roll"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "ball_2": {
+    "source": "procedural:ball_striped",
+    "lineage": "procedural:ball_striped",
+    "appearance": "teal striped",
+    "bounds": [
+      [
+        -2.091,
+        -2.091,
+        0.0
+      ],
+      [
+        2.091,
+        2.091,
+        4.2
+      ]
+    ],
+    "category": "ball",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "roll"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "ball_3": {
+    "source": "procedural:ball_twotone",
+    "lineage": "procedural:ball_twotone",
+    "appearance": "coral and yellow",
+    "bounds": [
+      [
+        -2.1309,
+        -2.1309,
+        0.0
+      ],
+      [
+        2.1309,
+        2.1309,
+        4.28
+      ]
+    ],
+    "category": "ball",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "roll"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "ball_4": {
+    "source": "procedural:ball_rainbow",
+    "lineage": "procedural:ball_rainbow",
+    "appearance": "multicolor",
+    "bounds": [
+      [
+        -2.111,
+        -2.111,
+        0.0
+      ],
+      [
+        2.111,
+        2.111,
+        4.24
+      ]
+    ],
+    "category": "ball",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "roll"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "ball_5": {
+    "source": "procedural:ball_sensory",
+    "lineage": "procedural:ball_sensory",
+    "appearance": "rose knobby sensory",
+    "bounds": [
+      [
+        -2.39,
+        -2.39,
+        -0.31
+      ],
+      [
+        2.39,
+        2.39,
+        4.47
+      ]
+    ],
+    "category": "ball",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "roll"
+    ],
+    "split": "instance_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "toy_food_0": {
+    "source": "polyhaven:food_apple_01",
+    "lineage": "polyhaven:food_apple_01",
+    "author": "Poly Haven",
+    "source_url": "https://polyhaven.com/a/food_apple_01",
+    "texture_sha256": "b7fc17cfb5013958167bbc089ea4d1c193fb1c61ea4f3c974a9894ed9ba82e8a",
+    "license": "Poly Haven, CC0 1.0",
+    "source_sha256": "6a7dc1cda1271c8b08e36e2b9fd44371b7149cca6262c71bc36d971cdac4325f",
+    "appearance": "red apple",
+    "bounds": [
+      [
+        -2.2,
+        -2.1626,
+        0.0
+      ],
+      [
+        2.2,
+        2.1626,
+        3.6911
+      ]
+    ],
+    "category": "toy_food",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog"
+  },
+  "toy_food_1": {
+    "source": "procedural:food_cookie",
+    "lineage": "procedural:food_cookie",
+    "appearance": "chocolate-chip cookie",
+    "bounds": [
+      [
+        -2.05,
+        -2.05,
+        0.0
+      ],
+      [
+        2.05,
+        2.05,
+        1.38
+      ]
+    ],
+    "category": "toy_food",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "toy_food_2": {
+    "source": "procedural:food_donut",
+    "lineage": "procedural:food_donut",
+    "appearance": "pink glazed donut",
+    "bounds": [
+      [
+        -2.1591,
+        -2.148,
+        0.0
+      ],
+      [
+        2.1591,
+        2.148,
+        1.6
+      ]
+    ],
+    "category": "toy_food",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "toy_food_3": {
+    "source": "procedural:food_cheese",
+    "lineage": "procedural:food_cheese",
+    "appearance": "yellow cheese",
+    "bounds": [
+      [
+        -2.2,
+        -1.6,
+        0.0
+      ],
+      [
+        2.2,
+        1.6,
+        1.9
+      ]
+    ],
+    "category": "toy_food",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "toy_food_4": {
+    "source": "procedural:food_orange",
+    "lineage": "procedural:food_orange",
+    "appearance": "orange fruit",
+    "bounds": [
+      [
+        -1.85,
+        -1.85,
+        0.0
+      ],
+      [
+        1.85,
+        1.85,
+        3.35
+      ]
+    ],
+    "category": "toy_food",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "toy_food_5": {
+    "source": "procedural:food_banana",
+    "lineage": "procedural:food_banana",
+    "appearance": "yellow banana",
+    "bounds": [
+      [
+        -4.9701,
+        -0.9528,
+        0.0
+      ],
+      [
+        4.9001,
+        2.3256,
+        2.3841
+      ]
+    ],
+    "category": "toy_food",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "instance_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "snack_cup_0": {
+    "source": "procedural:snack_cup_twin",
+    "lineage": "procedural:snack_cup_twin",
+    "appearance": "coral",
+    "bounds": [
+      [
+        -1.643,
+        -2.14,
+        0.0
+      ],
+      [
+        1.643,
+        2.14,
+        3.13
+      ]
+    ],
+    "category": "snack_cup",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "snack_cup_1": {
+    "source": "procedural:snack_cup_single",
+    "lineage": "procedural:snack_cup_single",
+    "appearance": "teal",
+    "bounds": [
+      [
+        -1.643,
+        -1.643,
+        0.0
+      ],
+      [
+        1.643,
+        2.14,
+        3.23
+      ]
+    ],
+    "category": "snack_cup",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "snack_cup_2": {
+    "source": "procedural:snack_cup_twin",
+    "lineage": "procedural:snack_cup_twin",
+    "appearance": "yellow",
+    "bounds": [
+      [
+        -1.643,
+        -2.14,
+        0.0
+      ],
+      [
+        1.643,
+        2.14,
+        3.33
+      ]
+    ],
+    "category": "snack_cup",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "snack_cup_3": {
+    "source": "procedural:snack_cup_single",
+    "lineage": "procedural:snack_cup_single",
+    "appearance": "blue",
+    "bounds": [
+      [
+        -1.643,
+        -1.643,
+        0.0
+      ],
+      [
+        1.643,
+        2.14,
+        3.13
+      ]
+    ],
+    "category": "snack_cup",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "snack_cup_4": {
+    "source": "procedural:snack_cup_twin",
+    "lineage": "procedural:snack_cup_twin",
+    "appearance": "sage",
+    "bounds": [
+      [
+        -1.643,
+        -2.14,
+        0.0
+      ],
+      [
+        1.643,
+        2.14,
+        3.23
+      ]
+    ],
+    "category": "snack_cup",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "snack_cup_5": {
+    "source": "Snack_Catcher_Snack_Dispenser",
+    "lineage": "gso:Snack_Catcher_Snack_Dispenser",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "232c31cf74523fe1163e1e7b40e7c9adcbf2e672064f7f0f4a4dd12125ba8a04",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "2eaa6f1b86d7a3b21aa9dd25b8634e6f282c72d089f8348e5c2b9dfd4e79a290",
+    "appearance": "blue and green",
+    "bounds": [
+      [
+        -2.4,
+        -1.6198,
+        0.0
+      ],
+      [
+        2.4,
+        1.6198,
+        3.128
+      ]
+    ],
+    "category": "snack_cup",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "instance_test",
+    "role": "catalog"
+  },
+  "crayon_0": {
+    "source": "procedural:crayon",
+    "lineage": "procedural:crayon",
+    "appearance": "red jumbo",
+    "bounds": [
+      [
+        -2.41,
+        -0.73,
+        -0.015
+      ],
+      [
+        2.65,
+        0.73,
+        1.455
+      ]
+    ],
+    "category": "crayon",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "crayon_1": {
+    "source": "procedural:crayon",
+    "lineage": "procedural:crayon",
+    "appearance": "blue jumbo",
+    "bounds": [
+      [
+        -2.41,
+        -0.73,
+        -0.015
+      ],
+      [
+        2.65,
+        0.73,
+        1.455
+      ]
+    ],
+    "category": "crayon",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "crayon_2": {
+    "source": "procedural:crayon",
+    "lineage": "procedural:crayon",
+    "appearance": "yellow jumbo",
+    "bounds": [
+      [
+        -2.41,
+        -0.73,
+        -0.015
+      ],
+      [
+        2.65,
+        0.73,
+        1.455
+      ]
+    ],
+    "category": "crayon",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "crayon_3": {
+    "source": "procedural:crayon",
+    "lineage": "procedural:crayon",
+    "appearance": "green jumbo",
+    "bounds": [
+      [
+        -2.41,
+        -0.73,
+        -0.015
+      ],
+      [
+        2.65,
+        0.73,
+        1.455
+      ]
+    ],
+    "category": "crayon",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "crayon_4": {
+    "source": "procedural:crayon",
+    "lineage": "procedural:crayon",
+    "appearance": "purple jumbo",
+    "bounds": [
+      [
+        -2.41,
+        -0.73,
+        -0.015
+      ],
+      [
+        2.65,
+        0.73,
+        1.455
+      ]
+    ],
+    "category": "crayon",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "crayon_5": {
+    "source": "procedural:marker",
+    "lineage": "procedural:marker",
+    "appearance": "orange marker",
+    "bounds": [
+      [
+        -2.355,
+        -0.81,
+        -0.04
+      ],
+      [
+        2.51,
+        0.81,
+        1.6
+      ]
+    ],
+    "category": "crayon",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "instance_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "box_0": {
+    "source": "Crayola_Crayons_Washable_24_crayons",
+    "lineage": "gso:Crayola_Crayons_Washable_24_crayons",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "9e8022d8187dc48d23ddf7d9668dec58e4f5cfa628aa763448965d25c86075d1",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "4b958fb1e61417c348472405f5814bea6b1b30ef51b3a208dd9fcb2fba77a600",
+    "appearance": "yellow crayon",
+    "bounds": [
+      [
+        -2.4,
+        -1.5089,
+        0.0
+      ],
+      [
+        2.4,
+        1.5089,
+        1.344
+      ]
+    ],
+    "category": "box",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "stack"
+    ],
+    "split": "train",
+    "role": "catalog"
+  },
+  "box_1": {
+    "source": "Crayola_Crayons_120_crayons",
+    "lineage": "gso:Crayola_Crayons_120_crayons",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "c11614d14c85fe09f2bb7014401e9e93b15f88333d232389cc1a0df44568afc4",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "11214b09fba527836906a2393d7cff582102608edbe4458b618f043b9ebf283b",
+    "appearance": "green crayon",
+    "bounds": [
+      [
+        -2.5,
+        -1.4849,
+        0.0
+      ],
+      [
+        2.5,
+        1.4849,
+        1.4566
+      ]
+    ],
+    "category": "box",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "stack"
+    ],
+    "split": "train",
+    "role": "catalog"
+  },
+  "box_2": {
+    "source": "KS_Chocolate_Cube_Box_Assortment_By_Neuhaus_2010_Ounces",
+    "lineage": "gso:KS_Chocolate_Cube_Box_Assortment_By_Neuhaus_2010_Ounces",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "69e3cb2cbfeea3564982c93a3857bd2666ce29e54642bbd4aa7dc4c19a767cca",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "faaffeb1762dccbddff36b90c65c71ebc53216760e6f7abf3b7ea809e19773e7",
+    "appearance": "patterned",
+    "bounds": [
+      [
+        -2.3,
+        -2.1223,
+        0.0
+      ],
+      [
+        2.3,
+        2.1223,
+        4.2954
+      ]
+    ],
+    "category": "box",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "stack"
+    ],
+    "split": "train",
+    "role": "catalog"
+  },
+  "box_3": {
+    "source": "Olive_Kids_Birdie_Lunch_Box",
+    "lineage": "gso:Olive_Kids_Birdie_Lunch_Box",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "46894ba30665e4a74afdb13147dc706c6bb53639e91c6f6ae46c7deab906f58a",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "8fd79faf5c9183e824259756a44715ed5b0af9be76449565e294a4a6a8737eb4",
+    "appearance": "blue bird",
+    "bounds": [
+      [
+        -2.5,
+        -2.005,
+        0.0
+      ],
+      [
+        2.5,
+        2.005,
+        1.9272
+      ]
+    ],
+    "category": "box",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "stack"
+    ],
+    "split": "train",
+    "role": "catalog"
+  },
+  "box_4": {
+    "source": "Pass_The_Popcorn_Movie_Guessing_Game",
+    "lineage": "gso:Pass_The_Popcorn_Movie_Guessing_Game",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "8e1bc2518cae10c1522245f91c4a879d7800d8fa8c11ed75e3fd9e1f58f53f93",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "297cf46f92de3d515b6ba58d40fb64d5e0734144254449e3646ff0e1227ca892",
+    "appearance": "red striped",
+    "bounds": [
+      [
+        -2.4,
+        -1.818,
+        0.0
+      ],
+      [
+        2.4,
+        1.818,
+        1.344
+      ]
+    ],
+    "category": "box",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "stack"
+    ],
+    "split": "dev",
+    "role": "catalog"
+  },
+  "box_5": {
+    "source": "Paul_Frank_Dot_Lunch_Box",
+    "lineage": "gso:Paul_Frank_Dot_Lunch_Box",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "bd8495f719fc3c78be1a08ab66891d054e6c50717d134e7dd16b2a5a0d10a84c",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "351e0796439844efd204cca48fab778cd9f22e3773807effcc9737e0524880ca",
+    "appearance": "red polka-dot",
+    "bounds": [
+      [
+        -2.5,
+        -2.2021,
+        0.0
+      ],
+      [
+        2.5,
+        2.2021,
+        2.0485
+      ]
+    ],
+    "category": "box",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push",
+      "stack"
+    ],
+    "split": "instance_test",
+    "role": "catalog"
+  },
+  "puzzle_piece_0": {
+    "source": "procedural:wooden_puzzle",
+    "lineage": "procedural:wooden_puzzle",
+    "appearance": "red house",
+    "bounds": [
+      [
+        -1.8,
+        -1.9,
+        0.0
+      ],
+      [
+        2.4,
+        1.9,
+        2.41
+      ]
+    ],
+    "category": "puzzle_piece",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "puzzle_piece_1": {
+    "source": "procedural:wooden_puzzle",
+    "lineage": "procedural:wooden_puzzle",
+    "appearance": "teal star",
+    "bounds": [
+      [
+        -2.2,
+        -2.2,
+        0.0
+      ],
+      [
+        2.2,
+        2.2,
+        2.41
+      ]
+    ],
+    "category": "puzzle_piece",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "puzzle_piece_2": {
+    "source": "procedural:wooden_puzzle",
+    "lineage": "procedural:wooden_puzzle",
+    "appearance": "yellow cloud",
+    "bounds": [
+      [
+        -2.15,
+        -2.05,
+        0.0
+      ],
+      [
+        2.15,
+        1.95,
+        2.41
+      ]
+    ],
+    "category": "puzzle_piece",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "puzzle_piece_3": {
+    "source": "procedural:mag_tile_square",
+    "lineage": "procedural:mag_tile_square",
+    "appearance": "blue magnetic tile",
+    "bounds": [
+      [
+        -2.1,
+        -2.1,
+        0.0
+      ],
+      [
+        2.1,
+        2.1,
+        1.42
+      ]
+    ],
+    "category": "puzzle_piece",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "puzzle_piece_4": {
+    "source": "procedural:wooden_puzzle",
+    "lineage": "procedural:wooden_puzzle",
+    "appearance": "sage hexagon",
+    "bounds": [
+      [
+        -2.15,
+        -1.862,
+        0.0
+      ],
+      [
+        2.15,
+        1.862,
+        2.41
+      ]
+    ],
+    "category": "puzzle_piece",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "puzzle_piece_5": {
+    "source": "procedural:mag_tile_tri",
+    "lineage": "procedural:mag_tile_tri",
+    "appearance": "rose triangle tile",
+    "bounds": [
+      [
+        -2.2,
+        -2.0,
+        0.0
+      ],
+      [
+        2.4,
+        2.0,
+        1.36
+      ]
+    ],
+    "category": "puzzle_piece",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
+    "split": "instance_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "shoe_0": {
+    "source": "Reebok_VERSA_TRAIN",
+    "lineage": "gso:Reebok_VERSA_TRAIN",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "8b83137d811efa9438c61ccaad03d691281c7ceb8e35e530b14e83fead095b87",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "3eeca5bd4de67bacc5d55557a302a0990401eda4ec8ba0d7e2b53a5edcaf0287",
+    "appearance": "black and white",
+    "bounds": [
+      [
+        -6.3,
+        -2.3223,
+        0.0
+      ],
+      [
+        6.3,
+        2.3223,
+        5.0403
+      ]
+    ],
+    "category": "shoe",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
+    "split": "category_test",
+    "role": "catalog"
+  },
+  "shoe_1": {
+    "source": "Mens_Striper_Sneaker_in_White_rnp8HUli59Y",
+    "lineage": "gso:Mens_Striper_Sneaker_in_White_rnp8HUli59Y",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "3af4ef7d8724463a61e51adddd35e0db20704006434b20db4bbd0d66548c3944",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "2deb513ab8c7c21cac60ab685ba156d47482cdc0e59c7dcc7d8c4cdb7d98f635",
+    "appearance": "white",
+    "bounds": [
+      [
+        -6.3,
+        -2.3007,
+        0.0
+      ],
+      [
+        6.3,
+        2.3007,
+        4.4606
+      ]
+    ],
+    "category": "shoe",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
+    "split": "category_test",
+    "role": "catalog"
+  },
+  "shoe_2": {
+    "source": "Reebok_FUELTRAIN",
+    "lineage": "gso:Reebok_FUELTRAIN",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "188568401e4c9865020cd0248a8bb8cd5e2928c8f994e3b8fc21e0d36afc7011",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "c0497f22e3f9e1f09e1342778b507511637ec90bb73d26ba2e4c2d744026c6d6",
+    "appearance": "red",
+    "bounds": [
+      [
+        -6.3,
+        -2.4262,
+        0.0
+      ],
+      [
+        6.3,
+        2.4262,
+        5.4679
+      ]
+    ],
+    "category": "shoe",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
+    "split": "category_test",
+    "role": "catalog"
+  },
+  "shoe_3": {
+    "source": "NAPA_VALLEY_NAVAJO_SANDAL",
+    "lineage": "gso:NAPA_VALLEY_NAVAJO_SANDAL",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "ae53d1e9aaead7c874ec67b6cd044823c92f21d3f28323c83efe14ca09c0da72",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "d01780bc48df3167eef090a3173d1451f9f8db7e7270b3e072d45687ea2ffd66",
+    "appearance": "brown",
+    "bounds": [
+      [
+        -6.3,
+        -3.4609,
+        0.0
+      ],
+      [
+        6.3,
+        3.4609,
+        4.3872
+      ]
+    ],
+    "category": "shoe",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
+    "split": "category_test",
+    "role": "catalog"
+  },
+  "shoe_4": {
+    "source": "Timberland_Mens_Classic_2Eye_Boat_Shoe",
+    "lineage": "gso:Timberland_Mens_Classic_2Eye_Boat_Shoe",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "178422e898d53274bb1069ec1361a134ce1c5fc3a56c49f2a93fa7c142f6a267",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "abd748b0eb151d7c9b56b125d1714f3adf5bc9d3299d60b1df3472063d116cb2",
+    "appearance": "navy",
+    "bounds": [
+      [
+        -6.3,
+        -2.4817,
+        0.0
+      ],
+      [
+        6.3,
+        2.4817,
+        3.9753
+      ]
+    ],
+    "category": "shoe",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
+    "split": "category_test",
+    "role": "catalog"
+  },
+  "shoe_5": {
+    "source": "Womens_Suede_Bahama_in_Graphite_Suede_t22AJSRjBOX",
+    "lineage": "gso:Womens_Suede_Bahama_in_Graphite_Suede_t22AJSRjBOX",
+    "author": "Google LLC",
+    "source_url": "https://scanned-objects.google-research.com/",
+    "texture_sha256": "3853e3ccb249f7aeb56a19a9223982b2b86f3f3c9c306dee2c662277073674eb",
+    "license": "Google Scanned Objects, CC BY 4.0",
+    "source_sha256": "ff45e14c3f31e7bf1ca1dbb1b50fde90834c98a0724d293c47b551f8dcebb3dd",
+    "appearance": "charcoal",
+    "bounds": [
+      [
+        -6.3,
+        -2.1621,
+        0.0
+      ],
+      [
+        6.3,
+        2.1621,
+        3.5668
+      ]
+    ],
+    "category": "shoe",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
+    "split": "category_test",
+    "role": "catalog"
+  },
+  "remote_0": {
+    "source": "procedural:tv_remote",
+    "lineage": "procedural:tv_remote",
+    "appearance": "black TV",
+    "bounds": [
+      [
+        -2.75,
+        -1.125,
+        0.0
+      ],
+      [
+        2.75,
+        1.125,
+        1.6
+      ]
+    ],
+    "category": "remote",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
+    "split": "category_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "remote_1": {
+    "source": "procedural:tv_remote",
+    "lineage": "procedural:tv_remote",
+    "appearance": "silver streaming",
+    "bounds": [
+      [
+        -2.75,
+        -1.125,
+        0.0
+      ],
+      [
+        2.75,
+        1.125,
+        1.6
+      ]
+    ],
+    "category": "remote",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
+    "split": "category_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "remote_2": {
+    "source": "procedural:toy_remote",
+    "lineage": "procedural:toy_remote",
+    "appearance": "blue toy",
+    "bounds": [
+      [
+        -2.75,
+        -1.125,
+        0.0
+      ],
+      [
+        2.75,
+        1.125,
+        1.6
+      ]
+    ],
+    "category": "remote",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
+    "split": "category_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "remote_3": {
+    "source": "procedural:smartphone",
+    "lineage": "procedural:smartphone",
+    "appearance": "black phone",
+    "bounds": [
+      [
+        -2.6,
+        -1.375,
+        0.0
+      ],
+      [
+        2.6,
+        1.375,
+        1.32
+      ]
+    ],
+    "category": "remote",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
+    "split": "category_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "remote_4": {
+    "source": "procedural:smartphone",
+    "lineage": "procedural:smartphone",
+    "appearance": "white phone",
+    "bounds": [
+      [
+        -2.6,
+        -1.375,
+        0.0
+      ],
+      [
+        2.6,
+        1.375,
+        1.32
+      ]
+    ],
+    "category": "remote",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
+    "split": "category_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "remote_5": {
+    "source": "procedural:game_controller",
+    "lineage": "procedural:game_controller",
+    "appearance": "white game controller",
+    "bounds": [
+      [
+        -2.925,
+        -1.675,
+        0.0
+      ],
+      [
+        2.925,
+        1.275,
+        1.54
+      ]
+    ],
+    "category": "remote",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
+    "split": "category_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "toothbrush_0": {
+    "source": "procedural:toothbrush_manual",
+    "lineage": "procedural:toothbrush_manual",
+    "appearance": "coral",
+    "bounds": [
+      [
+        -2.725,
+        -0.62,
+        0.02
+      ],
+      [
+        2.6,
+        0.62,
+        1.68
+      ]
+    ],
+    "category": "toothbrush",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "category_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "toothbrush_1": {
+    "source": "procedural:toothbrush_manual",
+    "lineage": "procedural:toothbrush_manual",
+    "appearance": "teal",
+    "bounds": [
+      [
+        -2.725,
+        -0.62,
+        0.02
+      ],
+      [
+        2.6,
+        0.62,
+        1.68
+      ]
+    ],
+    "category": "toothbrush",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "category_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "toothbrush_2": {
+    "source": "procedural:toothbrush_manual",
+    "lineage": "procedural:toothbrush_manual",
+    "appearance": "yellow",
+    "bounds": [
+      [
+        -2.725,
+        -0.62,
+        0.02
+      ],
+      [
+        2.6,
+        0.62,
+        1.68
+      ]
+    ],
+    "category": "toothbrush",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "category_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "toothbrush_3": {
+    "source": "procedural:toothbrush_manual",
+    "lineage": "procedural:toothbrush_manual",
+    "appearance": "blue",
+    "bounds": [
+      [
+        -2.725,
+        -0.62,
+        0.02
+      ],
+      [
+        2.6,
+        0.62,
+        1.68
+      ]
+    ],
+    "category": "toothbrush",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "category_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "toothbrush_4": {
+    "source": "procedural:toothbrush_electric",
+    "lineage": "procedural:toothbrush_electric",
+    "appearance": "sage electric",
+    "bounds": [
+      [
+        -2.6,
+        -0.72,
+        0.0
+      ],
+      [
+        2.77,
+        0.72,
+        1.62
+      ]
+    ],
+    "category": "toothbrush",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "category_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "toothbrush_5": {
+    "source": "procedural:toothbrush_electric",
+    "lineage": "procedural:toothbrush_electric",
+    "appearance": "rose electric",
+    "bounds": [
+      [
+        -2.6,
+        -0.72,
+        0.0
+      ],
+      [
+        2.77,
+        0.72,
+        1.62
+      ]
+    ],
+    "category": "toothbrush",
+    "affordances": [
+      "reach",
+      "lift",
+      "place"
+    ],
+    "split": "category_test",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "basket_0": {
-    "appearance": "white",
     "interior": [
-      5.62,
-      4.82,
+      5.32,
+      7.0200000000000005,
       0.38,
-      6.2
+      5.8
     ],
+    "hand_zones": [
+      [
+        0.0,
+        8.35,
+        5.65
+      ],
+      [
+        0.0,
+        -8.35,
+        5.65
+      ]
+    ],
+    "source": "procedural:basket",
+    "lineage": "procedural:basket",
+    "appearance": "coral",
     "bounds": [
       [
-        -6.15,
-        -5.475,
+        -5.85,
+        -8.76,
         0.0
       ],
       [
-        6.15,
-        5.475,
-        6.475
+        5.85,
+        8.76,
+        6.075
       ]
     ],
     "category": "basket",
+    "affordances": [
+      "reach",
+      "bimanual_lift"
+    ],
     "split": "train",
-    "source": "procedural:basket",
-    "lineage": "procedural:basket",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "basket_1": {
-    "appearance": "white",
     "interior": [
-      5.87,
-      5.0200000000000005,
+      5.495,
+      7.195,
       0.38,
-      6.4
+      5.96
     ],
+    "hand_zones": [
+      [
+        0.0,
+        8.525,
+        5.81
+      ],
+      [
+        0.0,
+        -8.525,
+        5.81
+      ]
+    ],
+    "source": "procedural:basket",
+    "lineage": "procedural:basket",
+    "appearance": "teal",
     "bounds": [
       [
-        -6.4,
-        -5.675,
+        -6.025,
+        -8.935,
         0.0
       ],
       [
-        6.4,
-        5.675,
-        6.675
+        6.025,
+        8.935,
+        6.235
       ]
     ],
     "category": "basket",
+    "affordances": [
+      "reach",
+      "bimanual_lift"
+    ],
     "split": "train",
-    "source": "procedural:basket",
-    "lineage": "procedural:basket",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "basket_2": {
-    "appearance": "white",
     "interior": [
-      6.12,
-      5.220000000000001,
+      5.67,
+      7.37,
       0.38,
-      6.6000000000000005
+      6.12
     ],
+    "hand_zones": [
+      [
+        0.0,
+        8.7,
+        5.97
+      ],
+      [
+        0.0,
+        -8.7,
+        5.97
+      ]
+    ],
+    "source": "procedural:basket",
+    "lineage": "procedural:basket",
+    "appearance": "yellow",
     "bounds": [
       [
-        -6.65,
-        -5.875,
+        -6.2,
+        -9.11,
         0.0
       ],
       [
-        6.65,
-        5.875,
-        6.875
+        6.2,
+        9.11,
+        6.395
       ]
     ],
     "category": "basket",
-    "split": "dev",
-    "source": "procedural:basket",
-    "lineage": "procedural:basket",
+    "affordances": [
+      "reach",
+      "bimanual_lift"
+    ],
+    "split": "train",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "basket_3": {
-    "appearance": "white",
     "interior": [
-      6.37,
-      5.420000000000001,
+      5.845,
+      7.545000000000001,
       0.38,
-      6.800000000000001
+      6.279999999999999
     ],
+    "hand_zones": [
+      [
+        0.0,
+        8.875,
+        6.13
+      ],
+      [
+        0.0,
+        -8.875,
+        6.13
+      ]
+    ],
+    "source": "procedural:basket",
+    "lineage": "procedural:basket",
+    "appearance": "blue",
     "bounds": [
       [
-        -6.9,
-        -6.075,
+        -6.375,
+        -9.285,
         0.0
       ],
       [
-        6.9,
-        6.075,
-        7.075
+        6.375,
+        9.285,
+        6.555
       ]
     ],
     "category": "basket",
-    "split": "instance_test",
+    "affordances": [
+      "reach",
+      "bimanual_lift"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "basket_4": {
+    "interior": [
+      5.32,
+      7.0200000000000005,
+      0.38,
+      5.8
+    ],
+    "hand_zones": [
+      [
+        0.0,
+        8.35,
+        5.65
+      ],
+      [
+        0.0,
+        -8.35,
+        5.65
+      ]
+    ],
     "source": "procedural:basket",
     "lineage": "procedural:basket",
+    "appearance": "sage",
+    "bounds": [
+      [
+        -5.85,
+        -8.76,
+        0.0
+      ],
+      [
+        5.85,
+        8.76,
+        6.075
+      ]
+    ],
+    "category": "basket",
+    "affordances": [
+      "reach",
+      "bimanual_lift"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "basket_5": {
+    "interior": [
+      5.495,
+      7.195,
+      0.38,
+      5.96
+    ],
+    "hand_zones": [
+      [
+        0.0,
+        8.525,
+        5.81
+      ],
+      [
+        0.0,
+        -8.525,
+        5.81
+      ]
+    ],
+    "source": "procedural:basket_alt",
+    "lineage": "procedural:basket_alt",
+    "appearance": "rose",
+    "bounds": [
+      [
+        -6.025,
+        -8.935,
+        0.0
+      ],
+      [
+        6.025,
+        8.935,
+        6.235
+      ]
+    ],
+    "category": "basket",
+    "affordances": [
+      "reach",
+      "bimanual_lift"
+    ],
+    "split": "instance_test",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "bin_0": {
-    "appearance": "orange",
     "interior": [
-      5.62,
+      7.0200000000000005,
       4.82,
       0.38,
-      6.2
+      5.8
     ],
+    "source": "procedural:bin",
+    "lineage": "procedural:bin",
+    "appearance": "coral",
     "bounds": [
       [
-        -6.15,
+        -7.55,
         -5.475,
         0.0
       ],
       [
-        6.15,
+        7.55,
         5.475,
-        6.475
+        6.075
       ]
     ],
     "category": "bin",
+    "affordances": [
+      "reach"
+    ],
     "split": "category_test",
-    "source": "procedural:bin",
-    "lineage": "procedural:bin",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "bin_1": {
-    "appearance": "teal",
     "interior": [
-      5.87,
-      5.0200000000000005,
+      7.195,
+      4.995,
       0.38,
-      6.4
+      5.96
     ],
+    "source": "procedural:bin",
+    "lineage": "procedural:bin",
+    "appearance": "teal",
     "bounds": [
       [
-        -6.4,
-        -5.675,
+        -7.725,
+        -5.65,
         0.0
       ],
       [
-        6.4,
-        5.675,
-        6.675
+        7.725,
+        5.65,
+        6.235
       ]
     ],
     "category": "bin",
+    "affordances": [
+      "reach"
+    ],
     "split": "category_test",
-    "source": "procedural:bin",
-    "lineage": "procedural:bin",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "bin_2": {
-    "appearance": "yellow",
     "interior": [
-      6.12,
-      5.220000000000001,
+      7.37,
+      5.17,
       0.38,
-      6.6000000000000005
+      6.12
     ],
+    "source": "procedural:bin",
+    "lineage": "procedural:bin",
+    "appearance": "yellow",
     "bounds": [
       [
-        -6.65,
-        -5.875,
+        -7.9,
+        -5.825,
         0.0
       ],
       [
-        6.65,
-        5.875,
-        6.875
+        7.9,
+        5.825,
+        6.395
       ]
     ],
     "category": "bin",
+    "affordances": [
+      "reach"
+    ],
     "split": "category_test",
-    "source": "procedural:bin",
-    "lineage": "procedural:bin",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "bin_3": {
-    "appearance": "gray",
     "interior": [
-      6.37,
-      5.420000000000001,
+      7.545000000000001,
+      5.345,
       0.38,
-      6.800000000000001
+      6.279999999999999
     ],
+    "source": "procedural:bin",
+    "lineage": "procedural:bin",
+    "appearance": "blue",
     "bounds": [
       [
-        -6.9,
-        -6.075,
+        -8.075,
+        -6.0,
         0.0
       ],
       [
-        6.9,
-        6.075,
-        7.075
+        8.075,
+        6.0,
+        6.555
       ]
     ],
     "category": "bin",
+    "affordances": [
+      "reach"
+    ],
     "split": "category_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "bin_4": {
+    "interior": [
+      7.0200000000000005,
+      4.82,
+      0.38,
+      5.8
+    ],
     "source": "procedural:bin",
     "lineage": "procedural:bin",
+    "appearance": "sage",
+    "bounds": [
+      [
+        -7.55,
+        -5.475,
+        0.0
+      ],
+      [
+        7.55,
+        5.475,
+        6.075
+      ]
+    ],
+    "category": "bin",
+    "affordances": [
+      "reach"
+    ],
+    "split": "category_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "bin_5": {
+    "interior": [
+      7.195,
+      4.995,
+      0.38,
+      5.96
+    ],
+    "source": "procedural:bin_alt",
+    "lineage": "procedural:bin_alt",
+    "appearance": "rose",
+    "bounds": [
+      [
+        -7.725,
+        -5.65,
+        0.0
+      ],
+      [
+        7.725,
+        5.65,
+        6.235
+      ]
+    ],
+    "category": "bin",
+    "affordances": [
+      "reach"
+    ],
+    "split": "category_test",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "chest_0": {
-    "appearance": "orange",
     "interior": [
       2.87,
       2.12,
@@ -1124,6 +4807,9 @@
       0,
       3.35
     ],
+    "source": "procedural:chest",
+    "lineage": "procedural:chest",
+    "appearance": "coral",
     "bounds": [
       [
         -3.25,
@@ -1149,146 +4835,255 @@
       ]
     ],
     "category": "chest",
+    "affordances": [
+      "open",
+      "hold_and_open"
+    ],
     "split": "train",
-    "source": "procedural:chest",
-    "lineage": "procedural:chest",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "chest_1": {
-    "appearance": "teal",
     "interior": [
-      3.12,
-      2.345,
+      3.095,
+      2.3200000000000003,
       0.38,
-      3.4000000000000004
+      3.3800000000000003
     ],
     "pivot": [
-      3.5,
+      3.475,
       0,
-      3.5500000000000003
+      3.5300000000000002
     ],
+    "source": "procedural:chest",
+    "lineage": "procedural:chest",
+    "appearance": "teal",
     "bounds": [
       [
-        -3.5,
-        -2.725,
+        -3.475,
+        -2.7,
         0.0
       ],
       [
-        3.5,
-        2.725,
-        3.4
+        3.475,
+        2.7,
+        3.38
       ]
     ],
     "lid_bounds": [
       [
-        -8.175,
-        -2.765,
+        -8.125,
+        -2.74,
         0.0
       ],
       [
         0.0,
-        2.765,
+        2.74,
         0.775
       ]
     ],
     "category": "chest",
+    "affordances": [
+      "open",
+      "hold_and_open"
+    ],
     "split": "train",
-    "source": "procedural:chest",
-    "lineage": "procedural:chest",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "chest_2": {
-    "appearance": "yellow",
     "interior": [
-      3.37,
-      2.5700000000000003,
+      3.3200000000000003,
+      2.52,
       0.38,
-      3.6
+      3.56
     ],
     "pivot": [
-      3.75,
+      3.7,
       0,
-      3.75
+      3.71
     ],
+    "source": "procedural:chest",
+    "lineage": "procedural:chest",
+    "appearance": "yellow",
     "bounds": [
       [
-        -3.75,
-        -2.95,
+        -3.7,
+        -2.9,
         0.0
       ],
       [
-        3.75,
-        2.95,
-        3.6
+        3.7,
+        2.9,
+        3.56
       ]
     ],
     "lid_bounds": [
       [
-        -8.675,
-        -2.99,
+        -8.575,
+        -2.94,
         0.0
       ],
       [
         0.0,
-        2.99,
+        2.94,
         0.775
       ]
     ],
     "category": "chest",
-    "split": "dev",
-    "source": "procedural:chest",
-    "lineage": "procedural:chest",
+    "affordances": [
+      "open",
+      "hold_and_open"
+    ],
+    "split": "train",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "chest_3": {
-    "appearance": "gray",
     "interior": [
-      3.62,
-      2.795,
+      3.545,
+      2.72,
       0.38,
-      3.8000000000000003
+      3.74
     ],
     "pivot": [
-      4.0,
+      3.925,
       0,
-      3.95
+      3.89
     ],
+    "source": "procedural:chest",
+    "lineage": "procedural:chest",
+    "appearance": "blue",
     "bounds": [
       [
-        -4.0,
-        -3.175,
+        -3.925,
+        -3.1,
         0.0
       ],
       [
-        4.0,
-        3.175,
-        3.8
+        3.925,
+        3.1,
+        3.74
       ]
     ],
     "lid_bounds": [
       [
-        -9.175,
-        -3.215,
+        -9.025,
+        -3.14,
         0.0
       ],
       [
         0.0,
-        3.215,
+        3.14,
         0.775
       ]
     ],
     "category": "chest",
-    "split": "instance_test",
+    "affordances": [
+      "open",
+      "hold_and_open"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "chest_4": {
+    "interior": [
+      2.87,
+      2.12,
+      0.38,
+      3.2
+    ],
+    "pivot": [
+      3.25,
+      0,
+      3.35
+    ],
     "source": "procedural:chest",
     "lineage": "procedural:chest",
+    "appearance": "sage",
+    "bounds": [
+      [
+        -3.25,
+        -2.5,
+        0.0
+      ],
+      [
+        3.25,
+        2.5,
+        3.2
+      ]
+    ],
+    "lid_bounds": [
+      [
+        -7.675,
+        -2.54,
+        0.0
+      ],
+      [
+        0.0,
+        2.54,
+        0.775
+      ]
+    ],
+    "category": "chest",
+    "affordances": [
+      "open",
+      "hold_and_open"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "chest_5": {
+    "interior": [
+      3.095,
+      2.3200000000000003,
+      0.38,
+      3.3800000000000003
+    ],
+    "pivot": [
+      3.475,
+      0,
+      3.5300000000000002
+    ],
+    "source": "procedural:chest_alt",
+    "lineage": "procedural:chest_alt",
+    "appearance": "rose",
+    "bounds": [
+      [
+        -3.475,
+        -2.7,
+        0.0
+      ],
+      [
+        3.475,
+        2.7,
+        3.38
+      ]
+    ],
+    "lid_bounds": [
+      [
+        -8.125,
+        -2.74,
+        0.0
+      ],
+      [
+        0.0,
+        2.74,
+        0.775
+      ]
+    ],
+    "category": "chest",
+    "affordances": [
+      "open",
+      "hold_and_open"
+    ],
+    "split": "instance_test",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "snackbox_0": {
-    "appearance": "orange",
     "interior": [
       2.2525000000000004,
       2.12,
@@ -1300,6 +5095,9 @@
       0,
       2.838
     ],
+    "source": "procedural:snackbox",
+    "lineage": "procedural:snackbox",
+    "appearance": "coral",
     "bounds": [
       [
         -2.6325,
@@ -1325,146 +5123,255 @@
       ]
     ],
     "category": "snackbox",
+    "affordances": [
+      "open",
+      "hold_and_open"
+    ],
     "split": "train",
-    "source": "procedural:snackbox",
-    "lineage": "procedural:snackbox",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "snackbox_1": {
-    "appearance": "teal",
     "interior": [
-      2.455,
-      2.345,
+      2.43475,
+      2.3200000000000003,
       0.38,
-      2.8560000000000003
+      2.8392000000000004
     ],
     "pivot": [
-      2.835,
+      2.81475,
       0,
-      3.0060000000000002
+      2.9892000000000003
     ],
+    "source": "procedural:snackbox",
+    "lineage": "procedural:snackbox",
+    "appearance": "teal",
     "bounds": [
       [
-        -2.835,
-        -2.725,
+        -2.8148,
+        -2.7,
         0.0
       ],
       [
-        2.835,
-        2.725,
-        2.856
+        2.8148,
+        2.7,
+        2.8392
       ]
     ],
     "lid_bounds": [
       [
-        -6.845,
-        -2.725,
+        -6.8045,
+        -2.7,
         0.0
       ],
       [
         0.0,
-        2.725,
+        2.7,
         0.775
       ]
     ],
     "category": "snackbox",
+    "affordances": [
+      "open",
+      "hold_and_open"
+    ],
     "split": "train",
-    "source": "procedural:snackbox",
-    "lineage": "procedural:snackbox",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "snackbox_2": {
-    "appearance": "yellow",
     "interior": [
-      2.6575,
-      2.5700000000000003,
+      2.6170000000000004,
+      2.52,
       0.38,
-      3.024
+      2.9903999999999997
     ],
     "pivot": [
-      3.0375,
+      2.9970000000000003,
       0,
-      3.174
+      3.1403999999999996
     ],
+    "source": "procedural:snackbox",
+    "lineage": "procedural:snackbox",
+    "appearance": "yellow",
     "bounds": [
       [
-        -3.0375,
-        -2.95,
+        -2.997,
+        -2.9,
         0.0
       ],
       [
-        3.0375,
-        2.95,
-        3.024
+        2.997,
+        2.9,
+        2.9904
       ]
     ],
     "lid_bounds": [
       [
-        -7.25,
-        -2.95,
+        -7.169,
+        -2.9,
         0.0
       ],
       [
         0.0,
-        2.95,
+        2.9,
         0.775
       ]
     ],
     "category": "snackbox",
-    "split": "dev",
-    "source": "procedural:snackbox",
-    "lineage": "procedural:snackbox",
+    "affordances": [
+      "open",
+      "hold_and_open"
+    ],
+    "split": "train",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "snackbox_3": {
-    "appearance": "gray",
     "interior": [
-      2.8600000000000003,
-      2.795,
+      2.7992500000000002,
+      2.72,
       0.38,
-      3.192
+      3.1416
     ],
     "pivot": [
-      3.24,
+      3.17925,
       0,
-      3.342
+      3.2916
     ],
+    "source": "procedural:snackbox",
+    "lineage": "procedural:snackbox",
+    "appearance": "blue",
     "bounds": [
       [
-        -3.24,
-        -3.175,
+        -3.1792,
+        -3.1,
         0.0
       ],
       [
-        3.24,
-        3.175,
-        3.192
+        3.1792,
+        3.1,
+        3.1416
       ]
     ],
     "lid_bounds": [
       [
-        -7.655,
-        -3.175,
+        -7.5335,
+        -3.1,
         0.0
       ],
       [
         0.0,
-        3.175,
+        3.1,
         0.775
       ]
     ],
     "category": "snackbox",
-    "split": "instance_test",
+    "affordances": [
+      "open",
+      "hold_and_open"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "snackbox_4": {
+    "interior": [
+      2.2525000000000004,
+      2.12,
+      0.38,
+      2.688
+    ],
+    "pivot": [
+      2.6325000000000003,
+      0,
+      2.838
+    ],
     "source": "procedural:snackbox",
     "lineage": "procedural:snackbox",
+    "appearance": "sage",
+    "bounds": [
+      [
+        -2.6325,
+        -2.5,
+        0.0
+      ],
+      [
+        2.6325,
+        2.5,
+        2.688
+      ]
+    ],
+    "lid_bounds": [
+      [
+        -6.44,
+        -2.5,
+        0.0
+      ],
+      [
+        0.0,
+        2.5,
+        0.775
+      ]
+    ],
+    "category": "snackbox",
+    "affordances": [
+      "open",
+      "hold_and_open"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "snackbox_5": {
+    "interior": [
+      2.43475,
+      2.3200000000000003,
+      0.38,
+      2.8392000000000004
+    ],
+    "pivot": [
+      2.81475,
+      0,
+      2.9892000000000003
+    ],
+    "source": "procedural:snackbox_alt",
+    "lineage": "procedural:snackbox_alt",
+    "appearance": "rose",
+    "bounds": [
+      [
+        -2.8148,
+        -2.7,
+        0.0
+      ],
+      [
+        2.8148,
+        2.7,
+        2.8392
+      ]
+    ],
+    "lid_bounds": [
+      [
+        -6.8045,
+        -2.7,
+        0.0
+      ],
+      [
+        0.0,
+        2.7,
+        0.775
+      ]
+    ],
+    "category": "snackbox",
+    "affordances": [
+      "open",
+      "hold_and_open"
+    ],
+    "split": "instance_test",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "case_0": {
-    "appearance": "orange",
     "interior": [
       3.2600000000000007,
       1.8200000000000003,
@@ -1476,6 +5383,9 @@
       0,
       3.35
     ],
+    "source": "procedural:case",
+    "lineage": "procedural:case",
+    "appearance": "coral",
     "bounds": [
       [
         -3.64,
@@ -1501,146 +5411,402 @@
       ]
     ],
     "category": "case",
+    "affordances": [
+      "open",
+      "hold_and_open"
+    ],
     "split": "category_test",
-    "source": "procedural:case",
-    "lineage": "procedural:case",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "case_1": {
-    "appearance": "teal",
     "interior": [
-      3.5400000000000005,
-      2.0180000000000002,
+      3.5120000000000005,
+      1.9960000000000004,
       0.38,
-      3.4000000000000004
+      3.3800000000000003
     ],
     "pivot": [
-      3.9200000000000004,
+      3.8920000000000003,
       0,
-      3.5500000000000003
+      3.5300000000000002
     ],
+    "source": "procedural:case",
+    "lineage": "procedural:case",
+    "appearance": "teal",
     "bounds": [
       [
-        -3.92,
-        -2.398,
+        -3.892,
+        -2.376,
         0.0
       ],
       [
-        3.92,
-        2.398,
-        3.4
+        3.892,
+        2.376,
+        3.38
       ]
     ],
     "lid_bounds": [
       [
-        -9.015,
-        -2.398,
+        -8.959,
+        -2.376,
         0.0
       ],
       [
         0.0,
-        2.398,
+        2.376,
         0.785
       ]
     ],
     "category": "case",
+    "affordances": [
+      "open",
+      "hold_and_open"
+    ],
     "split": "category_test",
-    "source": "procedural:case",
-    "lineage": "procedural:case",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "case_2": {
-    "appearance": "yellow",
     "interior": [
-      3.8200000000000003,
-      2.216,
+      3.764000000000001,
+      2.172,
       0.38,
-      3.6
+      3.56
     ],
     "pivot": [
-      4.2,
+      4.144000000000001,
       0,
-      3.75
+      3.71
     ],
+    "source": "procedural:case",
+    "lineage": "procedural:case",
+    "appearance": "yellow",
     "bounds": [
       [
-        -4.2,
-        -2.596,
+        -4.144,
+        -2.552,
         0.0
       ],
       [
-        4.2,
-        2.596,
-        3.6
+        4.144,
+        2.552,
+        3.56
       ]
     ],
     "lid_bounds": [
       [
-        -9.575,
-        -2.596,
+        -9.463,
+        -2.552,
         0.0
       ],
       [
         0.0,
-        2.596,
+        2.552,
         0.785
       ]
     ],
     "category": "case",
+    "affordances": [
+      "open",
+      "hold_and_open"
+    ],
     "split": "category_test",
-    "source": "procedural:case",
-    "lineage": "procedural:case",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "case_3": {
-    "appearance": "gray",
     "interior": [
-      4.1000000000000005,
-      2.414,
+      4.016,
+      2.3480000000000003,
       0.38,
-      3.8000000000000003
+      3.74
     ],
     "pivot": [
-      4.48,
+      4.396,
       0,
-      3.95
+      3.89
     ],
+    "source": "procedural:case",
+    "lineage": "procedural:case",
+    "appearance": "blue",
     "bounds": [
       [
-        -4.48,
-        -2.794,
+        -4.396,
+        -2.728,
         0.0
       ],
       [
-        4.48,
-        2.794,
-        3.8
+        4.396,
+        2.728,
+        3.74
       ]
     ],
     "lid_bounds": [
       [
-        -10.135,
-        -2.794,
+        -9.967,
+        -2.728,
         0.0
       ],
       [
         0.0,
-        2.794,
+        2.728,
         0.785
       ]
     ],
     "category": "case",
+    "affordances": [
+      "open",
+      "hold_and_open"
+    ],
     "split": "category_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "case_4": {
+    "interior": [
+      3.2600000000000007,
+      1.8200000000000003,
+      0.38,
+      3.2
+    ],
+    "pivot": [
+      3.6400000000000006,
+      0,
+      3.35
+    ],
     "source": "procedural:case",
     "lineage": "procedural:case",
+    "appearance": "sage",
+    "bounds": [
+      [
+        -3.64,
+        -2.2,
+        0.0
+      ],
+      [
+        3.64,
+        2.2,
+        3.2
+      ]
+    ],
+    "lid_bounds": [
+      [
+        -8.455,
+        -2.2,
+        0.0
+      ],
+      [
+        0.0,
+        2.2,
+        0.785
+      ]
+    ],
+    "category": "case",
+    "affordances": [
+      "open",
+      "hold_and_open"
+    ],
+    "split": "category_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "case_5": {
+    "interior": [
+      3.5120000000000005,
+      1.9960000000000004,
+      0.38,
+      3.3800000000000003
+    ],
+    "pivot": [
+      3.8920000000000003,
+      0,
+      3.5300000000000002
+    ],
+    "source": "procedural:case_alt",
+    "lineage": "procedural:case_alt",
+    "appearance": "rose",
+    "bounds": [
+      [
+        -3.892,
+        -2.376,
+        0.0
+      ],
+      [
+        3.892,
+        2.376,
+        3.38
+      ]
+    ],
+    "lid_bounds": [
+      [
+        -8.959,
+        -2.376,
+        0.0
+      ],
+      [
+        0.0,
+        2.376,
+        0.785
+      ]
+    ],
+    "category": "case",
+    "affordances": [
+      "open",
+      "hold_and_open"
+    ],
+    "split": "category_test",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "drawer_0": {
+    "source": "procedural:drawer",
+    "lineage": "procedural:drawer",
+    "appearance": "coral",
+    "bounds": [
+      [
+        -6.575,
+        -4.425,
+        0.0
+      ],
+      [
+        4.4,
+        4.425,
+        4.4
+      ]
+    ],
+    "category": "drawer",
+    "affordances": [
+      "pull_drawer"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "drawer_1": {
+    "source": "procedural:drawer",
+    "lineage": "procedural:drawer",
+    "appearance": "teal",
+    "bounds": [
+      [
+        -6.575,
+        -4.425,
+        0.0
+      ],
+      [
+        4.4,
+        4.425,
+        4.4
+      ]
+    ],
+    "category": "drawer",
+    "affordances": [
+      "pull_drawer"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "drawer_2": {
+    "source": "procedural:drawer",
+    "lineage": "procedural:drawer",
+    "appearance": "yellow",
+    "bounds": [
+      [
+        -6.575,
+        -4.425,
+        0.0
+      ],
+      [
+        4.4,
+        4.425,
+        4.4
+      ]
+    ],
+    "category": "drawer",
+    "affordances": [
+      "pull_drawer"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "drawer_3": {
+    "source": "procedural:drawer",
+    "lineage": "procedural:drawer",
+    "appearance": "blue",
+    "bounds": [
+      [
+        -6.575,
+        -4.425,
+        0.0
+      ],
+      [
+        4.4,
+        4.425,
+        4.4
+      ]
+    ],
+    "category": "drawer",
+    "affordances": [
+      "pull_drawer"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "drawer_4": {
+    "source": "procedural:drawer",
+    "lineage": "procedural:drawer",
+    "appearance": "sage",
+    "bounds": [
+      [
+        -6.575,
+        -4.425,
+        0.0
+      ],
+      [
+        4.4,
+        4.425,
+        4.4
+      ]
+    ],
+    "category": "drawer",
+    "affordances": [
+      "pull_drawer"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "drawer_5": {
+    "source": "procedural:drawer_alt",
+    "lineage": "procedural:drawer_alt",
+    "appearance": "rose",
+    "bounds": [
+      [
+        -6.575,
+        -4.425,
+        0.0
+      ],
+      [
+        4.4,
+        4.425,
+        4.4
+      ]
+    ],
+    "category": "drawer",
+    "affordances": [
+      "pull_drawer"
+    ],
+    "split": "instance_test",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "cuboid_0": {
-    "appearance": "white",
+    "source": "procedural:cuboid",
+    "lineage": "procedural:cuboid",
+    "appearance": "cream",
     "bounds": [
       [
         -1.65,
@@ -1654,14 +5820,20 @@
       ]
     ],
     "category": "cuboid",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
     "split": "train",
-    "source": "procedural:cuboid",
-    "lineage": "procedural:cuboid",
     "role": "geometry_reference",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "cylinder_0": {
-    "appearance": "white",
+    "source": "procedural:cylinder",
+    "lineage": "procedural:cylinder",
+    "appearance": "cream",
     "bounds": [
       [
         -1.55,
@@ -1675,330 +5847,14 @@
       ]
     ],
     "category": "cylinder",
+    "affordances": [
+      "reach",
+      "lift",
+      "place",
+      "push"
+    ],
     "split": "train",
-    "source": "procedural:cylinder",
-    "lineage": "procedural:cylinder",
     "role": "geometry_reference",
-    "license": "Project-authored geometry; public redistribution license unspecified"
-  },
-  "sippy_0": {
-    "bounds": [
-      [
-        -1.2792,
-        -2.01,
-        0.0
-      ],
-      [
-        1.2792,
-        2.01,
-        3.18
-      ]
-    ],
-    "category": "sippy",
-    "split": "train",
-    "source": "procedural:sippy",
-    "lineage": "procedural:sippy",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
-  },
-  "sippy_1": {
-    "bounds": [
-      [
-        -1.2272,
-        -1.96,
-        0.0
-      ],
-      [
-        1.2272,
-        1.96,
-        3.33
-      ]
-    ],
-    "category": "sippy",
-    "split": "train",
-    "source": "procedural:sippy",
-    "lineage": "procedural:sippy",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
-  },
-  "sippy_2": {
-    "bounds": [
-      [
-        -1.3832,
-        -2.11,
-        0.0
-      ],
-      [
-        1.3832,
-        2.11,
-        3.03
-      ]
-    ],
-    "category": "sippy",
-    "split": "dev",
-    "source": "procedural:sippy",
-    "lineage": "procedural:sippy",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
-  },
-  "sippy_3": {
-    "bounds": [
-      [
-        -1.248,
-        -1.98,
-        0.0
-      ],
-      [
-        1.248,
-        1.98,
-        3.48
-      ]
-    ],
-    "category": "sippy",
-    "split": "instance_test",
-    "source": "procedural:sippy",
-    "lineage": "procedural:sippy",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
-  },
-  "train_0": {
-    "bounds": [
-      [
-        -2.075,
-        -1.19,
-        0.0
-      ],
-      [
-        2.075,
-        1.19,
-        3.0
-      ]
-    ],
-    "category": "train",
-    "split": "train",
-    "source": "procedural:train",
-    "lineage": "procedural:train",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
-  },
-  "train_1": {
-    "bounds": [
-      [
-        -2.2,
-        -1.19,
-        0.0
-      ],
-      [
-        2.2,
-        1.19,
-        3.12
-      ]
-    ],
-    "category": "train",
-    "split": "train",
-    "source": "procedural:train",
-    "lineage": "procedural:train",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
-  },
-  "train_2": {
-    "bounds": [
-      [
-        -1.95,
-        -1.19,
-        0.0
-      ],
-      [
-        1.95,
-        1.19,
-        3.24
-      ]
-    ],
-    "category": "train",
-    "split": "dev",
-    "source": "procedural:train",
-    "lineage": "procedural:train",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
-  },
-  "train_3": {
-    "bounds": [
-      [
-        -2.025,
-        -1.19,
-        0.0
-      ],
-      [
-        2.025,
-        1.19,
-        3.36
-      ]
-    ],
-    "category": "train",
-    "split": "instance_test",
-    "source": "procedural:train",
-    "lineage": "procedural:train",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
-  },
-  "plush_0": {
-    "bounds": [
-      [
-        -1.475,
-        -1.68,
-        0.0
-      ],
-      [
-        1.4,
-        1.68,
-        3.9037
-      ]
-    ],
-    "category": "plush",
-    "split": "train",
-    "source": "procedural:plush",
-    "lineage": "procedural:plush",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
-  },
-  "plush_1": {
-    "bounds": [
-      [
-        -1.475,
-        -1.68,
-        0.0
-      ],
-      [
-        1.6,
-        1.68,
-        4.4119
-      ]
-    ],
-    "category": "plush",
-    "split": "train",
-    "source": "procedural:plush",
-    "lineage": "procedural:plush",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
-  },
-  "plush_2": {
-    "bounds": [
-      [
-        -1.475,
-        -1.68,
-        0.0
-      ],
-      [
-        1.4,
-        1.68,
-        3.9884
-      ]
-    ],
-    "category": "plush",
-    "split": "dev",
-    "source": "procedural:plush",
-    "lineage": "procedural:plush",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
-  },
-  "plush_3": {
-    "bounds": [
-      [
-        -1.475,
-        -1.68,
-        0.0
-      ],
-      [
-        1.6,
-        1.68,
-        4.5351
-      ]
-    ],
-    "category": "plush",
-    "split": "instance_test",
-    "source": "procedural:plush",
-    "lineage": "procedural:plush",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
-  },
-  "drawer_0": {
-    "bounds": [
-      [
-        -6.575,
-        -4.425,
-        0.0
-      ],
-      [
-        4.4,
-        4.425,
-        4.4
-      ]
-    ],
-    "category": "drawer",
-    "split": "train",
-    "source": "procedural:drawer",
-    "lineage": "procedural:drawer",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
-  },
-  "drawer_1": {
-    "bounds": [
-      [
-        -6.575,
-        -4.425,
-        0.0
-      ],
-      [
-        4.4,
-        4.425,
-        4.4
-      ]
-    ],
-    "category": "drawer",
-    "split": "train",
-    "source": "procedural:drawer",
-    "lineage": "procedural:drawer",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
-  },
-  "drawer_2": {
-    "bounds": [
-      [
-        -6.575,
-        -4.425,
-        0.0
-      ],
-      [
-        4.4,
-        4.425,
-        4.4
-      ]
-    ],
-    "category": "drawer",
-    "split": "dev",
-    "source": "procedural:drawer",
-    "lineage": "procedural:drawer",
-    "role": "catalog",
-    "license": "Project-authored geometry; public redistribution license unspecified"
-  },
-  "drawer_3": {
-    "bounds": [
-      [
-        -6.575,
-        -4.425,
-        0.0
-      ],
-      [
-        4.4,
-        4.425,
-        4.4
-      ]
-    ],
-    "category": "drawer",
-    "split": "instance_test",
-    "source": "procedural:drawer",
-    "lineage": "procedural:drawer",
-    "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
   "wide_bin_0": {
@@ -2014,6 +5870,9 @@
         5.35
       ]
     ],
+    "source": "procedural:wide_bin",
+    "lineage": "procedural:wide_bin",
+    "appearance": "coral",
     "bounds": [
       [
         -5.0,
@@ -2027,9 +5886,10 @@
       ]
     ],
     "category": "wide_bin",
+    "affordances": [
+      "bimanual_lift"
+    ],
     "split": "train",
-    "source": "procedural:wide_bin",
-    "lineage": "procedural:wide_bin",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
@@ -2037,72 +5897,180 @@
     "hand_zones": [
       [
         0,
-        11.5,
+        11.3,
         5.35
       ],
       [
         0,
-        -11.5,
+        -11.3,
         5.35
       ]
     ],
+    "source": "procedural:wide_bin",
+    "lineage": "procedural:wide_bin",
+    "appearance": "teal",
     "bounds": [
       [
-        -5.5,
-        -11.925,
+        -5.4,
+        -11.725,
         0.0
       ],
       [
-        5.5,
-        11.925,
+        5.4,
+        11.725,
         5.8
       ]
     ],
     "category": "wide_bin",
+    "affordances": [
+      "bimanual_lift"
+    ],
     "split": "train",
-    "source": "procedural:wide_bin",
-    "lineage": "procedural:wide_bin",
     "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
-  "stack_base": {
-    "bounds": [
+  "wide_bin_2": {
+    "hand_zones": [
       [
-        -2.7,
-        -2.7,
-        0
+        0,
+        11.6,
+        5.35
       ],
       [
-        2.7,
-        2.7,
-        2.6
+        0,
+        -11.6,
+        5.35
       ]
     ],
-    "category": "stack_base",
-    "split": "shared",
-    "source": "procedural:stack_base",
-    "lineage": "procedural:stack_base",
-    "role": "fixture",
+    "source": "procedural:wide_bin",
+    "lineage": "procedural:wide_bin",
+    "appearance": "yellow",
+    "bounds": [
+      [
+        -5.0,
+        -12.025,
+        0.0
+      ],
+      [
+        5.0,
+        12.025,
+        5.8
+      ]
+    ],
+    "category": "wide_bin",
+    "affordances": [
+      "bimanual_lift"
+    ],
+    "split": "train",
+    "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   },
-  "ring_peg": {
-    "bounds": [
+  "wide_bin_3": {
+    "hand_zones": [
       [
-        -3.1,
-        -3.1,
-        0
+        0,
+        11.0,
+        5.35
       ],
       [
-        3.1,
-        3.1,
-        5.9
+        0,
+        -11.0,
+        5.35
       ]
     ],
-    "category": "ring_peg",
-    "split": "shared",
-    "source": "procedural:ring_peg",
-    "lineage": "procedural:ring_peg",
-    "role": "fixture",
+    "source": "procedural:wide_bin",
+    "lineage": "procedural:wide_bin",
+    "appearance": "blue",
+    "bounds": [
+      [
+        -5.4,
+        -11.425,
+        0.0
+      ],
+      [
+        5.4,
+        11.425,
+        5.8
+      ]
+    ],
+    "category": "wide_bin",
+    "affordances": [
+      "bimanual_lift"
+    ],
+    "split": "train",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "wide_bin_4": {
+    "hand_zones": [
+      [
+        0,
+        11.3,
+        5.35
+      ],
+      [
+        0,
+        -11.3,
+        5.35
+      ]
+    ],
+    "source": "procedural:wide_bin",
+    "lineage": "procedural:wide_bin",
+    "appearance": "sage",
+    "bounds": [
+      [
+        -5.0,
+        -11.725,
+        0.0
+      ],
+      [
+        5.0,
+        11.725,
+        5.8
+      ]
+    ],
+    "category": "wide_bin",
+    "affordances": [
+      "bimanual_lift"
+    ],
+    "split": "dev",
+    "role": "catalog",
+    "license": "Project-authored geometry; public redistribution license unspecified"
+  },
+  "wide_bin_5": {
+    "hand_zones": [
+      [
+        0,
+        11.6,
+        5.35
+      ],
+      [
+        0,
+        -11.6,
+        5.35
+      ]
+    ],
+    "source": "procedural:wide_bin_alt",
+    "lineage": "procedural:wide_bin_alt",
+    "appearance": "rose",
+    "bounds": [
+      [
+        -5.4,
+        -12.025,
+        0.0
+      ],
+      [
+        5.4,
+        12.025,
+        5.8
+      ]
+    ],
+    "category": "wide_bin",
+    "affordances": [
+      "bimanual_lift"
+    ],
+    "split": "instance_test",
+    "role": "catalog",
     "license": "Project-authored geometry; public redistribution license unspecified"
   }
 }

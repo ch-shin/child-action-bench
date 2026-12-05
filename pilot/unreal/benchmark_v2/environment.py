@@ -1,6 +1,7 @@
 """Interactive v2 simulator. Commands are in the child's body frame."""
 
 import json
+import time
 import numpy as np
 from PIL import Image
 from ..benchmark.environment import ChildReach, VIEWS
@@ -77,7 +78,8 @@ class ChildPlay(ChildReach):
         command = json.dumps(spec, separators=(",", ":"), allow_nan=False)
         obs = self._exchange(command)
         if camera != "none" and not self._warm_rgb:
-            # Prime the first capture without resetting or advancing the episode.
+            # Wait once per worker for async Vulkan PropColor shader compilation so episode #1 has full materials.
+            time.sleep(1.5)
             obs = self.observe(room, finish, camera)
             self._warm_rgb = True
             return obs

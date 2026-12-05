@@ -7,75 +7,110 @@ import numpy as np
 PROJECT = Path(__file__).resolve().parents[1]
 ASSETS = json.loads((PROJECT / "Content/PlayV2/assets.json").read_text())
 CLASSIC_SKILLS = ("reach", "lift", "push", "place", "open")
-NEW_SKILLS = ("stack", "insert", "pull_drawer")
+NEW_SKILLS = ("stack", "insert", "pull_drawer", "roll", "open_book", "pour")
 SKILLS = CLASSIC_SKILLS + NEW_SKILLS
 NEW_SCENARIOS = {
-    "floor": NEW_SKILLS,
-    "highchair": ("stack", "insert"),
-    "table": ("pull_drawer",),
+    "floor": ("stack", "insert", "pull_drawer", "roll", "open_book"),
+    "highchair": ("stack", "insert", "pour"),
+    "table": ("stack", "pull_drawer", "roll", "open_book", "pour"),
+    "book_nook": ("open_book",),
 }
-# Counts are overlapping caption matches within 580,967 active-hand clips.
+# Counts are overlapping caption matches within BabyView active-hand clips.
 SITUATIONS = {
     "floor": (
         "floor",
         CLASSIC_SKILLS + NEW_SCENARIOS["floor"],
         143416,
         50,
-        ["block", "vehicle", "ring", "rattle"],
+        [
+            "block",
+            "vehicle",
+            "ring",
+            "rattle",
+            "ball",
+            "plush",
+            "train",
+            "doll",
+            "puzzle_piece",
+            "box",
+        ],
     ),
     "highchair": (
         "chair",
         CLASSIC_SKILLS + NEW_SCENARIOS["highchair"],
         19323,
         40,
-        ["cup", "spoon", "plate", "bowl"],
+        [
+            "cup",
+            "sippy",
+            "bottle",
+            "spoon",
+            "fork",
+            "plate",
+            "bowl",
+            "toy_food",
+            "snack_cup",
+            "crayon",
+        ],
     ),
     "table": (
         "stand",
         CLASSIC_SKILLS + NEW_SCENARIOS["table"],
         801,
         37,
-        ["block", "book", "vehicle", "ring"],
+        [
+            "block",
+            "book",
+            "vehicle",
+            "ring",
+            "crayon",
+            "puzzle_piece",
+            "bottle",
+            "cup",
+            "toy_food",
+            "box",
+            "fork",
+        ],
     ),
     "shelf": (
         "stand",
         ("reach", "lift", "place", "open"),
         556,
         32,
-        ["book", "rattle", "block"],
+        ["book", "rattle", "block", "box", "bottle", "plush", "cup", "doll"],
     ),
-    "book_nook": ("chair", ("reach", "lift", "place"), 14655, 41, ["book"]),
-    "patio": (
-        "floor",
-        ("reach", "lift", "push", "place"),
-        10701,
-        40,
-        ["vehicle", "block", "cup"],
+    "book_nook": (
+        "chair",
+        ("reach", "lift", "place") + NEW_SCENARIOS["book_nook"],
+        14655,
+        41,
+        ["book", "plush", "doll", "cup", "crayon", "rattle", "block"],
     ),
-    "stroller": ("chair", ("reach", "lift"), 1416, 25, ["rattle", "ring"]),
+    "stroller": (
+        "chair",
+        ("reach", "lift"),
+        1416,
+        25,
+        ["rattle", "ring", "book", "sippy", "snack_cup", "toy_food", "plush", "doll"],
+    ),
 }
 BIMANUAL_SCENARIOS = {
-    "floor/bimanual_lift": "wide_bin",
-    "table/bimanual_lift": "wide_bin",
-    "floor/hold_and_open": "chest",
-    "highchair/hold_and_open": "snackbox",
+    "floor/bimanual_lift": ("wide_bin", "basket"),
+    "table/bimanual_lift": ("wide_bin", "basket"),
+    "floor/hold_and_open": ("chest",),
+    "highchair/hold_and_open": ("snackbox",),
 }
 CORE = ("floor", "highchair", "table")
-# Explicit targets only, so frozen Core sampling and qualification stay unchanged.
-ADDITIONAL_TARGETS = {
-    "floor": ("sippy", "train", "plush"),
-    "highchair": ("sippy", "train", "plush"),
-    "patio": ("sippy", "train", "plush"),
-}
+ADDITIONAL_TARGETS = {}
 ROUTES = {"crawl": "floor", "walk": "shelf"}
 SPLITS = {
-    "train": (0, 1),
-    "dev": (2,),
-    "instance_test": (3,),
-    "family_test": (3,),
-    "novel_start": (0, 1),
-    "layout_test": (0, 1),
-    "category_test": (0, 1, 2, 3),
+    "train": (0, 1, 2, 3),
+    "dev": (4,),
+    "instance_test": (5,),
+    "family_test": (5,),
+    "novel_start": (0, 1, 2, 3),
+    "layout_test": (0, 1, 2, 3),
+    "category_test": (0, 1, 2, 3, 4, 5),
 }
 
 
@@ -89,26 +124,50 @@ def scenario_ids():
     yield from BIMANUAL_SCENARIOS
 
 
+def _has_affordance(cat, skill):
+    return skill in ASSETS[f"{cat}_0"].get("affordances", ())
+
+
 def eligible_categories(sit, skill, split):
-    bimanual_category = BIMANUAL_SCENARIOS.get(f"{sit}/{skill}")
-    if bimanual_category:
-        return [bimanual_category] if set(SPLITS[split]) <= {0, 1} else []
+    bimanual_cats = BIMANUAL_SCENARIOS.get(f"{sit}/{skill}")
+    if bimanual_cats:
+        if split == "category_test":
+            return []
+        cats = list(bimanual_cats)
+        if split == "family_test":
+            cats = [
+                cat
+                for cat in cats
+                if ASSETS[f"{cat}_5"]["lineage"]
+                not in {ASSETS[f"{cat}_{v}"]["lineage"] for v in SPLITS["train"]}
+            ]
+        return cats
     categories = SITUATIONS[sit][4]
-    cats = categories
-    if skill == "open":
+    if split == "category_test":
+        if skill == "open":
+            cats = ["case"]
+        elif skill in ("stack", "insert", "pull_drawer", "roll", "open_book", "pour"):
+            cats = []
+        else:
+            cats = [c for c in ("shoe", "remote", "toothbrush") if _has_affordance(c, skill)]
+    elif skill == "open":
         cats = ["snackbox"] if sit == "highchair" else ["chest", "snackbox"]
-    if skill == "lift" or skill == "place":
-        cats = [c for c in cats if c not in ("bowl", "plate")]
-    if skill in NEW_SKILLS:
-        cats = [{"stack": "block", "insert": "ring", "pull_drawer": "drawer"}[skill]]
-    elif split == "category_test":
-        cats = ["case"] if skill == "open" else ["animal"]
+    elif skill == "open_book":
+        cats = ["book"]
+    elif skill == "pull_drawer":
+        cats = ["drawer"]
+    elif skill == "insert":
+        cats = ["ring"]
+    elif skill == "stack":
+        cats = [c for c in categories if _has_affordance(c, "stack")] or ["block"]
+    else:
+        cats = [c for c in categories if _has_affordance(c, skill)]
     if split == "family_test":
         cats = [
             cat
             for cat in cats
-            if ASSETS[f"{cat}_3"]["lineage"]
-            not in {ASSETS[f"{cat}_{v}"]["lineage"] for v in (0, 1)}
+            if ASSETS[f"{cat}_5"]["lineage"]
+            not in {ASSETS[f"{cat}_{v}"]["lineage"] for v in SPLITS["train"]}
         ]
     return cats
 
@@ -168,7 +227,10 @@ def resolve(
         if asset is not None:
             raise ValueError("choose an asset or a geometry reference")
         target = geometry + "_0"
-    receiver = ("bin" if split == "category_test" else "basket") + f"_{variant}"
+    if skill == "pour":
+        receiver = f"bowl_{variant}"
+    else:
+        receiver = ("bin" if split == "category_test" else "basket") + f"_{variant}"
     layout = (
         int(rng.choice([0, 1]))
         if split
@@ -214,9 +276,16 @@ def resolve(
         xy, other = other, xy
         chosen = 1 - chosen
     foil_at = [*other, 0.06]
+    if foil.startswith("shoe_"):
+        # Keep the full-size 12.6 cm toddler sneaker clear of the right hand's approach path in both slots!
+        if chosen == 0:
+            foil_at = [float(other[0] + 1.5), float(other[1] + 2.4), 0.06]
+        else:
+            foil_at = [float(other[0]), float(other[1] - 2.2), 0.06]
     goal = xy + np.array([np.cos(angle), np.sin(angle)]) * 7.8
-    if skill == "push":
+    if skill in ("push", "roll"):
         half = np.ptp(np.asarray(ASSETS[target]["bounds"]), axis=0)[:2] / 2
+        dist = 9.5 if skill == "roll" else 7.8
         marker = max(4.8, max(half) + 1.8)
         tray = sit in ("highchair", "book_nook", "stroller")
         limits = (
@@ -227,22 +296,26 @@ def resolve(
             else (-45.0, 100.0, 64.0)
         )
         directions = [angle + i * np.pi / 2 for i in (0, 1, -1, 2)]
-        options = [xy + np.array([np.cos(a), np.sin(a)]) * 7.8 for a in directions]
+        options = [xy + np.array([np.cos(a), np.sin(a)]) * dist for a in directions]
+        max_x = 38.0 if skill == "roll" else 33.0
         safe = [
             p
             for p in options
-            if max(16.0, limits[0] + marker) <= p[0] <= min(33.0, limits[1] - marker)
-            and -7 <= p[1] <= min(17.0, limits[2] - marker)
+            if max(16.0, limits[0] + marker) <= p[0] <= min(max_x, limits[1] - marker)
+            and -10 <= p[1] <= min(19.0, limits[2] - marker)
             and p[1] >= -limits[2] + marker
         ]
         if not safe:
-            raise ValueError("no reachable supported push goal")
+            raise ValueError("no reachable supported push/roll goal")
         goal = next(
             (p for p in safe if np.linalg.norm(p - other) >= marker + 2),
             max(safe, key=lambda p: np.linalg.norm(p - other)),
         )
     if skill == "place":
-        goal = np.array([25.0, -6.8])
+        # Keep the 15.8 cm wide handled basket fully clear of slot 0 (Y >= +1.5) while staying inside the +-20 cm tray.
+        goal = np.array([25.0, -9.8 if receiver.startswith("basket_") else -7.2])
+    if skill == "pour":
+        goal = np.array([28.5, -1.2])
     goal_z = 0.02
     start_z = 0.06
     if skill in ("stack", "insert"):
@@ -254,8 +327,22 @@ def resolve(
         start_z = goal_z = 0.45
     d = ASSETS[target]
     extras = {}
+    if skill == "open_book":
+        xy = np.array([rng.uniform(24.8, 26.0), rng.uniform(1.6, 2.8)])
+        other = np.array([rng.uniform(27.0, 28.4), rng.uniform(10.2, 11.4)])
+        foil_at = [*other, 0.06]
+    if foil.startswith("shoe_"):
+        # Keep the full-size 12.6 cm toddler sneaker clear of the right hand's approach path in both slots!
+        if chosen == 0:
+            foil_at = [float(other[0] + 1.5), float(other[1] + 2.4), 0.06]
+        else:
+            foil_at = [float(other[0]), float(other[1] - 2.2), 0.06]
     if bimanual:
-        xy = np.array([rng.uniform(21.8, 23.1), rng.uniform(-0.65, 0.65)])
+        if skill == "bimanual_lift":
+            x_lo, x_hi = (25.0, 26.2) if pose == "floor" else (26.5, 27.6)
+            xy = np.array([rng.uniform(x_lo, x_hi), rng.uniform(-0.65, 0.65)])
+        else:
+            xy = np.array([rng.uniform(21.8, 23.1), rng.uniform(-0.65, 0.65)])
         if chosen == 1:
             xy[0] += 0.35
         foil = f"block_{variant}"
@@ -276,16 +363,18 @@ def resolve(
         pose=pose,
         skill=skill,
         route=route if route in ROUTES else "",
-        hand=[
-            rng.uniform(18.2, 20.2),
-            rng.uniform(8.5, 10.5),
-            rng.uniform(10, 11.5) + (0 if pose == "floor" else 9),
-        ],
+        hand=(
+            [rng.uniform(18.2, 20.2), rng.uniform(8.5, 10.5), rng.uniform(10.0, 11.5)]
+            if pose == "floor"
+            else [rng.uniform(24.4, 25.6), rng.uniform(11.2, 12.2), rng.uniform(15.0, 16.2)]
+            if bimanual
+            else [rng.uniform(22.6, 24.2), rng.uniform(10.0, 11.5), rng.uniform(18.6, 19.6)]
+        ),
         slot=chosen,
         swapped_cue=bool(swap_cue),
         geometry=geometry,
         foil=foil,
-        foil_pivot=ASSETS[foil].get("pivot", []),
+        foil_pivot=ASSETS[foil].get("pivot", []) if skill in ("open", "hold_and_open") else [],
         foil_at=foil_at,
         room=room,
         finish=finish,
@@ -296,18 +385,21 @@ def resolve(
         layout=layout,
         start=[*xy, start_z],
         goal=[*goal, goal_z],
-        bounds=d["bounds"],
-        pivot=d.get("pivot", [0, 0, 0]),
-        interior=ASSETS[receiver]["interior"],
+        bounds=d["book_base_bounds"] if skill == "open_book" else d["bounds"],
+        pivot=d["book_pivot"] if skill == "open_book" else d.get("pivot", [0, 0, 0]),
+        interior=ASSETS[receiver].get("interior", [3.0, 3.0, 0.3, 3.2]),
         distance=float(rng.uniform(60, 120)),
         yaw_jitter=float(rng.uniform(-2, 2)),
         pitch_jitter=float(rng.uniform(-1.5, 1.5)),
         horizon={
             "reach": 42,
             "push": 85,
+            "roll": 85,
             "lift": 65,
             "place": 105,
+            "pour": 125,
             "open": 85,
+            "open_book": 85,
             "stack": 130,
             "insert": 150,
             "pull_drawer": 100,

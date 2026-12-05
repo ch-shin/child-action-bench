@@ -1,0 +1,7469 @@
+{
+  "elapsed_s": 125.9,
+  "asset_checks": {
+    "ok": 2310,
+    "total": 2352,
+    "rate": 0.9821,
+    "imperfect_count": 26
+  },
+  "split_checks": {
+    "ok": 616,
+    "total": 636,
+    "rate": 0.9686,
+    "imperfect_count": 14
+  },
+  "imperfect_assets": [
+    {
+      "asset": "cup_2",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 1,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64500,
+          "tick": 315,
+          "wrong_target": 0,
+          "progress": 0.7439,
+          "grip": 0,
+          "obj_z": 1.27
+        },
+        {
+          "seed": 64501,
+          "tick": 315,
+          "wrong_target": 0,
+          "progress": 13.6511,
+          "grip": 0,
+          "obj_z": 1.52
+        },
+        {
+          "seed": 64503,
+          "tick": 315,
+          "wrong_target": 0,
+          "progress": 0.84253,
+          "grip": 0,
+          "obj_z": 0.75
+        }
+      ]
+    },
+    {
+      "asset": "bowl_0",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": -0.04916,
+          "grip": 0,
+          "obj_z": 1.78
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 0.40613,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "bowl_1",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 7.11427,
+          "grip": 0,
+          "obj_z": 0.0
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 7.4127,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "bowl_2",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": -0.05245,
+          "grip": 0,
+          "obj_z": 0.0
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": -0.0546,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "bowl_3",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 7.22715,
+          "grip": 0,
+          "obj_z": 0.0
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 7.45838,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "bowl_4",
+      "scenario": "highchair/push",
+      "split": "dev",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64500,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 7.34263,
+          "grip": 0,
+          "obj_z": 0.0
+        },
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 7.25634,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "cup_1",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": -0.24705,
+          "grip": 0,
+          "obj_z": 1.24
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": -0.218,
+          "grip": 0,
+          "obj_z": 1.05
+        }
+      ]
+    },
+    {
+      "asset": "cup_2",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64500,
+          "tick": 195,
+          "wrong_target": 0,
+          "progress": -0.40538,
+          "grip": 0,
+          "obj_z": 1.03
+        },
+        {
+          "seed": 64503,
+          "tick": 195,
+          "wrong_target": 0,
+          "progress": -0.43192,
+          "grip": 0,
+          "obj_z": 0.84
+        }
+      ]
+    },
+    {
+      "asset": "cup_2",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 8.10093,
+          "grip": 0,
+          "obj_z": 1.18
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 8.25665,
+          "grip": 0,
+          "obj_z": 1.07
+        }
+      ]
+    },
+    {
+      "asset": "cup_5",
+      "scenario": "highchair/lift",
+      "split": "instance_test",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64501,
+          "tick": 195,
+          "wrong_target": 0,
+          "progress": -0.06993,
+          "grip": 0,
+          "obj_z": 1.28
+        },
+        {
+          "seed": 64502,
+          "tick": 195,
+          "wrong_target": 0,
+          "progress": -2.09576,
+          "grip": 0,
+          "obj_z": 1.28
+        }
+      ]
+    },
+    {
+      "asset": "cup_5",
+      "scenario": "highchair/place",
+      "split": "instance_test",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64501,
+          "tick": 315,
+          "wrong_target": 0,
+          "progress": 0.38512,
+          "grip": 0,
+          "obj_z": 1.28
+        },
+        {
+          "seed": 64502,
+          "tick": 315,
+          "wrong_target": 0,
+          "progress": -2.31717,
+          "grip": 0,
+          "obj_z": 1.28
+        }
+      ]
+    },
+    {
+      "asset": "plate_0",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 8.29131,
+          "grip": 0,
+          "obj_z": 2.64
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 3.06504,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "plate_1",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 5.22369,
+          "grip": 0,
+          "obj_z": 0.0
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 3.4996,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "plate_2",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": -0.6833,
+          "grip": 0,
+          "obj_z": 0.0
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": -0.74111,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "plate_3",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 3.36919,
+          "grip": 0,
+          "obj_z": 0.0
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 1.31043,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "ball_0",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 315,
+          "wrong_target": 0,
+          "progress": 19.70935,
+          "grip": 0,
+          "obj_z": 1.08
+        }
+      ]
+    },
+    {
+      "asset": "ball_3",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64500,
+          "tick": 315,
+          "wrong_target": 0,
+          "progress": 11.66301,
+          "grip": 0,
+          "obj_z": 0.47
+        }
+      ]
+    },
+    {
+      "asset": "book_0",
+      "scenario": "table/push",
+      "split": "train",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 7.26283,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "book_1",
+      "scenario": "table/push",
+      "split": "train",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 7.20206,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "book_2",
+      "scenario": "table/push",
+      "split": "train",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 6.57294,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "bowl_5",
+      "scenario": "highchair/push",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 0.42383,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "box_0",
+      "scenario": "floor/stack",
+      "split": "train",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 390,
+          "wrong_target": 0,
+          "progress": 0.06063,
+          "grip": 0,
+          "obj_z": 2.58
+        }
+      ]
+    },
+    {
+      "asset": "cup_4",
+      "scenario": "highchair/push",
+      "split": "dev",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64501,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 6.77285,
+          "grip": 0,
+          "obj_z": -41.85
+        }
+      ]
+    },
+    {
+      "asset": "cup_5",
+      "scenario": "highchair/push",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 0.0,
+          "grip": 0,
+          "obj_z": 1.28
+        }
+      ]
+    },
+    {
+      "asset": "plate_4",
+      "scenario": "highchair/push",
+      "split": "dev",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 5.81958,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "plate_5",
+      "scenario": "highchair/push",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": -0.26522,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    }
+  ],
+  "imperfect_splits": [
+    {
+      "scenario": "floor/push",
+      "split": "family_test",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64601,
+          "asset": "vehicle_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "highchair/push",
+      "split": "family_test",
+      "ok": 0,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64600,
+          "asset": "bowl_5",
+          "wrong_target": 0
+        },
+        {
+          "seed": 64601,
+          "asset": "plate_5",
+          "wrong_target": 0
+        },
+        {
+          "seed": 64602,
+          "asset": "bowl_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "table/push",
+      "split": "instance_test",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64601,
+          "asset": "vehicle_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "highchair/push",
+      "split": "instance_test",
+      "ok": 0,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64600,
+          "asset": "bowl_5",
+          "wrong_target": 0
+        },
+        {
+          "seed": 64601,
+          "asset": "plate_5",
+          "wrong_target": 0
+        },
+        {
+          "seed": 64602,
+          "asset": "bowl_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "floor/push",
+      "split": "instance_test",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64601,
+          "asset": "vehicle_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "table/push",
+      "split": "category_test",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64601,
+          "asset": "shoe_2",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 1,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64600,
+          "asset": "bowl_3",
+          "wrong_target": 0
+        },
+        {
+          "seed": 64601,
+          "asset": "cup_1",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "shelf/place",
+      "split": "instance_test",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64602,
+          "asset": "cup_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "highchair/push",
+      "split": "dev",
+      "ok": 1,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64601,
+          "asset": "plate_4",
+          "wrong_target": 0
+        },
+        {
+          "seed": 64602,
+          "asset": "bowl_4",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "shelf/place",
+      "split": "family_test",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64602,
+          "asset": "cup_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "floor/push",
+      "split": "dev",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64600,
+          "asset": "box_4",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "table/push",
+      "split": "family_test",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64601,
+          "asset": "vehicle_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "shelf/lift",
+      "split": "instance_test",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64602,
+          "asset": "cup_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "shelf/lift",
+      "split": "family_test",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64602,
+          "asset": "cup_5",
+          "wrong_target": 0
+        }
+      ]
+    }
+  ],
+  "all_assets": [
+    {
+      "asset": "cup_2",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 1,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64500,
+          "tick": 315,
+          "wrong_target": 0,
+          "progress": 0.7439,
+          "grip": 0,
+          "obj_z": 1.27
+        },
+        {
+          "seed": 64501,
+          "tick": 315,
+          "wrong_target": 0,
+          "progress": 13.6511,
+          "grip": 0,
+          "obj_z": 1.52
+        },
+        {
+          "seed": 64503,
+          "tick": 315,
+          "wrong_target": 0,
+          "progress": 0.84253,
+          "grip": 0,
+          "obj_z": 0.75
+        }
+      ]
+    },
+    {
+      "asset": "bowl_0",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": -0.04916,
+          "grip": 0,
+          "obj_z": 1.78
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 0.40613,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "bowl_1",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 7.11427,
+          "grip": 0,
+          "obj_z": 0.0
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 7.4127,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "bowl_2",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": -0.05245,
+          "grip": 0,
+          "obj_z": 0.0
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": -0.0546,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "bowl_3",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 7.22715,
+          "grip": 0,
+          "obj_z": 0.0
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 7.45838,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "bowl_4",
+      "scenario": "highchair/push",
+      "split": "dev",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64500,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 7.34263,
+          "grip": 0,
+          "obj_z": 0.0
+        },
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 7.25634,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "cup_1",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": -0.24705,
+          "grip": 0,
+          "obj_z": 1.24
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": -0.218,
+          "grip": 0,
+          "obj_z": 1.05
+        }
+      ]
+    },
+    {
+      "asset": "cup_2",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64500,
+          "tick": 195,
+          "wrong_target": 0,
+          "progress": -0.40538,
+          "grip": 0,
+          "obj_z": 1.03
+        },
+        {
+          "seed": 64503,
+          "tick": 195,
+          "wrong_target": 0,
+          "progress": -0.43192,
+          "grip": 0,
+          "obj_z": 0.84
+        }
+      ]
+    },
+    {
+      "asset": "cup_2",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 8.10093,
+          "grip": 0,
+          "obj_z": 1.18
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 8.25665,
+          "grip": 0,
+          "obj_z": 1.07
+        }
+      ]
+    },
+    {
+      "asset": "cup_5",
+      "scenario": "highchair/lift",
+      "split": "instance_test",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64501,
+          "tick": 195,
+          "wrong_target": 0,
+          "progress": -0.06993,
+          "grip": 0,
+          "obj_z": 1.28
+        },
+        {
+          "seed": 64502,
+          "tick": 195,
+          "wrong_target": 0,
+          "progress": -2.09576,
+          "grip": 0,
+          "obj_z": 1.28
+        }
+      ]
+    },
+    {
+      "asset": "cup_5",
+      "scenario": "highchair/place",
+      "split": "instance_test",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64501,
+          "tick": 315,
+          "wrong_target": 0,
+          "progress": 0.38512,
+          "grip": 0,
+          "obj_z": 1.28
+        },
+        {
+          "seed": 64502,
+          "tick": 315,
+          "wrong_target": 0,
+          "progress": -2.31717,
+          "grip": 0,
+          "obj_z": 1.28
+        }
+      ]
+    },
+    {
+      "asset": "plate_0",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 8.29131,
+          "grip": 0,
+          "obj_z": 2.64
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 3.06504,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "plate_1",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 5.22369,
+          "grip": 0,
+          "obj_z": 0.0
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 3.4996,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "plate_2",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": -0.6833,
+          "grip": 0,
+          "obj_z": 0.0
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": -0.74111,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "plate_3",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 2,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 3.36919,
+          "grip": 0,
+          "obj_z": 0.0
+        },
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 1.31043,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "ball_0",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 315,
+          "wrong_target": 0,
+          "progress": 19.70935,
+          "grip": 0,
+          "obj_z": 1.08
+        }
+      ]
+    },
+    {
+      "asset": "ball_3",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64500,
+          "tick": 315,
+          "wrong_target": 0,
+          "progress": 11.66301,
+          "grip": 0,
+          "obj_z": 0.47
+        }
+      ]
+    },
+    {
+      "asset": "book_0",
+      "scenario": "table/push",
+      "split": "train",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 7.26283,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "book_1",
+      "scenario": "table/push",
+      "split": "train",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 7.20206,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "book_2",
+      "scenario": "table/push",
+      "split": "train",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64503,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 6.57294,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "bowl_5",
+      "scenario": "highchair/push",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 0.42383,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "box_0",
+      "scenario": "floor/stack",
+      "split": "train",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 390,
+          "wrong_target": 0,
+          "progress": 0.06063,
+          "grip": 0,
+          "obj_z": 2.58
+        }
+      ]
+    },
+    {
+      "asset": "cup_4",
+      "scenario": "highchair/push",
+      "split": "dev",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64501,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 6.77285,
+          "grip": 0,
+          "obj_z": -41.85
+        }
+      ]
+    },
+    {
+      "asset": "cup_5",
+      "scenario": "highchair/push",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 0.0,
+          "grip": 0,
+          "obj_z": 1.28
+        }
+      ]
+    },
+    {
+      "asset": "plate_4",
+      "scenario": "highchair/push",
+      "split": "dev",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": 5.81958,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "plate_5",
+      "scenario": "highchair/push",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 4,
+      "fails": [
+        {
+          "seed": 64502,
+          "tick": 255,
+          "wrong_target": 0,
+          "progress": -0.26522,
+          "grip": 0,
+          "obj_z": 0.0
+        }
+      ]
+    },
+    {
+      "asset": "ball_0",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_0",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_0",
+      "scenario": "floor/roll",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_1",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_1",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_1",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_1",
+      "scenario": "floor/roll",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_2",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_2",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_2",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_2",
+      "scenario": "floor/roll",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_3",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_3",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_3",
+      "scenario": "floor/roll",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_4",
+      "scenario": "floor/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_4",
+      "scenario": "floor/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_4",
+      "scenario": "floor/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_4",
+      "scenario": "floor/roll",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_5",
+      "scenario": "floor/lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_5",
+      "scenario": "floor/place",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_5",
+      "scenario": "floor/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ball_5",
+      "scenario": "floor/roll",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "basket_0",
+      "scenario": "floor/bimanual_lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "basket_1",
+      "scenario": "floor/bimanual_lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "basket_2",
+      "scenario": "floor/bimanual_lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "basket_3",
+      "scenario": "floor/bimanual_lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "basket_4",
+      "scenario": "floor/bimanual_lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "basket_5",
+      "scenario": "floor/bimanual_lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_0",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_0",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_0",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_0",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_0",
+      "scenario": "floor/stack",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_1",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_1",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_1",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_1",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_1",
+      "scenario": "floor/stack",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_2",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_2",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_2",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_2",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_2",
+      "scenario": "floor/stack",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_3",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_3",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_3",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_3",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_3",
+      "scenario": "floor/stack",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_4",
+      "scenario": "floor/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_4",
+      "scenario": "floor/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_4",
+      "scenario": "floor/push",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_4",
+      "scenario": "floor/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_4",
+      "scenario": "floor/stack",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_5",
+      "scenario": "floor/lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_5",
+      "scenario": "floor/place",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_5",
+      "scenario": "floor/push",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_5",
+      "scenario": "floor/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "block_5",
+      "scenario": "floor/stack",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_0",
+      "scenario": "book_nook/open_book",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_0",
+      "scenario": "table/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_0",
+      "scenario": "table/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_0",
+      "scenario": "table/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_0",
+      "scenario": "table/stack",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_1",
+      "scenario": "book_nook/open_book",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_1",
+      "scenario": "table/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_1",
+      "scenario": "table/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_1",
+      "scenario": "table/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_1",
+      "scenario": "table/stack",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_2",
+      "scenario": "book_nook/open_book",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_2",
+      "scenario": "table/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_2",
+      "scenario": "table/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_2",
+      "scenario": "table/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_2",
+      "scenario": "table/stack",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_3",
+      "scenario": "book_nook/open_book",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_3",
+      "scenario": "table/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_3",
+      "scenario": "table/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_3",
+      "scenario": "table/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_3",
+      "scenario": "table/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_3",
+      "scenario": "table/stack",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_4",
+      "scenario": "book_nook/open_book",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_4",
+      "scenario": "table/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_4",
+      "scenario": "table/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_4",
+      "scenario": "table/push",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_4",
+      "scenario": "table/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_4",
+      "scenario": "table/stack",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_5",
+      "scenario": "book_nook/open_book",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_5",
+      "scenario": "table/lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_5",
+      "scenario": "table/place",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_5",
+      "scenario": "table/push",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_5",
+      "scenario": "table/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "book_5",
+      "scenario": "table/stack",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_0",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_0",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_0",
+      "scenario": "highchair/pour",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_0",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_1",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_1",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_1",
+      "scenario": "highchair/pour",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_1",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_2",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_2",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_2",
+      "scenario": "highchair/pour",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_2",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_3",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_3",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_3",
+      "scenario": "highchair/pour",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_3",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_4",
+      "scenario": "highchair/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_4",
+      "scenario": "highchair/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_4",
+      "scenario": "highchair/pour",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_4",
+      "scenario": "highchair/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_5",
+      "scenario": "highchair/lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_5",
+      "scenario": "highchair/place",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_5",
+      "scenario": "highchair/pour",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bottle_5",
+      "scenario": "highchair/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bowl_0",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bowl_1",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bowl_2",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bowl_3",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bowl_4",
+      "scenario": "highchair/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "bowl_5",
+      "scenario": "highchair/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_0",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_0",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_0",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_0",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_1",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_1",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_1",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_1",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_1",
+      "scenario": "floor/stack",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_2",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_2",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_2",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_2",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_2",
+      "scenario": "floor/stack",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_3",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_3",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_3",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_3",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_3",
+      "scenario": "floor/stack",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_4",
+      "scenario": "floor/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_4",
+      "scenario": "floor/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_4",
+      "scenario": "floor/push",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_4",
+      "scenario": "floor/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_4",
+      "scenario": "floor/stack",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_5",
+      "scenario": "floor/lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_5",
+      "scenario": "floor/place",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_5",
+      "scenario": "floor/push",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_5",
+      "scenario": "floor/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "box_5",
+      "scenario": "floor/stack",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "case_0",
+      "scenario": "floor/open",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "case_1",
+      "scenario": "floor/open",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "case_2",
+      "scenario": "floor/open",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "case_3",
+      "scenario": "floor/open",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "case_4",
+      "scenario": "floor/open",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "case_5",
+      "scenario": "floor/open",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "chest_0",
+      "scenario": "floor/hold_and_open",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "chest_0",
+      "scenario": "floor/open",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "chest_1",
+      "scenario": "floor/hold_and_open",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "chest_1",
+      "scenario": "floor/open",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "chest_2",
+      "scenario": "floor/hold_and_open",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "chest_2",
+      "scenario": "floor/open",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "chest_3",
+      "scenario": "floor/hold_and_open",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "chest_3",
+      "scenario": "floor/open",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "chest_4",
+      "scenario": "floor/hold_and_open",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "chest_4",
+      "scenario": "floor/open",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "chest_5",
+      "scenario": "floor/hold_and_open",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "chest_5",
+      "scenario": "floor/open",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "crayon_0",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "crayon_0",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "crayon_0",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "crayon_1",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "crayon_1",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "crayon_1",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "crayon_2",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "crayon_2",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "crayon_2",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "crayon_3",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "crayon_3",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "crayon_3",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "crayon_4",
+      "scenario": "highchair/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "crayon_4",
+      "scenario": "highchair/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "crayon_4",
+      "scenario": "highchair/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "crayon_5",
+      "scenario": "highchair/lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "crayon_5",
+      "scenario": "highchair/place",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "crayon_5",
+      "scenario": "highchair/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_0",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_0",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_0",
+      "scenario": "highchair/pour",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_0",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_0",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_1",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_1",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_1",
+      "scenario": "highchair/pour",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_1",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_2",
+      "scenario": "highchair/pour",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_2",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_3",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_3",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_3",
+      "scenario": "highchair/pour",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_3",
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_3",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_4",
+      "scenario": "highchair/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_4",
+      "scenario": "highchair/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_4",
+      "scenario": "highchair/pour",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_4",
+      "scenario": "highchair/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_5",
+      "scenario": "highchair/pour",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "cup_5",
+      "scenario": "highchair/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "doll_0",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "doll_0",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "doll_0",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "doll_1",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "doll_1",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "doll_1",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "doll_2",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "doll_2",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "doll_2",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "doll_3",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "doll_3",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "doll_3",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "doll_4",
+      "scenario": "floor/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "doll_4",
+      "scenario": "floor/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "doll_4",
+      "scenario": "floor/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "doll_5",
+      "scenario": "floor/lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "doll_5",
+      "scenario": "floor/place",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "doll_5",
+      "scenario": "floor/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "drawer_0",
+      "scenario": "floor/pull_drawer",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "drawer_1",
+      "scenario": "floor/pull_drawer",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "drawer_2",
+      "scenario": "floor/pull_drawer",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "drawer_3",
+      "scenario": "floor/pull_drawer",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "drawer_4",
+      "scenario": "floor/pull_drawer",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "drawer_5",
+      "scenario": "floor/pull_drawer",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "fork_0",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "fork_0",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "fork_0",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "fork_1",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "fork_1",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "fork_1",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "fork_2",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "fork_2",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "fork_2",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "fork_3",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "fork_3",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "fork_3",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "fork_4",
+      "scenario": "highchair/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "fork_4",
+      "scenario": "highchair/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "fork_4",
+      "scenario": "highchair/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "fork_5",
+      "scenario": "highchair/lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "fork_5",
+      "scenario": "highchair/place",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "fork_5",
+      "scenario": "highchair/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plate_0",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plate_1",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plate_2",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plate_3",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plate_4",
+      "scenario": "highchair/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plate_5",
+      "scenario": "highchair/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plush_0",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plush_0",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plush_0",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plush_1",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plush_1",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plush_1",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plush_2",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plush_2",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plush_2",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plush_3",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plush_3",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plush_3",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plush_4",
+      "scenario": "floor/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plush_4",
+      "scenario": "floor/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plush_4",
+      "scenario": "floor/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plush_5",
+      "scenario": "floor/lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plush_5",
+      "scenario": "floor/place",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "plush_5",
+      "scenario": "floor/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_0",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_0",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_0",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_0",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_1",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_1",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_1",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_1",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_2",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_2",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_2",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_2",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_3",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_3",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_3",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_3",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_4",
+      "scenario": "floor/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_4",
+      "scenario": "floor/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_4",
+      "scenario": "floor/push",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_4",
+      "scenario": "floor/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_5",
+      "scenario": "floor/lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_5",
+      "scenario": "floor/place",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_5",
+      "scenario": "floor/push",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "puzzle_piece_5",
+      "scenario": "floor/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "rattle_0",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "rattle_0",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "rattle_0",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "rattle_1",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "rattle_1",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "rattle_1",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "rattle_2",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "rattle_2",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "rattle_2",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "rattle_3",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "rattle_3",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "rattle_3",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "rattle_4",
+      "scenario": "floor/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "rattle_4",
+      "scenario": "floor/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "rattle_4",
+      "scenario": "floor/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "rattle_5",
+      "scenario": "floor/lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "rattle_5",
+      "scenario": "floor/place",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "rattle_5",
+      "scenario": "floor/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_0",
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_0",
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_0",
+      "scenario": "floor/push",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_0",
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_1",
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_1",
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_1",
+      "scenario": "floor/push",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_1",
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_2",
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_2",
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_2",
+      "scenario": "floor/push",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_2",
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_3",
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_3",
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_3",
+      "scenario": "floor/push",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_3",
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_4",
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_4",
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_4",
+      "scenario": "floor/push",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_4",
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_5",
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_5",
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_5",
+      "scenario": "floor/push",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "remote_5",
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_0",
+      "scenario": "floor/insert",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_0",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_0",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_0",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_1",
+      "scenario": "floor/insert",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_1",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_1",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_1",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_2",
+      "scenario": "floor/insert",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_2",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_2",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_2",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_3",
+      "scenario": "floor/insert",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_3",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_3",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_3",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_4",
+      "scenario": "floor/insert",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_4",
+      "scenario": "floor/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_4",
+      "scenario": "floor/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_4",
+      "scenario": "floor/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_5",
+      "scenario": "floor/insert",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_5",
+      "scenario": "floor/lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_5",
+      "scenario": "floor/place",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "ring_5",
+      "scenario": "floor/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_0",
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_0",
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_0",
+      "scenario": "floor/push",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_0",
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_1",
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_1",
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_1",
+      "scenario": "floor/push",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_1",
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_2",
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_2",
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_2",
+      "scenario": "floor/push",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_2",
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_3",
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_3",
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_3",
+      "scenario": "floor/push",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_3",
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_4",
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_4",
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_4",
+      "scenario": "floor/push",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_4",
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_5",
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_5",
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_5",
+      "scenario": "floor/push",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "shoe_5",
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_0",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_0",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_0",
+      "scenario": "highchair/pour",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_0",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_1",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_1",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_1",
+      "scenario": "highchair/pour",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_1",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_2",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_2",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_2",
+      "scenario": "highchair/pour",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_2",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_3",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_3",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_3",
+      "scenario": "highchair/pour",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_3",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_4",
+      "scenario": "highchair/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_4",
+      "scenario": "highchair/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_4",
+      "scenario": "highchair/pour",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_4",
+      "scenario": "highchair/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_5",
+      "scenario": "highchair/lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_5",
+      "scenario": "highchair/place",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_5",
+      "scenario": "highchair/pour",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "sippy_5",
+      "scenario": "highchair/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snack_cup_0",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snack_cup_0",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snack_cup_0",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snack_cup_1",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snack_cup_1",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snack_cup_1",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snack_cup_2",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snack_cup_2",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snack_cup_2",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snack_cup_3",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snack_cup_3",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snack_cup_3",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snack_cup_4",
+      "scenario": "highchair/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snack_cup_4",
+      "scenario": "highchair/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snack_cup_4",
+      "scenario": "highchair/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snack_cup_5",
+      "scenario": "highchair/lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snack_cup_5",
+      "scenario": "highchair/place",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snack_cup_5",
+      "scenario": "highchair/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snackbox_0",
+      "scenario": "highchair/hold_and_open",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snackbox_0",
+      "scenario": "highchair/open",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snackbox_1",
+      "scenario": "highchair/hold_and_open",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snackbox_1",
+      "scenario": "highchair/open",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snackbox_2",
+      "scenario": "highchair/hold_and_open",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snackbox_2",
+      "scenario": "highchair/open",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snackbox_3",
+      "scenario": "highchair/hold_and_open",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snackbox_3",
+      "scenario": "highchair/open",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snackbox_4",
+      "scenario": "highchair/hold_and_open",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snackbox_4",
+      "scenario": "highchair/open",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snackbox_5",
+      "scenario": "highchair/hold_and_open",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "snackbox_5",
+      "scenario": "highchair/open",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "spoon_0",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "spoon_0",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "spoon_0",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "spoon_1",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "spoon_1",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "spoon_1",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "spoon_2",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "spoon_2",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "spoon_2",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "spoon_3",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "spoon_3",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "spoon_3",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "spoon_4",
+      "scenario": "highchair/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "spoon_4",
+      "scenario": "highchair/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "spoon_4",
+      "scenario": "highchair/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "spoon_5",
+      "scenario": "highchair/lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "spoon_5",
+      "scenario": "highchair/place",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "spoon_5",
+      "scenario": "highchair/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toothbrush_0",
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toothbrush_0",
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toothbrush_0",
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toothbrush_1",
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toothbrush_1",
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toothbrush_1",
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toothbrush_2",
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toothbrush_2",
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toothbrush_2",
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toothbrush_3",
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toothbrush_3",
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toothbrush_3",
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toothbrush_4",
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toothbrush_4",
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toothbrush_4",
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toothbrush_5",
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toothbrush_5",
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toothbrush_5",
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toy_food_0",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toy_food_0",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toy_food_0",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toy_food_1",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toy_food_1",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toy_food_1",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toy_food_2",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toy_food_2",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toy_food_2",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toy_food_3",
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toy_food_3",
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toy_food_3",
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toy_food_4",
+      "scenario": "highchair/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toy_food_4",
+      "scenario": "highchair/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toy_food_4",
+      "scenario": "highchair/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toy_food_5",
+      "scenario": "highchair/lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toy_food_5",
+      "scenario": "highchair/place",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "toy_food_5",
+      "scenario": "highchair/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_0",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_0",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_0",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_0",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_0",
+      "scenario": "floor/roll",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_1",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_1",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_1",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_1",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_1",
+      "scenario": "floor/roll",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_2",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_2",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_2",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_2",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_2",
+      "scenario": "floor/roll",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_3",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_3",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_3",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_3",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_3",
+      "scenario": "floor/roll",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_4",
+      "scenario": "floor/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_4",
+      "scenario": "floor/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_4",
+      "scenario": "floor/push",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_4",
+      "scenario": "floor/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_4",
+      "scenario": "floor/roll",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_5",
+      "scenario": "floor/lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_5",
+      "scenario": "floor/place",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_5",
+      "scenario": "floor/push",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_5",
+      "scenario": "floor/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "train_5",
+      "scenario": "floor/roll",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_0",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_0",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_0",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_0",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_0",
+      "scenario": "floor/roll",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_1",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_1",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_1",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_1",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_1",
+      "scenario": "floor/roll",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_2",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_2",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_2",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_2",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_2",
+      "scenario": "floor/roll",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_3",
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_3",
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_3",
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_3",
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_3",
+      "scenario": "floor/roll",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_4",
+      "scenario": "floor/lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_4",
+      "scenario": "floor/place",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_4",
+      "scenario": "floor/push",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_4",
+      "scenario": "floor/reach",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_4",
+      "scenario": "floor/roll",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_5",
+      "scenario": "floor/lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_5",
+      "scenario": "floor/place",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_5",
+      "scenario": "floor/push",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_5",
+      "scenario": "floor/reach",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "vehicle_5",
+      "scenario": "floor/roll",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "wide_bin_0",
+      "scenario": "floor/bimanual_lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "wide_bin_1",
+      "scenario": "floor/bimanual_lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "wide_bin_2",
+      "scenario": "floor/bimanual_lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "wide_bin_3",
+      "scenario": "floor/bimanual_lift",
+      "split": "train",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "wide_bin_4",
+      "scenario": "floor/bimanual_lift",
+      "split": "dev",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    },
+    {
+      "asset": "wide_bin_5",
+      "scenario": "floor/bimanual_lift",
+      "split": "instance_test",
+      "ok": 4,
+      "total": 4,
+      "fails": []
+    }
+  ],
+  "all_splits": [
+    {
+      "scenario": "floor/reach",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/push",
+      "split": "family_test",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64601,
+          "asset": "vehicle_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "floor/stack",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/roll",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/reach",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/place",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/stack",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/reach",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/place",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/stack",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/open_book",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/lift",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/open",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "book_nook/place",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "stroller/reach",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "crawl/lift",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "walk/lift",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/hold_and_open",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/push",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/open",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/pull_drawer",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/reach",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/push",
+      "split": "family_test",
+      "ok": 0,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64600,
+          "asset": "bowl_5",
+          "wrong_target": 0
+        },
+        {
+          "seed": 64601,
+          "asset": "plate_5",
+          "wrong_target": 0
+        },
+        {
+          "seed": 64602,
+          "asset": "bowl_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "highchair/stack",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/reach",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/push",
+      "split": "instance_test",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64601,
+          "asset": "vehicle_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "table/open",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/roll",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/reach",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/open",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "book_nook/lift",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "stroller/reach",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "crawl/reach",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "walk/reach",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/bimanual_lift",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/lift",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/open",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/pull_drawer",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/reach",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/push",
+      "split": "instance_test",
+      "ok": 0,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64600,
+          "asset": "bowl_5",
+          "wrong_target": 0
+        },
+        {
+          "seed": 64601,
+          "asset": "plate_5",
+          "wrong_target": 0
+        },
+        {
+          "seed": 64602,
+          "asset": "bowl_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "highchair/open",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/pour",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/push",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/open",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/roll",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/reach",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/place",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "book_nook/lift",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "book_nook/open_book",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "crawl/reach",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "walk/reach",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/bimanual_lift",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/reach",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/push",
+      "split": "instance_test",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64601,
+          "asset": "vehicle_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "floor/open",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/pull_drawer",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/reach",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/place",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/stack",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/reach",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/push",
+      "split": "category_test",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64601,
+          "asset": "shoe_2",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "table/stack",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/open_book",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/lift",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/open",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "book_nook/lift",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "stroller/reach",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "crawl/reach",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "walk/lift",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/hold_and_open",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/lift",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/place",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/insert",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/open_book",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/push",
+      "split": "train",
+      "ok": 1,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64600,
+          "asset": "bowl_3",
+          "wrong_target": 0
+        },
+        {
+          "seed": 64601,
+          "asset": "cup_1",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "highchair/open",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/pour",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/lift",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/open",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/roll",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/reach",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/place",
+      "split": "instance_test",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64602,
+          "asset": "cup_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "book_nook/reach",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "book_nook/open_book",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "stroller/lift",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "walk/reach",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/bimanual_lift",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/hold_and_open",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/lift",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/place",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/insert",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/open_book",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/lift",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/open",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/pour",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/lift",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/open",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/pull_drawer",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/pour",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/place",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "book_nook/reach",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "book_nook/open_book",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "stroller/lift",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "walk/reach",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/bimanual_lift",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/hold_and_open",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/lift",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/open",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/insert",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/open_book",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/push",
+      "split": "dev",
+      "ok": 1,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64601,
+          "asset": "plate_4",
+          "wrong_target": 0
+        },
+        {
+          "seed": 64602,
+          "asset": "bowl_4",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "highchair/open",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/pour",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/push",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/open",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/roll",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/reach",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/place",
+      "split": "family_test",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64602,
+          "asset": "cup_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "book_nook/lift",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "book_nook/open_book",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "crawl/reach",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "walk/reach",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/bimanual_lift",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/push",
+      "split": "dev",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64600,
+          "asset": "box_4",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "floor/open",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/pull_drawer",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/reach",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/push",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/stack",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/reach",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/push",
+      "split": "family_test",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64601,
+          "asset": "vehicle_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "table/stack",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/open_book",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/reach",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/open",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "book_nook/lift",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "stroller/reach",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "crawl/reach",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "walk/lift",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/bimanual_lift",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/reach",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/push",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/stack",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/roll",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/lift",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/place",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/insert",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/reach",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/place",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/stack",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/open_book",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/lift",
+      "split": "instance_test",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64602,
+          "asset": "cup_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "shelf/open",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "book_nook/place",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "stroller/reach",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "crawl/lift",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "walk/lift",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/hold_and_open",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/reach",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/place",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/stack",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/roll",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/lift",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/place",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/insert",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/lift",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/place",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/pull_drawer",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/pour",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/lift",
+      "split": "family_test",
+      "ok": 2,
+      "total": 3,
+      "fails": [
+        {
+          "seed": 64602,
+          "asset": "cup_5",
+          "wrong_target": 0
+        }
+      ]
+    },
+    {
+      "scenario": "book_nook/reach",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "book_nook/place",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "stroller/lift",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "crawl/lift",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "walk/lift",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/hold_and_open",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/lift",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/place",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/insert",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/open_book",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/lift",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/open",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/insert",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/lift",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/place",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/pull_drawer",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/pour",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/place",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "book_nook/reach",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "book_nook/place",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "stroller/lift",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "crawl/lift",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/bimanual_lift",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/hold_and_open",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/reach",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/place",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/stack",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/roll",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/lift",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/place",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/insert",
+      "split": "instance_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/lift",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/place",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/pull_drawer",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "table/pour",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "shelf/lift",
+      "split": "category_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "book_nook/reach",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "book_nook/place",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "stroller/lift",
+      "split": "dev",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "crawl/lift",
+      "split": "family_test",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "floor/bimanual_lift",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    },
+    {
+      "scenario": "highchair/hold_and_open",
+      "split": "train",
+      "ok": 3,
+      "total": 3,
+      "fails": []
+    }
+  ]
+}

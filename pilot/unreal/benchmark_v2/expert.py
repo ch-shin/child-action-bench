@@ -61,7 +61,6 @@ def opposed_grasp(hulls, orientation, facing):
 REACH_POINTS = {
     "rattle_0": (-0.2901, 1.9186, 3.3412),
     "rattle_1": (-0.4415, 1.5561, 4.5274),
-    "animal_1": (-1.2836, -0.9736, 4.2060),
 }
 PINCH_POINTS = {"rattle_0": (-0.1240, 0.2838, 1.8645)}
 
@@ -73,13 +72,12 @@ def object_point(state, origin, local):
 
 class Expert:
     def __init__(self, spec):
-        self.scan_contacts = not spec["route"] and (
-            spec["situation"] not in ("floor", "highchair") or spec["skill"] == "place"
-        )
+        self.scan_contacts = not spec["route"]
         self.s = spec
         self.phase = 0
         self.initial = None
         self.grasp_point = None
+        self.book_roll = 0.0
 
     def action(self, a):
         s = self.s
@@ -126,7 +124,7 @@ class Expert:
         scanned_approach = (
             s["route"]
             and "texture_sha256" in ASSETS[s["asset"]]
-            and s["asset"].startswith(("animal_", "rattle_"))
+            and s["asset"].startswith(("rattle_",))
         )
         if scanned_approach:
             hulls = collision_hulls(s["asset"])
@@ -153,7 +151,7 @@ class Expert:
                 target[2] += 4
                 if np.linalg.norm(palm[:2] - target[:2]) < 0.4:
                     self.phase = 1
-        elif skill == "push":
+        elif skill in ("push", "roll"):
             clearance = np.abs(self.axis) @ np.max(abs(bounds[:, :2]), axis=0) + 1.15
             behind = self.initial[:2] - self.axis * clearance
             grip = 0.80
@@ -172,7 +170,7 @@ class Expert:
             )
             desired = np.r_[behind, height]
             if self.phase == 0:
-                desired[2] = bounds[1, 2] + 4.0
+                desired[2] = max(bounds[1, 2] + 5.6, 8.2)
                 if (
                     np.linalg.norm(delta_rotation) < 1.0
                     and np.linalg.norm(tip[:2] - behind) < 0.65
@@ -183,8 +181,10 @@ class Expert:
                     self.phase = 2
             elif self.phase == 2:
                 remaining = np.dot(goal[:2] - obj[:2], self.axis)
-                desired[:2] = tip[:2] + self.axis * np.clip(0.7 * remaining, 0.12, 1.2)
-                if remaining < 1.5:
+                travel = np.dot(obj[:2] - self.initial[:2], self.axis)
+                step_push = 1.6 if skill == "roll" else np.clip(0.7 * remaining, 0.12, 1.2)
+                desired[:2] = tip[:2] + self.axis * step_push
+                if (skill == "roll" and travel >= 8.4) or (skill == "push" and remaining < 0.45):
                     self.phase = 3
                     self.release = tip.copy()
             else:
@@ -212,6 +212,11 @@ class Expert:
                     pinch = obj + orientation @ self.grasp_point
             if skill == "open":
                 pinch = obj + np.array([bounds[0, 0] - 0.48, 0, bounds[1, 2] + 0.55])
+            if skill == "open_book":
+                pinch = obj + np.array([0.0, bounds[1, 1] - 0.35, bounds[1, 2] + 0.58])
+            if skill == "pour":
+                # Hold cup / mug / sippy / bottle around its lower body/bottom (never sticking fingers into the open top!)
+                pinch = obj + np.array([0.0, 0.0, max(0.85, bounds[1, 2] * 0.34)])
             if self.phase == 0:
                 target = pinch + [0, 0, 5]
                 if np.linalg.norm(palm - target) < 0.45:
@@ -240,7 +245,41 @@ class Expert:
                     ]
                 )
                 turn = min(6, max(0, 82 - a["progress"]))
-            elif skill in NEW_SKILLS:
+            elif skill == "open_book":
+                # Flip front cover smoothly RIGHT-TO-LEFT around the left spine (X-axis hinge!)
+                grip = 0.0
+                pivot = obj + np.asarray(s["pivot"])
+                angle = np.radians(min(120, max(0, a["progress"]) + 14))
+                lever = self.pick - pivot
+                target = pivot + np.array(
+                    [
+                        lever[0],
+                        np.cos(angle) * lever[1] - np.sin(angle) * lever[2],
+                        np.sin(angle) * lever[1] + np.cos(angle) * lever[2],
+                    ]
+                )
+                # Gentle bounded POSITIVE X-roll (+0 -> +36 deg) follows right-to-left page turn naturally
+                # while the cover pivots smoothly between thumb & index finger!
+                desired_roll = min(36.0, max(0.0, a["progress"]) * 0.34)
+                roll = float(np.clip(desired_roll - self.book_roll, -5.0, 5.0))
+                self.book_roll += roll
+            elif skill == "pour":
+                grip = 0.0
+                pour_z = 5.8 if s["pose"] != "floor" else 8.4
+                pour_xy = np.array([goal[0], goal[1] + 2.0])
+                if self.phase == 3:
+                    target = self.pick + [max(0.0, goal[0] - self.pick[0]) * 0.5, 0, pour_z]
+                    if palm[2] > self.pick[2] + pour_z - 0.8:
+                        self.phase = 4
+                elif self.phase == 4:
+                    target = np.r_[pour_xy, self.pick[2] + pour_z]
+                    if np.linalg.norm(target[:2] - palm[:2]) < 0.6:
+                        self.phase = 5
+                else:
+                    target = np.r_[pour_xy, self.pick[2] + pour_z - 0.2]
+                    # Positive X-roll in Unreal's left-handed frame tilts +Z toward -Y (LEFT, away from the right hand into the bowl!)
+                    roll = min(10.0, max(0.0, 72.0 - a["progress"]))
+            elif skill in ("stack", "insert", "pull_drawer"):
                 grip = 0.0
                 if skill == "pull_drawer":
                     target = self.initial + self.pick_offset - [10.7, 0, 0]
@@ -265,7 +304,12 @@ class Expert:
                     target = self.release + [0, 0, 5.0]
             elif self.phase == 3:
                 grip = 0.0
-                target = self.pick + [0, 0, 10.0]
+                if skill == "lift" and s["pose"] != "floor":
+                    # Natural comfortable lift in front of chest (centered in head cam, never hits chin)
+                    fwd = max(0.0, 27.5 - self.pick[0])
+                    target = self.pick + [fwd, 0, 6.8]
+                else:
+                    target = self.pick + [0, 0, 10.0]
                 if skill == "place" and palm[2] > self.pick[2] + 9:
                     self.phase = 4
             elif self.phase == 4:
@@ -283,10 +327,13 @@ class Expert:
                     self.phase = 6
             else:
                 target = np.r_[goal[:2], self.pick[2] + 10]
-        if s["pose"] == "floor" and skill not in ("open", "push"):
+        if s["pose"] == "floor" and (
+            skill not in ("open", "open_book", "push", "roll", "pour")
+            or (skill == "open_book" and self.phase < 3)
+        ):
             turn = np.clip(22.0 + a["hand_state"][7], -9.0, 9.0)
         delta = rot.T @ (target - cmd)
-        speed = 0.32 if skill == "push" and self.phase == 2 else 1.8
+        speed = 0.32 if skill == "push" and self.phase == 2 else (1.15 if skill == "roll" and self.phase == 2 else 1.8)
         if skill in ("stack", "insert") and self.phase >= 3:
             speed = 0.52 if self.phase <= 5 else 1.0
         if skill == "pull_drawer" and self.phase >= 3:
@@ -321,8 +368,12 @@ class Expert:
             if self.phase == 3:
                 targets = self.pick.copy()
                 if lift:
-                    self.lift_target = min(10.5, self.lift_target + 0.75)
+                    max_lift = 9.5 if s["pose"] == "floor" else 6.8
+                    self.lift_target = min(max_lift, self.lift_target + 0.65)
                     targets[:, 2] += self.lift_target
+                    # Move lifted basket/bin gently forward so both hands & basket sit centered in head cam!
+                    fwd = (4.5 if s["pose"] == "floor" else 3.5) * (self.lift_target / max_lift)
+                    targets[:, 0] += fwd
                 else:
                     self.lift_target = min(82.0, self.lift_target + 3.0)
                     pivot = self.initial + s["pivot"]
