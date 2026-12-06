@@ -7,7 +7,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=48G
 #SBATCH --time=02:00:00
-#SBATCH --exclude=della-i19g[1-3],della-i20g[1-3],della-i21g1,della-i22g2,della-i23g2
+#SBATCH --exclude=della-i19g[1-3],della-i20g[1-3],della-i21g1,della-i22g1,della-i22g2,della-i23g2
 #SBATCH --output=/scratch/gpfs/BRENDEN/changho/child-action-bench-wt/v3-unified/pilot/unreal/results/probes/_slurm/probe_%A_%a.out
 #SBATCH --error=/scratch/gpfs/BRENDEN/changho/child-action-bench-wt/v3-unified/pilot/unreal/results/probes/_slurm/probe_%A_%a.err
 
