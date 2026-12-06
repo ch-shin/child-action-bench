@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-MODE_ORDER = ("state", "babyview", "saycam-dino", "web-dinov3", "web-dinov2", "clip", "random", "blind")
+MODE_ORDER = ("state", "babyview", "saycam-dino", "web-dinov3", "web-dinov2", "clip", "random", "rgb", "blind")
 
 
 def load_records(results_dir: Path) -> list[dict]:

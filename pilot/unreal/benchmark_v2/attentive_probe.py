@@ -47,6 +47,7 @@ BACKBONES = (
     "web-dinov2",
     "clip",
     "random",
+    "rgb",
     "state",
     "blind",
 )
@@ -84,6 +85,11 @@ class VisionBackbone:
         self.std = CLIP_STD if mode == "clip" else IMAGENET_STD
         self.kind = "none"
         if mode in NONVISUAL:
+            return
+
+        if mode == "rgb":
+            # Raw 16x16x3 = 768-D ViT-B/16 pixel patches (exact token-interface parity; zero extra CNN layers).
+            self.kind = "rgb_patch"
             return
 
         if mode == "saycam-dino":
@@ -137,7 +143,12 @@ class VisionBackbone:
         # Standard ViT bilinear resize to 224x224 (avoids zero-padding border artifacts in patch tokens).
         x = F.interpolate((x - mean) / std, size=(224, 224), mode="bilinear", align_corners=False)
 
-        if self.kind == "timm_vit14":
+        if self.kind == "rgb_patch":
+            # (B, 3, 224, 224) -> (B, 14*14=196, 3*16*16=768) raw normalized RGB patches.
+            patch = x.unfold(2, 16, 16).unfold(3, 16, 16)
+            patch = patch.permute(0, 2, 3, 1, 4, 5).reshape(x.shape[0], 196, 768)
+            n = 14
+        elif self.kind == "timm_vit14":
             out = self.model.forward_features(x)  # (B, 1 + 256, 768)
             patch = out[:, 1:, :]
             n = 16

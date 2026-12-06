@@ -22,6 +22,7 @@ BUDGETS="${BUDGETS:-25 100}"
 SEEDS="${SEEDS:-0}"
 SPLITS="${SPLITS:-novel_start instance_test}"
 EVAL_EPS="${EVAL_EPS:-20}"
+CAMERA="${CAMERA:-head}"
 UPDATES="${UPDATES:-1600}"
 NUM_SHARDS="${NUM_SHARDS:-${SLURM_ARRAY_TASK_COUNT:-1}}"
 SHARD_IDX="${SLURM_ARRAY_TASK_ID:-0}"
@@ -63,7 +64,8 @@ exec bwrap --ro-bind / / --dev-bind /dev /dev --bind "$WORKTREE" "$WORKTREE" --b
             --seeds "${sds[@]}" \
             --splits "${sps[@]}" \
             --eval-episodes "$9" \
-            --updates "${10}" \
-            --shard-index "${11}" \
-            --num-shards "${12}"
-    ' _ "$python" "$DATASET" "$OUT_DIR" "$SCENARIOS" "$MODES" "$BUDGETS" "$SEEDS" "$SPLITS" "$EVAL_EPS" "$UPDATES" "$SHARD_IDX" "$NUM_SHARDS"
+            --camera "${10}" \
+            --updates "${11}" \
+            --shard-index "${12}" \
+            --num-shards "${13}"
+    ' _ "$python" "$DATASET" "$OUT_DIR" "$SCENARIOS" "$MODES" "$BUDGETS" "$SEEDS" "$SPLITS" "$EVAL_EPS" "$CAMERA" "$UPDATES" "$SHARD_IDX" "$NUM_SHARDS"
