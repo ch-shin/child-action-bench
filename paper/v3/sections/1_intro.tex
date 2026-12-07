@@ -1,0 +1,44 @@
+\section{Introduction}\label{sec:intro}
+
+Early visual development unfolds alongside physical action.
+%
+As toddlers explore cluttered home environments, their visual representations must support both recognizing objects and guiding everyday physical actions such as reaching, manipulating objects, and navigating rooms~\citep{smith2018developing,adolph2019motor}.
+%
+A central question in developmental cognitive science is how much of this action-guiding visual competence can emerge directly from the continuous, first-person visual stream that a single child experiences at home.
+
+Recent computational work has begun to test this question by training self-supervised vision and vision-language models directly on longitudinal child head-mounted video, such as SAYCam and BabyView~\citep{sullivan2021saycam,orhan2020self,orhan2024learning,long2024babyview,vong2024grounded}.
+%
+However, these developmental models are evaluated almost exclusively on static image classification, word-referent matching, or passive offline probes.
+%
+Static recognition omits the core demands of physical interaction: localizing targets amid clutter and self-occlusion, coordinating hands and body across postures, and recovering when small motor errors alter what the camera sees next.
+%
+Conversely, existing embodied benchmarks focus on industrial robot arms or adult navigation arenas~\citep{james2020rlbench,savva2019habitat,tao2025maniskill3}, lacking toddler postures, child-scale home objects, and everyday developmental skills (Figure~\ref{fig:teaser}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_teaser.pdf}
+  \caption{\textbf{Overview of the \bench{} embodied action benchmark.} \emph{(a) Everyday embodied skills:} Representative first-person toddler views (with isolated goal-cue insets) spanning basic manipulation, functional object use, two-handed actions, and crawling and walking across distinct home postures and rooms. \emph{(b) Systematic evaluation:} Policies are evaluated on unseen layouts of familiar objects (\emph{Unseen Layout}), held-out visual variants within familiar categories (\emph{Unseen Instance}), and object categories withheld entirely from training (\emph{Unseen Category}).}
+  \label{fig:teaser}
+\end{figure*}
+
+This gap raises a direct empirical question: \emph{is a child's everyday egocentric visual experience rich enough to support learning the everyday physical actions toddlers perform?}
+%
+Answering this question requires evaluating developmental representations alongside clear reference points---web-scale vision models trained on massive internet corpora and minimal baselines such as raw pixel patches, randomly initialized encoders, and blind body-state policies---under an interface that isolates visual representation quality.
+%
+In particular, fair comparison demands strict readout parity: every visual encoder must pass through an identical lightweight policy head without granting extra convolutional capacity to raw pixels or collapsing spatial geometry through global pooling~\citep{hu2023for}.
+
+We introduce \bench{}, a physics-simulated egocentric embodied action benchmark designed around toddler postures, everyday home scenes, and physically grounded object skills.
+%
+\bench{} spans 46 indoor home scenarios across 13 skills, pairing a physically articulated toddler body with 186 household objects across 31 categories and three evaluation splits (\emph{Unseen Layout}, \emph{Unseen Instance}, and \emph{Unseen Category}).
+%
+Using a standardized one-layer Attentive Probe trained by behavior cloning across 10, 25, 50, and 100 demonstrations per task, we evaluate nine models spanning child-egocentric video, curated and web-scale static images, language supervision, and minimal baselines.
+%
+Our experiments show that representations learned from toddler head-camera video match or exceed web-scale models overall and deliver their clearest advantages in low-data regimes and on unseen object categories.
+
+\noindent\textbf{Summary of Contributions.}
+\begin{enumerate}[leftmargin=*,noitemsep,topsep=2pt]
+  \item \textbf{Benchmark (\bench{}):} We introduce a physics-simulated egocentric embodied action benchmark for toddlers spanning 46 indoor home scenarios, 13 everyday skills across manipulation, two-handed actions, and crawling and walking, 186 objects across 31 categories, and three evaluation splits.
+  \item \textbf{Everyday visual experience supports embodied action:} Across interactive rollouts, visual representations trained on toddler head-camera video match or exceed web-scale models overall and deliver their clearest advantages in low-data regimes and on unseen object categories, while dense self-supervised objectives outperform language-supervised CLIP and minimal baselines.
+  \item \textbf{Skill-family and failure-mode analyses:} Breakdowns across skill families and two-object outcomes show where representations differ (such as crawling and walking versus two-handed manipulation) and identify wrong-target selection (21--23\% of episodes) as a shared grounding bottleneck across visual encoders.
+  \item \textbf{Perspective specificity:} A matched third-person camera evaluation shows that child-egocentric models gain from first-person viewing on unseen object categories whereas static-image models---including an exact objective-matched ImageNet-100 control---drop, yielding clear perspective interactions (+4.7 to +7.2 percentage points).
+\end{enumerate}

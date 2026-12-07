@@ -1,0 +1,27 @@
+% Table 2 Option B: Compact Low-Data (25 demos) vs. Full-Data (100 demos)
+\begin{table*}[t]
+\centering
+\caption{\textbf{Egocentric visuomotor success (\%) in low-data (25 demos) and full-data (100 demos) regimes.} Bold = best, underline = second-best.}
+\label{tab:main_results}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l|ccc|ccc@{}}
+\toprule
+ & \multicolumn{3}{c|}{\textbf{25 Demonstrations (Low-Data)}} & \multicolumn{3}{c}{\textbf{100 Demonstrations}} \\
+\textbf{Model} & \textbf{Unseen Layout} & \textbf{Unseen Instance} & \textbf{Unseen Category} & \textbf{Unseen Layout} & \textbf{Unseen Instance} & \textbf{Unseen Category} \\
+\midrule
+SAYCam-DINO & \underline{32.1} & \underline{28.1} & \underline{30.8} & 44.6 & 37.4 & \textbf{48.3} \\
+BabyView-DINO & 25.1 & 21.7 & \textbf{34.4} & 38.5 & 32.1 & 33.3 \\
+\midrule
+DINOv1-IN100 & \textbf{33.2} & \textbf{31.2} & 27.5 & \textbf{53.5} & \textbf{46.4} & \underline{43.1} \\
+Web-DINOv2 & 27.9 & 24.4 & 24.2 & \underline{46.1} & 39.3 & 33.3 \\
+Web-DINOv3 & 26.2 & 25.0 & 18.3 & 41.7 & \underline{41.0} & 35.6 \\
+\midrule
+CLIP & 27.2 & 20.1 & 19.7 & 28.2 & 25.1 & 22.5 \\
+\midrule
+Raw RGB & 21.0 & 12.8 & 18.9 & 20.8 & 14.9 & 17.5 \\
+Random ViT & 21.9 & 20.7 & 23.1 & 18.9 & 16.9 & 22.5 \\
+Blind & 3.8 & 4.7 & 7.5 & 2.4 & 1.7 & 3.9 \\
+\bottomrule
+\end{tabular}
+\end{table*}

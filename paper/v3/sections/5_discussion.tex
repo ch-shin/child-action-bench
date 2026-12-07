@@ -1,0 +1,25 @@
+\section{Discussion and Conclusion}\label{sec:discussion}
+
+Our results provide a direct empirical answer to the motivating developmental question: visual representations learned from a single child's everyday head-mounted video are rich enough to support learning a broad range of everyday toddler actions.
+%
+In interactive home tasks, child-egocentric representations match or exceed web-scale self-supervised models overall and show their clearest advantages in low-data regimes and on unseen object categories.
+%
+These findings connect closely to developmental theories of perception and action~\citep{gibson1979ecological,goodale1992separate,smith2018developing,adolph2019motor}.
+%
+First, the sharp gap between dense self-supervised encoders (DINO) and language-supervised CLIP echoes the distinction between semantic recognition and spatially grounded vision for action~\citep{goodale1992separate}: global image-text alignment supports naming objects, yet leaves behind the fine spatial geometry needed to grasp, pour, and navigate.
+%
+Second, the double perspective reversal---where both SAYCam-DINO and BabyView-DINO gain in first-person viewing while objective-matched DINOv1-ImageNet100 and web models decline---supports the view that toddlers' active, hand-centered visual diet shapes object invariances specifically aligned with first-person physical interaction~\citep{bambach2018toddler}.
+
+We introduced \bench{}, a physics-simulated egocentric embodied action benchmark spanning 46 indoor home scenarios, 13 everyday skills, 186 objects across 31 categories, and three systematic evaluation splits, alongside a standardized Attentive Probe protocol enforcing strict readout parity across nine visual models and minimal baselines.
+%
+Across more than 120,000 interactive evaluation episodes, we found that (i) toddler head-camera representations match or outperform web-scale models in egocentric action transfer and excel on unseen categories and low-data regimes, (ii) dense self-supervised learning objectives matter far more than internet dataset scale (with compact DINOv1-ImageNet100 outperforming billion-image web encoders overall), (iii) egocentric child experience produces a clear first-person perspective advantage over static-image training, and (iv) cross-viewpoint goal grounding (21--23\% wrong-target grasps) remains a shared open bottleneck across frozen visual encoders.
+
+Several limitations point to concrete next steps.
+%
+First, \bench{} is a simulated environment with cleaner visual textures than real homes, and our evaluation focuses on frozen single-frame encoders trained with behavior cloning rather than temporal video models or online reinforcement learning.
+%
+Testing video-pretrained developmental representations (such as temporal predictive models trained on child head-camera streams) should clarify whether motion and temporal continuity close the remaining gap on fine-grained bimanual manipulation.
+%
+Second, our goal specification uses an isolated studio cue image, which exposes a clean cross-viewpoint grounding bottleneck but differs from how caregivers guide toddlers in real homes.
+%
+Extending \bench{} with naturalistic language instructions and multi-step home routines offers a natural path toward evaluating grounded developmental vision-language-action models.

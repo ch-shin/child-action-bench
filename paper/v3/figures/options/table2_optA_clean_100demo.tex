@@ -1,0 +1,26 @@
+% Table 2 Option A: Ultra-clean single-column 100-demo summary
+\begin{table}[t]
+\centering
+\caption{\textbf{Egocentric visuomotor success (\%, 100 demonstrations).} Bold = best, underline = second-best.}
+\label{tab:main_results}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Model} & \textbf{Layout} & \textbf{Instance} & \textbf{Category} & \textbf{Mean} \\
+\midrule
+SAYCam-DINO & 44.6 & 37.4 & \textbf{48.3} & \underline{43.4} \\
+BabyView-DINO & 38.5 & 32.1 & 33.3 & 34.6 \\
+\midrule
+DINOv1-IN100 & \textbf{53.5} & \textbf{46.4} & \underline{43.1} & \textbf{47.6} \\
+Web-DINOv2 & \underline{46.1} & 39.3 & 33.3 & 39.6 \\
+Web-DINOv3 & 41.7 & \underline{41.0} & 35.6 & 39.4 \\
+\midrule
+CLIP & 28.2 & 25.1 & 22.5 & 25.3 \\
+\midrule
+Raw RGB & 20.8 & 14.9 & 17.5 & 17.7 \\
+Random ViT & 18.9 & 16.9 & 22.5 & 19.4 \\
+Blind & 2.4 & 1.7 & 3.9 & 2.6 \\
+\bottomrule
+\end{tabular}
+\end{table}

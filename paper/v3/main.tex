@@ -1,0 +1,60 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[letterpaper,margin=0.75in,columnsep=0.25in]{geometry}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,citecolor=blue!55!black,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+% Compact section spacing suitable for 8-page CCN proceedings
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{1.6ex plus 0.4ex minus 0.2ex}{0.8ex plus 0.2ex}
+\titlespacing*{\subsection}{0pt}{1.2ex plus 0.3ex minus 0.2ex}{0.5ex plus 0.1ex}
+\titlespacing*{\paragraph}{0pt}{0.7ex plus 0.2ex minus 0.1ex}{0.7em}
+
+% Semantic macros (locked terminology)
+\newcommand{\bench}{\textsc{ChildPlay}}
+\newcommand{\eg}{\emph{e.g.}}
+\newcommand{\ie}{\emph{i.e.}}
+\newcommand{\todo}[1]{\textcolor{red!75!black}{\textbf{[#1]}}}
+
+% Clean figure placeholder box until final high-res figures are inserted
+\newcommand{\figplaceholder}[2]{%
+  \fcolorbox{black!35}{black!3}{%
+    \begin{minipage}[c][#1][c]{0.96\linewidth}%
+      \centering\small\color{black!65}#2%
+    \end{minipage}%
+  }%
+}
+
+\title{\textbf{\bench{}: Evaluating Developmental Visual Representations for Embodied Action}}
+\author{Anonymous Authors\\Submitted to CCN Proceedings}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/0_abstract}
+\input{sections/1_intro}
+\input{sections/2_related_work}
+\input{sections/3_benchmark}
+\input{sections/4_experiments}
+\input{sections/5_discussion}
+
+\bibliographystyle{plainnat}
+\bibliography{ref}
+
+\clearpage
+\appendix
+\input{sections/app_related}
+\input{sections/app_benchmark}
+\input{sections/app_protocol}
+
+\end{document}

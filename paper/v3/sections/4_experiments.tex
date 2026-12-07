@@ -1,0 +1,154 @@
+\section{Experiments}\label{sec:experiments}
+
+We evaluate whether visual representations learned from toddler head-camera video support everyday embodied action across 12 canonical \bench{} scenarios spanning all four skill families (four basic manipulation, four functional object use, two two-handed, and two crawling and walking tasks).
+%
+We first describe the shared experimental setup, then examine overall and low-data action transfer (Section~\ref{sec:exp_main}), skill-family structure and behavioral failure modes (Section~\ref{sec:exp_skills}), and viewing perspective specificity (Section~\ref{sec:exp_perspective}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig2_probe.pdf}
+  \caption{\textbf{Standardized one-layer Attentive Probe.} Each frozen vision encoder extracts spatial scene features and a goal-cue feature. Goal-cue and body-state queries attend over the frozen scene features via a single cross-attention layer to predict short action chunks, giving every visual model the exact same trainable head.}
+  \label{fig:probe_arch}
+\end{figure}
+
+\paragraph{Models.}
+We compare nine models across four groups (architecture and pretraining details in Appendix~\ref{app:protocol}):
+\begin{itemize}[leftmargin=*,noitemsep,topsep=2pt]
+  \item \textbf{Child-egocentric:} SAYCam-DINO~\citep{sullivan2021saycam,orhan2024learning} and BabyView-DINO~\citep{long2024babyview}.
+  \item \textbf{Web-scale and static self-supervised:} DINOv1-ImageNet100~\citep{orhan2024learning}, Web-DINOv2~\citep{oquab2024dinov2}, and Web-DINOv3~\citep{simeoni2025dinov3}.
+  \item \textbf{Language-supervised:} CLIP~\citep{radford2021learning}.
+  \item \textbf{Minimal baselines:} Raw RGB (pixel patches), Random ViT, and Blind (body state only).
+\end{itemize}
+This set provides exact within-architecture comparisons on both ViT-B/14 and ViT-B/16.
+
+\paragraph{Architecture.}
+All vision encoders remain frozen and output matched $14{\times}14$ spatial feature grids.
+%
+Following attentive probing~\citep{bardes2024revisiting,hu2023for}, a lightweight one-layer cross-attention head queries the frozen scene features using the goal cue and body state to predict short action chunks~\citep{zhao2023learning}, giving every visual model---including Raw RGB---the same trainable head (Figure~\ref{fig:probe_arch}).
+
+\paragraph{Training and Evaluation.}
+Policies are trained by behavior cloning across 10, 25, 50, and 100 demonstrations per task (three seeds each) and evaluated interactively over 20 unseen episodes per split.
+%
+Uncertainty bounds denote 95\% paired bootstrap intervals (5,000 resamples over matched scenario-seed tuples; $*$ indicates intervals excluding zero).
+%
+Full model specifications, normalization details, hyperparameters, and sensitivity ablations appear in Appendix~\ref{app:protocol}.
+
+\subsection{Everyday Visual Experience and Action Transfer}\label{sec:exp_main}
+
+We test whether visual representations trained on toddler head-camera video match or exceed web-scale models on everyday embodied tasks, especially in low-data regimes and on unseen object categories, while separating learned visual representations from minimal baselines.
+
+\paragraph{Setup.}
+All nine models are evaluated from the toddler's egocentric (Head) camera across all 12 canonical scenarios (six of which include Unseen Category evaluation), four demonstration budgets (10, 25, 50, and 100 demonstrations per task), and all three splits (1,296 trained policies total).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Egocentric visuomotor success (\%, 100 demonstrations).} Mean across 12 canonical scenarios and three seeds. Bold marks best and underline marks second-best per column.}
+\label{tab:main_results}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Model} & \textbf{Layout} & \textbf{Instance} & \textbf{Category} & \textbf{Mean} \\
+\midrule
+SAYCam-DINO & 44.6 & 37.4 & \textbf{48.3} & \underline{43.4} \\
+BabyView-DINO & 38.5 & 32.1 & 33.3 & 34.6 \\
+\midrule
+DINOv1-IN100 & \textbf{53.5} & \textbf{46.4} & \underline{43.1} & \textbf{47.6} \\
+Web-DINOv2 & \underline{46.1} & 39.3 & 33.3 & 39.6 \\
+Web-DINOv3 & 41.7 & \underline{41.0} & 35.6 & 39.4 \\
+\midrule
+CLIP & 28.2 & 25.1 & 22.5 & 25.3 \\
+\midrule
+Raw RGB & 20.8 & 14.9 & 17.5 & 17.7 \\
+Random ViT & 18.9 & 16.9 & 22.5 & 19.4 \\
+Blind & 2.4 & 1.7 & 3.9 & 2.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_scaling.pdf}
+  \caption{\textbf{Sample efficiency across 10, 25, 50, and 100 demonstrations per task (egocentric Head view).} Child-egocentric models match web-scale DINO models on Unseen Layout and Unseen Instance while leading across budgets on Unseen Category. CLIP and Raw RGB plateau near 20--28\%, while Blind stays near zero.}
+  \label{fig:scaling}
+\end{figure*}
+
+\paragraph{Results.}
+Table~\ref{tab:main_results} and Figure~\ref{fig:scaling} show three main patterns.
+%
+First, \bench{} is strongly visually gated: Blind policies succeed on only 2.6\% of episodes (2.4\% Layout, 1.7\% Instance, 3.9\% Category), Raw RGB reaches 17.7\%, and Random ViT reaches 19.4\%, leaving a 25--30 percentage-point (pp) margin to pretrained self-supervised representations.
+%
+Second, representations learned from a single child's head-camera video rival or outperform web-scale models trained on orders of magnitude more images.
+%
+At 100 demonstrations, SAYCam-DINO achieves 43.4\% mean success---outperforming both Web-DINOv2 (39.6\%) and Web-DINOv3 (39.4\%)---and ranks first across all nine models on Unseen Category at 48.3\%, exceeding Web-DINOv2 by +15.0~pp ($[+6.9, +23.1]^*$) and Web-DINOv3 by +12.8~pp ($[+4.4, +21.4]^*$).
+%
+In low-data regimes (25 demonstrations), both developmental models lead on Unseen Category: BabyView-DINO reaches 34.4\% (+16.1~pp over Web-DINOv3, $[+9.7, +22.5]^*$; +6.9~pp over DINOv1-IN100, $[+0.8, +13.6]^*$) and SAYCam-DINO reaches 30.8\% (+12.5~pp over Web-DINOv3, $[+5.0, +21.1]^*$).
+%
+At 50 demonstrations, SAYCam-DINO already reaches 42.8\% on Unseen Category (+9.7~pp over Web-DINOv2 and +9.2~pp over Web-DINOv3, both significant).
+%
+Third, visual pretraining objective matters far more than dataset scale.
+%
+Compact DINOv1-ImageNet100 achieves the highest overall mean at 100 demonstrations (47.6\%, leading Unseen Layout at 53.5\% and Unseen Instance at 46.4\%), outperforming both 142M-image Web-DINOv2 and 1.69B-image Web-DINOv3, while SAYCam-DINO still edges ahead of DINOv1-ImageNet100 on Unseen Category (48.3\% versus 43.1\%, +5.3~pp).
+%
+In contrast, language-supervised CLIP (25.3\% mean) trails every DINO model by 9--22~pp and is statistically indistinguishable from Raw RGB on Unseen Category (+5.0~pp, $[-2.8, +13.6]$).
+%
+As an honest caveat, BabyView-DINO (34.6\% mean at 100 demonstrations) trails Web-DINOv3 (39.4\%) on familiar categories, a gap we trace to specific skill families next.
+
+\subsection{Skill Families and Behavioral Failure Modes}\label{sec:exp_skills}
+
+To understand where different representations succeed and why even the strongest frozen visual encoders plateau near 45--50\%, we decompose 100-demonstration egocentric performance across our four skill families and inspect episode outcomes on two-object tasks.
+
+\paragraph{Setup.}
+We aggregate 100-demonstration egocentric success (averaged across Unseen Layout and Unseen Instance) within each skill family (Basic Manipulation, Functional Object Use, Two-Handed Actions, and Crawling \& Walking).
+%
+On the seven two-object scenarios where a distractor foil sits beside the cued target, we further classify each rollout into task success, wrong-target grasp/contact, or missed grasp/timeout.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_skills_errors.pdf}
+  \caption{\textbf{Skill-family structure and two-object grounding errors (100 demonstrations, egocentric view).} \emph{(a)} Child-egocentric models excel on Crawling \& Walking (62\% SAYCam-DINO, 59\% BabyView-DINO), whereas CLIP collapses on locomotion (26\%) and BabyView-DINO lags specifically on Two-Handed Actions (33\%). \emph{(b)} Across two-object scenarios, every visual encoder executes valid grasps on roughly 60--66\% of episodes but grasps the wrong object on 21--23\%.}
+  \label{fig:skills_errors}
+\end{figure*}
+
+\paragraph{Results.}
+Figure~\ref{fig:skills_errors} reveals clear embodiment structure and a shared perceptual bottleneck.
+%
+In Figure~\ref{fig:skills_errors}(a), child-egocentric representations are strongest on Crawling \& Walking: SAYCam-DINO (62.1\%) and BabyView-DINO (58.8\%) both exceed Web-DINOv2 (55.4\%), whereas CLIP drops sharply to 25.8\% (barely above Raw RGB at 19.6\%), consistent with language-aligned features discarding dense spatial geometry needed to steer heading and approach distance.
+%
+Conversely, BabyView-DINO's lower overall average in Table~\ref{tab:main_results} concentrates specifically in Two-Handed Actions (33.3\% versus 52.1\% for SAYCam-DINO and 62.1\% for Web-DINOv2), whereas on Functional Object Use BabyView-DINO (31.0\%) matches SAYCam-DINO (29.2\%) and Web-DINOv2 (31.7\%).
+%
+Figure~\ref{fig:skills_errors}(b) exposes the primary error mode separating frozen visual policies from reliable execution: on two-object tasks, all five DINO models reach and manipulate an object on 59--66\% of episodes, yet 21--23\% of all rollouts end in \emph{wrong-target} grasps (22.4\% SAYCam-DINO, 23.0\% BabyView-DINO, 21.8\% DINOv1-IN100, 20.7\% Web-DINOv2, 21.8\% Web-DINOv3).
+%
+Thus, spatial motor control is largely solved by dense self-supervised features, while matching an isolated studio cue image to its counterpart in a cluttered egocentric scene remains a shared open bottleneck.
+
+\subsection{Perspective Specificity: Egocentric vs.\ Third-Person Viewing}\label{sec:exp_perspective}
+
+If child-egocentric representations gain their unseen-category strength from first-person visual experience rather than generic object features, their advantage should depend specifically on viewing the scene from an egocentric perspective.
+
+\paragraph{Setup.}
+We retrain and evaluate all eight visual models using the matched third-person (Fixed) room camera on the exact same 12 scenarios, four demonstration budgets, and three seeds (1,152 additional policies).
+%
+We compute paired Egocentric minus Third-Person shifts on Unseen Category across all four budgets and test camera-by-pretraining Difference-in-Differences interactions between matched developmental and static-image encoders.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_perspective.pdf}
+  \caption{\textbf{Viewing-perspective dissociation on Unseen Category (pooled across 10, 25, 50, and 100 demonstrations).} \emph{(a)} Moving from Third-Person (Fixed) to Egocentric (Head) produces two within-architecture sign reversals: SAYCam-DINO crosses above objective-matched DINOv1-IN100, and BabyView-DINO crosses above Web-DINOv3 and Web-DINOv2. \emph{(b)} Paired Egocentric $-$ Third-Person shifts with 95\% bootstrap CIs ($*$ excludes zero).}
+  \label{fig:perspective}
+\end{figure*}
+
+\paragraph{Results.}
+Figure~\ref{fig:perspective} confirms a clean perspective-by-experience dissociation.
+%
+In Figure~\ref{fig:perspective}(a), moving from Third-Person (Fixed) to Egocentric (Head) reverses the ordering within \emph{both} exact architecture pairs: SAYCam-DINO improves from 34.7\% to 37.3\% (+2.6~pp) while objective-matched DINOv1-IN100 drops from 37.2\% to 35.1\% ($-$2.2~pp); similarly, BabyView-DINO improves from 28.5\% to 30.6\% (+2.1~pp) while Web-DINOv3 drops from 30.5\% to 25.8\% ($-$4.7~pp$^*$) and Web-DINOv2 drops from 28.8\% to 26.9\% ($-$1.9~pp).
+%
+In Figure~\ref{fig:perspective}(b), only the two child-egocentric encoders show positive shifts into the egocentric view, whereas every pretrained static-image model (DINOv1-IN100, Web-DINOv2, Web-DINOv3, CLIP) and Raw RGB shifts negatively.
+%
+The paired Difference-in-Differences interactions exclude zero for both matched pairs: SAYCam-DINO versus DINOv1-IN100 yields +4.7~pp ($[+0.3, +9.1]^*$), SAYCam-DINO versus Web-DINOv3 yields +7.2~pp ($[+2.0, +12.5]^*$), and BabyView-DINO versus Web-DINOv3 yields +6.7~pp ($[+1.7, +11.9]^*$).
+%
+Because SAYCam-DINO and DINOv1-IN100 share the exact same ViT-B/14 architecture and DINOv1 objective, this +4.7~pp interaction isolates egocentric child visual experience itself as the driver of first-person unseen-category generalization.
+%
+(Full Third-Person results across all splits appear in Appendix~\ref{app:protocol}, where DINOv1-IN100 and web models regain strength on familiar tabletop tasks that benefit from an unoccluded overhead room view.)
+
+\paragraph{Sensitivity Checks.}
+Two targeted ablations in Appendix~\ref{app:protocol} confirm that our main conclusions do not depend on token pooling or probe architecture: keeping native $16{\times}16$ patch grids for ViT-B/14 preserves rankings (widening SAYCam-DINO's Unseen Category lead over Web-DINOv2 to 45.0\% versus 17.5\%), and replacing spatial cross-attention with a standard mean-pooled MLP readout degrades every visual encoder by 10.4--27.1~pp (SAYCam-DINO $-$27.1~pp, DINOv1-IN100 $-$26.7~pp, BabyView-DINO $-$24.6~pp).

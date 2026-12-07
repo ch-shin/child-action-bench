@@ -1,0 +1,97 @@
+\section{Evaluation Protocol Details and Ablations}\label{app:protocol}
+
+This appendix provides the full representation interface, model provenance, hyperparameters, Third-Person results, and sensitivity ablations summarized in Section~\ref{sec:experiments}.
+
+\subsection{Evaluated Models and Matched Token Interface}
+
+All pretrained encoders remain frozen throughout policy training and receive images resized bilinearly to $224{\times}224$ with each encoder's native channel normalization (ImageNet statistics for all DINO variants, Raw RGB, and Random ViT; CLIP statistics for CLIP).
+%
+Class tokens and any register tokens (four registers in Web-DINOv3 and BabyView-DINO) are discarded, retaining only spatial patch tokens.
+%
+To enforce strict token-shape parity across patch-14 and patch-16 Vision Transformers, $16{\times}16$ grids from ViT-B/14 encoders are adaptively average-pooled to a shared $14{\times}14$ grid ($N{=}196$ tokens of dimension $D{=}768$).
+%
+For Raw RGB, normalized $224{\times}224{\times}3$ images are reshaped directly into non-overlapping $16{\times}16{\times}3{=}768$-D pixel patches, matching the exact ViT-B/16 Layer-0 token interface without adding trainable convolutional stems.
+%
+Table~\ref{tab:app_models} summarizes all nine evaluated models.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Evaluated visual representations and minimal baselines.} All visual encoders remain frozen and output matched $14{\times}14{\times}768$ spatial tokens into an identical Attentive Probe.}
+\label{tab:app_models}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Group} & \textbf{Model} & \textbf{Arch.} & \textbf{Pretraining Data} \\
+\midrule
+Child-Ego & SAYCam-DINO & ViT-B/14 & SAYCam ($\sim$200h video) \\
+ & BabyView-DINO & ViT-B/16 & BabyView ($\sim$1k h video) \\
+\midrule
+Web SSL & DINOv1-IN100 & ViT-B/14 & ImageNet-100 (static) \\
+ & Web-DINOv2 & ViT-B/14 & LVD-142M (web) \\
+ & Web-DINOv3 & ViT-B/16 & LVD-1689M (web) \\
+\midrule
+Lang.-Sup. & CLIP & ViT-B/16 & WIT-400M (image-text) \\
+\midrule
+Minimal & Raw RGB & Patch-16 & None (raw pixels) \\
+Baselines & Random ViT & ViT-B/16 & None (random init) \\
+ & Blind & --- & None (body state only) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Attentive Probe Architecture and Training}
+
+Frozen scene patch tokens and the mean-pooled goal-cue token first pass through parameter-free LayerNorm (eliminating cross-backbone feature-norm scale differences) followed by a shared Siamese linear projection ($768 \to 128$) and fixed 2D sinusoidal positional embeddings on the $14{\times}14$ scene grid.
+%
+A single four-head cross-attention layer ($d_{\text{model}}{=}128$, dropout $0.1$) is queried by four tokens---the projected goal cue, a linear projection of body state, and two learned readout queries---attending over the 196 scene tokens.
+%
+The concatenated post-attention readout and body-state vector feed a two-layer GELU MLP (hidden width $256$, LayerNorm, dropout $0.1$) that predicts a 4-step action chunk ($4 \times d_{\text{act}}$), executing 2 steps per replanning cycle during interactive evaluation~\citep{zhao2023learning}.
+%
+Total trainable head capacity is identical across every visual model---including Raw RGB---at $375{,}836$ (7D single-arm), $379{,}936$ (8D bimanual), and $378{,}660$ (9D locomotion) parameters; Blind uses the same two-layer MLP taking body state only.
+%
+All policies train with AdamW ($\text{lr}{=}10^{-3}$ cosine-decayed to $10^{-4}$, weight decay $10^{-2}$, batch size $96$, 1,600 gradient updates) across three training seeds.
+
+\subsection{Third-Person Results and Sensitivity Ablations}
+
+\paragraph{Third-Person (Fixed) Camera Results.}
+Table~\ref{tab:app_fixed} reports 100-demonstration success across all eight visual models trained and evaluated from the third-person Fixed room camera (12 canonical scenarios, three seeds).
+%
+On familiar tabletop tasks, Fixed views provide an unoccluded overview that boosts DINOv1-IN100 (51.6\% mean) and web-scale models (42.4\% Web-DINOv2, 42.2\% Web-DINOv3), whereas on Unseen Category child-egocentric models show the opposite perspective trend (Figure~\ref{fig:perspective}).
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Third-Person (Fixed) visuomotor success (\%, 100 demonstrations).} Mean across 12 canonical scenarios and three seeds.}
+\label{tab:app_fixed}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Model} & \textbf{Layout} & \textbf{Instance} & \textbf{Category} & \textbf{Mean} \\
+\midrule
+SAYCam-DINO & 47.8 & 36.4 & \underline{41.7} & 41.9 \\
+BabyView-DINO & 42.1 & 34.9 & 30.8 & 35.9 \\
+\midrule
+DINOv1-IN100 & \textbf{61.2} & \textbf{50.3} & \textbf{43.3} & \textbf{51.6} \\
+Web-DINOv2 & \underline{49.2} & 38.5 & 39.4 & \underline{42.4} \\
+Web-DINOv3 & 48.8 & \underline{39.7} & 38.1 & 42.2 \\
+\midrule
+CLIP & 36.5 & 32.1 & 24.4 & 31.0 \\
+\midrule
+Raw RGB & 24.4 & 21.0 & 20.0 & 21.8 \\
+Random ViT & 18.6 & 19.9 & 19.4 & 19.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Native $16{\times}16$ Grid Sensitivity.}
+To verify that adaptive pooling ViT-B/14 patch grids from $16{\times}16$ to $14{\times}14$ does not distort model rankings, we re-evaluated SAYCam-DINO, DINOv1-IN100, and Web-DINOv2 at native $16{\times}16$ resolution on \emph{floor/lift} and \emph{walk/lift} (100 demos, two seeds).
+%
+SAYCam-DINO widens its Unseen Category lead over Web-DINOv2 at native $16{\times}16$ (45.0\% vs.\ 17.5\%, compared to 38.8\% vs.\ 18.8\% at $14{\times}14$), confirming that $14{\times}14$ matching is slightly conservative for SAYCam-DINO.
+
+\paragraph{Mean-Pooled MLP vs.\ Attentive Probe.}
+Replacing the one-layer spatial cross-attention head with a standard mean-pooled MLP over the same frozen tokens across \emph{floor/lift}, \emph{floor/roll}, and \emph{walk/lift} (100 demos, two seeds; Layout + Instance mean) degrades every visual encoder substantially: SAYCam-DINO drops from 58.3\% to 31.2\% ($-$27.1~pp), DINOv1-IN100 from 58.3\% to 31.7\% ($-$26.7~pp), BabyView-DINO from 59.2\% to 34.6\% ($-$24.6~pp), Raw RGB from 32.5\% to 8.3\% ($-$24.2~pp), Web-DINOv3 from 57.5\% to 40.8\% ($-$16.7~pp), and CLIP from 44.6\% to 34.2\% ($-$10.4~pp).
+%
+These results confirm that preserving spatial token geometry is essential for interactive visuomotor control~\citep{hu2023for}.

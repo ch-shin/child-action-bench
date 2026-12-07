@@ -1,0 +1,13 @@
+\section{Extended Related Work}\label{app:related}
+
+Section~\ref{sec:related} focused on developmental perception--action coupling, developmental visual learning, and embodied action benchmarks.
+%
+Here we briefly relate our evaluation protocol to work on pretrained visual representations for robotics motor control.
+
+A growing robotics literature investigates whether frozen visual encoders pretrained on internet images or adult egocentric video transfer to manipulation and navigation, including R3M, MVP, and VC-1 / CortexBench~\citep{majumdar2023where}.
+%
+These benchmarks typically evaluate industrial robot grippers or adult-height navigation agents and often pair frozen backbones with global mean pooling or custom downstream heads.
+%
+\citet{hu2023for} demonstrated that policy-head design strongly affects representation rankings in motor control, showing that spatial feature preservation matters when localizing objects and contacts.
+%
+Building on these insights and on attentive probing in self-supervised video learning~\citep{bardes2024revisiting}, we enforce strict token-grid and parameter parity across every visual model---including Raw RGB pixel patches with zero convolutional layers---and verify directly in Appendix~\ref{app:protocol} that replacing spatial cross-attention with global mean pooling drops accuracy by 10--27~pp across all encoders.

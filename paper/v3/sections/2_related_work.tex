@@ -1,0 +1,26 @@
+\section{Related Work}\label{sec:related}
+
+We focus on the three research areas closest to our scientific question and benchmark; see Appendix~\ref{app:related} for extended discussion, including pretrained visual representations for robotics control.
+
+\paragraph{Perception and Action in Human Development.}
+Cognitive neuroscience has long distinguished visual representations that support semantic recognition from spatially grounded representations that guide online reaching, grasping, and movement~\citep{goodale1992separate}, while ecological psychology emphasizes learning object affordances through physical interaction~\citep{gibson1979ecological}.
+%
+Developmental studies further demonstrate that infants' own postures and motor skills actively structure their first-person visual input: sitting, crawling, walking, and bringing objects close to the eyes determine which objects appear in view, at what scale, and under what hand-object occlusions~\citep{kretch2014crawling,bambach2018toddler,smith2018developing,adolph2019motor}.
+%
+These findings motivate evaluating developmental visual representations on interactive, affordance-grounded physical actions across toddler postures and egocentric viewpoints, rather than on static object recognition alone.
+
+\paragraph{Developmental Visual Learning.}
+Longitudinal head-mounted video datasets such as SAYCam~\citep{sullivan2021saycam} and BabyView~\citep{long2024babyview} have enabled training self-supervised vision and vision-language models directly on human-scale child experience~\citep{orhan2020self,orhan2024learning,vong2024grounded}.
+%
+These studies show that strong object recognition, categorization, and word-referent grounding can emerge from a single child's visual diet without massive internet corpora.
+%
+However, prior evaluations rely almost exclusively on static image classification, passive retrieval, or offline linear probing, where visual inputs remain fixed regardless of any motor output.
+%
+In contrast, we evaluate whether representations learned from child head-camera video can guide multi-step, interactive manipulation and locomotion in home environments.
+
+\paragraph{Embodied Action Benchmarks.}
+Simulated visuomotor benchmarks such as RLBench~\citep{james2020rlbench}, ManiSkill~\citep{tao2025maniskill3}, and Habitat~\citep{savva2019habitat} provide testbeds for robot manipulation and navigation, while representation suites such as CortexBench~\citep{majumdar2023where} evaluate pretrained encoders on motor control.
+%
+These benchmarks center on industrial robot arms, adult-height navigation, or tabletop workspaces, omitting toddler anatomy, developmental postures (seated floor play, highchair trays, crawling, and walking), and everyday child-scale object affordances.
+%
+In contrast, \bench{} pairs a toddler-scaled egocentric embodiment with photorealistic home rooms, affordance-matched everyday skills, and controlled generalization splits tailored to developmental vision models.

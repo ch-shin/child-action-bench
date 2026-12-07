@@ -1,0 +1,25 @@
+\section{Benchmark Details and Quality Audit}\label{app:benchmark}
+
+\paragraph{Simulator and Toddler Embodiment.}
+\bench{} is built on Unreal Engine~5.8.3 with physically simulated rigid-body object dynamics and an articulated toddler-scaled body model across six stationary home postures/contexts (floor, highchair, table, shelf, book nook, and stroller) and two whole-body locomotion routes (crawling and walking).
+%
+Four photorealistic indoor room themes (warm living room, bright kitchen dinette, wood play nook, and cozy nursery) vary room lighting, flooring, and surrounding furniture while preserving consistent task geometry across evaluation splits.
+
+\paragraph{Object Catalog and Canonical Suite.}
+The object catalog contains 186 household and toy assets across 31 categories (six distinct instances per category: four training, one development, and one held-out test instance) plus eight interactive fixtures (six placement baskets, one stacking base, and one ring-insertion peg).
+%
+For our canonical evaluation suite (Section~\ref{sec:experiments}), we select 12 visually gated scenarios balanced across all four skill families:
+\begin{itemize}[leftmargin=*,noitemsep,topsep=2pt]
+  \item \textbf{Basic Manipulation (4):} \emph{floor/reach}, \emph{floor/lift}, \emph{highchair/place}, \emph{table/push}.
+  \item \textbf{Functional Object Use (4):} \emph{floor/stack}, \emph{floor/roll}, \emph{highchair/pour}, \emph{table/pull\_drawer}.
+  \item \textbf{Two-Handed Actions (2):} \emph{floor/bimanual\_lift}, \emph{table/bimanual\_lift}.
+  \item \textbf{Crawling \& Walking (2):} \emph{crawl/lift}, \emph{walk/lift}.
+\end{itemize}
+All four Basic Manipulation tasks and both Crawling \& Walking tasks support Unseen Category evaluation (six tasks total).
+
+\paragraph{Quality Verification and Visual Audit.}
+Across all 46 scenarios, scripted demonstrations are validated in simulation before release (5,520 verified episodes: 100 training and 20 development demonstrations per scenario), achieving a 98.2\% pass rate across 2,352 automated physics checks with zero wrong-target demonstrations.
+%
+Every released scenario undergoes visual contact-sheet inspection (start and terminal frames in both Head and Fixed views) to verify clean camera framing, absence of interpenetration or floating contacts, and visual solvability.
+%
+During pre-release blind-shortcut auditing, we widened horizontal slot spacing in \emph{table/pull\_drawer} (reducing Blind success from 88\% to 0.0\% while retaining 60--70\% visual policy success) so every canonical task requires visual feedback (overall Blind mean = 2.6\% across all 12 tasks).

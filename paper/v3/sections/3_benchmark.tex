@@ -1,0 +1,67 @@
+\section{The \bench{} Benchmark}\label{sec:benchmark}
+
+\bench{} simulates a physically articulated toddler body acting inside photorealistic indoor homes to test how well visual representations guide everyday physical action.
+%
+Below, we describe the toddler embodiment, everyday skill suite, and observation and evaluation protocol.
+
+\subsection{Embodiment, Home Contexts, and Skill Suite}
+
+To reflect how toddlers physically encounter objects at home~\citep{adolph2019motor,kretch2014crawling}, \bench{} places an articulated toddler agent inside four distinct indoor room themes (warm living room, bright kitchen dinette, wood play nook, and cozy nursery) across six stationary home contexts---\emph{floor}, \emph{highchair}, \emph{table}, \emph{shelf}, \emph{book nook}, and \emph{stroller}---plus two whole-body locomotion routes (\emph{crawl} and \emph{walk}).
+%
+Depending on the task, the policy outputs a 7-dimensional single-arm action (3D hand displacement, 3D wrist orientation, and gripper), an 8-dimensional bimanual action (left and right 3D hand displacements and grippers), or a 9-dimensional locomotion-and-manipulation action (7D single arm plus 2D planar body movement and heading).
+
+Across these contexts, \bench{} defines 46 scenarios spanning 13 everyday skills organized into four families (Table~\ref{tab:benchmark_overview}):
+\begin{itemize}[leftmargin=*,noitemsep,topsep=2pt]
+  \item \textbf{Basic Manipulation} (5 skills): \emph{reach}, \emph{lift}, \emph{push}, \emph{place}, and \emph{open}.
+  \item \textbf{Functional Object Use} (6 skills): \emph{roll}, \emph{open\_book}, \emph{pour}, \emph{pull\_drawer}, \emph{stack}, and \emph{insert}.
+  \item \textbf{Two-Handed Actions} (2 skills): \emph{bimanual\_lift} and \emph{hold\_and\_open}.
+  \item \textbf{Crawling \& Walking} (2 routes): \emph{crawl} and \emph{walk} toward distant objects to reach or lift them.
+\end{itemize}
+
+The asset library contains 186 household and toy objects spanning 31 categories (six distinct object instances per category), along with eight interactive fixtures (placement baskets, a stacking base, and a ring-insertion peg).
+%
+Every scenario pairs skills with objects that physically support them: pouring uses cups, sippy cups, and bottles; rolling uses balls and cylinders; book opening uses hinged picture books; drawer pulling uses table and floor drawers; and bimanual lifting uses wide bins and baskets that require two hands.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Overview of the \bench{} task suite.} The benchmark spans 46 indoor home scenarios across four skill families, eight developmental contexts, and three evaluation splits (4,600 training and 920 development demonstrations).}
+\label{tab:benchmark_overview}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llcc@{}}
+\toprule
+\textbf{Skill Family} & \textbf{Skills} & \textbf{Dim.} & \textbf{Scen.} \\
+\midrule
+Basic Manipulation & reach, lift, push, place, open & 7 & 24 \\
+Functional Object Use & roll, pour, stack, insert, book, drawer & 7 & 14 \\
+Two-Handed Actions & bimanual lift, hold \& open & 8 & 4 \\
+Crawling \& Walking & crawl/walk to reach or lift & 9 & 4 \\
+\midrule
+\textbf{Total} & \textbf{13 skills (6 contexts + 2 routes)} & 7--9 & \textbf{46} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Observations and Generalization Splits}
+
+At each timestep, the policy receives three inputs: (i) the toddler's first-person \textbf{Egocentric (Head)} RGB image, (ii) \textbf{Body State} (current hand pose, gripper state, and previous action), and (iii) an isolated \textbf{Goal Cue} image showing the target object.
+%
+Most scenes include both the cued target object and a distractor foil drawn from a different category, so the agent must visually match the goal cue to the right object in the room rather than blindly grasping a fixed location.
+%
+For the perspective-specificity analysis in Section~\ref{sec:experiments}, the simulator also records a matched third-person \textbf{Fixed} room camera on the same episodes.
+
+To measure generalization beyond memorized demonstrations, each object category's six instances are partitioned into four training instances, one development instance, and one held-out test instance.
+%
+Policies are evaluated across three unseen splits:
+\begin{enumerate}[leftmargin=*,noitemsep,topsep=2pt]
+  \item \textbf{Unseen Layout:} Familiar training object instances placed in unseen starting positions, slots, and layouts.
+  \item \textbf{Unseen Instance:} Held-out object variants from familiar categories never seen during training.
+  \item \textbf{Unseen Category:} Four object categories withheld entirely from training---\emph{shoe}, \emph{remote}, \emph{toothbrush}, and hinged \emph{case} (for \emph{open})---testing transfer to novel object classes.
+\end{enumerate}
+
+\paragraph{Demonstrations and Verification.}
+Across all 46 scenarios, \bench{} releases 5,520 verified demonstrations (100 training and 20 development episodes per scenario).
+%
+Before release, every scenario and demonstration undergoes automated checks for physical feasibility, clean task completion, visual solvability, and absence of non-visual positional shortcuts; full qualification statistics, simulator specifications, and visual audit sheets are detailed in Appendix~\ref{app:benchmark}.
