@@ -16,10 +16,21 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
-CAN = Path("/scratch/gpfs/BRENDEN/changho/child-action-bench-wt/v3-unified/pilot/unreal/results/canonical")
+REPO_ROOT = Path(__file__).resolve().parents[3]
+_DEFAULT_CAN_CANDIDATES = [
+    Path("/scratch/gpfs/BRENDEN/datasets/child-action-bench/canonical"),
+    REPO_ROOT / "pilot/unreal/results/canonical",
+    Path("/scratch/gpfs/BRENDEN/changho/child-action-bench-wt/v3-unified/pilot/unreal/results/canonical"),
+]
+CAN = Path(
+    os.environ.get(
+        "CHILDPLAY_CANONICAL",
+        str(next((p for p in _DEFAULT_CAN_CANDIDATES if p.exists()), _DEFAULT_CAN_CANDIDATES[0])),
+    )
+)
 HEAD_DIR = CAN / "r01_v3_attentive_8x12"
 FIXED_DIR = CAN / "r02_v3_fixed_7x12"
-OUT = Path("/scratch/gpfs/BRENDEN/changho/child-action-bench/paper/v3/figures/options")
+OUT = Path(__file__).resolve().parent / "options"
 OUT.mkdir(parents=True, exist_ok=True)
 
 SC10 = [

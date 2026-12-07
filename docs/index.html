@@ -3,235 +3,222 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ChildPlay v2b is a child-height simulation benchmark for manipulation, visual reasoning, and aligned geometry.">
-<title>ChildPlay v2b · Benchmark for child-height play</title>
+<meta name="description" content="ChildPlay v3: Evaluating developmental visual representations for toddler embodied action in Unreal Engine 5.8.3.">
+<title>ChildPlay v3 · Developmental Vision for Embodied Action</title>
 <style>
   :root {
     color-scheme: light;
     --ink: #142941;
     --muted: #40586a;
-    --teal: #096958;
+    --accent: #0D9488;
+    --crimson: #C0392B;
     --rule: #d4e3e1;
     --paper: #f4f8f7;
-    font: 16px/1.6 system-ui, sans-serif;
+    font: 16px/1.6 system-ui, -apple-system, sans-serif;
     color: var(--ink);
   }
   * { box-sizing: border-box; }
   body, figure { margin: 0; }
-  a { color: var(--teal); text-underline-offset: .25em; }
-  button { font: inherit; }
-  :focus-visible { outline: 3px solid #338d77; outline-offset: 4px; }
-  .shell { width: min(1120px, calc(100% - 2.75rem)); margin-inline: auto; }
-  header { border-bottom: 1px solid var(--rule); }
+  a { color: var(--accent); text-underline-offset: .25em; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .shell { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+  header { border-bottom: 1px solid var(--rule); background: white; position: sticky; top: 0; z-index: 10; }
   .nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; padding-block: .8rem; }
-  .brand { color: var(--ink); font-weight: 790; text-decoration: none; letter-spacing: -.025em; }
-  nav { display: flex; flex-wrap: wrap; gap: .45rem 1.3rem; font-size: .9rem; }
+  .brand { color: var(--ink); font-weight: 780; text-decoration: none; letter-spacing: -.02em; font-size: 1.05rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .45rem 1.3rem; font-size: .92rem; }
   nav a { text-decoration: none; font-weight: 650; }
-  .hero { padding: 3.1rem 0 1.6rem; background: var(--paper); }
-  .eyebrow { color: var(--teal); font-weight: 780; font-size: .84rem; letter-spacing: .10em; text-transform: uppercase; margin: 0; }
-  h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.05; letter-spacing: -.045em; margin: .25em 0; }
-  h1 { font-size: clamp(3.85rem, 9vw, 7rem); }
-  h2 { font-size: clamp(2.15rem, 4vw, 3.25rem); }
-  h3 { line-height: 1.25; margin: 0 0 .35rem; font-size: 1.1rem; }
+  .hero { padding: 2.8rem 0 2rem; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .eyebrow { color: var(--accent); font-weight: 780; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; margin: 0; }
+  h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.1; letter-spacing: -.035em; margin: .25em 0; }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); }
+  h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
+  h3 { line-height: 1.25; margin: 0 0 .35rem; font-size: 1.05rem; color: var(--ink); }
   p { margin: .45rem 0 .9rem; }
-  .intro { max-width: 720px; font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--muted); }
+  .intro { max-width: 780px; font-size: clamp(1.02rem, 1.8vw, 1.2rem); color: var(--muted); }
   .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1.3rem 0 1.65rem; }
-  .button, .tab { border: 1px solid var(--rule); background: white; color: var(--ink); border-radius: .45rem; padding: .48rem .85rem; font-weight: 680; text-decoration: none; cursor: pointer; }
-  .primary, .tab[aria-pressed="true"] { background: var(--teal); color: white; border-color: var(--teal); }
-  img { display: block; max-width: 100%; height: auto; }
-  .hero img { width: 100%; border-radius: .7rem; background: var(--ink); }
-  figcaption, .note { color: var(--muted); font-size: .91rem; margin-top: .55rem; }
+  .button { border: 1px solid var(--rule); background: white; color: var(--ink); border-radius: .45rem; padding: .5rem .95rem; font-weight: 680; text-decoration: none; font-size: .92rem; }
+  .primary { background: var(--accent); color: white; border-color: var(--accent); }
+  img, video { display: block; max-width: 100%; height: auto; }
+  .hero-fig img { width: 100%; border-radius: .65rem; border: 1px solid var(--rule); background: white; padding: .5rem; }
+  figcaption { color: var(--muted); font-size: .9rem; margin-top: .55rem; }
   .metrics { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border-bottom: 1px solid var(--rule); }
-  .metrics div { padding: 1.2rem 0; }
-  .metrics dd { margin: 0; font: 2.1rem/1.05 Georgia, serif; }
-  .metrics dt { color: var(--muted); font-size: .9rem; margin-top: .3rem; }
-  section { padding-block: 2.7rem; scroll-margin-top: .5rem; }
-  .summary { max-width: 780px; color: var(--muted); }
-  .band { background: var(--paper); }
+  .metrics div { padding: 1.15rem 0; }
+  .metrics dd { margin: 0; font: 2rem/1.05 Georgia, serif; color: var(--ink); }
+  .metrics dt { color: var(--muted); font-size: .88rem; margin-top: .3rem; }
+  section { padding-block: 2.5rem; scroll-margin-top: 3.5rem; }
+  .band { background: var(--paper); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-top: 1.1rem; }
+  .card { padding: 1rem; border: 1px solid var(--rule); border-radius: .6rem; background: white; }
+  .card video { width: 100%; border-radius: .4rem; background: #0f172a; margin-bottom: .7rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+  .fig-box { background: white; border: 1px solid var(--rule); border-radius: .6rem; padding: 1rem; margin-top: 1.1rem; }
+  .fig-box img { margin-inline: auto; }
   .scroll { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; text-align: left; margin: 1rem 0 0; font-size: .94rem; }
-  th, td { padding: .58rem .72rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table { width: 100%; border-collapse: collapse; text-align: left; margin-top: 1rem; font-size: .93rem; }
+  th, td { padding: .55rem .75rem; border-bottom: 1px solid var(--rule); }
   thead { background: var(--ink); color: white; }
   tbody tr:nth-child(odd) { background: var(--paper); }
-  .band tbody tr:nth-child(odd) { background: white; }
-  .tabs { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.1rem 0; }
-  .tab { font-size: .9rem; }
-  .gallery-stage { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); background: white; border: 1px solid var(--rule); border-radius: .65rem; overflow: hidden; }
-  .image-link { display: grid; place-items: center; padding: .85rem; background: #e4eeec; }
-  .image-link img { height: 390px; width: 100%; object-fit: contain; }
-  .gallery-stage figcaption { align-self: center; padding: 1.4rem; margin: 0; }
-  .gallery-stage h3 { color: var(--ink); }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.1rem 0; }
-  .card { padding: 1.05rem 1.15rem; border: 1px solid var(--rule); border-radius: .55rem; background: white; }
-  .card p { margin: 0; color: var(--muted); }
+  .num { text-align: center; font-variant-numeric: tabular-nums; }
+  .best { font-weight: 700; color: var(--crimson); }
   pre { padding: .85rem 1rem; border-radius: .5rem; margin: .5rem 0 0; background: var(--ink); color: #f5faf9; overflow: auto; font-size: .83rem; line-height: 1.55; }
-  code { overflow-wrap: anywhere; }
-  pre code { overflow-wrap: normal; }
-  footer { border-top: 1px solid var(--rule); padding: 1.35rem 0; color: var(--muted); font-size: .9rem; }
-  @media (max-width: 660px) {
-    .shell { width: calc(100% - 2rem); }
-    .hero { padding-top: 2rem; }
-    .metrics, .grid { grid-template-columns: 1fr 1fr; }
-    .gallery-stage { grid-template-columns: 1fr; }
-    .image-link img { height: min(390px, 65vw); }
-  }
-  @media (max-width: 420px) {
-    .grid { grid-template-columns: 1fr; }
+  footer { border-top: 1px solid var(--rule); padding: 1.4rem 0; color: var(--muted); font-size: .9rem; }
+  @media (max-width: 720px) {
+    .metrics { grid-template-columns: 1fr 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 <header>
   <div class="shell nav">
-    <a class="brand" href="#top">ChildPlay</a>
+    <a class="brand" href="#top">ChildPlay v3</a>
     <nav aria-label="Page sections">
-      <a href="#benchmark">Benchmark</a>
-      <a href="#gallery">Figures</a>
-      <a href="#evaluation">Evaluation</a>
+      <a href="#demos">Demos</a>
+      <a href="#results">Results</a>
+      <a href="#figures">Paper Figures</a>
       <a href="#reproduce">Reproduce</a>
     </nav>
   </div>
 </header>
+
 <main id="top">
   <div class="hero">
     <div class="shell">
-      <p class="eyebrow">Benchmark technical release · v2b</p>
-      <h1>ChildPlay v2b</h1>
-      <p class="intro">A child-height simulation benchmark for physical play, visual reasoning, and aligned geometry. v2b extends the frozen Paper 1 stationary tasks to locomotion, two-handed interaction, and continuous play.</p>
+      <p class="eyebrow">ChildPlay Benchmark · Version 3</p>
+      <h1>Evaluating Developmental Visual Representations for Embodied Action</h1>
+      <p class="intro">ChildPlay v3 is a physics-simulated egocentric embodied action benchmark for toddlers built on Unreal Engine 5.8.3. We test whether visual representations learned from child head-mounted video (SAYCam, BabyView) support everyday manipulation, two-handed actions, and crawling/walking in indoor home environments.</p>
       <div class="actions">
-        <a class="button primary" href="#gallery">Explore the figures</a>
-        <a class="button" href="#reproduce">Release pins and citation</a>
+        <a class="button primary" href="#demos">Watch v3 Demos</a>
+        <a class="button" href="https://github.com/ch-shin/child-action-bench/blob/main/paper/v3/main.pdf">Paper Draft (PDF)</a>
+        <a class="button" href="https://github.com/ch-shin/child-action-bench/blob/main/docs/V3_PIPELINE.md">Pipeline Guide</a>
+        <a class="button" href="https://github.com/ch-shin/child-action-bench">GitHub Repo</a>
       </div>
-      <figure>
-        <img src="assets/childplay_v2b_hero.png" width="2304" height="1008" alt="Nine simulator scenes showing stationary manipulation, walking, bimanual interaction, and continuous play.">
-        <figcaption>Nine scenarios from the verified synthetic release.</figcaption>
+      <figure class="hero-fig">
+        <img src="assets/v3/fig1_teaser.png" alt="ChildPlay v3 four everyday skill families and systematic evaluation splits.">
+        <figcaption><strong>Figure 1:</strong> ChildPlay v3 spans four everyday toddler skill families rendered from first-person egocentric and matched third-person views across four indoor home themes, with systematic evaluation across Unseen Layout, Unseen Instance, and Unseen Category splits.</figcaption>
       </figure>
     </div>
   </div>
 
   <div class="shell">
     <dl class="metrics">
-      <div><dd>48</dd><dt>Write scenarios</dt></div>
-      <div><dd>13</dd><dt>Skill and sequence labels</dt></div>
-      <div><dd>9</dd><dt>Situations and routes</dt></div>
-      <div><dd>35</dd><dt>PBR homes</dt></div>
+      <div><dd>12 / 46</dd><dt>Canonical / total scenarios</dt></div>
+      <div><dd>186</dd><dt>Objects (31 categories × 6)</dt></div>
+      <div><dd>2,448</dd><dt>Trained policies (Head &amp; Fixed)</dt></div>
+      <div><dd>&gt;120k</dd><dt>Interactive eval episodes</dt></div>
     </dl>
 
-    <section id="benchmark">
-      <h2>From stationary tasks to physical play</h2>
-      <p class="summary">Scripted experts, matched-action replays, and negative controls qualify tasks in Unreal Engine 5.8.3. Head and Fixed cameras provide paired views of simulator state.</p>
-      <div class="scroll">
-        <table aria-label="Release comparison">
-          <thead><tr><th scope="col">Capability</th><th scope="col">Paper 1 · core-v2a-paper1</th><th scope="col">childplay-v2b</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Physical control</th><td>8 floor and highchair scenarios with reach, lift, push, and open.</td><td>28 classic stationary, 6 new single-hand, 4 locomotion, 4 bimanual, and 6 continuous scenarios.</td></tr>
-            <tr><th scope="row">Appearance</th><td>Plain and playroom, neutral and familiar objects, Head and Fixed views.</td><td>35 PBR homes, 6 PBR materials, 5 light presets, 3 clutter densities, and 12 additional toys.</td></tr>
-            <tr><th scope="row">Interfaces</th><td>Studio RGB cue and native audit telemetry.</td><td>Text and visual goals, 1,600 Read questions, and aligned depth, instances, normals, and scene graphs.</td></tr>
-          </tbody>
-        </table>
+    <section id="demos">
+      <h2>Simulator Demos (ChildPlay v3)</h2>
+      <p class="intro">Recorded directly from Unreal Engine 5.8.3 Chaos physics in indoor BabyView-inspired home themes. Additional raw and legacy showcase videos are stored on Della under <code>/scratch/gpfs/BRENDEN/datasets/child-action-bench/demos/</code>.</p>
+      <div class="grid-2">
+        <div class="card">
+          <video controls playsinline muted loop preload="metadata">
+            <source src="demos/v3_homes_pro_hd_4situations.mp4" type="video/mp4">
+          </video>
+          <h3>Four Indoor Home Contexts</h3>
+          <p>Egocentric and room views across indoor home themes (warm living room, bright kitchen dinette, wood play nook, cozy nursery).</p>
+        </div>
+        <div class="card">
+          <video controls playsinline muted loop preload="metadata">
+            <source src="demos/v3_new_skills_and_bimanual.mp4" type="video/mp4">
+          </video>
+          <h3>Two-Handed Actions &amp; Locomotion</h3>
+          <p>Coordinated 8D bimanual lifting and 9D crawling/walking approach-and-lift episodes in cluttered home rooms.</p>
+        </div>
+        <div class="card">
+          <video controls playsinline muted loop preload="metadata">
+            <source src="demos/v3_new_affordance_skills.mp4" type="video/mp4">
+          </video>
+          <h3>Functional Object Use</h3>
+          <p>Affordance-matched functional skills including pouring, stacking, rolling, and pulling drawers.</p>
+        </div>
+        <div class="card">
+          <video controls playsinline muted loop preload="metadata">
+            <source src="demos/v3_diverse_objects_showcase.mp4" type="video/mp4">
+          </video>
+          <h3>31 Everyday Object Categories</h3>
+          <p>186 everyday toddler and household objects supporting Unseen Instance and Unseen Category generalization.</p>
+        </div>
       </div>
     </section>
   </div>
 
   <div class="band">
-    <section class="shell" id="gallery">
-      <h2>Browse the evidence</h2>
-      <p class="summary">Select a figure, then open the image to inspect it at native resolution.</p>
-      <div class="tabs" role="group" aria-label="Choose a figure">
-        <button class="tab" aria-pressed="true" data-image="stationary_28_overview" data-detail="The 28 classic stationary scenarios span seven settings and include the eight frozen Paper 1 scenarios.">Stationary</button>
-        <button class="tab" aria-pressed="false" data-image="new_skills_keymoments" data-detail="Paired Head and Fixed views show stack, insert, and pull drawer at start, contact, and success.">New skills</button>
-        <button class="tab" aria-pressed="false" data-image="bimanual_keymoments" data-detail="Four scenarios cover two-hand lift and holding a container while opening it.">Bimanual</button>
-        <button class="tab" aria-pressed="false" data-image="locomotion_keymoments" data-detail="Matched crawl and walk views show the approach, contact, and terminal state. All audited starts cleared the preferred visibility gate in both views.">Locomotion</button>
-        <button class="tab" aria-pressed="false" data-image="multistep_keymoments" data-detail="Four milestones show how one uninterrupted episode tracks goal order and preserves the first outcome.">Continuous play</button>
-        <button class="tab" aria-pressed="false" data-image="babyview_homes_pro_showcase" data-detail="Five architectural styles cross seven stationary settings. All 35 default captures reproduced the recorded native state.">Homes Pro</button>
-        <button class="tab" aria-pressed="false" data-image="pbr_materials_before_after" data-detail="Paired simulator captures show the appearance of upgraded materials under calibrated lighting.">PBR materials</button>
-        <button class="tab" aria-pressed="false" data-image="babyview_realism_diagnostics" data-detail="Frozen-encoder distances, photometric distributions, spatial-frequency curves, and situation-level gaps use aggregate real reference statistics.">Realism audit</button>
-        <button class="tab" aria-pressed="false" data-image="read_qa_showcase" data-detail="QA examples probe relative position, palm proximity, push direction, and articulated or lifted outcomes.">Read</button>
-        <button class="tab" aria-pressed="false" data-image="multimodal_goal_and_dr_showcase" data-detail="Write uses studio or reference RGB cues, instructions, and contrast-guarded visual randomization.">Write cues</button>
-        <button class="tab" aria-pressed="false" data-image="hybrid_buffers_showcase" data-detail="Aligned depth, canonical instance IDs, camera normals, and a scene graph accompany synthetic RGB.">Hybrid</button>
-        <button class="tab" aria-pressed="false" data-image="studio_v2b_screenshot" data-detail="Studio v2b explores scenario groups, archived home captures, Read development examples, and the Hybrid sample.">Studio</button>
-      </div>
-      <figure class="gallery-stage">
-        <a class="image-link" id="figure-link" href="assets/stationary_28_overview.png" aria-label="Open the full-resolution figure">
-          <img id="gallery-image" src="assets/stationary_28_overview.png" alt="Stationary benchmark figure">
-        </a>
-        <figcaption aria-live="polite">
-          <h3 id="figure-title">Stationary</h3>
-          <span id="figure-detail">The 28 classic stationary scenarios span seven settings and include the eight frozen Paper 1 scenarios.</span>
-        </figcaption>
-      </figure>
-    </section>
+    <div class="shell">
+      <section id="results">
+        <h2>Canonical Egocentric Results (100 Demos)</h2>
+        <p class="intro">Success rate (%) averaged across 12 visually gated canonical scenarios × 3 seeds using an identical frozen-encoder 1-layer Attentive Probe (`14×14` spatial token parity, 4-step action chunking).</p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th class="num">Unseen Layout</th>
+                <th class="num">Unseen Instance</th>
+                <th class="num">Unseen Category</th>
+                <th class="num">Mean</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>SAYCam-DINO</strong></td><td class="num">44.6</td><td class="num">37.4</td><td class="num best">48.3</td><td class="num"><em>43.4</em></td></tr>
+              <tr><td><strong>BabyView-DINO</strong></td><td class="num">38.5</td><td class="num">32.1</td><td class="num">33.3</td><td class="num">34.6</td></tr>
+              <tr><td>DINOv1-IN100</td><td class="num best">53.5</td><td class="num best">46.4</td><td class="num"><em>43.1</em></td><td class="num best">47.6</td></tr>
+              <tr><td>Web-DINOv2</td><td class="num"><em>46.1</em></td><td class="num">39.3</td><td class="num">33.3</td><td class="num">39.6</td></tr>
+              <tr><td>Web-DINOv3</td><td class="num">41.7</td><td class="num"><em>41.0</em></td><td class="num">35.6</td><td class="num">39.4</td></tr>
+              <tr><td>CLIP</td><td class="num">28.2</td><td class="num">25.1</td><td class="num">22.5</td><td class="num">25.3</td></tr>
+              <tr><td>Raw RGB</td><td class="num">20.8</td><td class="num">14.9</td><td class="num">17.5</td><td class="num">17.7</td></tr>
+              <tr><td>Random ViT</td><td class="num">18.9</td><td class="num">16.9</td><td class="num">22.5</td><td class="num">19.4</td></tr>
+              <tr><td>Blind</td><td class="num">2.4</td><td class="num">1.7</td><td class="num">3.9</td><td class="num">2.6</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </div>
 
-  <section class="shell" id="evaluation">
-    <h2>Evaluate across four pillars</h2>
-    <p class="summary">The harness defines 2,273 deterministic cases and validates submission coverage, seeds, and version fingerprints.</p>
-    <div class="grid">
-      <article class="card"><h3>Write · 144 cases</h3><p>Three starts per scenario. Score binary success using the task-specific native checks and stage preservation criteria.</p></article>
-      <article class="card"><h3>Read · 1,600 questions</h3><p>400 dev and 1,200 test rows. Report Q1–Q4 accuracy and Q5 agreement alongside correctness. Check exposure to the frozen source episodes.</p></article>
-      <article class="card"><h3>Homes · 525 cases</h3><p>Cross 35 homes with five light presets and three clutter levels to measure task success under controlled appearance changes.</p></article>
-      <article class="card"><h3>Hybrid · 4 scores</h3><p>Score depth, instances, normals, and the scene graph on one stationary sample spanning 12 ticks and two calibrated views.</p></article>
-    </div>
-    <div class="scroll">
-      <table aria-label="Offline reference baseline leaderboard, percent">
-        <thead><tr><th scope="col">Agent</th><th scope="col">Write</th><th scope="col">Read test</th><th scope="col">Homes</th><th scope="col">Hybrid</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Oracle</th><td>100.00</td><td>100.00</td><td>100.00</td><td>100.00</td></tr>
-          <tr><th scope="row">Random</th><td>31.25</td><td>45.33</td><td>0.19</td><td>71.75</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">Offline-reference-v1 scores in percent. These CPU diagnostics use released references. Policy scores require engine evaluation.</p>
-    <div class="grid">
-      <article class="card"><h3>Realism results</h3><p>Homes Pro lowered BabyView-encoder FDD from 1.15202 to 1.07069 versus Core, while web-encoder FDD rose from 1.39569 to 1.41988. L* EMD improved, but dynamic range remained the largest Panel D gap in six situations.</p></article>
-      <article class="card"><h3>Privacy</h3><p>Public figures contain synthetic imagery and aggregate BabyView statistics. The release checker recorded zero restricted BabyView matches.</p></article>
-    </div>
-  </section>
+  <div class="shell">
+    <section id="figures">
+      <h2>Main Paper Figures</h2>
+      <div class="fig-box">
+        <img src="assets/v3/fig2_probe.png" alt="Standardized Attentive Probe diagram" style="max-width: 520px;">
+        <figcaption><strong>Figure 2 (Attentive Probe):</strong> Frozen vision encoder outputs matched 14×14 spatial features attended by goal cue and body-state queries to predict 4-step action chunks.</figcaption>
+      </div>
+      <div class="fig-box">
+        <img src="assets/v3/fig3_scaling.png" alt="Low-data scaling across 10, 25, 50, 100 demos">
+        <figcaption><strong>Figure 3 (Main Results &amp; Scaling):</strong> Egocentric success across 10, 25, 50, and 100 demonstrations. Developmental encoders lead Unseen Category in both low-data (25 demos: BabyView 34.4%, SAYCam 30.8%) and full-data (100 demos: SAYCam 48.3%) regimes.</figcaption>
+      </div>
+      <div class="fig-box">
+        <img src="assets/v3/fig4_skills_errors.png" alt="Skill families and two-object error breakdown">
+        <figcaption><strong>Figure 4 (Skill Families &amp; Error Bottlenecks):</strong> Breakdown across the four skill families and two-object target-selection errors.</figcaption>
+      </div>
+      <div class="fig-box">
+        <img src="assets/v3/fig5_perspective.png" alt="Double X-crossing perspective specificity">
+        <figcaption><strong>Figure 5 (Perspective Specificity):</strong> Moving from Third-Person (Fixed) to Egocentric (Head) reverses rankings within both architecture-matched pairs (SAYCam-DINO vs. DINOv1-IN100 DiD +4.7 pp*; BabyView-DINO vs. Web-DINOv3 DiD +6.7 pp*).</figcaption>
+      </div>
+    </section>
 
-  <div class="band">
-    <section class="shell" id="reproduce">
-      <h2>Reproduce and cite</h2>
-      <p class="summary">Use separate worktrees for frozen Paper 1 and the simulator release. The Studio and evaluation kit are pinned at <code>a6dbfa8</code>.</p>
-      <pre><code>git worktree add --detach ../childplay-paper1 refs/tags/core-v2a-paper1
-(cd ../childplay-paper1 &amp;&amp; test "$(git rev-parse HEAD)" = bdb0997f7172ed9c650603da9ba1a71b475261db)
+    <section id="reproduce">
+      <h2>Quickstart &amp; Shared Assets</h2>
+      <p class="intro">On Princeton Della (<code>brenden</code> group), Unreal Engine 5.8.3, the verified <code>v3_dataset</code>, canonical rollout results, and showcase videos are hosted at <code>/scratch/gpfs/BRENDEN/datasets/child-action-bench/</code>.</p>
+      <pre><code>git clone https://github.com/ch-shin/child-action-bench.git
+cd child-action-bench
+pip install -r requirements.txt
 
-git worktree add --detach ../childplay-v2b refs/tags/childplay-v2b
-(cd ../childplay-v2b &amp;&amp; test "$(git rev-parse HEAD)" = a0dba932025be537be439eee41d3e97c1e6c7b3e)
-
-git worktree add --detach ../childplay-v2b-eval a6dbfa8d14feae415e47638b10df38590fbb9dc9
-(cd ../childplay-v2b-eval &amp;&amp; python -m pilot.unreal.benchmark_v2.eval_harness cases)</code></pre>
-      <p class="note">The frozen benchmark guide is <code>pilot/unreal/benchmark_v2/README.md</code>. The v2b evaluation kit is documented in <code>pilot/unreal/results/v2b_eval_kit/README.md</code>.</p>
-      <h3>Suggested BibTeX for the technical release</h3>
-      <pre><code>@techreport{childplayV2b2026,
-  author = {{ChildPlay Project}},
-  title  = {{ChildPlay v2b}: Benchmark Technical Specification},
-  institution = {ChildPlay Project},
-  year   = {2026},
-  note   = {Simulator tag childplay-v2b and evaluation kit commit a6dbfa8}
-}</code></pre>
+# Della shared assets (auto-detected by sbatch &amp; figure scripts):
+export CHILDPLAY_SHARED=/scratch/gpfs/BRENDEN/datasets/child-action-bench
+mkdir -p logs
+sbatch --array=0-1 --export=ALL,NUM_SHARDS=2,CAMERA=head,OUT_DIR=$PWD/runs/demo,\
+SCENARIOS="floor/reach floor/lift",MODES="saycam-dino babyview web-dinov2",\
+BUDGETS="25 100",SEEDS="0" pilot/unreal/benchmark_v2/run_attentive_probe_ailab.sbatch</code></pre>
     </section>
   </div>
 </main>
-<footer><div class="shell">ChildPlay benchmark · Paper 1 and v2b technical release</div></footer>
-<script>
-  const galleryImage = document.querySelector('#gallery-image');
-  const figureLink = document.querySelector('#figure-link');
-  const figureTitle = document.querySelector('#figure-title');
-  const figureDetail = document.querySelector('#figure-detail');
-  const figureButtons = document.querySelectorAll('.tab');
-  for (const button of figureButtons) {
-    button.addEventListener('click', () => {
-      for (const choice of figureButtons) {
-        choice.setAttribute('aria-pressed', String(choice === button));
-      }
-      const path = 'assets/' + button.dataset.image + '.png';
-      galleryImage.src = path;
-      galleryImage.alt = button.textContent + ' benchmark figure';
-      figureLink.href = path;
-      figureTitle.textContent = button.textContent;
-      figureDetail.textContent = button.dataset.detail;
-    });
-  }
-</script>
+
+<footer>
+  <div class="shell">
+    ChildPlay v3 · <a href="https://github.com/ch-shin/child-action-bench">github.com/ch-shin/child-action-bench</a>
+  </div>
+</footer>
 </body>
 </html>

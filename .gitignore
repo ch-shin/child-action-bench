@@ -57,6 +57,10 @@ pilot/unreal/results/v3_unified_preview/
 pilot/unreal/results/v3_unified_qualification/
 pilot/unreal/pose_iter_lab.py
 
+# Local SLURM logs & runs
+logs/
+runs/
+
 # LaTeX build artifacts
 paper/**/*.aux
 paper/**/*.bbl

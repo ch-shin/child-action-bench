@@ -2,6 +2,7 @@
 """Generate Figure 2: Ultra-clean single-column Attentive Probe diagram (LLaVA-style snowflake/flame icons)."""
 
 import math
+import os
 from pathlib import Path
 import numpy as np
 import matplotlib
@@ -9,8 +10,19 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Polygon, Circle
 
-DS = Path("/scratch/gpfs/BRENDEN/changho/child-action-bench-wt/v3-unified/pilot/unreal/results/v3_dataset/train")
-OUT = Path("/scratch/gpfs/BRENDEN/changho/child-action-bench/paper/v3/figures")
+REPO_ROOT = Path(__file__).resolve().parents[3]
+_DS_CANDIDATES = [
+    Path("/scratch/gpfs/BRENDEN/datasets/child-action-bench/v3_dataset/train"),
+    REPO_ROOT / "pilot/unreal/results/v3_dataset/train",
+    Path("/scratch/gpfs/BRENDEN/changho/child-action-bench-wt/v3-unified/pilot/unreal/results/v3_dataset/train"),
+]
+DS = Path(
+    os.environ.get(
+        "CHILDPLAY_DATASET_TRAIN",
+        str(next((p for p in _DS_CANDIDATES if p.exists()), _DS_CANDIDATES[0])),
+    )
+)
+OUT = Path(__file__).resolve().parent
 OUT.mkdir(parents=True, exist_ok=True)
 
 

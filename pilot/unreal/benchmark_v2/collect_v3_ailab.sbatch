@@ -7,13 +7,14 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=40G
 #SBATCH --time=04:00:00
-#SBATCH --exclude=della-i19g[1-3],della-i20g[1-3],della-i21g1,della-i22g2,della-i23g2
-#SBATCH --output=/scratch/gpfs/BRENDEN/changho/child-action-bench-wt/v3-unified/pilot/unreal/results/v3_dataset/_slurm/cpv3_%A_%a.out
-#SBATCH --error=/scratch/gpfs/BRENDEN/changho/child-action-bench-wt/v3-unified/pilot/unreal/results/v3_dataset/_slurm/cpv3_%A_%a.err
+#SBATCH --exclude=della-i19g[1-3],della-i20g[1-3],della-i21g1,della-i21g2,della-i22g[1-3],della-i23g2,della-i24g3
+#SBATCH --output=logs/cpv3_%A_%a.out
+#SBATCH --error=logs/cpv3_%A_%a.err
 
 set -euo pipefail
 
-WORKTREE="${CHILDPLAY_WORKTREE:-/scratch/gpfs/BRENDEN/changho/child-action-bench-wt/v3-unified}"
+SHARED_ROOT="${CHILDPLAY_SHARED:-/scratch/gpfs/BRENDEN/datasets/child-action-bench}"
+WORKTREE="${CHILDPLAY_WORKTREE:-${SLURM_SUBMIT_DIR:-$PWD}}"
 OUT_DIR="${OUT_DIR:-$WORKTREE/pilot/unreal/results/v3_dataset}"
 SPLIT="${SPLIT:-train}"
 EPS_PER_SCENARIO="${EPS_PER_SCENARIO:-100}"
@@ -26,8 +27,8 @@ SHARD_IDX="${SLURM_ARRAY_TASK_ID:-0}"
 
 cd "$WORKTREE"
 runtime="$OUT_DIR/_runtime/job_${SLURM_JOB_ID:-0}_s${SHARD_IDX}"
-python=/home/cs1095/.conda/envs/dinov3/bin/python
-export UE_ROOT=/scratch/gpfs/BRENDEN/changho/egogen/external/unreal/UE_5.8.3
+python="${PYTHON_BIN:-$(command -v python3 || command -v python)}"
+export UE_ROOT="${UE_ROOT:-$SHARED_ROOT/UE_5.8.3}"
 export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/nvidia_icd.x86_64.json
 export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
 export SDL_VIDEODRIVER=x11

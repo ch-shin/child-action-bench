@@ -3,8 +3,55 @@
 **ChildPlay (v3)** is a physics-simulated egocentric embodied action benchmark for toddlers built on Unreal Engine 5.8.3 (Chaos physics). It evaluates whether visual representations learned from child head-mounted video (e.g., SAYCam, BabyView) support learning everyday manipulation, two-handed actions, and crawling/walking in indoor home environments.
 
 - **Paper draft (CCN 8-page Proceedings):** [`paper/v3/main.pdf`](paper/v3/main.pdf) · sources in [`paper/v3/`](paper/v3/)
+- **Interactive Web Page & v3 Demos:** [`docs/index.html`](docs/index.html) · MP4 showcase clips in [`docs/demos/`](docs/demos/)
 - **Pipeline & Data Generation Guide:** [`docs/V3_PIPELINE.md`](docs/V3_PIPELINE.md)
 - **Experiment Ledger:** [`RESEARCH_LEDGER.md`](RESEARCH_LEDGER.md)
+
+---
+
+## Demos
+
+Four compact **ChildPlay v3** showcase videos are included directly in the repository under [`docs/demos/`](docs/demos/) (and embedded in [`docs/index.html`](docs/index.html)):
+
+| Video | Contents |
+| :--- | :--- |
+| [`docs/demos/v3_homes_pro_hd_4situations.mp4`](docs/demos/v3_homes_pro_hd_4situations.mp4) | Egocentric & room views across the 4 indoor home themes |
+| [`docs/demos/v3_new_skills_and_bimanual.mp4`](docs/demos/v3_new_skills_and_bimanual.mp4) | Two-handed actions (`8D`) and crawling/walking (`9D`) episodes |
+| [`docs/demos/v3_new_affordance_skills.mp4`](docs/demos/v3_new_affordance_skills.mp4) | Functional object use (`pour`, `stack`, `roll`, `pull_drawer`) |
+| [`docs/demos/v3_diverse_objects_showcase.mp4`](docs/demos/v3_diverse_objects_showcase.mp4) | 31 everyday object categories & systematic generalization splits |
+
+Additional/heavier demo videos are stored on Della at `/scratch/gpfs/BRENDEN/datasets/child-action-bench/demos/`. To run the live interactive browser studio on a Della GPU node:
+
+```bash
+sbatch pilot/unreal/benchmark_v2/launch_interactive_demo.sbatch
+# Follow the printed SSH tunnel command and open http://127.0.0.1:8765
+```
+
+---
+
+## Shared Assets & Installation
+
+### Shared Storage (Princeton Della · `brenden` group)
+Heavy runtime binaries, pre-collected demonstrations, canonical evaluation outputs, and showcase videos are hosted in shared GPFS storage:
+
+```text
+/scratch/gpfs/BRENDEN/datasets/child-action-bench/
+├── UE_5.8.3/     # Unreal Engine 5.8.3 Linux runtime (default UE_ROOT)
+├── v3_dataset/   # 5,520 verified train/dev demos (Head & Fixed) + 14x14 token caches
+├── canonical/    # 2,448/2,448 canonical Head + Fixed probe results & P2a/P2b ablations
+└── demos/        # All v3 and legacy v2b showcase MP4 videos
+```
+
+Pre-cached HuggingFace encoder checkpoints are shared at `/scratch/gpfs/BRENDEN/huggingface/hub` (`HF_HUB_CACHE`). All `.sbatch` and paper figure scripts auto-detect `/scratch/gpfs/BRENDEN/datasets/child-action-bench` via `CHILDPLAY_SHARED`.
+
+### External Collaborators (Outside Della)
+1. **Python dependencies:** Install PyTorch matching your CUDA toolkit, then:
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. **Unreal Engine 5.8.3:** Install Linux Unreal Engine 5.8.3 from Epic Games and set `export UE_ROOT=/path/to/UE_5.8.3`. (All project assets, meshes, scenes, and goal cues live in `pilot/unreal/Content/` in this repo.)
+3. **Vision encoders:** `pilot/unreal/benchmark_v2/attentive_probe.py` checks local HuggingFace cache first and automatically downloads from HuggingFace when online (`HF_HUB_OFFLINE=0`). Note that `facebook/dinov3-vitb16-pretrain-lvd1689m` is gated on HuggingFace and requires `hf auth login`.
+4. **Demonstrations:** Generate `v3_dataset` from scratch via `pilot/unreal/benchmark_v2/collect_v3_dataset.py` (see [`docs/V3_PIPELINE.md`](docs/V3_PIPELINE.md)).
 
 ---
 
@@ -17,23 +64,23 @@
 | ├─ `environment.py`, `babyview_envs.py`, `babyview_homes_v3.py` | Unreal UE 5.8.3 Chaos interface, articulated toddler body, 4 indoor home themes, Head & Fixed cameras |
 | ├─ `expert.py`, `collect_v3_dataset.py`, `audit_v3_dataset.py` | Scripted IK expert, shardable demonstration collector (`5,520` demos), and visual/physics quality audit |
 | ├─ `attentive_probe.py`, `run_attentive_probe_ailab.sbatch` | Standardized 1-layer Cross-Attention Attentive Probe, 9 model interfaces, and SLURM evaluation harness |
+| ├─ `interactive_demo.py`, `launch_interactive_demo.sbatch` | Live browser studio for inspecting toddler episodes in Unreal Engine |
 | └─ `make_r01_report.py`, `make_camera_report.py` | Statistical analysis & paired bootstrap reporting scripts |
 | `paper/v3/` | **CCN paper manuscript (`main.tex`, `sections/`, `ref.bib`) and deterministic figure scripts** |
-| `docs/V3_PIPELINE.md` | **Detailed collaborator guide: data generation architecture, adding new vision encoders, and reproducing results** |
+| `docs/` | **Project site (`index.html`), v3 demo clips (`demos/`), and pipeline guide (`V3_PIPELINE.md`)** |
+| `requirements.txt` | **Python package requirements** |
 
 ---
 
 ## Quickstart (Della Cluster)
 
-### 1. Environment & Paths
-The canonical v3 pipeline runs in `/home/cs1095/.conda/envs/dinov3/bin/python` with Unreal Engine 5.8.3 (`UE_ROOT=/scratch/gpfs/BRENDEN/changho/egogen/external/unreal/UE_5.8.3`) and cached HuggingFace checkpoints (`HF_HUB_CACHE=/scratch/gpfs/BRENDEN/huggingface/hub`). See [`docs/V3_PIPELINE.md`](docs/V3_PIPELINE.md) for full Vulkan/bwrap setup and node notes.
-
-### 2. Evaluate a Visual Encoder on ChildPlay v3
-To evaluate one or more backbones with the standardized Attentive Probe (`14×14` spatial token parity, 1-layer cross-attention, 4-step action chunking):
+### 1. Evaluate a Visual Encoder on ChildPlay v3
+From the repository root (with your Python environment activated, or set `PYTHON_BIN`):
 
 ```bash
+mkdir -p logs
 sbatch --array=0-1 \
-  --export=ALL,NUM_SHARDS=2,CAMERA=head,OUT_DIR=/path/to/out,\
+  --export=ALL,NUM_SHARDS=2,CAMERA=head,OUT_DIR=$PWD/runs/my_probe,\
 SCENARIOS="floor/reach floor/lift highchair/place table/push",\
 MODES="saycam-dino babyview web-dinov2",\
 BUDGETS="10 25 50 100",SEEDS="0 1 2",\
@@ -41,13 +88,13 @@ SPLITS="novel_start instance_test category_test",EVAL_EPS=20,UPDATES=1600 \
   pilot/unreal/benchmark_v2/run_attentive_probe_ailab.sbatch
 ```
 
-### 3. Regenerate Paper Figures & Compile `paper/v3/main.pdf`
-All main figures and tables in `paper/v3/` are generated deterministically from canonical JSON results and `v3_dataset` frames:
+### 2. Regenerate Paper Figures & Compile `paper/v3/main.pdf`
+All main figures and tables in `paper/v3/` are generated deterministically from `/scratch/gpfs/BRENDEN/datasets/child-action-bench/{canonical,v3_dataset}` (overridable via `CHILDPLAY_CANONICAL` and `CHILDPLAY_DATASET_TRAIN`):
 
 ```bash
-/home/cs1095/.conda/envs/dinov3/bin/python paper/v3/figures/make_fig1.py
-/home/cs1095/.conda/envs/dinov3/bin/python paper/v3/figures/make_fig2_probe.py
-/home/cs1095/.conda/envs/dinov3/bin/python paper/v3/figures/make_experiment_options.py
+python paper/v3/figures/make_fig1.py
+python paper/v3/figures/make_fig2_probe.py
+python paper/v3/figures/make_experiment_options.py
 
 cd paper/v3 && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 ```

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate Figure 1 (Option B: Benchmark & Generalization Overview) for ChildPlay CCN paper."""
 
+import os
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -9,9 +10,20 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Rectangle
 
-DS = Path("/scratch/gpfs/BRENDEN/changho/child-action-bench-wt/v3-unified/pilot/unreal/results/v3_dataset/train")
-CUES = Path("/scratch/gpfs/BRENDEN/changho/child-action-bench-wt/v3-unified/pilot/unreal/Content/PlayV2/cues")
-OUT = Path("/scratch/gpfs/BRENDEN/changho/child-action-bench/paper/v3/figures")
+REPO_ROOT = Path(__file__).resolve().parents[3]
+_DS_CANDIDATES = [
+    Path("/scratch/gpfs/BRENDEN/datasets/child-action-bench/v3_dataset/train"),
+    REPO_ROOT / "pilot/unreal/results/v3_dataset/train",
+    Path("/scratch/gpfs/BRENDEN/changho/child-action-bench-wt/v3-unified/pilot/unreal/results/v3_dataset/train"),
+]
+DS = Path(
+    os.environ.get(
+        "CHILDPLAY_DATASET_TRAIN",
+        str(next((p for p in _DS_CANDIDATES if p.exists()), _DS_CANDIDATES[0])),
+    )
+)
+CUES = REPO_ROOT / "pilot/unreal/Content/PlayV2/cues"
+OUT = Path(__file__).resolve().parent
 OUT.mkdir(parents=True, exist_ok=True)
 
 

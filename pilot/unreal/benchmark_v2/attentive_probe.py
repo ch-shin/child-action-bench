@@ -93,19 +93,38 @@ class VisionBackbone:
             self.kind = "rgb_patch"
             return
 
+        offline = os.environ.get("HF_HUB_OFFLINE", "").lower() in ("1", "true", "yes")
+
         if mode in ("saycam-dino", "dino-in100"):
+            from huggingface_hub import hf_hub_download
             import timm
 
-            hub = Path(os.environ.get("HF_HUB_CACHE", "/scratch/gpfs/BRENDEN/huggingface/hub"))
-            repo_glob = (
-                "models--eminorhan--dino_say_vitb14/snapshots/*/dino_say_vitb14.pth"
-                if mode == "saycam-dino"
-                else "models--eminorhan--dino_imagenet100_vitb14/snapshots/*/dino_imagenet100_vitb14.pth"
-            )
-            matches = sorted(glob.glob(str(hub / repo_glob)))
-            if not matches:
-                raise FileNotFoundError(f"{repo_glob} not found in local HF cache")
-            ck = torch.load(matches[0], map_location="cpu", weights_only=False)
+            repo_id = "eminorhan/dino_say_vitb14" if mode == "saycam-dino" else "eminorhan/dino_imagenet100_vitb14"
+            filename = "dino_say_vitb14.pth" if mode == "saycam-dino" else "dino_imagenet100_vitb14.pth"
+            repo_glob = f"models--{repo_id.replace('/', '--')}/snapshots/*/{filename}"
+
+            candidate_hubs = []
+            if os.environ.get("HF_HUB_CACHE"):
+                candidate_hubs.append(Path(os.environ["HF_HUB_CACHE"]))
+            shared_hub = Path("/scratch/gpfs/BRENDEN/huggingface/hub")
+            if shared_hub.exists():
+                candidate_hubs.append(shared_hub)
+            candidate_hubs.append(Path.home() / ".cache" / "huggingface" / "hub")
+
+            ckpt_path = None
+            for hub in candidate_hubs:
+                matches = sorted(glob.glob(str(hub / repo_glob)))
+                if matches:
+                    ckpt_path = matches[0]
+                    break
+            if ckpt_path is None:
+                if offline:
+                    raise FileNotFoundError(
+                        f"{repo_glob} not found in local HF cache ({candidate_hubs}) while HF_HUB_OFFLINE=1"
+                    )
+                ckpt_path = hf_hub_download(repo_id=repo_id, filename=filename)
+
+            ck = torch.load(ckpt_path, map_location="cpu", weights_only=False)
             sd = ck["teacher"] if isinstance(ck, dict) and "teacher" in ck else ck
             clean = {
                 k.replace("module.", "").replace("backbone.", ""): v
@@ -126,7 +145,12 @@ class VisionBackbone:
         from transformers import AutoConfig, AutoModel, CLIPVisionModel
 
         repo, rev = HF_REPOS[mode]
-        snap = snapshot_download(repo, revision=rev, local_files_only=True)
+        try:
+            snap = snapshot_download(repo, revision=rev, local_files_only=True)
+        except Exception:
+            if offline:
+                raise
+            snap = snapshot_download(repo, revision=rev, local_files_only=False)
         if mode == "clip":
             self.model = CLIPVisionModel.from_pretrained(snap, local_files_only=True).to(device).eval().requires_grad_(False)
             self.kind = "clip"
