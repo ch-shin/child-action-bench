@@ -323,14 +323,20 @@ def resolve(
         goal = np.array([23.0 + rng.uniform(-0.5, 0.5), -6.6 + rng.uniform(-0.6, 0.6)])
         goal_z = 2.6 if skill == "stack" else 1.15
     if skill == "pull_drawer":
-        xy = np.array([34 + rng.uniform(-0.5, 0.5), -7.5 + rng.uniform(-0.7, 0.7)])
+        # Two well-separated horizontal slots (+ wider X/Y jitter) prevent blind-policy shortcuts.
+        if chosen == 0:
+            xy = np.array([rng.uniform(32.0, 34.5), rng.uniform(-7.5, -5.0)])
+            foil_at = [float(rng.uniform(32.5, 35.0)), float(rng.uniform(8.0, 10.0)), 0.06]
+        else:
+            xy = np.array([rng.uniform(32.0, 34.5), rng.uniform(5.0, 7.5)])
+            foil_at = [float(rng.uniform(32.5, 35.0)), float(rng.uniform(-10.0, -8.0)), 0.06]
         goal = xy - [10, 0]
         start_z = goal_z = 0.45
     d = ASSETS[target]
     extras = {}
     if skill == "open_book":
-        xy = np.array([rng.uniform(24.8, 26.0), rng.uniform(1.6, 2.8)])
-        other = np.array([rng.uniform(27.0, 28.4), rng.uniform(10.2, 11.4)])
+        xy = np.array([rng.uniform(25.2, 26.2), rng.uniform(0.0, 1.0)])
+        other = np.array([rng.uniform(27.0, 28.5), rng.uniform(11.5, 13.0)])
         foil_at = [*other, 0.06]
     if foil.startswith("shoe_"):
         # Keep the full-size 12.6 cm toddler sneaker clear of the right hand's approach path in both slots!

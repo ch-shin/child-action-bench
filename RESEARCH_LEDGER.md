@@ -69,3 +69,27 @@
 - [x] **Cue-reversal / shortcut check (offline):** Verified on `train[80:100]` held-out val for `p02` (`babyview`): swapping `cue` increases `val_mse` by **`+62%`** on `floor/lift` (`0.0089 → 0.0144`) and **`+96%`** on `highchair/pour` (`0.0057 → 0.0112`), proving the Attentive Probe genuinely conditions on `cue`.
 - [x] **Blind-solvable task audit (`r01`):** Identified `table/pull_drawer` (`blind=87.5%`) and `book_nook/open_book` (`blind=43.8%`) as having tight spatial priors; reported both full 12-task macro averages and the **10 visually-gated tasks** (`blind=2.6%` at `b=100`, where all encoder rankings hold identically).
 - [ ] **Seed variance:** Expand from 2 seeds (`0, 1`) in `r01` to 3 seeds (`0, 1, 2`) for final `CANONICAL` paper tables.
+
+---
+
+## Final Canonical v3 Freeze (`2026-12-07`, 12 Visually-Gated Scenarios × 4 Budgets × 3 Seeds × 2 Cameras)
+
+- **Blind-shortcut closure:** Widened horizontal slots in `table/pull_drawer` (`catalog.py`), verified via `p03` (`state=100%/100%`, `babyview=60%/70%`, `blind=0%/0%`), and verified `table/push` (`state=90/75/70%`, `babyview=40/25/45%`, `blind=0/0/0%`, Unseen Category included) to lock a clean `4+4+2+2=12` canonical suite (`Blind` overall mean = `2.6%`).
+- **Completed canonical runs (`2,448 / 2,448`, 0 missing):**
+  - `Head` (`r01_v3_attentive_8x12`): **`1,296 / 1,296`** (`9` models × `12` scenarios × `4` budgets `10, 25, 50, 100` × `3` seeds `0, 1, 2`).
+  - `Fixed` (`r02_v3_fixed_7x12`): **`1,152 / 1,152`** (`8` visual models × `12` scenarios × `4` budgets `10, 25, 50, 100` × `3` seeds `0, 1, 2`).
+  - Ablations: `P2a` (`16×16` native grid, `12/12` complete) and `P2b` (`pooled_mlp` readout, `36/36` complete).
+- **Headline 100-demo Egocentric (`Head`) means (Unseen Layout / Unseen Instance / Unseen Category | Mean):**
+  - `DINOv1-IN100`: `53.5 / 46.4 / 43.1 | 47.6%`
+  - `SAYCam-DINO`: `44.6 / 37.4 / 48.3 | 43.4%` (`#1` on Unseen Category: `+15.0 pp*` vs. `Web-DINOv2`, `+12.8 pp*` vs. `Web-DINOv3`)
+  - `Web-DINOv2`: `46.1 / 39.3 / 33.3 | 39.6%`
+  - `Web-DINOv3`: `41.7 / 41.0 / 35.6 | 39.4%`
+  - `BabyView-DINO`: `38.5 / 32.1 / 33.3 | 34.6%` (`#1` on 25-demo Unseen Category: `34.4%`, `+16.1 pp*` vs. `Web-DINOv3`)
+  - `CLIP`: `28.2 / 25.1 / 22.5 | 25.3%`
+  - `Random ViT`: `18.9 / 16.9 / 22.5 | 19.4%`
+  - `Raw RGB`: `20.8 / 14.9 / 17.5 | 17.7%`
+  - `Blind`: `2.4 / 1.7 / 3.9 | 2.6%`
+- **Perspective Specificity DiD (`Head − Fixed`, Unseen Category, all 4 budgets × 3 seeds):**
+  - `SAYCam-DINO` vs. `DINOv1-IN100`: **`+4.7 pp*` `[+0.3, +9.1]`**
+  - `BabyView-DINO` vs. `Web-DINOv3`: **`+6.7 pp*` `[+1.7, +11.9]`**
+  - `SAYCam-DINO` vs. `Web-DINOv3`: **`+7.2 pp*` `[+2.0, +12.5]`**

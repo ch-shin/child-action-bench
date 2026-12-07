@@ -43,6 +43,7 @@ CLIP_STD = (0.26862954, 0.26130258, 0.27577711)
 BACKBONES = (
     "babyview",
     "saycam-dino",
+    "dino-in100",
     "web-dinov3",
     "web-dinov2",
     "clip",
@@ -92,13 +93,18 @@ class VisionBackbone:
             self.kind = "rgb_patch"
             return
 
-        if mode == "saycam-dino":
+        if mode in ("saycam-dino", "dino-in100"):
             import timm
 
             hub = Path(os.environ.get("HF_HUB_CACHE", "/scratch/gpfs/BRENDEN/huggingface/hub"))
-            matches = sorted(glob.glob(str(hub / "models--eminorhan--dino_say_vitb14/snapshots/*/dino_say_vitb14.pth")))
+            repo_glob = (
+                "models--eminorhan--dino_say_vitb14/snapshots/*/dino_say_vitb14.pth"
+                if mode == "saycam-dino"
+                else "models--eminorhan--dino_imagenet100_vitb14/snapshots/*/dino_imagenet100_vitb14.pth"
+            )
+            matches = sorted(glob.glob(str(hub / repo_glob)))
             if not matches:
-                raise FileNotFoundError("dino_say_vitb14.pth not found in local HF cache")
+                raise FileNotFoundError(f"{repo_glob} not found in local HF cache")
             ck = torch.load(matches[0], map_location="cpu", weights_only=False)
             sd = ck["teacher"] if isinstance(ck, dict) and "teacher" in ck else ck
             clean = {
@@ -111,7 +117,7 @@ class VisionBackbone:
             )
             res = m.load_state_dict(clean, strict=False)
             if res.missing_keys or res.unexpected_keys:
-                raise RuntimeError(f"saycam-dino load mismatch: missing={res.missing_keys} unexpected={res.unexpected_keys}")
+                raise RuntimeError(f"{mode} load mismatch: missing={res.missing_keys} unexpected={res.unexpected_keys}")
             self.model = m.to(device).eval().requires_grad_(False)
             self.kind = "timm_vit14"
             return
@@ -199,12 +205,14 @@ class AttentivePolicy(nn.Module):
         num_learned_queries: int = 2,
         dropout: float = 0.1,
         grid_size: int = 14,
+        head_type: str = "attentive",
         chunk_size: int = 4,
         exec_steps: int = 2,
     ):
         super().__init__()
         self.mode = mode
         self.visual = mode not in NONVISUAL
+        self.head_type = head_type
         self.chunk_size = chunk_size
         self.exec_steps = exec_steps
         self.action_dim = action_dim
@@ -216,13 +224,19 @@ class AttentivePolicy(nn.Module):
             self.token_norm = nn.LayerNorm(embed_dim, elementwise_affine=False)
             # Shared Siamese token projection keeps view & cue tokens in a single visual subspace.
             self.token_proj = nn.Linear(embed_dim, d_model)
-            self.body_query_proj = nn.Linear(body_dim, d_model)
-            self.learned_queries = nn.Parameter(torch.randn(1, num_learned_queries, d_model) * 0.02)
-            self.register_buffer("pos_embed", make_2d_sincos_pos_embed(grid_size, d_model), persistent=False)
-            self.cross_attn = nn.MultiheadAttention(d_model, nhead, dropout=dropout, batch_first=True)
-            self.attn_norm = nn.LayerNorm(d_model)
-            num_queries = 2 + num_learned_queries
-            mlp_in = num_queries * d_model + body_dim
+            if head_type == "attentive":
+                self.body_query_proj = nn.Linear(body_dim, d_model)
+                self.learned_queries = nn.Parameter(torch.randn(1, num_learned_queries, d_model) * 0.02)
+                self.register_buffer("pos_embed", make_2d_sincos_pos_embed(grid_size, d_model), persistent=False)
+                self.cross_attn = nn.MultiheadAttention(d_model, nhead, dropout=dropout, batch_first=True)
+                self.attn_norm = nn.LayerNorm(d_model)
+                num_queries = 2 + num_learned_queries
+                mlp_in = num_queries * d_model + body_dim
+            elif head_type == "pooled_mlp":
+                # CortexBench-style mean-pooled MLP head over the exact same frozen tokens (head-sensitivity control).
+                mlp_in = 2 * d_model + body_dim
+            else:
+                raise ValueError(f"Unknown head_type={head_type}")
         else:
             mlp_in = body_dim
 
@@ -239,14 +253,19 @@ class AttentivePolicy(nn.Module):
 
     def forward(self, body: torch.Tensor, view_tokens: torch.Tensor | None = None, cue_vec: torch.Tensor | None = None):
         if self.visual:
-            kv = self.token_proj(self.token_norm(view_tokens)) + self.pos_embed
-            q_cue = self.token_proj(self.token_norm(cue_vec)).unsqueeze(1)
-            q_body = self.body_query_proj(body).unsqueeze(1)
-            q_learn = self.learned_queries.expand(body.shape[0], -1, -1)
-            q = torch.cat([q_cue, q_body, q_learn], dim=1)
-            attn_out, _ = self.cross_attn(q, kv, kv, need_weights=False)
-            readout = self.attn_norm(q + attn_out).flatten(1)
-            feat = torch.cat([readout, body], dim=1)
+            if self.head_type == "pooled_mlp":
+                v_pool = self.token_proj(self.token_norm(view_tokens).mean(dim=1))
+                c_pool = self.token_proj(self.token_norm(cue_vec))
+                feat = torch.cat([v_pool, c_pool, body], dim=1)
+            else:
+                kv = self.token_proj(self.token_norm(view_tokens)) + self.pos_embed
+                q_cue = self.token_proj(self.token_norm(cue_vec)).unsqueeze(1)
+                q_body = self.body_query_proj(body).unsqueeze(1)
+                q_learn = self.learned_queries.expand(body.shape[0], -1, -1)
+                q = torch.cat([q_cue, q_body, q_learn], dim=1)
+                attn_out, _ = self.cross_attn(q, kv, kv, need_weights=False)
+                readout = self.attn_norm(q + attn_out).flatten(1)
+                feat = torch.cat([readout, body], dim=1)
         else:
             feat = body
         return self.mlp(feat).reshape(-1, self.chunk_size, self.action_dim)
@@ -378,6 +397,8 @@ def train_policy(
     lr: float = 1e-3,
     min_lr: float = 1e-4,
     weight_decay: float = 1e-2,
+    grid_size: int = 14,
+    head_type: str = "attentive",
     chunk_size: int = 4,
     exec_steps: int = 2,
 ):
@@ -392,6 +413,8 @@ def train_policy(
         mode,
         body_dim=body_t.shape[1],
         action_dim=data["action_dim"],
+        grid_size=grid_size,
+        head_type=head_type,
         chunk_size=chunk_size,
         exec_steps=exec_steps,
     ).to(device)
@@ -520,6 +543,8 @@ def main():
     p.add_argument("--splits", nargs="+", default=["novel_start", "instance_test", "category_test"])
     p.add_argument("--eval-episodes", type=int, default=20)
     p.add_argument("--camera", default="head", choices=("head", "fixed"))
+    p.add_argument("--grid-size", type=int, default=14)
+    p.add_argument("--head-type", default="attentive", choices=("attentive", "pooled_mlp"))
     p.add_argument("--updates", type=int, default=1600)
     p.add_argument("--batch-size", type=int, default=96)
     p.add_argument("--shard-index", type=int, default=0)
@@ -624,7 +649,7 @@ def main():
             if mode not in backbones:
                 backbones.clear()
                 torch.cuda.empty_cache()
-                backbones[mode] = VisionBackbone(mode, args.device)
+                backbones[mode] = VisionBackbone(mode, args.device, grid_size=args.grid_size)
             bb = backbones[mode]
 
             t_job = time.time()
@@ -636,6 +661,8 @@ def main():
                 args.device,
                 updates=args.updates,
                 batch_size=args.batch_size,
+                grid_size=args.grid_size,
+                head_type=args.head_type,
             )
             eval_results = {}
             for sp in args.splits:
@@ -659,6 +686,8 @@ def main():
                 "budget": budget,
                 "seed": seed,
                 "camera": args.camera,
+                "grid_size": args.grid_size,
+                "head_type": args.head_type,
                 "updates": args.updates,
                 "train_mse": round(train_loss, 6),
                 "num_samples": int(len(data["body"])),

@@ -7,7 +7,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=48G
 #SBATCH --time=02:00:00
-#SBATCH --exclude=della-i19g[1-3],della-i20g[1-3],della-i21g1,della-i22g1,della-i22g2,della-i23g2
+#SBATCH --exclude=della-i19g[1-3],della-i20g[1-3],della-i21g1,della-i21g2,della-i22g[1-3],della-i23g2,della-i24g3
 #SBATCH --output=/scratch/gpfs/BRENDEN/changho/child-action-bench-wt/v3-unified/pilot/unreal/results/probes/_slurm/probe_%A_%a.out
 #SBATCH --error=/scratch/gpfs/BRENDEN/changho/child-action-bench-wt/v3-unified/pilot/unreal/results/probes/_slurm/probe_%A_%a.err
 
@@ -23,6 +23,8 @@ SEEDS="${SEEDS:-0}"
 SPLITS="${SPLITS:-novel_start instance_test}"
 EVAL_EPS="${EVAL_EPS:-20}"
 CAMERA="${CAMERA:-head}"
+GRID_SIZE="${GRID_SIZE:-14}"
+HEAD_TYPE="${HEAD_TYPE:-attentive}"
 UPDATES="${UPDATES:-1600}"
 NUM_SHARDS="${NUM_SHARDS:-${SLURM_ARRAY_TASK_COUNT:-1}}"
 SHARD_IDX="${SLURM_ARRAY_TASK_ID:-0}"
@@ -65,7 +67,9 @@ exec bwrap --ro-bind / / --dev-bind /dev /dev --bind "$WORKTREE" "$WORKTREE" --b
             --splits "${sps[@]}" \
             --eval-episodes "$9" \
             --camera "${10}" \
-            --updates "${11}" \
-            --shard-index "${12}" \
-            --num-shards "${13}"
-    ' _ "$python" "$DATASET" "$OUT_DIR" "$SCENARIOS" "$MODES" "$BUDGETS" "$SEEDS" "$SPLITS" "$EVAL_EPS" "$CAMERA" "$UPDATES" "$SHARD_IDX" "$NUM_SHARDS"
+            --grid-size "${11}" \
+            --head-type "${12}" \
+            --updates "${13}" \
+            --shard-index "${14}" \
+            --num-shards "${15}"
+    ' _ "$python" "$DATASET" "$OUT_DIR" "$SCENARIOS" "$MODES" "$BUDGETS" "$SEEDS" "$SPLITS" "$EVAL_EPS" "$CAMERA" "$GRID_SIZE" "$HEAD_TYPE" "$UPDATES" "$SHARD_IDX" "$NUM_SHARDS"
