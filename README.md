@@ -20,12 +20,29 @@ Four compact **ChildPlay v3** showcase videos are included directly in the repos
 | [`docs/demos/v3_new_affordance_skills.mp4`](docs/demos/v3_new_affordance_skills.mp4) | Functional object use (`pour`, `stack`, `roll`, `pull_drawer`) |
 | [`docs/demos/v3_diverse_objects_showcase.mp4`](docs/demos/v3_diverse_objects_showcase.mp4) | 31 everyday object categories & systematic generalization splits |
 
-Additional/heavier demo videos are stored on Della at `/scratch/gpfs/BRENDEN/datasets/child-action-bench/demos/`. To run the live interactive browser studio on a Della GPU node:
+Additional/heavier v3 demo videos are stored on Della at `/scratch/gpfs/BRENDEN/datasets/child-action-bench/demos/`.
+
+### ChildPlay v3 Interactive Studio
+Browse v3 demos, paper results, and `v3_dataset` episodes on CPU, or step through all 46 v3 scenarios live in Unreal Engine 5.8.3:
 
 ```bash
-sbatch pilot/unreal/benchmark_v2/launch_interactive_demo.sbatch
+# CPU-only (v3 demos, canonical results, and v3_dataset episode browser):
+python -m pilot.unreal.benchmark_v2.interactive_demo --replay-only
+
+# Live Unreal 5.8.3 arena on a Della GPU node (all 46 v3 scenarios + Homes Pro HD):
+mkdir -p logs && sbatch pilot/unreal/benchmark_v2/launch_interactive_demo.sbatch
 # Follow the printed SSH tunnel command and open http://127.0.0.1:8765
 ```
+
+### Updating & Regenerating Videos (v3)
+**ChildPlay v3** is the latest version (core code lives in `pilot/unreal/benchmark_v2/`). Which files to edit depends on what you want to change:
+
+- **Showcase `.mp4` clips (`docs/demos/` & `docs/index.html`):** [`render_v3_unified_showcase.py`](pilot/unreal/benchmark_v2/render_v3_unified_showcase.py) (`v3_homes_pro_hd_4situations`, `v3_new_skills_and_bimanual`) and [`render_v3_affordances_showcase.py`](pilot/unreal/benchmark_v2/render_v3_affordances_showcase.py) (`v3_new_affordance_skills`, `v3_diverse_objects_showcase`).
+- **Dataset episode frames (`v3_dataset/.../frames.npz`):** [`collect_v3_dataset.py`](pilot/unreal/benchmark_v2/collect_v3_dataset.py) and [`collect_v3_ailab.sbatch`](pilot/unreal/benchmark_v2/collect_v3_ailab.sbatch).
+- **Homes Pro HD rooms, lighting, & surfaces:** [`babyview_homes_v3.py`](pilot/unreal/benchmark_v2/babyview_homes_v3.py) (HD styles, inlays, props), [`babyview_envs.py`](pilot/unreal/benchmark_v2/babyview_envs.py) (scene compilation & `light_preset`), [`scenery.py`](pilot/unreal/benchmark_v2/scenery.py) (room layout & furniture), and `pilot/unreal/benchmark_v2/scene_programs/homes_pro/*.json` (palettes).
+- **Exposure, resolution, & FPS:** [`environment.py`](pilot/unreal/benchmark_v2/environment.py) (`-BenchEV`, `-BenchGain`) and [`pilot/unreal/benchmark/environment.py`](pilot/unreal/benchmark/environment.py) (`-ResX`, `-ResY`, `-fps`).
+- **Tasks, objects, & expert motion:** [`catalog.py`](pilot/unreal/benchmark_v2/catalog.py), [`assets.py`](pilot/unreal/benchmark_v2/assets.py), and [`expert.py`](pilot/unreal/benchmark_v2/expert.py).
+- **Avatar, camera pose/FOV, or lighting presets:** C++ sources in `pilot/unreal/Source/ChildReach/` (`ChildPlayMode.cpp`, `ChildPlayPose.cpp`, `ChildCrawlRig.cpp`; requires rebuilding the Unreal target).
 
 ---
 
@@ -39,7 +56,7 @@ Heavy runtime binaries, pre-collected demonstrations, canonical evaluation outpu
 ├── UE_5.8.3/     # Unreal Engine 5.8.3 Linux runtime (default UE_ROOT)
 ├── v3_dataset/   # 5,520 verified train/dev demos (Head & Fixed) + 14x14 token caches
 ├── canonical/    # 2,448/2,448 canonical Head + Fixed probe results & P2a/P2b ablations
-└── demos/        # All v3 and legacy v2b showcase MP4 videos
+└── demos/        # v3 showcase MP4 videos
 ```
 
 Pre-cached HuggingFace encoder checkpoints are shared at `/scratch/gpfs/BRENDEN/huggingface/hub` (`HF_HUB_CACHE`). All `.sbatch` and paper figure scripts auto-detect `/scratch/gpfs/BRENDEN/datasets/child-action-bench` via `CHILDPLAY_SHARED`.
@@ -59,12 +76,13 @@ Pre-cached HuggingFace encoder checkpoints are shared at `/scratch/gpfs/BRENDEN/
 
 | Path | Purpose |
 | :--- | :--- |
-| `pilot/unreal/benchmark_v2/` | **Core v3 simulator, data generator, and evaluation pipeline** |
+| `pilot/unreal/benchmark_v2/` | **Core v3 simulator, data generator, and evaluation pipeline** *(latest; folder name retained)* |
 | ├─ `catalog.py`, `assets.py`, `cues.py` | 46 scenarios, 186 objects (31 categories × 6 instances) + 8 fixtures, affordances, and evaluation splits |
-| ├─ `environment.py`, `babyview_envs.py`, `babyview_homes_v3.py` | Unreal UE 5.8.3 Chaos interface, articulated toddler body, 4 indoor home themes, Head & Fixed cameras |
+| ├─ `environment.py`, `babyview_envs.py`, `babyview_homes_v3.py`, `scenery.py` | Unreal UE 5.8.3 Chaos interface, articulated toddler body, 4 Homes Pro HD indoor themes, Head & Fixed cameras |
 | ├─ `expert.py`, `collect_v3_dataset.py`, `audit_v3_dataset.py` | Scripted IK expert, shardable demonstration collector (`5,520` demos), and visual/physics quality audit |
+| ├─ `render_v3_unified_showcase.py`, `render_v3_affordances_showcase.py` | v3 showcase MP4 renderers (`docs/demos/`) |
 | ├─ `attentive_probe.py`, `run_attentive_probe_ailab.sbatch` | Standardized 1-layer Cross-Attention Attentive Probe, 9 model interfaces, and SLURM evaluation harness |
-| ├─ `interactive_demo.py`, `launch_interactive_demo.sbatch` | Live browser studio for inspecting toddler episodes in Unreal Engine |
+| ├─ `interactive_demo.py`, `launch_interactive_demo.sbatch` | ChildPlay v3 Interactive Studio (v3 demos/results, `v3_dataset` browser, and live 46-scenario Unreal arena) |
 | └─ `make_r01_report.py`, `make_camera_report.py` | Statistical analysis & paired bootstrap reporting scripts |
 | `paper/v3/` | **CCN paper manuscript (`main.tex`, `sections/`, `ref.bib`) and deterministic figure scripts** |
 | `docs/` | **Project site (`index.html`), v3 demo clips (`demos/`), and pipeline guide (`V3_PIPELINE.md`)** |

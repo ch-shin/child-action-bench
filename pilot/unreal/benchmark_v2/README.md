@@ -1,35 +1,34 @@
-# ChildPlay v2
+# ChildPlay v3 (`pilot/unreal/benchmark_v2`)
 
-For the v2b Studio, leaderboard submissions, and four-pillar evaluation, see the [ChildPlay v2b evaluation kit](../results/v2b_eval_kit/README.md).
+This directory contains the core **ChildPlay v3** simulator, Homes Pro HD scene programs, data generator, Attentive Probe, and v3 Studio (the `benchmark_v2` folder name is retained for import compatibility).
 
-Open the [scenario gallery](../results/benchmark_v2/index.html) or [one-image overview](../results/benchmark_v2/overview.jpg) on CPU. Each card has a target cue, a synchronized head/fixed camera video, a start/contact/terminal image and the complete episode log. The clips use a simulator-state expert. The [original proposal](../../../original_plan.pdf) motivates the five skills. The Unreal implementation uses the same child hand controller across visual conditions. This changes the embodiment from the original Panda-arm proposal. The avatar and head-camera mount are viewpoint proxies. [Current research plan](../../../child_view_to_action_research_plan.pdf)
+- **Overview & Quickstart:** [`README.md`](../../../README.md)
+- **v3 Pipeline & Architecture Guide:** [`docs/V3_PIPELINE.md`](../../../docs/V3_PIPELINE.md)
+- **ChildPlay v3 Interactive Studio:**
+  ```bash
+  # CPU-only (v3 demos, results, and v3_dataset browser):
+  python -m pilot.unreal.benchmark_v2.interactive_demo --replay-only
 
-## Run the interactive simulator
+  # Live Unreal 5.8.3 arena on a Della GPU node:
+  sbatch pilot/unreal/benchmark_v2/launch_interactive_demo.sbatch
+  ```
 
-On Della, enter the repository and request a graphics-capable compute node. The native projects and installed engine already exist in this workspace. The two-camera viewer needs Vulkan. Geometry-only control works on CPU.
+---
 
-```bash
-cd /scratch/gpfs/BRENDEN/changho/child-action-bench
-srun -A brenden -N1 -n1 -c4 --mem=24G --gres=gpu:a100:1 --constraint=gpu80 -t 00:30:00 --pty bash
-hostname
-export SDL_VIDEODRIVER=x11
-export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/nvidia_icd.x86_64.json
-export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
-xvfb-run -a -s '-screen 0 1024x768x24 -nolisten tcp' python -m pilot.unreal.benchmark_v2.viewer
-```
+## Rebuilding Unreal Engine C++ Sources (Notes)
 
-Forward port 8765 from the compute node. In a local terminal, replace `ALLOCATED_NODE` with the hostname printed above. Open `http://127.0.0.1:8765` in the local browser.
-
-```bash
-ssh -N -J cs1095@della.princeton.edu -L 8765:127.0.0.1:8765 cs1095@ALLOCATED_NODE
-```
-
-The viewer opens on the development split used by the gallery. Choose a situation, skill and object, check the target thumbnail, then move or rotate the hand and adjust the grip. **Expert step** advances one decision. **Play expert** runs to termination. Crawl and walk add forward/reverse and yaw controls. Reset changes the start seed or the surrounding room. Stop the viewer with Ctrl-C and exit the compute shell to release the allocation. NumPy, Pillow and SciPy are required. The current editor is installed at `/scratch/gpfs/BRENDEN/changho/egogen/external/unreal/UE_5.8.3`. Rebuild the native module after C++ edits.
+Rebuild the native module after edits in `pilot/unreal/Source/ChildReach/`:
 
 ```bash
-export UE_ROOT=/scratch/gpfs/BRENDEN/changho/egogen/external/unreal/UE_5.8.3
+export UE_ROOT="${UE_ROOT:-/scratch/gpfs/BRENDEN/datasets/child-action-bench/UE_5.8.3}"
 bash "$UE_ROOT/Engine/Build/BatchFiles/Linux/Build.sh" ChildReachEditor Linux Development "-Project=$PWD/pilot/unreal/ChildReach.uproject" -MaxParallelActions=3 -WaitMutex
 ```
+
+---
+
+## Legacy Development Notes (Historical)
+
+The notes below document earlier avatar/crawl-rig development details from v2 and are kept for engineering reference only. For current v3 scenarios (46 total), 186-object catalog, and canonical results, see [`docs/V3_PIPELINE.md`](../../../docs/V3_PIPELINE.md).
 
 ## Character motion
 

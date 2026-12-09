@@ -1,978 +1,860 @@
-"""Serve the frozen ChildPlay benchmark and an optional live Unreal arena."""
+"""ChildPlay v3 Interactive Studio: v3 demos, dataset browser, and live Unreal arena."""
 
 import argparse
 import base64
 import json
 import os
-import re
-import shutil
 import signal
 import sys
-from collections import deque
 from functools import lru_cache
-from hashlib import file_digest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
-from itertools import product
 from pathlib import Path
-from threading import Lock, Thread
+from threading import Lock
 from urllib.parse import parse_qs, urlsplit
-from urllib.request import Request, urlopen
+
+import numpy as np
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
     __package__ = "pilot.unreal.benchmark_v2"
 
-from . import studio_v2b
-from .babyview_envs import home_options
+from .babyview_envs import LIGHT_PRESETS, reset_babyview_env
+from .catalog import (
+    BIMANUAL_SCENARIOS,
+    CLASSIC_SKILLS,
+    NEW_SKILLS,
+    ROUTES,
+    SPLITS,
+    eligible_categories,
+    scenario_ids,
+)
+from .collect_v3_dataset import INDOOR_HD_THEMES, SPLIT_SEED_BASES
 
+REPO_ROOT = Path(__file__).resolve().parents[3]
 PROJECT = Path(__file__).resolve().parents[1]
-RESULTS = PROJECT / "results"
-DEMOS = PROJECT / "benchmark_data/v2a/demos"
-MEDIA = {"videos": RESULTS / "demo_videos_v2a", "figures": RESULTS / "core_v2a_report"}
-MEDIA["homes"] = RESULTS / "babyview_envs_v2b"
-HOME_MEDIA = ("babyview_envs_showcase.png", "babyview_envs_tour.mp4")
-HOME_SCENARIOS = ("book_nook/reach", "patio/push", "table/reach")
-REFERENCE = ("playroom", "familiar", "head")
-CONDITIONS = tuple(product(("plain", "playroom"), ("neutral", "familiar")))
-CELLS = tuple((*cell, view) for cell in CONDITIONS for view in ("head", "fixed"))
-MODES = {
-    "babyview": "BabyView DINOv3",
-    "web-dinov3": "Web DINOv3",
-    "web-dinov2": "Web DINOv2",
-    "random": "Random DINOv3",
-    "rgb": "Raw RGB",
-    "state": "State",
-    "blind": "Blind",
-}
-BUDGETS = (5, 10, 25, 50, 100)
-SPLITS = ("novel_start", "instance_test", "category_test", "layout_test", "swap_cue")
-PRESETS = (
-    (
-        "Unseen Category",
-        "highchair/push",
-        "category_test",
-        120001,
-        0,
-        [
-            ("babyview", 50, "studio", "head"),
-            ("web-dinov3", 50, "studio", "head"),
-        ],
-    ),
-    (
-        "10-Demo Few-Shot",
-        "highchair/reach",
-        "novel_start",
-        100029,
-        0,
-        [
-            ("babyview", 10, "studio", "head"),
-            ("web-dinov3", 10, "studio", "head"),
-        ],
-    ),
-    (
-        "Studio vs In-Scene Cue Recovery",
-        "highchair/lift",
-        "novel_start",
-        100011,
-        1,
-        [
-            ("babyview", 50, "studio", "head"),
-            ("babyview", 50, "in_scene", "head"),
-        ],
-    ),
-    (
-        "5 → 100 Learning Progression",
-        "floor/push",
-        "novel_start",
-        100054,
-        1,
-        [("babyview", budget, "studio", "head") for budget in BUDGETS],
-    ),
-    (
-        "Fixed vs Head Viewpoint",
-        "highchair/reach",
-        "novel_start",
-        100029,
-        0,
-        [("web-dinov3", 50, "studio", view) for view in ("fixed", "head")],
-    ),
+DOCS_DEMOS = REPO_ROOT / "docs/demos"
+DOCS_FIGURES = REPO_ROOT / "docs/assets/v3"
+METRICS_SNAPSHOT = REPO_ROOT / "paper/v3/figures/options/current_metrics_snapshot.json"
+DEFAULT_SHARED = Path(
+    os.environ.get("CHILDPLAY_SHARED", "/scratch/gpfs/BRENDEN/datasets/child-action-bench")
 )
 
+EVAL_SPLITS = ("train", "dev", "novel_start", "instance_test", "category_test")
 
-def read(path):
-    return json.loads(path.read_text())
+THEME_TITLES = {
+    "warm_living_room": "Warm Living Room (HD)",
+    "bright_kitchen_dinette": "Bright Kitchen Dinette (HD)",
+    "wood_play_nook": "Wood Play Nook (HD)",
+    "cozy_nursery": "Cozy Nursery (HD)",
+}
+
+V3_DEMOS = (
+    {
+        "file": "v3_homes_pro_hd_4situations.mp4",
+        "title": "Four Indoor Home Contexts",
+        "caption": "Egocentric and fixed room views across the four Homes Pro HD themes.",
+    },
+    {
+        "file": "v3_new_skills_and_bimanual.mp4",
+        "title": "Two-Handed Actions & Locomotion",
+        "caption": "Coordinated 8D bimanual lifting and 9D crawling/walking episodes.",
+    },
+    {
+        "file": "v3_new_affordance_skills.mp4",
+        "title": "Functional Object Use",
+        "caption": "Affordance-matched skills: pouring, stacking, rolling, and pulling drawers.",
+    },
+    {
+        "file": "v3_diverse_objects_showcase.mp4",
+        "title": "31 Everyday Object Categories",
+        "caption": "186 everyday objects across Unseen Instance and Unseen Category splits.",
+    },
+)
+
+V3_FIGURES = (
+    ("fig1_teaser.png", "Figure 1 · Four Skill Families & Splits"),
+    ("fig2_probe.png", "Figure 2 · Standardized 1-Layer Attentive Probe"),
+    ("fig3_scaling.png", "Figure 3 · Data Efficiency (10–100 Demos)"),
+    ("fig4_skills_errors.png", "Figure 4 · Skill Families & Error Breakdown"),
+    ("fig5_perspective.png", "Figure 5 · Egocentric vs. Third-Person Perspective"),
+)
+
+LIVE_PRESETS = (
+    {
+        "label": "Floor · Lift (Nursery HD)",
+        "scenario": "floor/lift",
+        "split": "dev",
+        "seed": 64000,
+        "room": "bv_hd_floor_cozy_nursery",
+        "finish": "familiar",
+        "light_preset": "",
+    },
+    {
+        "label": "Highchair · Pour (Kitchen HD)",
+        "scenario": "highchair/pour",
+        "split": "dev",
+        "seed": 64000,
+        "room": "bv_hd_highchair_bright_kitchen_dinette",
+        "finish": "familiar",
+        "light_preset": "",
+    },
+    {
+        "label": "Table · Pull Drawer (Living Room HD)",
+        "scenario": "table/pull_drawer",
+        "split": "dev",
+        "seed": 64000,
+        "room": "bv_hd_table_warm_living_room",
+        "finish": "familiar",
+        "light_preset": "",
+    },
+    {
+        "label": "Floor · Bimanual Lift (8D)",
+        "scenario": "floor/bimanual_lift",
+        "split": "dev",
+        "seed": 64000,
+        "room": "bv_hd_floor_warm_living_room",
+        "finish": "familiar",
+        "light_preset": "",
+    },
+    {
+        "label": "Crawl · Lift (9D)",
+        "scenario": "crawl/lift",
+        "split": "dev",
+        "seed": 64000,
+        "room": "bv_hd_floor_wood_play_nook",
+        "finish": "familiar",
+        "light_preset": "",
+    },
+    {
+        "label": "Walk · Lift (9D)",
+        "scenario": "walk/lift",
+        "split": "dev",
+        "seed": 64000,
+        "room": "bv_hd_shelf_warm_living_room",
+        "finish": "familiar",
+        "light_preset": "",
+    },
+    {
+        "label": "Unseen Category · Floor Lift",
+        "scenario": "floor/lift",
+        "split": "category_test",
+        "seed": 120000,
+        "room": "bv_hd_floor_wood_play_nook",
+        "finish": "familiar",
+        "light_preset": "",
+    },
+)
+
+MODEL_LABELS = {
+    "saycam-dino": "SAYCam-DINO",
+    "babyview": "BabyView-DINO",
+    "dino-in100": "DINOv1-IN100",
+    "web-dinov2": "Web-DINOv2",
+    "web-dinov3": "Web-DINOv3",
+    "clip": "CLIP",
+    "rgb": "Raw RGB",
+    "random": "Random ViT",
+    "blind": "Blind",
+}
 
 
-def digest(path):
-    with path.open("rb") as stream:
-        return file_digest(stream, "sha256").hexdigest()
-
-
-def jpeg(pixels):
+def jpeg(pixels: np.ndarray) -> str:
     from PIL import Image
 
-    output = BytesIO()
-    Image.fromarray(pixels).save(output, "JPEG", quality=87)
-    return "data:image/jpeg;base64," + base64.b64encode(output.getvalue()).decode()
+    buf = BytesIO()
+    Image.fromarray(np.asarray(pixels, dtype=np.uint8)).save(buf, "JPEG", quality=88)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
-def checkpoints():
-    """Index released fits whose training or rollout receipt records a checksum."""
-    matrix = {}
-    for study in ("factorial", "efficiency_transfer", "web_dinov3"):
-        root = RESULTS / f"{study}_v2a"
-        fits = root / "checkpoints"
-        for path in sorted(fits.rglob("*.pt")):
-            parts = path.relative_to(fits).with_suffix("").parts
-            cue, budget = "studio", 50
-            cell = REFERENCE
-            if study == "factorial":
-                *cell, situation, skill, mode, seed = parts
-                receipt_dir = "integrity"
-            elif study == "efficiency_transfer":
-                if parts[0] == "in_scene":
-                    cue, *parts = parts
-                budget, situation, skill, mode, seed = parts
-                receipt_dir = "training"
-            else:
-                room, finish, view, budget, cue, situation, skill, seed = parts
-                cell, mode = (room, finish, view), "web-dinov3"
-                receipt_dir = "training"
-            receipt = root / receipt_dir / path.relative_to(fits).with_suffix(".json")
-            if receipt.is_file():
-                key = (f"{situation}/{skill}", *cell, mode, int(budget), cue, int(seed))
-                matrix[key] = (path, receipt)
-    return matrix
+def resolve_dataset_dir(explicit: Path | None) -> Path | None:
+    candidates = []
+    if explicit is not None:
+        candidates.append(explicit)
+    env_dir = os.environ.get("CHILDPLAY_DATASET")
+    if env_dir:
+        candidates.append(Path(env_dir))
+    candidates.extend(
+        [
+            DEFAULT_SHARED / "v3_dataset",
+            PROJECT / "results/v3_dataset",
+        ]
+    )
+    for path in candidates:
+        if path and path.is_dir() and any((path / sp).is_dir() for sp in ("train", "dev")):
+            return path.resolve()
+    return None
 
 
-@lru_cache(maxsize=1)
-def examples():
-    if not (DEMOS / "manifest.json").is_file():
-        return {}
-    samples = {}
-    for scenario, group in read(DEMOS / "manifest.json")["scenarios"].items():
-        entries = sorted(
-            (e for e in group["episodes"] if e["replay_verified"]), key=lambda e: e["n"]
+def scenario_family(scenario_id: str) -> str:
+    route, skill = scenario_id.split("/")
+    if scenario_id in BIMANUAL_SCENARIOS:
+        return "Two-Handed Actions (8D)"
+    if route in ROUTES:
+        return "Crawling & Walking (9D)"
+    if skill in NEW_SKILLS:
+        return "Functional Object Use (7D)"
+    if skill in CLASSIC_SKILLS:
+        return "Basic Manipulation (7D)"
+    return "Other"
+
+
+def scenario_action_dim(scenario_id: str) -> int:
+    route, _ = scenario_id.split("/")
+    if scenario_id in BIMANUAL_SCENARIOS:
+        return 8
+    if route in ROUTES:
+        return 9
+    return 7
+
+
+def rooms_for_scenario(scenario_id: str) -> list[dict]:
+    route, _ = scenario_id.split("/")
+    sit = ROUTES.get(route, route)
+    rooms = [
+        {"id": f"bv_hd_{sit}_{theme}", "title": THEME_TITLES[theme]}
+        for theme in INDOOR_HD_THEMES
+    ]
+    rooms.extend(
+        [
+            {"id": "playroom", "title": "Playroom (Classic)"},
+            {"id": "plain", "title": "Plain (Minimal)"},
+        ]
+    )
+    return rooms
+
+
+def assets_for_scenario(scenario_id: str, split: str) -> list[str]:
+    route, skill = scenario_id.split("/")
+    sit = ROUTES.get(route, route)
+    cats = eligible_categories(sit, skill, split)
+    variants = SPLITS[split]
+    return [f"{cat}_{v}" for cat in cats for v in variants]
+
+
+def build_scenario_catalog() -> list[dict]:
+    rows = []
+    for sc in scenario_ids():
+        splits = {}
+        for sp in EVAL_SPLITS:
+            assets = assets_for_scenario(sc, sp)
+            if assets:
+                splits[sp] = assets
+        rows.append(
+            {
+                "id": sc,
+                "family": scenario_family(sc),
+                "action_dim": scenario_action_dim(sc),
+                "rooms": rooms_for_scenario(sc),
+                "splits": splits,
+            }
         )
-        samples[scenario] = entries[len(entries) // 2]
-    return samples
+    return rows
 
 
-@lru_cache(maxsize=2)
-def captures(scenario):
-    import numpy as np
-
-    episode = examples()[scenario]
-    root = DEMOS / scenario / str(episode["seed"])
-    result = []
-    for room, finish in CONDITIONS:
-        path = root / f"{room}-{finish}.npz"
-        if digest(path) != episode["file_sha256"][path.name]:
-            raise RuntimeError(f"Frozen capture checksum differs: {path}")
-        with np.load(path, allow_pickle=False) as saved:
-            result.append({key: saved[key] for key in ("head", "fixed", "tick", "cue")})
-    with np.load(root / "controls.npz", allow_pickle=False) as controls:
-        tick = controls["tick"]
-        if len(tick) != episode["n"] or any(
-            not np.array_equal(cell["tick"], tick) for cell in result
-        ):
-            raise RuntimeError("Frozen captures disagree on physics ticks")
-    return result
-
-
-@lru_cache(maxsize=64)
-def scrub(scenario, frame):
-    episode = examples()[scenario]
-    if not 0 <= frame < episode["n"]:
-        raise ValueError("Frame is outside this demonstration")
-    cells = {}
-    for (room, finish), capture in zip(CONDITIONS, captures(scenario), strict=True):
-        cells[f"{room}/{finish}"] = {
-            view: jpeg(capture[view][frame]) for view in ("head", "fixed")
-        } | {"cue": jpeg(capture["cue"])}
+def load_metrics() -> dict | None:
+    if not METRICS_SNAPSHOT.is_file():
+        return None
+    raw = json.loads(METRICS_SNAPSHOT.read_text())
+    tables = {}
+    for budget_key in ("table_100", "table_25"):
+        if budget_key not in raw:
+            continue
+        rows = []
+        for key, vals in raw[budget_key].items():
+            rows.append(
+                {
+                    "id": key,
+                    "label": MODEL_LABELS.get(key, key),
+                    "novel_start": round(vals[0], 1),
+                    "instance_test": round(vals[1], 1),
+                    "category_test": round(vals[2], 1),
+                    "mean": round(vals[3], 1),
+                }
+            )
+        tables[budget_key] = rows
     return {
-        "scenario": scenario,
-        "frame": frame,
-        "frame_count": episode["n"],
-        "tick": int(captures(scenario)[0]["tick"][frame]),
-        "seed": episode["seed"],
-        "asset": episode["asset"],
-        "cells": cells,
-        "cue": cells["playroom/familiar"]["cue"],
+        "n_scenarios": raw.get("n_scenarios", 12),
+        "scenarios": raw.get("scenarios", []),
+        "tables": tables,
     }
 
 
-def presets():
-    return [
-        {
-            "title": title,
-            "variants": [
+class DatasetBrowser:
+    """Read-only browser for collected v3_dataset episodes (frames.npz / controls.npz)."""
+
+    def __init__(self, root: Path | None):
+        self.root = root
+
+    def summary(self) -> dict:
+        if self.root is None:
+            return {"available": False, "root": None, "splits": {}}
+        splits = {}
+        for sp in ("train", "dev"):
+            sp_dir = self.root / sp
+            if not sp_dir.is_dir():
+                continue
+            scenarios = []
+            for sc in scenario_ids():
+                sc_dir = sp_dir / sc
+                if sc_dir.is_dir() and any(sc_dir.glob("ep_*/episode.json")):
+                    scenarios.append(sc)
+            if scenarios:
+                splits[sp] = scenarios
+        return {
+            "available": bool(splits),
+            "root": str(self.root),
+            "splits": splits,
+        }
+
+    def _episode_dir(self, split: str, scenario: str, ep: str) -> Path:
+        if self.root is None:
+            raise ValueError("v3_dataset is not configured")
+        if split not in ("train", "dev"):
+            raise ValueError("Invalid split")
+        if scenario not in set(scenario_ids()):
+            raise ValueError("Invalid scenario")
+        if not ep.startswith("ep_") or not ep[3:].isdigit():
+            raise ValueError("Invalid episode ID")
+        path = (self.root / split / scenario / ep).resolve()
+        if not path.is_relative_to(self.root) or not (path / "episode.json").is_file():
+            raise ValueError("Episode not found")
+        return path
+
+    def list_episodes(self, split: str, scenario: str, limit: int = 100) -> list[dict]:
+        if self.root is None:
+            raise ValueError("v3_dataset is not configured")
+        if split not in ("train", "dev") or scenario not in set(scenario_ids()):
+            raise ValueError("Invalid split or scenario")
+        sc_dir = self.root / split / scenario
+        if not sc_dir.is_dir():
+            return []
+        rows = []
+        for meta_path in sorted(sc_dir.glob("ep_*/episode.json"))[:limit]:
+            meta = json.loads(meta_path.read_text())
+            rows.append(
                 {
-                    "scenario": scenario,
-                    "split": split,
-                    "room": "playroom",
-                    "finish": "familiar",
-                    "view": view,
-                    "mode": mode,
-                    "budget": budget,
-                    "cue_regime": cue,
-                    "controller": "policy",
-                    "policy_seed": policy_seed,
-                    "seed": seed,
+                    "ep": meta_path.parent.name,
+                    "asset": meta.get("asset", ""),
+                    "env_id": meta.get("env_id", ""),
+                    "seed": meta.get("seed", 0),
+                    "n": meta.get("n", 0),
+                    "instruction": meta.get("instruction", ""),
                 }
-                for mode, budget, cue, view in variants
-            ],
+            )
+        return rows
+
+    @lru_cache(maxsize=6)
+    def _load_episode(self, ep_path_str: str) -> dict:
+        ep_dir = Path(ep_path_str)
+        meta = json.loads((ep_dir / "episode.json").read_text())
+        data = {"meta": meta, "head": None, "fixed": None, "cue": None, "tick": [], "action": [], "proprio": []}
+        frames_path = ep_dir / "frames.npz"
+        if frames_path.is_file():
+            with np.load(frames_path, allow_pickle=False) as f:
+                if "head" in f:
+                    data["head"] = f["head"].copy()
+                if "fixed" in f:
+                    data["fixed"] = f["fixed"].copy()
+                if "cue" in f:
+                    data["cue"] = f["cue"].copy()
+                if "tick" in f:
+                    data["tick"] = f["tick"].tolist()
+        ctrl_path = ep_dir / "controls.npz"
+        if ctrl_path.is_file():
+            with np.load(ctrl_path, allow_pickle=False) as c:
+                if "action" in c:
+                    data["action"] = c["action"].copy()
+                if "proprio" in c:
+                    data["proprio"] = c["proprio"].copy()
+                if not data["tick"] and "tick" in c:
+                    data["tick"] = c["tick"].tolist()
+        return data
+
+    def episode_info(self, split: str, scenario: str, ep: str) -> dict:
+        ep_dir = self._episode_dir(split, scenario, ep)
+        data = self._load_episode(str(ep_dir))
+        n_frames = 0
+        if data["head"] is not None:
+            n_frames = int(data["head"].shape[0])
+        elif data["fixed"] is not None:
+            n_frames = int(data["fixed"].shape[0])
+        action_dim = int(data["action"].shape[1]) if len(data["action"]) else 0
+        return {
+            "ep": ep,
+            "meta": data["meta"],
+            "n_frames": n_frames,
+            "action_dim": action_dim,
+            "has_head": data["head"] is not None,
+            "has_fixed": data["fixed"] is not None,
+            "cue": jpeg(data["cue"]) if data["cue"] is not None else None,
         }
-        for title, scenario, split, seed, policy_seed, variants in PRESETS
-    ]
+
+    def frame(self, split: str, scenario: str, ep: str, idx: int) -> dict:
+        ep_dir = self._episode_dir(split, scenario, ep)
+        data = self._load_episode(str(ep_dir))
+        n = 0
+        if data["head"] is not None:
+            n = int(data["head"].shape[0])
+        elif data["fixed"] is not None:
+            n = int(data["fixed"].shape[0])
+        if not 0 <= idx < n:
+            raise ValueError(f"Frame index {idx} out of range [0, {n})")
+        action = (
+            [round(float(v), 4) for v in data["action"][idx]]
+            if len(data["action"]) > idx
+            else []
+        )
+        proprio = (
+            [round(float(v), 3) for v in data["proprio"][idx]]
+            if len(data["proprio"]) > idx
+            else []
+        )
+        return {
+            "index": idx,
+            "total": n,
+            "tick": int(data["tick"][idx]) if len(data["tick"]) > idx else idx,
+            "head": jpeg(data["head"][idx]) if data["head"] is not None else None,
+            "fixed": jpeg(data["fixed"][idx]) if data["fixed"] is not None else None,
+            "action": action,
+            "proprio": proprio,
+        }
 
 
-class Arena:
-    def __init__(self, matrix, device):
-        from . import learning
-        from . import run_efficiency_transfer_v2a as task8
+class LiveV3Arena:
+    """Single-worker live ChildPlay v3 Unreal Engine arena."""
 
-        self.learning, self.task8 = learning, task8
-        self.matrix, self.device = matrix, device
+    def __init__(self):
         self.world = None
+        self.expert = None
         self.obs = None
-        self.encoders = {}
-
-    def reset(self, data):
-        import numpy as np
-        import torch
-
-        from .environment import ChildPlay
-        from .expert import Expert
-
-        learning = self.learning
-        scenario = data.get("scenario", "floor/reach")
-        room, finish = data.get("room", "playroom"), data.get("finish", "familiar")
-        view = data.get("view", "head")
-        split = "swap_cue" if data.get("swap_cue") else data.get("split", "novel_start")
-        cue = data.get("cue_regime", "studio")
-        controller = data.get("controller", "expert")
-        mode = data.get("mode", "babyview")
-        if (
-            scenario not in examples()
-            and scenario not in HOME_SCENARIOS
-            or (room, finish, view) not in CELLS
-            or split not in SPLITS
-            or cue not in ("studio", "in_scene")
-            or controller not in ("human", "expert", "policy")
-        ):
-            raise ValueError("Unknown rollout configuration")
-        if split == "swap_cue" and not scenario.endswith(("/reach", "/lift")):
-            raise ValueError("Cue reversal requires reach or lift")
-        head = encoder = None
-        if controller == "policy":
-            key = (
-                scenario,
-                room,
-                finish,
-                view,
-                mode,
-                int(data.get("budget", 50)),
-                cue,
-                int(data.get("policy_seed", 0)),
-            )
-            if key not in self.matrix:
-                raise ValueError("No released checkpoint for this combination")
-            path, receipt = self.matrix[key]
-            if digest(path) != read(receipt)["checkpoint_sha256"]:
-                raise RuntimeError(f"Checkpoint checksum differs: {path}")
-            ck = torch.load(path, map_location="cpu", weights_only=True)
-            config = learning.checkpoint_head(ck)
-            head = learning.ActionHead(mode, ck["actions"], **config).to(self.device)
-            head.load_state_dict(ck["weights"])
-            head.eval()
-            if mode not in learning.NONVISUAL:
-                if mode not in self.encoders:
-                    self.encoders[mode] = learning.Features(mode, self.device)
-                encoder = self.encoders[mode]
-                if cue == "in_scene":
-                    encoder = self.task8.InSceneFeatures(encoder)
-        simulator_split = "novel_start" if split == "swap_cue" else split
-        seed = data.get("seed")
-        if seed is None or seed == "":
-            if scenario not in examples():
-                seed = 100000
-            elif split in ("novel_start", "swap_cue"):
-                seed = self.task8.starts(scenario, split)[0][0]
-            else:
-                qualified = {
-                    (row["scenario"], row["asset"])
-                    for row in read(self.task8.eligibility_file(split))["pairs"]
-                    if row["expert_gate"]
-                }
-                seed = learning.evaluation_starts(scenario, split, 1, qualified)[0][0]
-        seed = int(seed)
-        if not 0 <= seed < 2**31:
-            raise ValueError("Seed must be a nonnegative signed 32-bit integer")
-        if self.world is None:
-            self.world = ChildPlay(
-                timeout=120, log=os.environ.get("CHILD_DEMO_UNREAL_LOG")
-            )
-        if cue == "in_scene":
-            # A held-out asset can lack a crop in this training-only bank.
-            cue_world = self.task8.InSceneCueWorld(self.world, scenario)
-            self.goal_crop = None
-            spec = self.task8.resolve(
-                scenario,
-                seed,
-                room,
-                finish,
-                simulator_split,
-                swap_cue=split == "swap_cue",
-            )
-            if spec["asset"] not in cue_world.evaluation:
-                raise ValueError("No frozen in-scene exemplar for this target")
-        else:
-            cue_world = self.world
-        self.obs = None
-        obs = cue_world.reset(
-            scenario,
-            seed,
-            "both",
-            room=room,
-            finish=finish,
-            split=simulator_split,
-            swap_cue=split == "swap_cue",
-            match_rooms=True,
-        )
-        self.goal_crop = obs["goal_rgb"] if cue == "in_scene" else None
-        self.expert = Expert(self.world.spec)
-        self.reset_args = (scenario, seed)
-        self.reset_style = {
-            "room": room,
-            "finish": finish,
-            "split": simulator_split,
-            "swap_cue": split == "swap_cue",
-        }
-        self.actions = []
-        self.native_states = [dict(self.world.audit)]
-        self.head, self.encoder = head, encoder
-        self.controller, self.mode, self.view = controller, mode, view
-        self.room, self.finish, self.seed, self.cue = room, finish, seed, cue
-        self.prev = np.zeros(7, np.float32)
-        self.history = deque(maxlen=head.history if head else 1)
-        if head:
-            self.history.extend(
-                np.zeros(learning.PROPRIO_SIZE + head.actions, np.float32)
-                for _ in range(head.history)
-            )
-        self.set_observation(obs, refresh_cue=True)
-        return self.response()
-
-    def predict(self):
-        import numpy as np
-        import torch
-
-        head, learning = self.head, self.learning
-        if head is None:
-            return None, None, None
-        body = learning.body_input(
-            self.mode,
-            self.obs["proprio"],
-            learning.privileged(self.world.audit) if self.mode == "state" else None,
-            self.prev,
-            encoding=head.body_encoding,
-        )
-        width = learning.PROPRIO_SIZE + head.actions
-        history = (*list(self.history)[1:], body[:width], body[width:])
-        attention = None
-
-        def capture_input(module, args):
-            nonlocal attention
-            # ActionHead concatenates these exact tensors before its MLP.
-            signals = args[0][0, -133:]
-            attention = {
-                "cue_xy": signals[:2].tolist(),
-                "cue_peak": signals[2].item(),
-                "raw_sim_8x8": signals[3:67].reshape(8, 8).tolist(),
-                "learned_xy": signals[67:69].tolist(),
-                "learned_sim_8x8": signals[69:].reshape(8, 8).tolist(),
-            }
-
-        with torch.inference_mode():
-            pixels = (
-                self.encoder(learning.policy_frame(self.obs[self.view])[None])
-                if self.encoder
-                else None
-            )
-            hook = (
-                head.net.register_forward_pre_hook(capture_input)
-                if self.encoder
-                else None
-            )
-            try:
-                chunk = (
-                    head(
-                        learning.tensor(np.concatenate(history)[None], self.device),
-                        pixels,
-                        self.cue_features,
-                    )[0]
-                    .cpu()
-                    .numpy()
-                )
-            finally:
-                if hook:
-                    hook.remove()
-        if head.action_support == "demo":
-            chunk = np.clip(
-                chunk, head.action_min.cpu().numpy(), head.action_max.cpu().numpy()
-            )
-        return chunk, attention, body[:width]
-
-    def set_observation(self, obs, *, refresh_cue=False):
-        import torch
-
-        if self.goal_crop is not None:
-            obs["goal_rgb"] = self.goal_crop
-        self.obs = obs
-        if refresh_cue:
-            with torch.inference_mode():
-                pixels = self.goal_crop
-                if pixels is None:
-                    pixels = self.learning.cue_frame(obs["goal_rgb"])
-                self.cue_features = self.encoder(pixels[None]) if self.encoder else None
-        self.prediction = self.predict()
-
-    def observe(self, data):
-        self.require_episode()
-        room, finish = data.get("room", self.room), data.get("finish", self.finish)
-        ended = self.world.ended
-        if finish not in ("familiar", "neutral"):
-            raise ValueError("Unknown finish")
-        allowed = {home["id"] for home in self.room_options()}
-        if room not in allowed:
-            raise ValueError("Room does not match the active situation")
-        if room in (self.world.spec["room"], self.world.spec.get("other_room")):
-            obs = self.world.observe(room, finish)
-        else:
-            original_home = next(
-                (
-                    option
-                    for option in (
-                        self.world.spec["room"],
-                        self.world.spec.get("other_room"),
-                    )
-                    if option and option.startswith("bv_")
-                ),
-                None,
-            )
-            try:
-                obs = self.replay_room(room, finish)
-            except (RuntimeError, ValueError):
-                try:
-                    self.replay_room(self.room, self.finish, alternate=original_home)
-                except (RuntimeError, ValueError):
-                    self.close()
-                raise
-        self.world.ended |= ended
-        self.room, self.finish = room, finish
-        self.set_observation(obs, refresh_cue=True)
-        return self.response()
-
-    def room_options(self):
-        situation = self.reset_args[0].split("/")[0]
-        return [
-            {"id": "plain", "title": "Plain"},
-            {"id": "playroom", "title": "Playroom"},
-            *home_options().get(situation, ()),
-        ]
-
-    def replay_room(self, room, finish, alternate=None):
-        """Rebuild the alternate stage, then resume at the verified native tick."""
-        from .babyview_envs import reset_babyview_env
-
-        style = dict(self.reset_style)
-        original = style.pop("room")
-        camera = "none" if self.actions else "both"
-        home = room if room.startswith("bv_") else alternate
-        if home:
-            reset_babyview_env(
-                self.world,
-                *self.reset_args,
-                home,
-                camera,
-                primary_room=original,
-                **style,
-            )
-        else:
-            self.world.reset(
-                *self.reset_args, camera, room=original, match_rooms=True, **style
-            )
-
-        # During rewind no counterfactual images are needed, only exact telemetry.
-        def check(expected):
-            current = self.world.audit
-            if any(
-                current[key] != value
-                for key, value in expected.items()
-                if key != "views"
-            ):
-                raise RuntimeError(
-                    "The room could not be reconstructed at the same physical tick"
-                )
-
-        check(self.native_states[0])
-        for action, expected in zip(self.actions, self.native_states[1:], strict=True):
-            self.world.step(action)
-            check(expected)
-        return self.world.observe(room, finish)
-
-    def apply_action(self, action):
-        self.obs, *_ = self.world.step(action)
-        self.actions.append(action.copy())
-        self.native_states.append(dict(self.world.audit))
-
-    def require_episode(self):
-        if self.obs is None or self.world is None:
-            raise ValueError("Reset the arena first")
-
-    def step(self, data):
-        import numpy as np
-
-        self.require_episode()
-        if self.world.ended:
-            raise ValueError("Reset the finished episode first")
-        decision_attention = None
-        if self.controller == "policy":
-            chunk, decision_attention, body = self.prediction
-            self.history.append(body)
-            scale = self.learning.ACTION_SCALE[: self.head.actions]
-            for index, action in enumerate(chunk[: self.head.exec_steps]):
-                if index and self.head.history > 1:
-                    self.history.append(
-                        self.learning.body_input(
-                            "blind",
-                            self.obs["proprio"],
-                            None,
-                            self.prev,
-                            encoding=self.head.body_encoding,
-                        )
-                    )
-                applied = action * scale
-                self.apply_action(applied)
-                self.prev = action
-                if self.world.ended:
-                    break
-        else:
-            chunk = None
-            applied = (
-                self.expert.action(self.world.audit)
-                if self.controller == "expert"
-                else np.asarray(data["action"], dtype=float)
-            )
-            self.apply_action(applied)
-        self.set_observation(self.obs)
-        return self.response(chunk, applied, decision_attention)
-
-    def response(self, chunk=None, action=None, decision_attention=None):
-        audit = self.world.audit
-        outcomes = (
-            ("success", "Success"),
-            ("wrong_target", "Wrong target"),
-            ("timeout", "Timeout"),
-        )
-        return dict(
-            **{view: jpeg(self.obs[view]) for view in ("head", "fixed")},
-            cue=jpeg(self.obs["goal_rgb"]),
-            proprio=self.obs["proprio"].tolist(),
-            status=next(
-                (label for key, label in outcomes if audit.get(key)), "Playing"
-            ),
-            ended=self.world.ended,
-            tick=audit["tick"],
-            step=audit["step"],
-            room=self.room,
-            rooms=self.room_options(),
-            finish=self.finish,
-            view=self.view,
-            seed=self.seed,
-            cue_regime=self.cue,
-            asset=self.world.spec["asset"],
-            attention=self.prediction[1],
-            decision_attention=decision_attention,
-            action_chunk=chunk.tolist() if chunk is not None else None,
-            action=action.tolist() if action is not None else None,
-        )
+        self.config = None
+        self.actions: list[list[float]] = []
 
     def close(self):
         if self.world is not None:
             self.world.close()
             self.world = None
-            self.obs = None
+        self.expert = None
+        self.obs = None
+        self.config = None
+        self.actions = []
+
+    def _ensure_world(self):
+        if self.world is None:
+            from .environment import ChildPlay
+
+            log = os.environ.get("CHILD_DEMO_UNREAL_LOG")
+            self.world = ChildPlay(render=True, timeout=300, log=log)
+        return self.world
+
+    def _reset_world(self, cfg: dict, camera: str = "both"):
+        world = self._ensure_world()
+        room = cfg["room"]
+        if room.startswith("bv_"):
+            return reset_babyview_env(
+                world,
+                cfg["scenario"],
+                cfg["seed"],
+                room,
+                camera=camera,
+                finish=cfg["finish"],
+                split=cfg["split"],
+                asset=cfg["asset"],
+                light_preset=cfg["light_preset"],
+            )
+        return world.reset(
+            cfg["scenario"],
+            cfg["seed"],
+            camera=camera,
+            room=room,
+            finish=cfg["finish"],
+            split=cfg["split"],
+            asset=cfg["asset"],
+        )
+
+    def reset(self, data: dict) -> dict:
+        from .expert import Expert
+
+        scenario = data.get("scenario", "floor/lift")
+        if scenario not in set(scenario_ids()):
+            raise ValueError(f"Unknown v3 scenario: {scenario}")
+        split = data.get("split", "dev")
+        if split not in EVAL_SPLITS:
+            raise ValueError(f"Unsupported split: {split}")
+        valid_assets = assets_for_scenario(scenario, split)
+        if not valid_assets:
+            raise ValueError(f"Scenario {scenario} has no assets in split {split}")
+        asset = data.get("asset") or None
+        if asset is not None and asset not in valid_assets:
+            raise ValueError(f"Asset {asset} is not eligible for {scenario} ({split})")
+        valid_rooms = {r["id"] for r in rooms_for_scenario(scenario)}
+        default_room = rooms_for_scenario(scenario)[0]["id"]
+        room = data.get("room") or default_room
+        if room not in valid_rooms:
+            raise ValueError(f"Room {room} does not match scenario {scenario}")
+        finish = data.get("finish", "familiar")
+        if finish not in ("familiar", "neutral"):
+            raise ValueError("Finish must be familiar or neutral")
+        light_preset = data.get("light_preset") or None
+        if light_preset is not None and light_preset not in LIGHT_PRESETS:
+            raise ValueError(f"Unknown light_preset: {light_preset}")
+        seed_raw = data.get("seed")
+        if seed_raw in (None, ""):
+            seed = SPLIT_SEED_BASES.get(split, 64000)
+        else:
+            seed = int(seed_raw)
+        if not 0 <= seed < 2**31:
+            raise ValueError("Seed must be in [0, 2^31 - 1]")
+
+        cfg = {
+            "scenario": scenario,
+            "split": split,
+            "seed": seed,
+            "room": room,
+            "finish": finish,
+            "light_preset": light_preset if room.startswith("bv_") else None,
+            "asset": asset,
+        }
+        obs = self._reset_world(cfg, camera="both")
+        self.config = cfg
+        self.obs = obs
+        self.actions = []
+        self.expert = Expert(self.world.spec)
+        return self._payload(last_action=None)
+
+    def step(self, data: dict) -> dict:
+        if self.world is None or self.config is None:
+            raise ValueError("Reset an episode first")
+        if self.world.ended:
+            raise ValueError("Episode has ended; reset to start a new one")
+        controller = data.get("controller", "expert")
+        if controller == "expert":
+            action = np.asarray(self.expert.action(self.world.audit), dtype=np.float64)
+        elif controller == "human":
+            raw = data.get("action")
+            if raw is None:
+                raise ValueError("Human controller requires an action vector")
+            action = np.asarray(raw, dtype=np.float64)
+        else:
+            raise ValueError("Controller must be expert or human")
+        expected = scenario_action_dim(self.config["scenario"])
+        if action.shape != (expected,) or not np.isfinite(action).all():
+            raise ValueError(f"Expected {expected} finite action values")
+        obs, reward, done, timeout = self.world.step(action)
+        self.actions.append([float(v) for v in action])
+        self.obs = obs
+        return self._payload(
+            last_action=[round(float(v), 4) for v in action],
+            reward=reward,
+            done=done,
+            timeout=timeout,
+        )
+
+    def observe(self, data: dict) -> dict:
+        """Restyle the current episode at the exact same tick (room / finish / lighting)."""
+        if self.world is None or self.config is None:
+            raise ValueError("Reset an episode first")
+        valid_rooms = {r["id"] for r in rooms_for_scenario(self.config["scenario"])}
+        room = data.get("room") or self.config["room"]
+        finish = data.get("finish") or self.config["finish"]
+        light_preset = (
+            data["light_preset"] or None
+            if "light_preset" in data
+            else self.config["light_preset"]
+        )
+        if room not in valid_rooms:
+            raise ValueError(f"Room {room} does not match scenario")
+        if finish not in ("familiar", "neutral"):
+            raise ValueError("Invalid finish")
+        if light_preset is not None and light_preset not in LIGHT_PRESETS:
+            raise ValueError("Invalid light_preset")
+
+        # Same room and lighting: native zero-cost same-tick restyle.
+        if (
+            room == self.config["room"]
+            and light_preset == self.config["light_preset"]
+        ):
+            obs = self.world.observe(room, finish, "both")
+            self.config = {**self.config, "finish": finish}
+            self.obs = obs
+            return self._payload(last_action=self.actions[-1] if self.actions else None)
+
+        # Different room or light preset: rebuild stage and deterministically replay actions.
+        new_cfg = {
+            **self.config,
+            "room": room,
+            "finish": finish,
+            "light_preset": light_preset if room.startswith("bv_") else None,
+        }
+        actions = list(self.actions)
+        obs = self._reset_world(new_cfg, camera="none" if actions else "both")
+        for idx, act in enumerate(actions):
+            is_last = idx == len(actions) - 1
+            if is_last:
+                # Re-enable rendering on final step via observe after stepping
+                obs, _, _, _ = self.world.step(act)
+                obs = self.world.observe(room, finish, "both")
+            else:
+                obs, _, _, _ = self.world.step(act)
+        self.config = new_cfg
+        self.obs = obs
+        return self._payload(last_action=actions[-1] if actions else None)
+
+    def _payload(self, *, last_action, reward=0.0, done=False, timeout=False) -> dict:
+        audit = self.world.audit
+        spec = self.world.spec
+        success = bool(audit.get("success", False) or reward > 0.5)
+        wrong = bool(audit.get("wrong_target", False))
+        timed_out = bool(audit.get("timeout", False) or timeout)
+        status = (
+            "Success"
+            if success
+            else "Wrong target"
+            if wrong
+            else "Timeout"
+            if timed_out
+            else "Running"
+        )
+        return {
+            "config": self.config,
+            "asset": spec.get("asset", ""),
+            "skill": spec.get("skill", ""),
+            "action_dim": scenario_action_dim(self.config["scenario"]),
+            "bimanual": bool(spec.get("bimanual", False)),
+            "instruction": self.obs.get("instruction", ""),
+            "step": len(self.actions),
+            "tick": int(audit.get("tick", 0)),
+            "status": status,
+            "success": success,
+            "wrong_target": wrong,
+            "timeout": timed_out,
+            "ended": bool(self.world.ended or done or success),
+            "head": jpeg(self.obs["head"]),
+            "fixed": jpeg(self.obs["fixed"]),
+            "cue": jpeg(self.obs["goal_rgb"]),
+            "last_action": last_action,
+        }
 
 
 class StudioServer(ThreadingHTTPServer):
-    def __init__(self, address, live, device):
+    allow_reuse_address = True
+
+    def __init__(self, address, *, live: bool, dataset_dir: Path | None):
+        self.live = live
         self.lock = Lock()
-        matrix = checkpoints()
-        self.arena = Arena(matrix, device) if live else None
-        self.suite = studio_v2b.LiveSuite() if live else None
-        videos = read(MEDIA["videos"] / "video_manifest.json")["videos"]
-        self.meta = {
-            "mode": "live" if live else "replay-only",
-            "scenarios": list(examples()),
-            "arena_scenarios": list(dict.fromkeys((*examples(), *HOME_SCENARIOS))),
-            "babyview_homes": home_options(),
-            "home_media": [
-                name for name in HOME_MEDIA if (MEDIA["homes"] / name).is_file()
-            ],
-            "demos": {s: e["n"] for s, e in examples().items()},
-            "cells": CELLS,
-            "modes": MODES,
-            "budgets": BUDGETS,
-            "splits": SPLITS,
-            "checkpoint_fields": (
-                "scenario",
-                "room",
-                "finish",
-                "view",
-                "mode",
-                "budget",
-                "cue_regime",
-                "policy_seed",
-            ),
-            "checkpoints": list(matrix),
-            "presets": presets(),
-            "metrics": read(MEDIA["figures"] / "unified_metrics.json"),
-            "video_preview": (MEDIA["videos"] / "demo_videos_preview.png").is_file(),
-            "videos": [
-                {k: video[k] for k in ("file", "title", "duration_seconds")}
-                for video in videos
-                if (MEDIA["videos"] / video["file"]).is_file()
-            ],
-            "figures": sorted(p.name for p in MEDIA["figures"].glob("fig*.png")),
+        self.arena = LiveV3Arena() if live else None
+        self.dataset = DatasetBrowser(dataset_dir)
+        self.html = Path(__file__).with_name("interactive_demo.html").read_bytes()
+        self.meta = self._build_meta()
+        super().__init__(address, StudioHandler)
+
+    def _build_meta(self) -> dict:
+        demos = [
+            {**row, "url": f"/media/demos/{row['file']}"}
+            for row in V3_DEMOS
+            if (DOCS_DEMOS / row["file"]).is_file()
+        ]
+        figures = [
+            {"file": name, "title": title, "url": f"/media/figures/{name}"}
+            for name, title in V3_FIGURES
+            if (DOCS_FIGURES / name).is_file()
+        ]
+        return {
+            "version": "ChildPlay v3",
+            "mode": "live" if self.live else "replay-only",
+            "live": self.live,
+            "scenarios": build_scenario_catalog(),
+            "splits": list(EVAL_SPLITS),
+            "light_presets": list(LIGHT_PRESETS),
+            "live_presets": list(LIVE_PRESETS),
+            "demos": demos,
+            "figures": figures,
+            "metrics": load_metrics(),
+            "dataset": self.dataset.summary(),
         }
-        self.metadata = json.dumps(self.meta, separators=(",", ":")).encode()
-        super().__init__(address, Handler)
 
 
-class Handler(BaseHTTPRequestHandler):
-    def send_headers(self, status, content_type, length, extra=None):
+class StudioHandler(BaseHTTPRequestHandler):
+    def log_message(self, format, *args):
+        return
+
+    def _send_bytes(self, body: bytes, mime: str, status: int = 200):
         self.send_response(status)
-        self.send_header("Content-Type", content_type)
-        self.send_header("Content-Length", str(length))
-        for key, value in (extra or {}).items():
-            self.send_header(key, str(value))
+        self.send_header("Content-Type", mime)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
         self.end_headers()
-
-    def reply(self, body, status=200, content_type="application/json"):
-        self.send_headers(status, content_type, len(body))
         self.wfile.write(body)
 
-    def json(self, value, status=200):
-        self.reply(json.dumps(value, allow_nan=False).encode(), status)
+    def _send_json(self, payload: dict, status: int = 200):
+        body = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+        self._send_bytes(body, "application/json; charset=utf-8", status)
+
+    def _serve_file(self, path: Path, mime: str):
+        if not path.is_file():
+            self.send_error(404)
+            return
+        size = path.stat().st_size
+        range_header = self.headers.get("Range")
+        if range_header and range_header.startswith("bytes="):
+            start_s, _, end_s = range_header[6:].split(",", 1)[0].partition("-")
+            start = int(start_s) if start_s else 0
+            end = int(end_s) if end_s else size - 1
+            start = max(0, min(start, size - 1))
+            end = max(start, min(end, size - 1))
+            length = end - start + 1
+            self.send_response(206)
+            self.send_header("Content-Type", mime)
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+            self.send_header("Content-Length", str(length))
+            self.end_headers()
+            with path.open("rb") as f:
+                f.seek(start)
+                remaining = length
+                while remaining > 0:
+                    chunk = f.read(min(262144, remaining))
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    remaining -= len(chunk)
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", mime)
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(size))
+        self.end_headers()
+        with path.open("rb") as f:
+            while chunk := f.read(262144):
+                self.wfile.write(chunk)
 
     def do_GET(self):
-        url = urlsplit(self.path)
+        parsed = urlsplit(self.path)
+        path = parsed.path
+        query = parse_qs(parsed.query)
         try:
-            if url.path == "/":
-                self.reply(
-                    Path(__file__).with_suffix(".html").read_bytes(),
-                    content_type="text/html; charset=utf-8",
+            if path == "/":
+                return self._send_bytes(self.server.html, "text/html; charset=utf-8")
+            if path == "/api/meta":
+                return self._send_json(self.server.meta)
+            if path == "/api/dataset/episodes":
+                split = query["split"][0]
+                scenario = query["scenario"][0]
+                limit = int(query.get("limit", ["100"])[0])
+                return self._send_json(
+                    {"episodes": self.server.dataset.list_episodes(split, scenario, limit)}
                 )
-            elif url.path == "/api/meta":
-                self.reply(self.server.metadata)
-            elif url.path == "/api/v2b/meta":
-                self.json(studio_v2b.metadata())
-            elif url.path in ("/api/v2b/home", "/api/v2b/buffer", "/api/v2b/graph"):
-                query = parse_qs(url.query)
-                view = query.get("view", ["head"])[0]
-                if url.path.endswith("/home"):
-                    self.json(
-                        {"image": jpeg(studio_v2b.home_frame(query["id"][0], view))}
-                    )
-                elif url.path.endswith("/buffer"):
-                    frame = int(query.get("frame", ["0"])[0])
-                    self.json(
-                        {
-                            "image": jpeg(
-                                studio_v2b.hybrid_frame(
-                                    query["channel"][0], view, frame
-                                )
-                            )
-                        }
-                    )
-                else:
-                    self.json(studio_v2b.evaluation.hybrid_reference()["scene_graph"])
-            elif url.path == "/api/scrub":
-                query = parse_qs(url.query)
-                self.json(
-                    scrub(
-                        query.get("scenario", ["floor/reach"])[0],
-                        int(query.get("frame", ["0"])[0]),
+            if path == "/api/dataset/episode":
+                return self._send_json(
+                    self.server.dataset.episode_info(
+                        query["split"][0], query["scenario"][0], query["ep"][0]
                     )
                 )
-            elif url.path.startswith("/media/"):
-                self.media(url.path)
-            else:
-                self.json({"error": "Unknown route"}, 404)
+            if path == "/api/dataset/frame":
+                return self._send_json(
+                    self.server.dataset.frame(
+                        query["split"][0],
+                        query["scenario"][0],
+                        query["ep"][0],
+                        int(query["idx"][0]),
+                    )
+                )
+            if path.startswith("/media/demos/"):
+                name = Path(path).name
+                if name not in {row["file"] for row in V3_DEMOS}:
+                    self.send_error(404)
+                    return
+                return self._serve_file(DOCS_DEMOS / name, "video/mp4")
+            if path.startswith("/media/figures/"):
+                name = Path(path).name
+                if name not in {f for f, _ in V3_FIGURES}:
+                    self.send_error(404)
+                    return
+                return self._serve_file(DOCS_FIGURES / name, "image/png")
+            self.send_error(404)
         except (BrokenPipeError, ConnectionResetError):
             pass
         except (KeyError, ValueError) as exc:
-            self.json({"error": str(exc)}, 400)
-        except (OSError, RuntimeError) as exc:
-            self.json({"error": str(exc)}, 500)
-
-    def media(self, url):
-        match = re.fullmatch(r"/media/(videos|figures|homes|v2b)/([\w.-]+)", url)
-        if not match:
-            return self.json({"error": "Unknown media"}, 404)
-        kind, name = match.groups()
-        allowed = (
-            studio_v2b.MEDIA
-            if kind == "v2b"
-            else self.server.meta["figures"]
-            if kind == "figures"
-            else HOME_MEDIA
-            if kind == "homes"
-            else [
-                "demo_videos_preview.png",
-                *(video["file"] for video in self.server.meta["videos"]),
-            ]
-        )
-        if name not in allowed:
-            return self.json({"error": "Unknown media"}, 404)
-        path = studio_v2b.MEDIA[name] if kind == "v2b" else MEDIA[kind] / name
-        if not path.is_file():
-            return self.json({"error": "Unknown media"}, 404)
-        mime = {".mp4": "video/mp4", ".webm": "video/webm"}.get(
-            path.suffix, "image/png"
-        )
-        with path.open("rb") as stream:
-            size = os.fstat(stream.fileno()).st_size
-            start, end, status = 0, size - 1, 200
-            headers = {"Accept-Ranges": "bytes"}
-            requested = self.headers.get("Range")
-            if requested:
-                span = re.fullmatch(r"bytes=(\d*)-(\d*)", requested)
-                if span and any(span.groups()):
-                    first, last = span.groups()
-                    start = int(first) if first else max(0, size - int(last))
-                    end = min(end, int(last)) if first and last else end
-                if not span or not any(span.groups()) or not 0 <= start <= end:
-                    self.send_headers(
-                        416, mime, 0, {"Content-Range": f"bytes */{size}"}
-                    )
-                    return
-                status = 206
-                headers["Content-Range"] = f"bytes {start}-{end}/{size}"
-            remaining = end - start + 1
-            self.send_headers(status, mime, remaining, headers)
-            if status == 200:
-                shutil.copyfileobj(stream, self.wfile, length=256 * 1024)
-            else:
-                stream.seek(start)
-                while remaining:
-                    block = stream.read(min(remaining, 256 * 1024))
-                    if not block:
-                        break
-                    self.wfile.write(block)
-                    remaining -= len(block)
+            self._send_json({"error": str(exc)}, 400)
+        except OSError as exc:
+            self._send_json({"error": str(exc)}, 500)
 
     def do_POST(self):
-        endpoint = urlsplit(self.path).path
-        if endpoint not in (
-            "/api/reset",
-            "/api/observe",
-            "/api/step",
-            "/api/v2b/answer",
-            "/api/v2b/reset",
-            "/api/v2b/step",
-        ):
-            return self.json({"error": "Unknown route"}, 404)
-        arena = (
-            self.server.suite if endpoint.startswith("/api/v2b/") else self.server.arena
-        )
-        if arena is None and endpoint != "/api/v2b/answer":
-            return self.json({"error": "This endpoint requires --live"}, 409)
+        path = urlsplit(self.path).path
+        if path not in ("/api/live/reset", "/api/live/step", "/api/live/observe"):
+            self.send_error(404)
+            return
+        if not self.server.live or self.server.arena is None:
+            self._send_json(
+                {"error": "Live Unreal simulator is disabled (server started in replay-only mode)."},
+                400,
+            )
+            return
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if not 0 < length <= 8192:
-                raise ValueError("Invalid request length")
-            data = json.loads(self.rfile.read(length))
+            raw = self.rfile.read(length) if length else b"{}"
+            data = json.loads(raw.decode("utf-8"))
             if not isinstance(data, dict):
-                raise TypeError("Expected a JSON object")
-            if endpoint == "/api/v2b/answer":
-                valid = {row["id"]: row for row in studio_v2b.examples().values()}
-                row = valid[data["id"]]
-                if data.get("answer") not in row["options"]:
-                    raise ValueError("Select one of the offered answers")
-                return self.json({"correct": data["answer"] == row["answer"]})
+                raise TypeError("Expected JSON object")
+            method_name = path.rsplit("/", 1)[1]
             with self.server.lock:
                 try:
-                    result = getattr(arena, endpoint.rsplit("/", 1)[1])(data)
+                    result = getattr(self.server.arena, method_name)(data)
                 except (RuntimeError, OSError):
-                    arena.close()
+                    self.server.arena.close()
                     raise
-            self.json(result)
+            self._send_json(result)
         except (BrokenPipeError, ConnectionResetError):
             pass
         except (KeyError, ValueError, TypeError) as exc:
-            self.json({"error": str(exc)}, 400)
+            self._send_json({"error": str(exc)}, 400)
         except (RuntimeError, OSError) as exc:
-            self.json({"error": str(exc)}, 500)
-
-
-def live_smoke(server, receipt):
-    import math
-    import socket
-    from datetime import datetime, timezone
-
-    from PIL import Image
-
-    url = f"http://127.0.0.1:{server.server_port}"
-    cases = []
-
-    def post(endpoint, data):
-        request = Request(
-            f"{url}/api/{endpoint}",
-            data=json.dumps(data).encode(),
-            headers={"Content-Type": "application/json"},
-        )
-        with urlopen(request, timeout=240) as response:
-            assert response.status == 200
-            result = json.load(response)
-        for key in ("head", "fixed", "cue"):
-            with Image.open(
-                BytesIO(base64.b64decode(result[key].split(",", 1)[1]))
-            ) as im:
-                assert im.format == "JPEG" and any(
-                    lo < hi for lo, hi in im.getextrema()
-                ), key
-        return result
-
-    def check_attention(attention):
-        for name in ("raw_sim_8x8", "learned_sim_8x8"):
-            assert len(attention[name]) == 8
-            assert all(
-                len(row) == 8 and all(map(math.isfinite, row))
-                for row in attention[name]
-            )
-        for name in ("cue_xy", "learned_xy"):
-            assert len(attention[name]) == 2
-            assert all(math.isfinite(v) and -1 <= v <= 1 for v in attention[name])
-        assert math.isfinite(attention["cue_peak"])
-
-    try:
-        for controller, mode, cue in (
-            ("policy", "babyview", "studio"),
-            ("policy", "babyview", "in_scene"),
-            ("policy", "web-dinov3", "studio"),
-            ("expert", None, "studio"),
-            ("human", None, "studio"),
-        ):
-            initial = post(
-                "reset",
-                {
-                    "controller": controller,
-                    "mode": mode,
-                    "cue_regime": cue,
-                    "scenario": "floor/reach",
-                },
-            )
-            altered = post("observe", {"room": "plain", "finish": "neutral"})
-            assert (
-                altered["tick"] == initial["tick"]
-                and altered["step"] == initial["step"]
-            )
-            assert (
-                altered["head"] != initial["head"]
-                and altered["fixed"] != initial["fixed"]
-            )
-            step = post("step", {"action": [1.8, 0, 0, 0, 0, 0, 1]})
-            assert step["tick"] > initial["tick"]
-            assert (step["room"], step["finish"]) == ("plain", "neutral")
-            if controller == "policy":
-                for attention in (
-                    initial["attention"],
-                    altered["attention"],
-                    step["attention"],
-                    step["decision_attention"],
-                ):
-                    check_attention(attention)
-                assert len(step["action_chunk"]) == 4
-                assert all(
-                    len(row) == 7 and all(map(math.isfinite, row))
-                    for row in step["action_chunk"]
-                )
-            cases.append(
-                {
-                    "controller": controller,
-                    "mode": mode,
-                    "cue_regime": cue,
-                    "seed": initial["seed"],
-                    "reset_tick": initial["tick"],
-                    "observe_tick": altered["tick"],
-                    "step_tick": step["tick"],
-                    "status": step["status"],
-                    "http_status": 200,
-                }
-            )
-            print("Verified", cases[-1], flush=True)
-        from . import sanity_v2a
-
-        device, adapter = sanity_v2a.vulkan_log_device(server.arena.world.log, "ailab")
-        assert adapter == int(os.environ["CHILD_VULKAN_ADAPTER"])
-        result = {
-            "verified": True,
-            "cases": cases,
-            "node": socket.gethostname(),
-            "gpu": device,
-            "vulkan_adapter": adapter,
-            "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
-            "timestamp": datetime.now(timezone.utc).isoformat(),
-            "unreal_log": str(server.arena.world.log),
-        }
-        tmp = receipt.with_suffix(".tmp")
-        tmp.write_text(json.dumps(result, indent=2) + "\n")
-        tmp.replace(receipt)
-    finally:
-        server.shutdown()
+            self._send_json({"error": str(exc)}, 500)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8765)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--live", action="store_true")
-    mode.add_argument("--replay-only", action="store_true")
-    parser.add_argument("--device", default="cuda")
-    parser.add_argument("--smoke-receipt", type=Path, help=argparse.SUPPRESS)
+    mode.add_argument(
+        "--live",
+        action="store_true",
+        help="Enable live Unreal Engine 5.8.3 ChildPlay v3 arena (requires GPU + Vulkan)",
+    )
+    mode.add_argument(
+        "--replay-only",
+        action="store_true",
+        help="Serve v3 demos, paper results, and dataset browser only (CPU-only, default)",
+    )
+    parser.add_argument(
+        "--dataset",
+        type=Path,
+        default=None,
+        help="Optional path to v3_dataset directory (auto-detected if omitted)",
+    )
     args = parser.parse_args()
-    if args.smoke_receipt and not args.live:
-        parser.error("--smoke-receipt requires --live")
-    with StudioServer((args.host, args.port), args.live, args.device) as server:
+    dataset_dir = resolve_dataset_dir(args.dataset)
+    with StudioServer((args.host, args.port), live=args.live, dataset_dir=dataset_dir) as server:
         print(
-            f"ChildPlay {server.meta['mode']} at http://{args.host}:{server.server_port}",
+            f"ChildPlay v3 Studio ({server.meta['mode']}) at http://{args.host}:{server.server_port}"
+            + (f" | dataset={dataset_dir}" if dataset_dir else " | dataset=none"),
             flush=True,
         )
 
-        def stop(signum, _frame):
+        def stop(_signum, _frame):
             raise KeyboardInterrupt
 
         signal.signal(signal.SIGTERM, stop)
         try:
-            if args.smoke_receipt:
-                worker = Thread(target=server.serve_forever, daemon=True)
-                worker.start()
-                live_smoke(server, args.smoke_receipt)
-                worker.join()
-            else:
-                server.serve_forever()
+            server.serve_forever()
         except KeyboardInterrupt:
             pass
         finally:
             if server.arena is not None:
                 with server.lock:
                     server.arena.close()
-                    server.suite.close()
 
 
 if __name__ == "__main__":

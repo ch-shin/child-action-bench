@@ -108,7 +108,7 @@ Adding a new frozen backbone to `pilot/unreal/benchmark_v2/attentive_probe.py` t
   - `UE_5.8.3/` — Unreal Engine 5.8.3 Linux runtime (default `UE_ROOT` in all `.sbatch` scripts).
   - `v3_dataset/` — Verified `5,520`-episode train/dev dataset + precomputed `_token_cache_14x14/` patch-token caches (default `DATASET`).
   - `canonical/` — Full `2,448/2,448` canonical egocentric (`r01_v3_attentive_8x12`), third-person (`r02_v3_fixed_7x12`), and ablation (`a01_grid16_ablation`, `a02_pooled_mlp_ablation`) JSON results.
-  - `demos/` — Full archive of v3 and legacy v2b showcase MP4 videos (compact v3 clips are also committed in `docs/demos/`).
+  - `demos/` — Full archive of v3 showcase MP4 videos (compact v3 clips are also committed in `docs/demos/`).
   - Pre-cached HuggingFace weights live at `/scratch/gpfs/BRENDEN/huggingface/hub` (`HF_HUB_CACHE`); when running outside Della with internet access (`HF_HUB_OFFLINE=0`), `attentive_probe.py` automatically downloads checkpoints from HuggingFace Hub.
 - **Bubblewrap & Vulkan:** `run_attentive_probe_ailab.sbatch` and `collect_v3_ailab.sbatch` isolate Unreal's DDC/shader cache per job under `$OUT_DIR/_runtime/job_<id>` inside `bwrap` + `xvfb-run` with `CHILD_VULKAN_ADAPTER` auto-detected per GPU. Run `mkdir -p logs` in your submit directory before `sbatch` so SLURM logs write cleanly.
 - **Node hygiene:** Known bad/flaky Vulkan nodes (`della-i19g[1-3],della-i20g[1-3],della-i21g1,della-i21g2,della-i22g[1-3],della-i23g2,della-i24g3`) are excluded by default in `#SBATCH --exclude`. Avoid landing >4 concurrent Unreal cold-starts on one node simultaneously.
